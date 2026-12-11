@@ -1,0 +1,70 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "garnet-ui",
+  "homepage": "https://garnet-ui.com",
+  "items": [
+    {
+      "name": "tool-call",
+      "type": "registry:ui",
+      "title": "Tool Call",
+      "description": "A collapsible record of an agent tool invocation, with a live timer, a sweeping border while it runs, and a check that draws itself on success.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/tool-call.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tool-call.tsx"
+        },
+        {
+          "path": "src/components/tool-call.css",
+          "type": "registry:file",
+          "target": "components/ui/tool-call.css"
+        }
+      ]
+    },
+    {
+      "name": "reasoning-stream",
+      "type": "registry:ui",
+      "title": "Reasoning Stream",
+      "description": "Model reasoning that streams in word by word with a blur-in, shimmers while running, then folds away into a 'Thought for 4.2s' summary.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/reasoning-stream.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/reasoning-stream.tsx"
+        },
+        {
+          "path": "src/components/reasoning-stream.css",
+          "type": "registry:file",
+          "target": "components/ui/reasoning-stream.css"
+        }
+      ]
+    },
+    {
+      "name": "citation",
+      "type": "registry:ui",
+      "title": "Citation",
+      "description": "Inline numbered source markers that spring open into a source preview card on hover or keyboard focus.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/components/citation.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/citation.tsx"
+        },
+        {
+          "path": "src/components/citation.css",
+          "type": "registry:file",
+          "target": "components/ui/citation.css"
+        }
+      ]
+    }
+  ]
+}
