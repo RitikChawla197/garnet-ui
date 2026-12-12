@@ -1,6 +1,6 @@
 <div align="center">
   <a href="https://github.com/RitikChawla197/garnet-ui">
-    <img src="icons/garnet-banner.png" alt="Garnet UI" width="100%" />
+    <img src="icons/garnet-banner-minimal.png" alt="Garnet UI" width="100%" />
   </a>
 </div>
 
