@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "garnet-ui",
-  "homepage": "https://garnet-ui.vercel.app",
+  "homepage": "https://garnet-ui-lime.vercel.app",
   "items": [
     {
       "name": "tool-call",

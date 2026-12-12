@@ -130,7 +130,7 @@ function DiffDemo() {
       lines={[
         { type: "context", text: '  "name": "garnet-ui",' },
         { type: "remove", text: '  "homepage": "https://your-ui.com",' },
-        { type: "add", text: '  "homepage": "https://garnet-ui.vercel.app",' },
+        { type: "add", text: '  "homepage": "https://garnet-ui-lime.vercel.app",' },
         { type: "add", text: '  "description": "AI interface components.",' },
         { type: "context", text: '  "items": [' },
       ]}

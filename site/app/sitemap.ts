@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 import { ENTRIES } from "@/content/catalogue"
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://garnet-ui.vercel.app"
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://garnet-ui-lime.vercel.app"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
