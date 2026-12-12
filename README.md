@@ -50,17 +50,6 @@ bunx --bun shadcn@latest add RitikChawla197/garnet-ui/tool-call
 
 </details>
 
-## Components
-
-| Component | Purpose |
-|---|---|
-| `tool-call` | Collapsible tool invocation record with live timer, conic border sweep, and animated args/result |
-| `reasoning-stream` | Word-by-word blur-in thinking stream with shimmer header and auto-collapse timing |
-| `citation` | Inline `[1]` source markers that portal open into clickable preview cards |
-| `agent-timeline` | Multi-step agent progress with a fill rail that halts cleanly on failure |
-| `diff-proposal` | Staggered code diff lines with Accept, Reject, Undo, and `⌘⏎` / `Ctrl+Enter` support |
-| `token-meter` | Spring-animated context meter with live counter, gloss sweep, and warn/danger states |
-
 ## MCP (Claude Code, Cursor, Codex)
 
 In your project, add this to `components.json`:
