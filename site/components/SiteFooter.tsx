@@ -227,7 +227,7 @@ export function SiteFooter({ title = "Faceted Components" }: SiteFooterProps) {
             <span>React + Motion</span>
             <span aria-hidden="true">·</span>
             <a href="https://rareui.com" target="_blank" rel="noreferrer">
-              Hook Sidebar by Rare UI
+              Sidebars by Rare UI
             </a>
           </span>
         </div>
