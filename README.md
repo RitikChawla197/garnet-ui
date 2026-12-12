@@ -17,7 +17,7 @@
 <img src="https://img.shields.io/badge/shadcn-registry-e4466f?labelColor=08080a" alt="shadcn registry" />
 <img src="https://img.shields.io/badge/license-MIT-08080a?labelColor=08080a&color=e4466f" alt="MIT License" />
 
-[Quick Start](#quick-start) &nbsp;&middot;&nbsp; [Components](#components) &nbsp;&middot;&nbsp; [MCP](#mcp-claude-code-cursor-codex) &nbsp;&middot;&nbsp; [Theming](#theming)
+[Quick Start](#quick-start) &nbsp;&middot;&nbsp; [Components](https://garnet-ui-lime.vercel.app/components) &nbsp;&middot;&nbsp;[MCP](#mcp-claude-code-cursor-codex) &nbsp;&middot;&nbsp; [Theming](#theming)
 
 </div>
 
