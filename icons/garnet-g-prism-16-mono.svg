@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Garnet UI">
+  <defs>
+    <path id="garnet-silhouette-16" d="M32 4 L56 18 L46 21.5 L32 17 L20 24 L20 40 L32 47 L44 40 L31 40 L31 32 L56 32 L56 46 L32 60 L8 46 L8 18 Z" />
+  </defs>
+  <use href="#garnet-silhouette-16" fill="currentColor" />
+</svg>

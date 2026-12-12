@@ -1,25 +1,23 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "garnet-ui",
-  "homepage": "https://garnet-ui.com",
+  "homepage": "https://garnet-ui.vercel.app",
   "items": [
     {
       "name": "tool-call",
       "type": "registry:ui",
       "title": "Tool Call",
-      "description": "A collapsible record of an agent tool invocation, with a live timer, a sweeping border while it runs, and a check that draws itself on success.",
-      "dependencies": [
-        "motion"
-      ],
+      "description": "A collapsible record of a tool the model invoked, with a live timer, conic border sweep, and animated arguments/result reveal.",
+      "dependencies": ["motion"],
       "files": [
         {
-          "path": "src/components/tool-call.tsx",
+          "path": "site/components/ui/tool-call.tsx",
           "type": "registry:ui",
           "target": "components/ui/tool-call.tsx"
         },
         {
-          "path": "src/components/tool-call.css",
-          "type": "registry:file",
+          "path": "site/components/ui/tool-call.css",
+          "type": "registry:ui",
           "target": "components/ui/tool-call.css"
         }
       ]
@@ -28,19 +26,17 @@
       "name": "reasoning-stream",
       "type": "registry:ui",
       "title": "Reasoning Stream",
-      "description": "Model reasoning that streams in word by word with a blur-in, shimmers while running, then folds away into a 'Thought for 4.2s' summary.",
-      "dependencies": [
-        "motion"
-      ],
+      "description": "Model reasoning that streams in word by word with blur-in focus, shimmers while thinking, and folds into a timed summary.",
+      "dependencies": ["motion"],
       "files": [
         {
-          "path": "src/components/reasoning-stream.tsx",
+          "path": "site/components/ui/reasoning-stream.tsx",
           "type": "registry:ui",
           "target": "components/ui/reasoning-stream.tsx"
         },
         {
-          "path": "src/components/reasoning-stream.css",
-          "type": "registry:file",
+          "path": "site/components/ui/reasoning-stream.css",
+          "type": "registry:ui",
           "target": "components/ui/reasoning-stream.css"
         }
       ]
@@ -49,20 +45,75 @@
       "name": "citation",
       "type": "registry:ui",
       "title": "Citation",
-      "description": "Inline numbered source markers that spring open into a source preview card on hover or keyboard focus.",
-      "dependencies": [
-        "motion"
-      ],
+      "description": "Inline source markers that portal open into a preview card with clickable source links on hover or keyboard focus.",
+      "dependencies": ["motion"],
       "files": [
         {
-          "path": "src/components/citation.tsx",
+          "path": "site/components/ui/citation.tsx",
           "type": "registry:ui",
           "target": "components/ui/citation.tsx"
         },
         {
-          "path": "src/components/citation.css",
-          "type": "registry:file",
+          "path": "site/components/ui/citation.css",
+          "type": "registry:ui",
           "target": "components/ui/citation.css"
+        }
+      ]
+    },
+    {
+      "name": "agent-timeline",
+      "type": "registry:ui",
+      "title": "Agent Timeline",
+      "description": "Multi-step agent progress with a vertical rail that fills downward as steps complete and halts cleanly on error.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "site/components/ui/agent-timeline.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/agent-timeline.tsx"
+        },
+        {
+          "path": "site/components/ui/agent-timeline.css",
+          "type": "registry:ui",
+          "target": "components/ui/agent-timeline.css"
+        }
+      ]
+    },
+    {
+      "name": "diff-proposal",
+      "type": "registry:ui",
+      "title": "Diff Proposal",
+      "description": "The change an AI wants to make, with staggered line entrance, Accept/Reject/Undo controls, and Cmd+Enter shortcut.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "site/components/ui/diff-proposal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/diff-proposal.tsx"
+        },
+        {
+          "path": "site/components/ui/diff-proposal.css",
+          "type": "registry:ui",
+          "target": "components/ui/diff-proposal.css"
+        }
+      ]
+    },
+    {
+      "name": "token-meter",
+      "type": "registry:ui",
+      "title": "Token Meter",
+      "description": "Context window usage bar that springs to its value, counts up live, sweeps with a gloss highlight, and shifts on warn/danger thresholds.",
+      "dependencies": ["motion"],
+      "files": [
+        {
+          "path": "site/components/ui/token-meter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/token-meter.tsx"
+        },
+        {
+          "path": "site/components/ui/token-meter.css",
+          "type": "registry:ui",
+          "target": "components/ui/token-meter.css"
         }
       ]
     }

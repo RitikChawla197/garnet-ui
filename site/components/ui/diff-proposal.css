@@ -1,0 +1,43 @@
+/* diff-proposal — self-contained. Override any token on .rg-diff to restyle. */
+.rg-diff{
+  --df-bg:#0c0c10; --df-head:#131318; --df-line:rgba(255,255,255,.075);
+  --df-fg:#d8d8e0; --df-dim:#5c5c68; --df-accent:#e4466f;
+  --df-add:#49d6a0; --df-rm:#ff6b6b;
+  --df-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
+  border:1px solid var(--df-line);border-radius:12px;background:var(--df-bg);
+  overflow:hidden;transition:border-color .4s ease}
+.rg-diff--accepted{border-color:rgba(73,214,160,.3)}
+.rg-diff--rejected{border-color:rgba(255,107,107,.26)}
+.rg-diff__head{display:flex;align-items:center;gap:9px;padding:11px 14px;
+  background:var(--df-head);border-bottom:1px solid var(--df-line)}
+.rg-diff__file{font-family:var(--df-mono);font-size:12px;color:var(--df-fg)}
+.rg-diff__stat{font-family:var(--df-mono);font-size:11px;padding:1px 6px;border-radius:4px}
+.rg-diff__stat--add{color:var(--df-add);background:rgba(73,214,160,.1)}
+.rg-diff__stat--rm{color:var(--df-rm);background:rgba(255,107,107,.1);margin-left:-3px}
+.rg-diff__lines{padding:9px 0;font-family:var(--df-mono);font-size:12px;line-height:1.75}
+.rg-diff__line{display:flex;align-items:flex-start;padding:0 14px 0 0;white-space:pre-wrap;word-break:break-word}
+.rg-diff__line--add{background:rgba(73,214,160,.07)}
+.rg-diff__line--remove{background:rgba(255,107,107,.07)}
+.rg-diff--rejected .rg-diff__line--add .rg-diff__text{text-decoration:line-through;text-decoration-color:var(--df-rm)}
+.rg-diff__num{width:38px;flex:none;text-align:right;padding-right:11px;color:var(--df-dim);
+  font-variant-numeric:tabular-nums;user-select:none}
+.rg-diff__sign{width:14px;flex:none;text-align:center;user-select:none;color:var(--df-dim)}
+.rg-diff__line--add .rg-diff__sign{color:var(--df-add)}
+.rg-diff__line--remove .rg-diff__sign{color:var(--df-rm)}
+.rg-diff__text{flex:1;color:var(--df-fg)}
+.rg-diff__line--remove .rg-diff__text{color:#c3a0a4}
+.rg-diff__foot{display:flex;align-items:center;gap:9px;padding:11px 14px;
+  border-top:1px solid var(--df-line);background:#0a0a0d;overflow:hidden}
+.rg-diff__btn{font:inherit;font-size:12px;color:var(--df-fg);background:none;cursor:pointer;
+  border:1px solid rgba(255,255,255,.12);padding:5px 13px;border-radius:7px;
+  transition:border-color .18s,background .18s,color .18s}
+.rg-diff__btn:hover{border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.04)}
+.rg-diff__btn--accept{color:var(--df-add);border-color:rgba(73,214,160,.35);background:rgba(73,214,160,.08)}
+.rg-diff__btn--accept:hover{background:rgba(73,214,160,.16);border-color:rgba(73,214,160,.6)}
+.rg-diff__btn--ghost{margin-left:auto;border-color:transparent;color:var(--df-dim)}
+.rg-diff__btn--ghost:hover{color:var(--df-fg);border-color:rgba(255,255,255,.12)}
+.rg-diff__hint{margin-left:auto;font-size:11px;color:var(--df-dim);font-family:var(--df-mono)}
+.rg-diff__verdict{font-size:12.5px;color:var(--df-dim)}
+.rg-diff__verdict code{font-family:var(--df-mono);font-size:11.5px;color:var(--df-fg)}
+.rg-diff__verdict--accepted{color:var(--df-add)}
+.rg-diff__verdict--rejected{color:var(--df-rm)}

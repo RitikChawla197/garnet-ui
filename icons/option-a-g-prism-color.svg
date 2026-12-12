@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-label="Garnet-UI G-Prism">
+  <!-- Top-left crown facet -->
+  <polygon points="32,5 9,18.5 18,24 32,16" fill="#FB7185" />
+  <!-- Top-right crown facet -->
+  <polygon points="32,5 55,18.5 46,24 32,16" fill="#FDA4AF" />
+  <!-- Left vertical wall -->
+  <polygon points="9,18.5 18,24 18,40 9,45.5" fill="#E11D48" />
+  <!-- Bottom-left facet -->
+  <polygon points="9,45.5 18,40 32,48 32,59" fill="#9F1239" />
+  <!-- Bottom-right facet -->
+  <polygon points="32,59 32,48 46,40 55,45.5" fill="#4C0519" />
+  <!-- Lower-right wall -->
+  <polygon points="55,45.5 46,40 46,31 55,31" fill="#881337" />
+  <!-- Inward G-crossbar crystal -->
+  <polygon points="46,31 33,31 29,35 33,39 46,39" fill="#F43F5E" />
+  <!-- Subtle crisp facet edge highlight -->
+  <polyline points="9,18.5 32,5 55,18.5" stroke="#FFE4E6" stroke-opacity="0.35" stroke-width="1.25" stroke-linejoin="round" />
+</svg>

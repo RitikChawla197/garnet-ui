@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" aria-label="Garnet-UI App Icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18181B" />
+      <stop offset="100%" stop-color="#09090B" />
+    </linearGradient>
+    <radialGradient id="glow" cx="64" cy="56" r="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#E11D48" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="table" x1="42" y1="42" x2="86" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F43F5E" />
+      <stop offset="55%" stop-color="#BE123C" />
+      <stop offset="100%" stop-color="#881337" />
+    </linearGradient>
+    <linearGradient id="top-facet" x1="48" y1="24" x2="80" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDA4AF" />
+      <stop offset="100%" stop-color="#FB7185" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded squircle badge -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)" />
+  <rect x="4.75" y="4.75" width="118.5" height="118.5" rx="27.25" stroke="#27272A" stroke-width="1.5" />
+  <circle cx="64" cy="58" r="44" fill="url(#glow)" />
+
+  <!-- Garnet gemstone (centered, radius 40) -->
+  <polygon points="48,24 80,24 74,42 54,42" fill="url(#top-facet)" />
+  <polygon points="80,24 104,48 86,54 74,42" fill="#F43F5E" />
+  <polygon points="104,48 104,80 86,74 86,54" fill="#BE123C" />
+  <polygon points="104,80 80,104 74,86 86,74" fill="#881337" />
+  <polygon points="80,104 48,104 54,86 74,86" fill="#4C0519" />
+  <polygon points="48,104 24,80 42,74 54,86" fill="#881337" />
+  <polygon points="24,80 24,48 42,54 42,74" fill="#9F1239" />
+  <polygon points="24,48 48,24 54,42 42,54" fill="#E11D48" />
+
+  <!-- Center table -->
+  <polygon points="54,42 74,42 86,54 86,74 74,86 54,86 42,74 42,54" fill="url(#table)" />
+
+  <!-- Shadcn-style diagonal sheen -->
+  <line x1="74" y1="51" x2="51" y2="74" stroke="#FFE4E6" stroke-width="4" stroke-linecap="round" stroke-opacity="0.92" />
+  <line x1="76.5" y1="64" x2="64" y2="76.5" stroke="#FFE4E6" stroke-width="4" stroke-linecap="round" stroke-opacity="0.65" />
+
+  <!-- Crisp geometric edge highlights -->
+  <polygon points="48,24 80,24 104,48 104,80 80,104 48,104 24,80 24,48" stroke="#FFE4E6" stroke-opacity="0.25" stroke-width="1.5" stroke-linejoin="round" />
+  <polygon points="54,42 74,42 86,54 86,74 74,86 54,86 42,74 42,54" stroke="#FFE4E6" stroke-opacity="0.32" stroke-width="1.25" stroke-linejoin="round" />
+</svg>

@@ -27,7 +27,7 @@ const STATUS_LABEL: Record<ToolCallStatus, string> = {
   error: "failed",
 }
 
-function Check() {
+function Check({ reduce }: { reduce: boolean | null }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden>
       <motion.path
@@ -36,15 +36,15 @@ function Check() {
         strokeWidth={2.6}
         strokeLinecap="round"
         strokeLinejoin="round"
-        initial={{ pathLength: 0 }}
+        initial={reduce ? false : { pathLength: 0 }}
         animate={{ pathLength: 1 }}
-        transition={{ duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
+        transition={reduce ? { duration: 0 } : { duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
       />
     </svg>
   )
 }
 
-function Cross() {
+function Cross({ reduce }: { reduce: boolean | null }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden>
       <motion.path
@@ -52,9 +52,9 @@ function Cross() {
         stroke="currentColor"
         strokeWidth={2.6}
         strokeLinecap="round"
-        initial={{ pathLength: 0 }}
+        initial={reduce ? false : { pathLength: 0 }}
         animate={{ pathLength: 1 }}
-        transition={{ duration: 0.3 }}
+        transition={reduce ? { duration: 0 } : { duration: 0.3 }}
       />
     </svg>
   )
@@ -71,24 +71,36 @@ export function ToolCall({
 }: ToolCallProps) {
   const [open, setOpen] = React.useState(defaultOpen)
   const [elapsed, setElapsed] = React.useState(0)
+  const [measuredMs, setMeasuredMs] = React.useState<number | null>(null)
+  const startedAtRef = React.useRef<number | null>(null)
   const reduce = useReducedMotion()
 
   React.useEffect(() => {
-    if (status !== "running") return
+    if (status !== "running") {
+      if (startedAtRef.current != null) {
+        setMeasuredMs(performance.now() - startedAtRef.current)
+        startedAtRef.current = null
+      }
+      return
+    }
     setElapsed(0)
+    setMeasuredMs(null)
     const started = performance.now()
+    startedAtRef.current = started
     const id = window.setInterval(() => setElapsed(performance.now() - started), 80)
     return () => window.clearInterval(id)
   }, [status])
 
+  const resolvedDuration = durationMs ?? measuredMs
   const time =
     status === "running"
       ? `${(elapsed / 1000).toFixed(1)}s`
-      : durationMs != null
-        ? `${(durationMs / 1000).toFixed(1)}s`
+      : resolvedDuration != null
+        ? `${(resolvedDuration / 1000).toFixed(1)}s`
         : null
 
-  const hasBody = Boolean(args || result)
+  const hasArgs = Boolean(args && Object.keys(args).length > 0)
+  const hasBody = Boolean(hasArgs || result)
 
   return (
     <div className={`rg-tool rg-tool--${status} ${className}`} data-status={status}>
@@ -107,29 +119,38 @@ export function ToolCall({
               <motion.span
                 key="ok"
                 className="rg-tool__glyph"
-                initial={{ scale: 0.4, opacity: 0 }}
+                initial={reduce ? false : { scale: 0.4, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ type: "spring", stiffness: 520, damping: 26 }}
+                transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 26 }}
               >
-                <Check />
+                <Check reduce={reduce} />
               </motion.span>
             ) : status === "error" ? (
               <motion.span
                 key="err"
                 className="rg-tool__glyph"
-                initial={{ scale: 0.4, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1, x: reduce ? 0 : [0, -3, 3, -2, 0] }}
-                transition={{ type: "spring", stiffness: 520, damping: 22 }}
+                initial={reduce ? false : { scale: 0.4, opacity: 0 }}
+                animate={reduce ? { scale: 1, opacity: 1 } : { scale: 1, opacity: 1, x: [0, -3, 3, -2, 0] }}
+                transition={
+                  reduce
+                    ? { duration: 0 }
+                    : {
+                        scale: { type: "spring", stiffness: 520, damping: 22 },
+                        opacity: { duration: 0.18 },
+                        x: { type: "tween", duration: 0.34, ease: "easeInOut" },
+                      }
+                }
               >
-                <Cross />
+                <Cross reduce={reduce} />
               </motion.span>
             ) : (
               <motion.span
                 key="dot"
                 className="rg-tool__dot"
-                initial={{ scale: 0.4, opacity: 0 }}
+                initial={reduce ? false : { scale: 0.4, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.4, opacity: 0 }}
+                exit={reduce ? { opacity: 0 } : { scale: 0.4, opacity: 0 }}
+                transition={reduce ? { duration: 0 } : undefined}
               />
             )}
           </AnimatePresence>
@@ -146,7 +167,7 @@ export function ToolCall({
           <motion.span
             className="rg-tool__chev"
             animate={{ rotate: open ? 180 : 0 }}
-            transition={{ type: "spring", stiffness: 400, damping: 30 }}
+            transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 30 }}
             aria-hidden
           >
             <svg viewBox="0 0 24 24" fill="none">
@@ -171,7 +192,7 @@ export function ToolCall({
             }
           >
             <div className="rg-tool__inner">
-              {args && (
+              {hasArgs && (
                 <section>
                   <h4>Arguments</h4>
                   <pre>{JSON.stringify(args, null, 2)}</pre>

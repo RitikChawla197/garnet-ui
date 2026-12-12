@@ -13,6 +13,8 @@ export interface ReasoningStreamProps {
   autoStart?: boolean
   /** Collapse to a summary line once streaming finishes. Default true. */
   collapseOnFinish?: boolean
+  /** Optional duration in seconds shown when `autoStart` is false. */
+  durationSec?: number
   label?: string
   className?: string
 }
@@ -22,6 +24,7 @@ export function ReasoningStream({
   speed = 34,
   autoStart = true,
   collapseOnFinish = true,
+  durationSec,
   label = "Thinking",
   className = "",
 }: ReasoningStreamProps) {
@@ -31,14 +34,14 @@ export function ReasoningStream({
   const [shown, setShown] = React.useState(autoStart ? 0 : words.length)
   const [streaming, setStreaming] = React.useState(autoStart)
   const [open, setOpen] = React.useState(true)
-  const [seconds, setSeconds] = React.useState(0)
+  const [seconds, setSeconds] = React.useState(durationSec ?? 0)
 
   React.useEffect(() => {
     if (!streaming) return
     if (reduce) {
       setShown(words.length)
       setStreaming(false)
-      setSeconds((words.length * speed) / 1000)
+      setSeconds(durationSec ?? (words.length * speed) / 1000)
       return
     }
     if (shown >= words.length) {
@@ -46,9 +49,12 @@ export function ReasoningStream({
       if (collapseOnFinish) setOpen(false)
       return
     }
-    const id = window.setTimeout(() => setShown((n) => n + 1), words[shown]?.trim() ? speed : speed / 3)
+    const id = window.setTimeout(
+      () => setShown((n) => n + 1),
+      words[shown]?.trim() ? speed : speed / 3,
+    )
     return () => window.clearTimeout(id)
-  }, [streaming, shown, words, speed, reduce, collapseOnFinish])
+  }, [streaming, shown, words, speed, reduce, collapseOnFinish, durationSec])
 
   React.useEffect(() => {
     if (!streaming || reduce) return
@@ -64,6 +70,8 @@ export function ReasoningStream({
     setStreaming(true)
   }
 
+  const finishedLabel = seconds > 0 ? `Thought for ${seconds.toFixed(1)}s` : "Thought"
+
   return (
     <div className={`rg-reason ${streaming ? "is-streaming" : ""} ${className}`}>
       <div className="rg-reason__head">
@@ -78,7 +86,11 @@ export function ReasoningStream({
               viewBox="0 0 24 24"
               fill="none"
               animate={streaming && !reduce ? { rotate: 360 } : { rotate: 0 }}
-              transition={streaming ? { duration: 2.4, repeat: Infinity, ease: "linear" } : { duration: 0.3 }}
+              transition={
+                streaming && !reduce
+                  ? { duration: 2.4, repeat: Infinity, ease: "linear" }
+                  : { duration: reduce ? 0 : 0.3 }
+              }
             >
               <path
                 d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"
@@ -90,13 +102,13 @@ export function ReasoningStream({
           </span>
 
           <span className={`rg-reason__label ${streaming ? "rg-shimmer" : ""}`}>
-            {streaming ? label : `Thought for ${seconds.toFixed(1)}s`}
+            {streaming ? label : finishedLabel}
           </span>
 
           <motion.span
             className="rg-reason__chev"
             animate={{ rotate: open ? 180 : 0 }}
-            transition={{ type: "spring", stiffness: 400, damping: 30 }}
+            transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 30 }}
             aria-hidden
           >
             <svg viewBox="0 0 24 24" fill="none">
@@ -133,7 +145,7 @@ export function ReasoningStream({
                     key={i}
                     initial={reduce ? false : { opacity: 0, filter: "blur(5px)", y: 3 }}
                     animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-                    transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                    transition={reduce ? { duration: 0 } : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                   >
                     {w}
                   </motion.span>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Garnet UI">
+  <defs>
+    <!-- Simplified 16px-tuned closed silhouette (wider mouth, bolder walls, blunt crossbar) -->
+    <path id="garnet-silhouette-16" d="M32 4 L56 18 L46 21.5 L32 17 L20 24 L20 40 L32 47 L44 40 L31 40 L31 32 L56 32 L56 46 L32 60 L8 46 L8 18 Z" />
+    <clipPath id="garnet-clip-16">
+      <use href="#garnet-silhouette-16" />
+    </clipPath>
+  </defs>
+
+  <!-- Bold 6-facet shading optimized for 16px-24px rendering -->
+  <g clip-path="url(#garnet-clip-16)">
+    <polygon points="32,4 56,18 46,21.5 32,17 20,24 8,18" fill="#FB7185" />
+    <polygon points="8,18 20,24 20,40 8,46" fill="#E11D48" />
+    <polygon points="8,46 20,40 32,47 32,60" fill="#BE123C" />
+    <polygon points="32,60 32,47 44,40 56,46" fill="#881337" />
+    <polygon points="56,46 44,40 44,32 56,32" fill="#9F1239" />
+    <polygon points="44,32 44,40 31,40 31,32" fill="#F43F5E" />
+  </g>
+</svg>

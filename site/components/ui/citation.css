@@ -12,8 +12,11 @@
   border-radius:5px;cursor:pointer;transition:background .18s,border-color .18s}
 .rg-cite__chip:hover,.rg-cite__chip:focus-visible{background:rgba(228,70,111,.3);
   border-color:var(--ct-accent);outline:none}
-.rg-cite__card{position:absolute;bottom:calc(100% + 11px);left:50%;translate:-50% 0;z-index:30;
-  width:288px;display:flex;flex-direction:column;gap:7px;padding:13px 14px;
+.rg-cite__portal{position:fixed;z-index:80;pointer-events:auto}
+.rg-cite__card{position:relative;width:288px;display:flex;flex-direction:column;gap:7px;padding:13px 14px;
+  --ct-card:#15151a; --ct-line:rgba(255,255,255,.12); --ct-accent:#e4466f;
+  --ct-dim:#5c5c68; --ct-muted:#8a8a96; --ct-fg:#ededf0;
+  --ct-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
   background:var(--ct-card);border:1px solid var(--ct-line);border-radius:11px;
   box-shadow:0 18px 44px -12px rgba(0,0,0,.85);text-align:left}
 .rg-cite__card-head{display:flex;align-items:center;gap:7px}
@@ -21,7 +24,13 @@
   font-size:9.5px;font-weight:700;color:#08080a;background:linear-gradient(135deg,var(--ct-accent),#ffb3c6)}
 .rg-cite__host{font-size:11px;color:var(--ct-dim);font-family:var(--ct-mono)}
 .rg-cite__title{font-size:13px;font-weight:600;color:var(--ct-fg);line-height:1.4}
+.rg-cite__link{display:inline-flex;align-items:center;gap:5px;text-decoration:none;transition:color .16s}
+.rg-cite__link svg{color:var(--ct-accent);flex:none;transition:transform .16s}
+.rg-cite__link:hover{color:var(--ct-accent);text-decoration:underline;text-underline-offset:3px}
+.rg-cite__link:hover svg{transform:translate(1.5px,-1.5px)}
 .rg-cite__snippet{font-size:12px;color:var(--ct-muted);line-height:1.55}
 .rg-cite__arrow{position:absolute;top:100%;left:50%;translate:-50% -4px;width:9px;height:9px;
   background:var(--ct-card);border-right:1px solid var(--ct-line);
   border-bottom:1px solid var(--ct-line);rotate:45deg}
+.rg-cite__arrow--below{top:auto;bottom:100%;translate:-50% 4px;border-right:0;border-bottom:0;
+  border-left:1px solid var(--ct-line);border-top:1px solid var(--ct-line)}

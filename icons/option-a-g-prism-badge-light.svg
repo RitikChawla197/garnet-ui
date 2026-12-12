@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none" aria-label="Garnet-UI App Icon (Light)">
+  <defs>
+    <linearGradient id="g-bg-light" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F4F4F5" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#g-bg-light)" />
+  <rect x="4.75" y="4.75" width="118.5" height="118.5" rx="27.25" stroke="#E4E4E7" stroke-width="1.5" />
+  <g transform="translate(18.56 18.56) scale(1.42)">
+    <polygon points="32,5 9,18.5 18,24 32,16" fill="#F43F5E" />
+    <polygon points="32,5 55,18.5 46,24 32,16" fill="#FB7185" />
+    <polygon points="9,18.5 18,24 18,40 9,45.5" fill="#E11D48" />
+    <polygon points="9,45.5 18,40 32,48 32,59" fill="#9F1239" />
+    <polygon points="32,59 32,48 46,40 55,45.5" fill="#4C0519" />
+    <polygon points="55,45.5 46,40 46,31 55,31" fill="#881337" />
+    <polygon points="46,31 33,31 29,35 33,39 46,39" fill="#BE123C" />
+  </g>
+</svg>

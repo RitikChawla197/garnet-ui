@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-label="Garnet-UI Modular Kite">
+  <defs>
+    <linearGradient id="kite-top" x1="16" y1="8" x2="48" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDA4AF" />
+      <stop offset="100%" stop-color="#FB7185" />
+    </linearGradient>
+    <linearGradient id="kite-left" x1="9" y1="23.5" x2="30" y2="55.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F43F5E" />
+      <stop offset="100%" stop-color="#9F1239" />
+    </linearGradient>
+  </defs>
+  <!-- Top UI header / crown facet -->
+  <polygon points="17,8 47,8 54,20 10,20" fill="url(#kite-top)" />
+  <!-- Left UI sidebar wing -->
+  <polygon points="9,23.5 30.25,23.5 30.25,55.5" fill="url(#kite-left)" />
+  <!-- Top-right UI card -->
+  <polygon points="33.75,23.5 55,23.5 46.3,36.5 33.75,36.5" fill="#E11D48" />
+  <!-- Bottom-right UI card -->
+  <polygon points="33.75,40 44,40 33.75,55.5" fill="#881337" />
+</svg>
