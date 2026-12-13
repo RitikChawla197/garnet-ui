@@ -24,6 +24,7 @@ const THEME_INIT = `(function(){try{var t=localStorage.getItem('garnet-theme');i
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://garnet-ui-lime.vercel.app"),
+  alternates: { canonical: "./" },
   title: "Garnet UI — the AI interface components nobody ships",
   description:
     "Tool calls, reasoning, citations, agent timelines, diff proposals and token meters. Free, open source, installed one file at a time with the shadcn CLI.",
