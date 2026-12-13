@@ -36,7 +36,7 @@ function Check({ reduce }: { reduce: boolean | null }) {
         strokeWidth={2.6}
         strokeLinecap="round"
         strokeLinejoin="round"
-        initial={reduce ? false : { pathLength: 0 }}
+        initial={{ pathLength: 0 }}
         animate={{ pathLength: 1 }}
         transition={reduce ? { duration: 0 } : { duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
       />
@@ -52,7 +52,7 @@ function Cross({ reduce }: { reduce: boolean | null }) {
         stroke="currentColor"
         strokeWidth={2.6}
         strokeLinecap="round"
-        initial={reduce ? false : { pathLength: 0 }}
+        initial={{ pathLength: 0 }}
         animate={{ pathLength: 1 }}
         transition={reduce ? { duration: 0 } : { duration: 0.3 }}
       />
@@ -119,7 +119,7 @@ export function ToolCall({
               <motion.span
                 key="ok"
                 className="rg-tool__glyph"
-                initial={reduce ? false : { scale: 0.4, opacity: 0 }}
+                initial={{ scale: 0.4, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 26 }}
               >
@@ -129,7 +129,7 @@ export function ToolCall({
               <motion.span
                 key="err"
                 className="rg-tool__glyph"
-                initial={reduce ? false : { scale: 0.4, opacity: 0 }}
+                initial={{ scale: 0.4, opacity: 0 }}
                 animate={reduce ? { scale: 1, opacity: 1 } : { scale: 1, opacity: 1, x: [0, -3, 3, -2, 0] }}
                 transition={
                   reduce
@@ -147,7 +147,7 @@ export function ToolCall({
               <motion.span
                 key="dot"
                 className="rg-tool__dot"
-                initial={reduce ? false : { scale: 0.4, opacity: 0 }}
+                initial={{ scale: 0.4, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={reduce ? { opacity: 0 } : { scale: 0.4, opacity: 0 }}
                 transition={reduce ? { duration: 0 } : undefined}

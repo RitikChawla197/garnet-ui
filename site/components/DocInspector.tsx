@@ -20,7 +20,6 @@ export interface DocInspectorProps {
   slug: string
   title: string
   category: string
-  drop: string
   dependencies: string[]
   item: string
   githubUrl: string
@@ -35,7 +34,6 @@ export interface DocInspectorProps {
 export function DocInspector({
   title,
   category,
-  drop,
   dependencies,
   item,
   githubUrl,
@@ -196,10 +194,6 @@ export function DocInspector({
           <div>
             <dt>Category</dt>
             <dd>{category}</dd>
-          </div>
-          <div>
-            <dt>Drop</dt>
-            <dd>{drop}</dd>
           </div>
           <div>
             <dt>Deps</dt>

@@ -1,7 +1,7 @@
 /* diff-proposal — self-contained. Override any token on .rg-diff to restyle. */
 .rg-diff{
   --df-bg:#0c0c10; --df-head:#131318; --df-line:rgba(255,255,255,.075);
-  --df-fg:#d8d8e0; --df-dim:#5c5c68; --df-accent:#e4466f;
+  --df-fg:#d8d8e0; --df-dim:#5c5c68; --df-accent:var(--accent,#e4466f);
   --df-add:#49d6a0; --df-rm:#ff6b6b;
   --df-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
   border:1px solid var(--df-line);border-radius:12px;background:var(--df-bg);

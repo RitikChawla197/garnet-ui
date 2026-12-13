@@ -8,7 +8,9 @@
       "type": "registry:ui",
       "title": "Tool Call",
       "description": "A collapsible record of a tool the model invoked, with a live timer, conic border sweep, and animated arguments/result reveal.",
-      "dependencies": ["motion"],
+      "dependencies": [
+        "motion"
+      ],
       "files": [
         {
           "path": "site/components/ui/tool-call.tsx",
@@ -27,7 +29,9 @@
       "type": "registry:ui",
       "title": "Reasoning Stream",
       "description": "Model reasoning that streams in word by word with blur-in focus, shimmers while thinking, and folds into a timed summary.",
-      "dependencies": ["motion"],
+      "dependencies": [
+        "motion"
+      ],
       "files": [
         {
           "path": "site/components/ui/reasoning-stream.tsx",
@@ -46,7 +50,9 @@
       "type": "registry:ui",
       "title": "Citation",
       "description": "Inline source markers that portal open into a preview card with clickable source links on hover or keyboard focus.",
-      "dependencies": ["motion"],
+      "dependencies": [
+        "motion"
+      ],
       "files": [
         {
           "path": "site/components/ui/citation.tsx",
@@ -65,7 +71,9 @@
       "type": "registry:ui",
       "title": "Agent Timeline",
       "description": "Multi-step agent progress with a vertical rail that fills downward as steps complete and halts cleanly on error.",
-      "dependencies": ["motion"],
+      "dependencies": [
+        "motion"
+      ],
       "files": [
         {
           "path": "site/components/ui/agent-timeline.tsx",
@@ -84,7 +92,9 @@
       "type": "registry:ui",
       "title": "Diff Proposal",
       "description": "The change an AI wants to make, with staggered line entrance, Accept/Reject/Undo controls, and Cmd+Enter shortcut.",
-      "dependencies": ["motion"],
+      "dependencies": [
+        "motion"
+      ],
       "files": [
         {
           "path": "site/components/ui/diff-proposal.tsx",
@@ -103,7 +113,9 @@
       "type": "registry:ui",
       "title": "Token Meter",
       "description": "Context window usage bar that springs to its value, counts up live, sweeps with a gloss highlight, and shifts on warn/danger thresholds.",
-      "dependencies": ["motion"],
+      "dependencies": [
+        "motion"
+      ],
       "files": [
         {
           "path": "site/components/ui/token-meter.tsx",
@@ -114,6 +126,150 @@
           "path": "site/components/ui/token-meter.css",
           "type": "registry:ui",
           "target": "components/ui/token-meter.css"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP Input",
+      "description": "A one-time-code field built on a single real input, so paste, iOS and Android autofill and keyboard navigation all work natively.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/otp-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/otp-input.tsx"
+        },
+        {
+          "path": "site/components/ui/otp-input.css",
+          "type": "registry:ui",
+          "target": "components/ui/otp-input.css"
+        }
+      ]
+    },
+    {
+      "name": "submit-morph",
+      "type": "registry:ui",
+      "title": "Submit Morph",
+      "description": "A submit button that collapses to a circle, spins, then draws a check and expands into its success state without ever swapping elements.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/submit-morph.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/submit-morph.tsx"
+        },
+        {
+          "path": "site/components/ui/submit-morph.css",
+          "type": "registry:ui",
+          "target": "components/ui/submit-morph.css"
+        }
+      ]
+    },
+    {
+      "name": "undo-toast",
+      "type": "registry:ui",
+      "title": "Undo Toast",
+      "description": "An optimistic-delete toast with a draining countdown ring that pauses on hover or focus.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/undo-toast.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/undo-toast.tsx"
+        },
+        {
+          "path": "site/components/ui/undo-toast.css",
+          "type": "registry:ui",
+          "target": "components/ui/undo-toast.css"
+        }
+      ]
+    },
+    {
+      "name": "hold-to-delete",
+      "type": "registry:ui",
+      "title": "Hold to Delete",
+      "description": "A destructive button that fills while held and fires only on commitment, with pointer, touch and keyboard support and no dialog.",
+      "files": [
+        {
+          "path": "site/components/ui/hold-to-delete.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hold-to-delete.tsx"
+        },
+        {
+          "path": "site/components/ui/hold-to-delete.css",
+          "type": "registry:ui",
+          "target": "components/ui/hold-to-delete.css"
+        }
+      ]
+    },
+    {
+      "name": "password-strength",
+      "type": "registry:ui",
+      "title": "Password Strength",
+      "description": "A password field whose meter and requirement list tick off individually as the rules are met, with a show/hide toggle.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/password-strength.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/password-strength.tsx"
+        },
+        {
+          "path": "site/components/ui/password-strength.css",
+          "type": "registry:ui",
+          "target": "components/ui/password-strength.css"
+        }
+      ]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "A copy button that morphs its icon on success and falls back cleanly on insecure origins without destroying the user's selection.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/copy-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/copy-button.tsx"
+        },
+        {
+          "path": "site/components/ui/copy-button.css",
+          "type": "registry:ui",
+          "target": "components/ui/copy-button.css"
+        }
+      ]
+    },
+    {
+      "name": "swipe-to-delete",
+      "type": "registry:ui",
+      "title": "Swipe to Delete",
+      "description": "A row that drags aside to reveal a delete action, with a real focusable button so it works without a pointer.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/swipe-to-delete.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/swipe-to-delete.tsx"
+        },
+        {
+          "path": "site/components/ui/swipe-to-delete.css",
+          "type": "registry:ui",
+          "target": "components/ui/swipe-to-delete.css"
         }
       ]
     }

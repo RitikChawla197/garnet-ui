@@ -1,0 +1,30 @@
+/* swipe-to-delete — self-contained. Override any token on .rg-swipe to restyle.
+   The panel's transform belongs to motion's drag; never animate it from here.
+   The action is a real focusable button, so the row is usable without a pointer. */
+.rg-swipe{
+  --sw-bad:#f0556b; --sw-bad-bg:rgba(240,85,107,.16);
+  --sw-panel:#111116; --sw-line:rgba(255,255,255,.1);
+  --sw-fg:#ededf0; --sw-radius:12px;
+  position:relative;overflow:hidden;border-radius:var(--sw-radius);
+  background:var(--sw-bad-bg);font-family:inherit}
+
+.rg-swipe__drawer{position:absolute;inset:0;display:flex;justify-content:flex-end;
+  align-items:stretch;pointer-events:none}
+.rg-swipe__action{display:inline-flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:5px;height:100%;pointer-events:auto;
+  font:inherit;font-size:11.5px;font-weight:600;letter-spacing:.01em;
+  color:var(--sw-bad);background:none;border:0;cursor:pointer}
+.rg-swipe__action:focus-visible{outline:2px solid var(--sw-bad);outline-offset:-3px;
+  border-radius:var(--sw-radius)}
+.rg-swipe__action:disabled{cursor:default}
+
+.rg-swipe__panel{position:relative;z-index:1;display:flex;align-items:center;
+  gap:12px;padding:13px 15px;min-height:52px;
+  color:var(--sw-fg);background:var(--sw-panel);
+  border:1px solid var(--sw-line);border-radius:var(--sw-radius);
+  cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rg-swipe__panel:active{cursor:grabbing}
+
+@media (prefers-reduced-motion:reduce){
+  .rg-swipe__panel{cursor:default}
+}

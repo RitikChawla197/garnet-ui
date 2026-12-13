@@ -7,6 +7,13 @@ import { CitedText } from "@/components/ui/citation"
 import { AgentTimeline, type AgentStep } from "@/components/ui/agent-timeline"
 import { DiffProposal } from "@/components/ui/diff-proposal"
 import { TokenMeter } from "@/components/ui/token-meter"
+import { OtpInput, type OtpStatus } from "@/components/ui/otp-input"
+import { SubmitMorph, type SubmitStatus } from "@/components/ui/submit-morph"
+import { UndoToast } from "@/components/ui/undo-toast"
+import { HoldToDelete } from "@/components/ui/hold-to-delete"
+import { PasswordStrength } from "@/components/ui/password-strength"
+import { CopyButton } from "@/components/ui/copy-button"
+import { SwipeToDelete } from "@/components/ui/swipe-to-delete"
 
 
 
@@ -153,6 +160,282 @@ export function MeterDemo() {
   )
 }
 
+export function OtpDemo() {
+  const [code, setCode] = React.useState("")
+  const [status, setStatus] = React.useState<OtpStatus>("idle")
+  const t = React.useRef<number | undefined>(undefined)
+
+  React.useEffect(() => () => window.clearTimeout(t.current), [])
+
+  const verify = React.useCallback((entered: string) => {
+    window.clearTimeout(t.current)
+    setStatus("verifying")
+    t.current = window.setTimeout(
+      () => setStatus(entered === "424242" ? "error" : "success"),
+      900,
+    )
+  }, [])
+
+  const reset = () => {
+    window.clearTimeout(t.current)
+    setCode("")
+    setStatus("idle")
+  }
+
+  return (
+    <div className="demo-center">
+      <OtpInput
+        value={code}
+        status={status}
+        onChange={(v) => {
+          setCode(v)
+          if (status === "error") setStatus("idle")
+        }}
+        onComplete={verify}
+      />
+      <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+        <button className="ctl" onClick={() => { setCode("318204"); verify("318204") }}>
+          Paste a code
+        </button>
+        <button className="ctl" onClick={() => { setCode("424242"); verify("424242") }}>
+          Wrong code
+        </button>
+        <button className="ctl" onClick={reset}>Reset</button>
+      </div>
+    </div>
+  )
+}
+
+export function SubmitDemo() {
+  const [status, setStatus] = React.useState<SubmitStatus>("idle")
+  const a = React.useRef<number | undefined>(undefined)
+  const b = React.useRef<number | undefined>(undefined)
+
+  React.useEffect(() => () => {
+    window.clearTimeout(a.current)
+    window.clearTimeout(b.current)
+  }, [])
+
+  const run = React.useCallback((outcome: SubmitStatus) => {
+    window.clearTimeout(a.current)
+    window.clearTimeout(b.current)
+    setStatus("loading")
+    a.current = window.setTimeout(() => {
+      setStatus(outcome)
+      b.current = window.setTimeout(() => setStatus("idle"), 1900)
+    }, 1250)
+  }, [])
+
+  return (
+    <div className="demo-center">
+      <SubmitMorph status={status} successLabel="Saved" onClick={() => run("success")}>
+        Save changes
+      </SubmitMorph>
+      <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+        <button className="ctl" onClick={() => run("success")}>Succeed</button>
+        <button className="ctl" onClick={() => run("error")}>Fail</button>
+      </div>
+    </div>
+  )
+}
+
+interface UndoRow {
+  id: number
+  name: string
+}
+
+const UNDO_SEED: UndoRow[] = [
+  { id: 1, name: "Invoice 2381" },
+  { id: 2, name: "Invoice 2382" },
+  { id: 3, name: "Invoice 2383" },
+]
+
+export function UndoDemo() {
+  const [rows, setRows] = React.useState<UndoRow[]>(UNDO_SEED)
+  const [pending, setPending] = React.useState<UndoRow | null>(null)
+
+  const remove = (row: UndoRow) => {
+    setRows((r) => r.filter((x) => x.id !== row.id))
+    setPending(row)
+  }
+
+  const undo = () => {
+    if (!pending) return
+    setRows((r) => [...r, pending].sort((x, y) => x.id - y.id))
+    setPending(null)
+  }
+
+  return (
+    <div className="demo-center">
+      <div style={{ display: "flex", flexDirection: "column", gap: 8, width: "100%", maxWidth: 360 }}>
+        {rows.map((row) => (
+          <div
+            key={row.id}
+            style={{
+              display: "flex", alignItems: "center", justifyContent: "space-between",
+              gap: 12, padding: "10px 12px", fontSize: 13.5, color: "#ededf0",
+              background: "#111116", border: "1px solid rgba(255,255,255,.1)", borderRadius: 10,
+            }}
+          >
+            <span>{row.name}</span>
+            <button className="ctl" onClick={() => remove(row)}>Delete</button>
+          </div>
+        ))}
+        {rows.length === 0 && (
+          <p style={{ margin: 0, fontSize: 13, color: "#8a8a96" }}>Nothing left to delete.</p>
+        )}
+      </div>
+
+      <UndoToast
+        open={pending !== null}
+        message={pending ? pending.name + " deleted" : ""}
+        duration={5000}
+        onUndo={undo}
+        onTimeout={() => setPending(null)}
+      />
+
+      {rows.length < UNDO_SEED.length && (
+        <button className="ctl" onClick={() => { setRows(UNDO_SEED); setPending(null) }}>
+          Reset list
+        </button>
+      )}
+    </div>
+  )
+}
+
+export function HoldDemo() {
+  const [deleted, setDeleted] = React.useState(false)
+  const [toast, setToast] = React.useState(false)
+
+  return (
+    <div className="demo-center">
+      <div
+        style={{
+          display: "flex", alignItems: "center", justifyContent: "space-between",
+          gap: 16, padding: "14px 16px", width: "100%", maxWidth: 380,
+          background: "#111116", border: "1px solid rgba(240,85,107,.22)", borderRadius: 12,
+        }}
+      >
+        <div>
+          <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600, color: "#ededf0" }}>
+            {deleted ? "Workspace deleted" : "acme-production"}
+          </p>
+          <p style={{ margin: "2px 0 0", fontSize: 12, color: "#8a8a96" }}>
+            {deleted ? "Undo while the window is open" : "14 members \u00b7 2.1 GB"}
+          </p>
+        </div>
+        {deleted ? (
+          <button className="ctl" onClick={() => { setDeleted(false); setToast(false) }}>Reset</button>
+        ) : (
+          <HoldToDelete
+            duration={1400}
+            onComplete={() => { setDeleted(true); setToast(true) }}
+          >
+            Hold to delete
+          </HoldToDelete>
+        )}
+      </div>
+
+      <UndoToast
+        open={toast}
+        message="acme-production deleted"
+        duration={6000}
+        onUndo={() => { setDeleted(false); setToast(false) }}
+        onTimeout={() => setToast(false)}
+      />
+    </div>
+  )
+}
+
+export function PasswordDemo() {
+  const [value, setValue] = React.useState("")
+  return (
+    <div className="demo-center">
+      <PasswordStrength value={value} onChange={setValue} />
+      <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
+        <button className="ctl" onClick={() => setValue("hunter2")}>Weak</button>
+        <button className="ctl" onClick={() => setValue("Hunter2horse")}>Better</button>
+        <button className="ctl" onClick={() => setValue("Hunter2-horse-staple!")}>Strong</button>
+        <button className="ctl" onClick={() => setValue("")}>Clear</button>
+      </div>
+    </div>
+  )
+}
+
+const COPY_SNIPPET = "npx shadcn@latest add ritikchawla197/garnet-ui/copy-button"
+
+export function CopyDemo() {
+  return (
+    <div className="demo-center">
+      <div
+        style={{
+          display: "flex", alignItems: "center", gap: 10, maxWidth: "100%",
+          padding: "9px 9px 9px 13px", background: "#101015",
+          border: "1px solid rgba(255,255,255,.1)", borderRadius: 11,
+        }}
+      >
+        <code
+          style={{
+            fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", fontSize: 12, color: "#c3c3ce",
+            whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
+          }}
+        >
+          {COPY_SNIPPET}
+        </code>
+        <CopyButton value={COPY_SNIPPET} iconOnly />
+      </div>
+      <CopyButton value={COPY_SNIPPET} />
+    </div>
+  )
+}
+
+interface SwipeRow {
+  id: number
+  subject: string
+  meta: string
+}
+
+const SWIPE_SEED: SwipeRow[] = [
+  { id: 1, subject: "Receipt from Vercel", meta: "2 days ago" },
+  { id: 2, subject: "Your weekly digest", meta: "5 days ago" },
+  { id: 3, subject: "Domain renewal notice", meta: "1 week ago" },
+]
+
+export function SwipeDemo() {
+  const [rows, setRows] = React.useState<SwipeRow[]>(SWIPE_SEED)
+
+  return (
+    <div className="demo-center">
+      <p style={{ margin: 0, fontSize: 12, color: "#8a8a96" }}>
+        Drag a row left, or Tab to its Delete button.
+      </p>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 8, width: "100%", maxWidth: 380 }}>
+        {rows.map((row) => (
+          <SwipeToDelete
+            key={row.id}
+            onDelete={() => setRows((r) => r.filter((x) => x.id !== row.id))}
+          >
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600, color: "#ededf0" }}>
+                {row.subject}
+              </p>
+              <p style={{ margin: "2px 0 0", fontSize: 12, color: "#8a8a96" }}>{row.meta}</p>
+            </div>
+          </SwipeToDelete>
+        ))}
+        {rows.length === 0 && (
+          <p style={{ margin: 0, fontSize: 13, color: "#8a8a96" }}>Inbox zero.</p>
+        )}
+      </div>
+
+      {rows.length < SWIPE_SEED.length && (
+        <button className="ctl" onClick={() => setRows(SWIPE_SEED)}>Reset list</button>
+      )}
+    </div>
+  )
+}
+
 /** slug → demo. One entry per catalogue entry. */
 export const DEMOS: Record<string, React.ComponentType> = {
   "tool-call": ToolCallDemo,
@@ -161,4 +444,11 @@ export const DEMOS: Record<string, React.ComponentType> = {
   "agent-timeline": TimelineDemo,
   "diff-proposal": DiffDemo,
   "token-meter": MeterDemo,
+  "otp-input": OtpDemo,
+  "submit-morph": SubmitDemo,
+  "undo-toast": UndoDemo,
+  "hold-to-delete": HoldDemo,
+  "password-strength": PasswordDemo,
+  "copy-button": CopyDemo,
+  "swipe-to-delete": SwipeDemo,
 }

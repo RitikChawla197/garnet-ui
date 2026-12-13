@@ -103,7 +103,6 @@ async function ComponentContent({ params }: { params: Promise<{ slug: string }> 
               <span aria-hidden="true">/</span>
               <span>{entry.category}</span>
             </nav>
-            <span className="doc__drop">Drop {entry.drop}</span>
           </div>
           <h1>{entry.title}</h1>
           <p className="doc__tagline">{entry.tagline}</p>
@@ -208,7 +207,6 @@ async function ComponentContent({ params }: { params: Promise<{ slug: string }> 
         slug={entry.slug}
         title={entry.title}
         category={entry.category}
-        drop={entry.drop}
         dependencies={entry.dependencies}
         item={item}
         githubUrl={`https://github.com/${GITHUB}`}

@@ -1,0 +1,38 @@
+/* hold-to-delete — self-contained. Override any token on .rg-hold to restyle. */
+.rg-hold{
+  --hd-bad:#f0556b; --hd-bad-dim:rgba(240,85,107,.12);
+  --hd-fg:#f0556b; --hd-ok:#3ddc97;
+  --hd-radius:11px; --hd-h:42px; --hd-p:0;
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  
+  height:var(--hd-h);padding:0 20px;overflow:hidden;
+  font-family:inherit;font-size:14px;font-weight:600;letter-spacing:-.01em;
+  color:var(--hd-fg);background:var(--hd-bad-dim);
+  border:1px solid rgba(240,85,107,.34);border-radius:var(--hd-radius);
+  cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;
+  transition:border-color .2s ease,color .2s ease,background .2s ease}
+.rg-hold:hover:not(:disabled){border-color:var(--hd-bad)}
+.rg-hold:focus-visible{outline:2px solid var(--hd-bad);outline-offset:3px}
+.rg-hold:disabled{opacity:.5;cursor:default}
+
+.rg-hold__fill{position:absolute;inset:0;transform-origin:left center;
+  transform:scaleX(var(--hd-p));background:var(--hd-bad);
+  transition:opacity .25s ease}
+.rg-hold__label{position:relative;z-index:1;white-space:nowrap;
+  transition:color .18s ease}
+
+.rg-hold[data-holding]{color:#ffffff;border-color:var(--hd-bad)}
+.rg-hold[data-holding] .rg-hold__label{color:#ffffff}
+
+.rg-hold[data-done]{background:rgba(61,220,151,.14);border-color:var(--hd-ok);color:#06251a}
+.rg-hold[data-done] .rg-hold__fill{background:var(--hd-ok);opacity:1}
+.rg-hold[data-done] .rg-hold__label{color:#06251a}
+
+/* the fill eases back when the hold is abandoned */
+.rg-hold:not([data-holding]):not([data-done]) .rg-hold__fill{
+  transition:transform .26s cubic-bezier(.22,1,.36,1)}
+
+@media (prefers-reduced-motion:reduce){
+  .rg-hold,.rg-hold__fill,.rg-hold__label{transition:none}
+  .rg-hold:not([data-holding]):not([data-done]) .rg-hold__fill{transition:none}
+}

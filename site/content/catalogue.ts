@@ -17,7 +17,7 @@ export interface PropRow {
 export interface Entry {
   slug: string
   title: string
-  category: "AI Kit" | "Agent"
+  category: "AI Kit" | "Agent" | "Interaction"
   drop: string
   tagline: string
   /** The gap it fills — Garnet's whole positioning, on every page. */
@@ -29,7 +29,7 @@ export interface Entry {
   usage: string
 }
 
-export const CATEGORIES = ["AI Kit", "Agent"] as const
+export const CATEGORIES = ["AI Kit", "Agent", "Interaction"] as const
 
 export const ENTRIES: Entry[] = [
   {
@@ -214,6 +214,257 @@ export function Usage({ used }: { used: number }) {
       cost={used * 0.000009}
     />
   )
+}`,
+  },
+  {
+    slug: "otp-input",
+    title: "OTP Input",
+    category: "Interaction",
+    drop: "03",
+    tagline: "A verification-code field that survives real phones.",
+    why: "Every library ships a pretty OTP field and most of them break the moment a real code arrives — iOS autofill drops it, a pasted code lands in one box, arrow keys do nothing. This one is a single real input behind presentational cells, so the browser does what it already knows how to do.",
+    interaction:
+      "A single caret slides between cells on a spring rather than jumping. Each digit drops in from above, unblurring as it settles, and a soft accent bloom spreads from under the cell and fades. Backspace animates the character back out downwards instead of blanking it. While verifying, the cells breathe in sequence; on success each one pops and lifts in turn as green cascades behind it; on failure the whole field shakes once and reddens. Under prefers-reduced-motion the caret stops blinking, the bloom is gone and nothing shakes, but every state is still legible.",
+    dependencies: ["motion"],
+    props: [
+      { name: "length", type: "number", def: "6", desc: "Number of cells. Styling supports up to eight." },
+      { name: "value", type: "string", desc: "Controlled value. Omit to let the component hold its own." },
+      { name: "onChange", type: "(value: string) => void", desc: "Fires on every keystroke with the cleaned value." },
+      { name: "onComplete", type: "(value: string) => void", desc: "Fires once when the final character lands. Will not re-fire for the same code." },
+      { name: "status", type: '"idle" | "verifying" | "error" | "success"', def: '"idle"', desc: "Drives the cell colours, the pulse, the cascade and the shake." },
+      { name: "mask", type: "boolean", def: "false", desc: "Render filled characters as dots." },
+      { name: "alphanumeric", type: "boolean", def: "false", desc: "Accept letters as well as digits, and switch the mobile keyboard to text." },
+      { name: "autoFocus", type: "boolean", def: "false", desc: "Focus the field on mount." },
+      { name: "label", type: "string", def: '"Verification code"', desc: "Accessible name for the underlying input." },
+      { name: "className", type: "string", desc: "Merged onto the root element, which carries data-status." },
+    ],
+    usage: `import { OtpInput } from "@/components/ui/otp-input"
+
+export function Verify() {
+  const [status, setStatus] = React.useState<"idle" | "verifying" | "error" | "success">("idle")
+
+  return (
+    <OtpInput
+      length={6}
+      status={status}
+      onComplete={async (code) => {
+        setStatus("verifying")
+        const ok = await verify(code)
+        setStatus(ok ? "success" : "error")
+      }}
+    />
+  )
+}`,
+  },
+  {
+    slug: "submit-morph",
+    title: "Submit Morph",
+    category: "Interaction",
+    drop: "03",
+    tagline: "One button, four states, never a swap.",
+    why: "The usual approach swaps the button for a spinner and then for a success message, so the layout jumps twice and focus is lost. This is one element the whole way through — the browser keeps focus, and the width animates instead of snapping.",
+    interaction:
+      "On submit the label slides up and out, the button collapses to a circle and an arc spins inside it. When the work finishes the circle expands back out, a check draws itself along its own path and the label slides in underneath. Failure shakes once and reddens instead. Under prefers-reduced-motion the width change is instant, the check appears already drawn, and the spinner slows.",
+    dependencies: ["motion"],
+    props: [
+      { name: "status", type: '"idle" | "loading" | "success" | "error"', def: '"idle"', desc: "Drives the shape, the colour and which glyph is shown." },
+      { name: "children", type: "React.ReactNode", def: '"Submit"', desc: "The resting label." },
+      { name: "successLabel", type: "string", def: '"Done"', desc: "Shown beside the check." },
+      { name: "errorLabel", type: "string", def: '"Failed"', desc: "Shown beside the cross." },
+      { name: "collapse", type: "boolean", def: "true", desc: "Collapse to a circle while loading. Set false to keep the label beside the spinner." },
+      { name: "radius", type: "number", def: "11", desc: "Corner radius in px. Applied inline, because motion can only scale-correct a radius it finds in style \u2014 from a stylesheet the corners distort as the button morphs." },
+      { name: "type", type: '"button" | "submit"', def: '"button"', desc: "Passed through to the underlying button." },
+      { name: "onClick", type: "React.MouseEventHandler", desc: "Standard click handler. Ignored while loading or after success." },
+      { name: "className", type: "string", desc: "Merged onto the root element, which carries data-status." },
+    ],
+    usage: `import { SubmitMorph } from "@/components/ui/submit-morph"
+
+export function Form() {
+  const [status, setStatus] = React.useState<"idle" | "loading" | "success" | "error">("idle")
+
+  return (
+    <SubmitMorph
+      status={status}
+      successLabel="Saved"
+      onClick={async () => {
+        setStatus("loading")
+        try {
+          await save()
+          setStatus("success")
+        } catch {
+          setStatus("error")
+        }
+      }}
+    >
+      Save changes
+    </SubmitMorph>
+  )
+}`,
+  },
+  {
+    slug: "undo-toast",
+    title: "Undo Toast",
+    category: "Interaction",
+    drop: "03",
+    tagline: "Delete first, apologise within five seconds.",
+    why: "A confirm dialog interrupts everyone to catch the rare mistake. An undo window interrupts nobody and catches it anyway — but almost nothing ships one, because the countdown has to pause when the user reaches for it.",
+    interaction:
+      "The toast springs up as the row disappears, and a ring drains around the undo button for the length of the window. Hover it, or tab into it, and the ring freezes where it is — the timer stops too, not just the animation. Move away and both resume from the same point. When the ring empties the change commits.",
+    dependencies: ["motion"],
+    props: [
+      { name: "open", type: "boolean", desc: "Whether the toast is showing. Drives the enter and exit animation." },
+      { name: "message", type: "string", desc: "What just happened, e.g. 'Invoice deleted'." },
+      { name: "duration", type: "number", def: "5000", desc: "Milliseconds before the action expires. Drives both the timer and the ring." },
+      { name: "actionLabel", type: "string", def: '"Undo"', desc: "Label on the action button." },
+      { name: "onUndo", type: "() => void", desc: "Fired when the user takes the escape hatch. Restore state here." },
+      { name: "onTimeout", type: "() => void", desc: "Fired when the window closes. Commit the change here." },
+      { name: "floating", type: "boolean", def: "false", desc: "Pin to the bottom centre of the viewport instead of flowing inline." },
+      { name: "className", type: "string", desc: "Merged onto the root element, which carries data-paused." },
+    ],
+    usage: `import { UndoToast } from "@/components/ui/undo-toast"
+
+export function Row({ item }: { item: Item }) {
+  const [pending, setPending] = React.useState<Item | null>(null)
+
+  return (
+    <>
+      <button onClick={() => setPending(item)}>Delete</button>
+      <UndoToast
+        floating
+        open={pending !== null}
+        message={\`\${pending?.name} deleted\`}
+        onUndo={() => setPending(null)}
+        onTimeout={() => {
+          commitDelete(pending!)
+          setPending(null)
+        }}
+      />
+    </>
+  )
+}`,
+  },
+  {
+    slug: "hold-to-delete",
+    title: "Hold to Delete",
+    category: "Interaction",
+    drop: "03",
+    tagline: "Commitment instead of a confirmation dialog.",
+    why: "A confirm dialog interrupts everybody to catch the rare misclick, and people learn to dismiss it without reading. A hold asks for the same certainty from the hand rather than the eye \u2014 nobody holds a button for a second by accident.",
+    interaction:
+      "Press and hold and a red fill sweeps across the button while the label changes. Let go early and the fill eases back to nothing. Hold it to the end and the button turns green, reads Deleted, and on a phone gives one short buzz. It works with a mouse, a finger or the keyboard \u2014 Space and Enter both hold, and releasing or tabbing away cancels. Pointer capture means dragging off the button mid-hold still counts as a release.",
+    dependencies: [],
+    props: [
+      { name: "duration", type: "number", def: "1200", desc: "Milliseconds the user must hold. Below about 600ms it stops reading as deliberate." },
+      { name: "children", type: "React.ReactNode", def: '"Hold to delete"', desc: "The resting label." },
+      { name: "holdingLabel", type: "string", def: '"Keep holding\u2026"', desc: "Shown while the hold is in progress." },
+      { name: "onComplete", type: "() => void", desc: "Fired once the hold finishes. Do the destructive thing here." },
+      { name: "onCancel", type: "() => void", desc: "Fired when a hold is abandoned before completing." },
+      { name: "haptics", type: "boolean", def: "true", desc: "One short vibration on completion, where the device supports it. Silently ignored elsewhere." },
+      { name: "disabled", type: "boolean", def: "false", desc: "Passed through to the underlying button." },
+      { name: "className", type: "string", desc: "Merged onto the root element, which carries data-holding and data-done." },
+    ],
+    usage: `import { HoldToDelete } from "@/components/ui/hold-to-delete"
+
+export function DangerZone({ id }: { id: string }) {
+  return (
+    <HoldToDelete duration={1400} onComplete={() => destroy(id)}>
+      Hold to delete workspace
+    </HoldToDelete>
+  )
+}`,
+  },
+  {
+    slug: "password-strength",
+    title: "Password Strength",
+    category: "Interaction",
+    drop: "04",
+    tagline: "A meter that tells you which rule you missed.",
+    why: "The usual strength bar turns amber and says \u201cfair\u201d, which tells the user nothing about what to change. Here every rule is its own segment and its own line, so the bar and the checklist are the same information at two levels of detail.",
+    interaction:
+      "Each segment fills from the left on its own spring, staggered a few milliseconds apart, so the meter fills in the order the rules are met rather than as one block. A rule flipping true swaps its dot for a check that draws along its own path, and the row brightens. The colour of the whole meter moves weak, fair, good, strong as the count rises. The toggle switches the field between password and text without losing the caret, and the field is a plain input so password managers behave normally.",
+    dependencies: ["motion"],
+    props: [
+      { name: "value", type: "string", desc: "Controlled value. Omit to let the component hold its own." },
+      { name: "onChange", type: "(value: string) => void", desc: "Fires on every keystroke." },
+      { name: "rules", type: "PasswordRule[]", def: "DEFAULT_RULES", desc: "Each rule is one meter segment and one checklist row. Exported as DEFAULT_RULES if you want to extend rather than replace." },
+      { name: "onStrengthChange", type: "(score: number, max: number) => void", desc: "Fires when the number of satisfied rules changes, not on every keystroke." },
+      { name: "showToggle", type: "boolean", def: "true", desc: "Show the reveal button inside the field." },
+      { name: "autoComplete", type: "string", def: '"new-password"', desc: 'Use "current-password" on a sign-in form so managers fill the right field.' },
+      { name: "label", type: "string", def: '"Password"', desc: "Visible label, wired to the input." },
+      { name: "className", type: "string", desc: "Merged onto the root element, which carries data-band." },
+    ],
+    usage: `import { PasswordStrength } from "@/components/ui/password-strength"
+
+export function SignUp() {
+  const [strong, setStrong] = React.useState(false)
+
+  return (
+    <PasswordStrength
+      onStrengthChange={(score, max) => setStrong(score === max)}
+    />
+  )
+}`,
+  },
+  {
+    slug: "copy-button",
+    title: "Copy Button",
+    category: "Interaction",
+    drop: "04",
+    tagline: "Copy that still works where the Clipboard API does not.",
+    why: "navigator.clipboard needs a secure context, so the usual one-liner fails silently on plain http and in older Safari. The usual fallback works but wipes whatever the user had selected. This one falls back and puts the selection back.",
+    interaction:
+      "The clipboard glyph rotates out and the check rotates in, drawing along its own path, while the label slides up and the button width springs to fit the new word. It returns to rest after a moment. If the write is refused the glyph becomes a warning and the label tells the user to press the shortcut instead. Either outcome is announced to screen readers through a live region.",
+    dependencies: ["motion"],
+    props: [
+      { name: "value", type: "string", desc: "Text to put on the clipboard." },
+      { name: "label", type: "string", def: '"Copy"', desc: "Resting label." },
+      { name: "copiedLabel", type: "string", def: '"Copied"', desc: "Shown after a successful write." },
+      { name: "errorLabel", type: "string", def: '"Press Ctrl+C"', desc: "Shown when the clipboard refuses." },
+      { name: "timeout", type: "number", def: "1800", desc: "Milliseconds before it returns to rest." },
+      { name: "iconOnly", type: "boolean", def: "false", desc: "Square icon button. The label becomes the accessible name." },
+      { name: "onCopy", type: "(value: string) => void", desc: "Fires after a successful write." },
+      { name: "onError", type: "(error: unknown) => void", desc: "Fires when the write is refused." },
+      { name: "radius", type: "number", def: "9", desc: "Corner radius in px. Inline, so motion can scale-correct it as the width morphs." },
+      { name: "className", type: "string", desc: "Merged onto the root element, which carries data-state." },
+    ],
+    usage: `import { CopyButton } from "@/components/ui/copy-button"
+
+export function Snippet({ code }: { code: string }) {
+  return (
+    <div className="snippet">
+      <pre>{code}</pre>
+      <CopyButton value={code} iconOnly />
+    </div>
+  )
+}`,
+  },
+  {
+    slug: "swipe-to-delete",
+    title: "Swipe to Delete",
+    category: "Interaction",
+    drop: "04",
+    tagline: "A swipe row that a keyboard can also reach.",
+    why: "Swipe rows are almost always pointer-only, which means the delete action simply does not exist for anyone using a keyboard or a screen reader. Here the action is a real button that is always in the DOM \u2014 focusing it slides the row open, so the same gesture has a keyboard equivalent.",
+    interaction:
+      "Drag the row left and the delete drawer fades and scales up behind it, tied to how far you have gone rather than to a timer. Release short of the threshold and it springs back; release past it and the row slides clear, collapses its own height and reports the deletion once the collapse finishes. Tab to the action and the row opens on its own; blur and it closes. Vertical scrolling still works because the drag is direction-locked to the horizontal axis.",
+    dependencies: ["motion"],
+    props: [
+      { name: "children", type: "React.ReactNode", desc: "Row content. Rendered inside the draggable panel." },
+      { name: "onDelete", type: "() => void", desc: "Fires once the row has finished collapsing, not when the drag ends." },
+      { name: "threshold", type: "number", def: "88", desc: "Pixels of drag past which a release commits." },
+      { name: "revealWidth", type: "number", def: "96", desc: "Width of the action drawer behind the row." },
+      { name: "actionLabel", type: "string", def: '"Delete"', desc: "Label on the action button, and its accessible name." },
+      { name: "disabled", type: "boolean", def: "false", desc: "Locks the drag and the action button." },
+      { name: "className", type: "string", desc: "Merged onto the root element, which carries data-gone." },
+    ],
+    usage: `import { SwipeToDelete } from "@/components/ui/swipe-to-delete"
+
+export function Inbox({ items }: { items: Item[] }) {
+  return items.map((item) => (
+    <SwipeToDelete key={item.id} onDelete={() => remove(item.id)}>
+      <span>{item.subject}</span>
+    </SwipeToDelete>
+  ))
 }`,
   },
 ]

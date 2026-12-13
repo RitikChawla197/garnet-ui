@@ -1,0 +1,41 @@
+/* copy-button — self-contained. Override any token on .rg-copy to restyle.
+   border-radius is set inline by the component so motion can scale-correct it
+   during the layout animation; the value here is the pre-hydration fallback. */
+.rg-copy{
+  --cp-accent:var(--accent,#e4466f); --cp-ok:#3ddc97; --cp-bad:#e8a33d;
+  --cp-bg:rgba(255,255,255,.04); --cp-line:rgba(255,255,255,.12);
+  --cp-fg:#ededf0; --cp-muted:#9a9aa6; --cp-h:32px;
+  position:relative;display:inline-flex;align-items:center;gap:7px;
+  height:var(--cp-h);padding:0 11px;border-radius:9px;
+  font-family:inherit;font-size:12.5px;font-weight:600;letter-spacing:-.005em;
+  color:var(--cp-muted);background:var(--cp-bg);
+  border:1px solid var(--cp-line);cursor:pointer;
+  transition:color .2s ease,border-color .2s ease,background .2s ease}
+.rg-copy:hover{color:var(--cp-fg);border-color:rgba(255,255,255,.22)}
+.rg-copy:focus-visible{outline:2px solid var(--cp-accent);outline-offset:2px}
+.rg-copy[data-icon-only]{padding:0;width:var(--cp-h);justify-content:center;gap:0}
+
+.rg-copy[data-state="copied"]{color:var(--cp-ok);border-color:rgba(61,220,151,.42);
+  background:rgba(61,220,151,.1)}
+.rg-copy[data-state="error"]{color:var(--cp-bad);border-color:rgba(232,163,61,.42);
+  background:rgba(232,163,61,.1)}
+
+.rg-copy__icon{display:grid;place-items:center;width:15px;height:15px;flex:none}
+.rg-copy__icon>*{grid-area:1/1}
+.rg-copy__glyph{display:grid;place-items:center}
+
+.rg-copy__labels{display:grid;place-items:center start;overflow:hidden}
+.rg-copy__labels>*{grid-area:1/1}
+.rg-copy__label{display:block;white-space:nowrap}
+
+.rg-copy__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.rg-copy__draw{stroke-dasharray:19;stroke-dashoffset:19;
+  animation:rg-copy-draw .3s cubic-bezier(.65,0,.35,1) .02s forwards}
+@keyframes rg-copy-draw{to{stroke-dashoffset:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .rg-copy{transition:none}
+  .rg-copy__draw{animation:none;stroke-dashoffset:0}
+}

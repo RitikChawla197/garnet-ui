@@ -100,7 +100,7 @@ export function DiffProposal({
           <motion.div
             key="result"
             className="rg-diff__foot rg-diff__foot--result"
-            initial={reduce ? false : { opacity: 0, y: 4 }}
+            initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={reduce ? { duration: 0 } : { duration: 0.28 }}
           >

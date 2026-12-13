@@ -1,10 +1,10 @@
 /* reasoning-stream — self-contained. Override any token on .rg-reason to restyle. */
 .rg-reason{
   --rs-bg:#0c0c10; --rs-line:rgba(255,255,255,.075); --rs-dim:#5c5c68;
-  --rs-muted:#8a8a96; --rs-fg:#ededf0; --rs-accent:#e4466f; --rs-text:#9b9ba8;
+  --rs-muted:#8a8a96; --rs-fg:#ededf0; --rs-accent:var(--accent,#e4466f); --rs-text:#9b9ba8;
   border:1px solid var(--rs-line);border-radius:12px;background:var(--rs-bg);
   color:var(--rs-fg);overflow:hidden}
-.rg-reason.is-streaming{border-color:rgba(228,70,111,.3)}
+.rg-reason.is-streaming{border-color:color-mix(in srgb,var(--rs-accent) 32%,transparent)}
 .rg-reason__head{display:flex;align-items:center;padding-right:13px}
 .rg-reason__toggle{display:flex;align-items:center;gap:10px;flex:1;padding:13px 15px;text-align:left;
   font:inherit;color:inherit;background:none;border:0;cursor:pointer}

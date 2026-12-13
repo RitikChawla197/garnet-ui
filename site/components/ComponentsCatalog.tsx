@@ -4,6 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { motion, useReducedMotion } from "motion/react"
 import { DemoSlot } from "@/components/DemoSlot"
+import { OPEN_COMMAND_EVENT } from "@/components/CommandMenu"
 import { CATEGORIES, ENTRIES } from "@/content/catalogue"
 
 type FilterCat = "All" | (typeof CATEGORIES)[number]
@@ -18,7 +19,13 @@ export function ComponentsCatalog() {
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      if (
+        e.key === "/" &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)
+      ) {
         e.preventDefault()
         inputRef.current?.focus()
         inputRef.current?.select()
@@ -52,11 +59,11 @@ export function ComponentsCatalog() {
     })
     .filter((s) => s.items.length > 0)
 
-  const counts: Record<FilterCat, number> = {
-    All: ENTRIES.length,
-    "AI Kit": ENTRIES.filter((e) => e.category === "AI Kit").length,
-    Agent: ENTRIES.filter((e) => e.category === "Agent").length,
-  }
+  const counts = React.useMemo(() => {
+    const out = { All: ENTRIES.length } as Record<FilterCat, number>
+    for (const c of CATEGORIES) out[c] = ENTRIES.filter((e) => e.category === c).length
+    return out
+  }, [])
 
   return (
     <>
@@ -118,7 +125,14 @@ export function ComponentsCatalog() {
               ×
             </button>
           ) : (
-            <kbd className="hsb__kbd">⌘K</kbd>
+            <button
+              type="button"
+              className="hsb__kbd"
+              onClick={() => window.dispatchEvent(new CustomEvent(OPEN_COMMAND_EVENT))}
+              title="Open quick search (Ctrl+K)"
+            >
+              ⌘K
+            </button>
           )}
         </div>
       </div>
@@ -157,12 +171,9 @@ export function ComponentsCatalog() {
                     </div>
 
                     <Link href={`/components/${e.slug}`} className="card__foot">
-                      <div className="card__title">
-                        <h3>{e.title}</h3>
-                        <span className="card__drop">Drop {e.drop}</span>
-                      </div>
+                      <h3>{e.title}</h3>
                       <span className="card__arrow" aria-hidden="true">
-                        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
                           <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
                         </svg>
                       </span>

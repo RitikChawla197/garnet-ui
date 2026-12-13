@@ -1,6 +1,6 @@
 /* token-meter — self-contained. Override any token on .rg-meter to restyle. */
 .rg-meter{
-  --mt-accent:#e4466f; --mt-warn:#f0b429; --mt-danger:#ff6b6b;
+  --mt-accent:var(--accent,#e4466f); --mt-warn:#f0b429; --mt-danger:#ff6b6b;
   --mt-track:rgba(255,255,255,.07); --mt-line:rgba(255,255,255,.075);
   --mt-fg:#ededf0; --mt-muted:#8a8a96; --mt-dim:#5c5c68;
   --mt-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;

@@ -1,0 +1,96 @@
+/* otp-input — self-contained. Override any token on .rg-otp to restyle.
+   Transforms on .rg-otp__cell belong to motion; style borders and colour here. */
+.rg-otp{
+  --ot-accent:var(--accent,#e4466f); --ot-ok:#3ddc97; --ot-bad:#f0556b;
+  --ot-cell:#101015; --ot-cell-on:#18181f; --ot-line:rgba(255,255,255,.1);
+  --ot-fg:#ededf0; --ot-muted:#6b6b78;
+  --ot-size:52px; --ot-gap:10px; --ot-radius:12px;
+  --ot-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
+  position:relative;display:inline-block;width:max-content;max-width:100%;
+  line-height:0}
+
+.rg-otp__field{position:absolute;inset:0;width:100%;height:100%;z-index:3;
+  opacity:0;cursor:text;font-size:16px;border:0;padding:0;background:transparent;
+  letter-spacing:1em;-webkit-text-fill-color:transparent;caret-color:transparent}
+.rg-otp__field:disabled{cursor:default}
+/* the field is invisible, but its selection highlight is not —
+   without this, selecting the value paints a block over the cells */
+.rg-otp__field::selection{background:transparent;color:transparent}
+.rg-otp__field::-moz-selection{background:transparent;color:transparent}
+
+.rg-otp__cells{display:flex;gap:var(--ot-gap)}
+.rg-otp__cell{position:relative;width:var(--ot-size);height:calc(var(--ot-size) * 1.16);
+  display:grid;place-items:center;border-radius:var(--ot-radius);isolation:isolate;
+  background:var(--ot-cell);border:1px solid var(--ot-line);
+  transition:border-color .24s ease,background .24s ease,box-shadow .24s ease}
+.rg-otp__cell[data-filled]{background:var(--ot-cell-on);border-color:rgba(255,255,255,.19)}
+.rg-otp__cell[data-active]{border-color:var(--ot-accent);background:var(--ot-cell-on);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--ot-accent) 16%,transparent),0 8px 22px -14px var(--ot-accent)}
+
+.rg-otp__char{grid-area:1/1;font-family:var(--ot-mono);font-size:22px;font-weight:600;
+  color:var(--ot-fg);line-height:1;display:block;z-index:2}
+
+/* one shared caret slides between cells */
+.rg-otp__caret{grid-area:1/1;justify-self:center;width:2px;height:24px;border-radius:2px;
+  background:var(--ot-accent);z-index:2;
+  animation:rg-otp-blink 1.08s steps(1,end) infinite}
+@keyframes rg-otp-blink{0%,52%{opacity:1}53%,100%{opacity:.15}}
+
+/* accent bloom as a character lands */
+.rg-otp__bloom{position:absolute;inset:-1px;border-radius:var(--ot-radius);z-index:1;
+  pointer-events:none;background:radial-gradient(circle at 50% 55%,
+  color-mix(in srgb,var(--ot-accent) 42%,transparent),transparent 68%)}
+
+.rg-otp__sweep{position:absolute;inset:0;border-radius:calc(var(--ot-radius) + 2px);
+  pointer-events:none;opacity:0;transition:opacity .55s ease;
+  box-shadow:0 0 30px -12px rgba(61,220,151,.9)}
+.rg-otp__sweep[data-on]{opacity:1}
+
+/* verifying — cells breathe in sequence */
+.rg-otp[data-status="verifying"] .rg-otp__cell{animation:rg-otp-pulse 1.15s ease-in-out infinite}
+.rg-otp[data-status="verifying"] .rg-otp__char{color:var(--ot-muted)}
+.rg-otp[data-status="verifying"] .rg-otp__cell:nth-child(2){animation-delay:.09s}
+.rg-otp[data-status="verifying"] .rg-otp__cell:nth-child(3){animation-delay:.18s}
+.rg-otp[data-status="verifying"] .rg-otp__cell:nth-child(4){animation-delay:.27s}
+.rg-otp[data-status="verifying"] .rg-otp__cell:nth-child(5){animation-delay:.36s}
+.rg-otp[data-status="verifying"] .rg-otp__cell:nth-child(6){animation-delay:.45s}
+.rg-otp[data-status="verifying"] .rg-otp__cell:nth-child(7){animation-delay:.54s}
+.rg-otp[data-status="verifying"] .rg-otp__cell:nth-child(8){animation-delay:.63s}
+@keyframes rg-otp-pulse{0%,100%{opacity:.46}50%{opacity:1}}
+
+/* success — colour cascades behind the pop */
+.rg-otp[data-status="success"] .rg-otp__cell{border-color:rgba(61,220,151,.55);
+  background:rgba(61,220,151,.09);transition-delay:calc(var(--i,0) * 58ms)}
+.rg-otp[data-status="success"] .rg-otp__char{color:var(--ot-ok);
+  transition:color .3s ease calc(var(--i,0) * 58ms)}
+.rg-otp[data-status="success"] .rg-otp__cell:nth-child(1){--i:0}
+.rg-otp[data-status="success"] .rg-otp__cell:nth-child(2){--i:1}
+.rg-otp[data-status="success"] .rg-otp__cell:nth-child(3){--i:2}
+.rg-otp[data-status="success"] .rg-otp__cell:nth-child(4){--i:3}
+.rg-otp[data-status="success"] .rg-otp__cell:nth-child(5){--i:4}
+.rg-otp[data-status="success"] .rg-otp__cell:nth-child(6){--i:5}
+.rg-otp[data-status="success"] .rg-otp__cell:nth-child(7){--i:6}
+.rg-otp[data-status="success"] .rg-otp__cell:nth-child(8){--i:7}
+
+/* error — red cells under a single container shake */
+.rg-otp[data-status="error"] .rg-otp__cell{border-color:rgba(240,85,107,.6);
+  background:rgba(240,85,107,.08)}
+.rg-otp[data-status="error"] .rg-otp__char{color:var(--ot-bad)}
+.rg-otp[data-shake]{animation:rg-otp-shake .44s cubic-bezier(.36,.07,.19,.97)}
+@keyframes rg-otp-shake{
+  0%,100%{transform:translateX(0)}
+  15%{transform:translateX(-8px)}
+  30%{transform:translateX(7px)}
+  45%{transform:translateX(-4px)}
+  60%{transform:translateX(3px)}
+  80%{transform:translateX(-1px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .rg-otp__caret{animation:none}
+  .rg-otp[data-shake]{animation:none}
+  .rg-otp[data-status="verifying"] .rg-otp__cell{animation:none;opacity:.7}
+  .rg-otp[data-status="success"] .rg-otp__cell,
+  .rg-otp[data-status="success"] .rg-otp__char{transition-delay:0ms}
+  .rg-otp__bloom{display:none}
+  .rg-otp__sweep{transition:none}
+}

@@ -1,7 +1,7 @@
 /* tool-call — self-contained. Override any token on .rg-tool to restyle. */
 .rg-tool{
   --tc-bg:#0c0c10; --tc-line:rgba(255,255,255,.075); --tc-dim:#5c5c68;
-  --tc-fg:#ededf0; --tc-accent:#e4466f; --tc-ok:#49d6a0; --tc-err:#ff6b6b;
+  --tc-fg:#ededf0; --tc-accent:var(--accent,#e4466f); --tc-ok:#49d6a0; --tc-err:#ff6b6b;
   --tc-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
   position:relative;border:1px solid var(--tc-line);border-radius:12px;
   background:var(--tc-bg);color:var(--tc-fg);transition:border-color .35s ease}
@@ -23,7 +23,7 @@
 .rg-tool--error .rg-tool__glyph{color:var(--tc-err)}
 .rg-tool__dot{width:7px;height:7px;border-radius:50%;background:var(--tc-accent);
   animation:rg-tc-pulse 1.4s ease-out infinite}
-@keyframes rg-tc-pulse{0%{box-shadow:0 0 0 0 rgba(228,70,111,.5)}100%{box-shadow:0 0 0 9px rgba(228,70,111,0)}}
+@keyframes rg-tc-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--tc-accent) 50%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
 .rg-tool__name{font-family:var(--tc-mono);font-size:13px;letter-spacing:-.01em}
 .rg-tool__badge{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--tc-dim);
   border:1px solid var(--tc-line);padding:2px 7px;border-radius:5px}

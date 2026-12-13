@@ -29,7 +29,7 @@ function Tick({ reduce }: { reduce: boolean | null }) {
         strokeWidth={3}
         strokeLinecap="round"
         strokeLinejoin="round"
-        initial={reduce ? false : { pathLength: 0 }}
+        initial={{ pathLength: 0 }}
         animate={{ pathLength: 1 }}
         transition={reduce ? { duration: 0 } : { duration: 0.35, ease: [0.65, 0, 0.35, 1] }}
       />
@@ -45,7 +45,7 @@ function Cross({ reduce }: { reduce: boolean | null }) {
         stroke="currentColor"
         strokeWidth={3}
         strokeLinecap="round"
-        initial={reduce ? false : { pathLength: 0 }}
+        initial={{ pathLength: 0 }}
         animate={{ pathLength: 1 }}
         transition={reduce ? { duration: 0 } : { duration: 0.3, ease: [0.65, 0, 0.35, 1] }}
       />
@@ -72,7 +72,7 @@ export function AgentTimeline({ steps, className = "" }: AgentTimelineProps) {
                     <motion.span
                       key="done"
                       className="rg-tl__glyph"
-                      initial={reduce ? false : { scale: 0.3, opacity: 0 }}
+                      initial={{ scale: 0.3, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 24 }}
                     >
@@ -82,7 +82,7 @@ export function AgentTimeline({ steps, className = "" }: AgentTimelineProps) {
                     <motion.span
                       key="err"
                       className="rg-tl__glyph"
-                      initial={reduce ? false : { scale: 0.3, opacity: 0 }}
+                      initial={{ scale: 0.3, opacity: 0 }}
                       animate={reduce ? { scale: 1, opacity: 1 } : { scale: 1, opacity: 1, x: [0, -2, 2, -1, 0] }}
                       transition={
                         reduce
@@ -100,7 +100,7 @@ export function AgentTimeline({ steps, className = "" }: AgentTimelineProps) {
                     <motion.span
                       key="run"
                       className="rg-tl__pulse"
-                      initial={reduce ? false : { scale: 0.4, opacity: 0 }}
+                      initial={{ scale: 0.4, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       exit={reduce ? { opacity: 0 } : { scale: 0.4, opacity: 0 }}
                       transition={reduce ? { duration: 0 } : undefined}
@@ -109,7 +109,7 @@ export function AgentTimeline({ steps, className = "" }: AgentTimelineProps) {
                     <motion.span
                       key="idle"
                       className="rg-tl__idle"
-                      initial={reduce ? false : { scale: 0.4, opacity: 0 }}
+                      initial={{ scale: 0.4, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
                       exit={reduce ? { opacity: 0 } : { scale: 0.4, opacity: 0 }}
                       transition={reduce ? { duration: 0 } : undefined}
@@ -132,7 +132,7 @@ export function AgentTimeline({ steps, className = "" }: AgentTimelineProps) {
 
             <motion.div
               className="rg-tl__body"
-              initial={reduce ? false : { opacity: 0, y: 6 }}
+              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={reduce ? { duration: 0 } : { duration: 0.35, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
             >

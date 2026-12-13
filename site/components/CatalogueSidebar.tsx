@@ -2,10 +2,12 @@
 
 import * as React from "react"
 import { HookSidebar } from "@/components/ui/hook-sidebar"
+import { OPEN_COMMAND_EVENT } from "@/components/CommandMenu"
 import { CATEGORIES, byCategory } from "@/content/catalogue"
 
 /**
- * Feeds the catalogue into Rare UI's Hook Sidebar, with an inline Cmd+K filter.
+ * Feeds the catalogue into Rare UI's Hook Sidebar, with an inline `/` filter
+ * and click-to-open global Cmd+K command modal.
  */
 export function CatalogueSidebar() {
   const [query, setQuery] = React.useState("")
@@ -13,7 +15,13 @@ export function CatalogueSidebar() {
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      if (
+        e.key === "/" &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)
+      ) {
         e.preventDefault()
         inputRef.current?.focus()
         inputRef.current?.select()
@@ -66,7 +74,14 @@ export function CatalogueSidebar() {
             ×
           </button>
         ) : (
-          <kbd className="hsb__kbd">⌘K</kbd>
+          <button
+            type="button"
+            className="hsb__kbd"
+            onClick={() => window.dispatchEvent(new CustomEvent(OPEN_COMMAND_EVENT))}
+            title="Open quick search (Ctrl+K)"
+          >
+            ⌘K
+          </button>
         )}
       </div>
 
@@ -75,7 +90,7 @@ export function CatalogueSidebar() {
           <HookSidebar
             key={`${cat}-${q ? "f" : "all"}`}
             label={cat}
-            color="#e4466f"
+            color="var(--accent)"
             items={items.map((e) => ({
               label: e.title,
               href: `/components/${e.slug}`,

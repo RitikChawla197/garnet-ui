@@ -1,6 +1,6 @@
 /* citation — self-contained. Override any token on .rg-cite to restyle. */
 .rg-cite{
-  --ct-accent:#e4466f; --ct-accent-dim:rgba(228,70,111,.16);
+  --ct-accent:var(--accent,#e4466f); --ct-accent-dim:color-mix(in srgb,var(--ct-accent) 16%,transparent);
   --ct-card:#15151a; --ct-line:rgba(255,255,255,.12);
   --ct-dim:#5c5c68; --ct-muted:#8a8a96; --ct-fg:#ededf0;
   --ct-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
@@ -8,20 +8,20 @@
 .rg-cite__anchor{position:relative;display:inline-block}
 .rg-cite__chip{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 4px;
   font-size:10.5px;font-weight:600;font-family:var(--ct-mono);vertical-align:3px;margin:0 1px;
-  color:var(--ct-accent);background:var(--ct-accent-dim);border:1px solid rgba(228,70,111,.3);
+  color:var(--ct-accent);background:var(--ct-accent-dim);border:1px solid color-mix(in srgb,var(--ct-accent) 30%,transparent);
   border-radius:5px;cursor:pointer;transition:background .18s,border-color .18s}
-.rg-cite__chip:hover,.rg-cite__chip:focus-visible{background:rgba(228,70,111,.3);
+.rg-cite__chip:hover,.rg-cite__chip:focus-visible{background:color-mix(in srgb,var(--ct-accent) 30%,transparent);
   border-color:var(--ct-accent);outline:none}
 .rg-cite__portal{position:fixed;z-index:80;pointer-events:auto}
 .rg-cite__card{position:relative;width:288px;display:flex;flex-direction:column;gap:7px;padding:13px 14px;
-  --ct-card:#15151a; --ct-line:rgba(255,255,255,.12); --ct-accent:#e4466f;
+  --ct-card:#15151a; --ct-line:rgba(255,255,255,.12); --ct-accent:var(--accent,#e4466f);
   --ct-dim:#5c5c68; --ct-muted:#8a8a96; --ct-fg:#ededf0;
   --ct-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
   background:var(--ct-card);border:1px solid var(--ct-line);border-radius:11px;
   box-shadow:0 18px 44px -12px rgba(0,0,0,.85);text-align:left}
 .rg-cite__card-head{display:flex;align-items:center;gap:7px}
 .rg-cite__favicon{width:17px;height:17px;border-radius:5px;display:grid;place-items:center;
-  font-size:9.5px;font-weight:700;color:#08080a;background:linear-gradient(135deg,var(--ct-accent),#ffb3c6)}
+  font-size:9.5px;font-weight:700;color:#08080a;background:linear-gradient(135deg,var(--ct-accent),color-mix(in srgb,var(--ct-accent) 42%,#fff))}
 .rg-cite__host{font-size:11px;color:var(--ct-dim);font-family:var(--ct-mono)}
 .rg-cite__title{font-size:13px;font-weight:600;color:var(--ct-fg);line-height:1.4}
 .rg-cite__link{display:inline-flex;align-items:center;gap:5px;text-decoration:none;transition:color .16s}

@@ -143,7 +143,7 @@ export function ReasoningStream({
                 w.trim() ? (
                   <motion.span
                     key={i}
-                    initial={reduce ? false : { opacity: 0, filter: "blur(5px)", y: 3 }}
+                    initial={{ opacity: 0, filter: "blur(5px)", y: 3 }}
                     animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
                     transition={reduce ? { duration: 0 } : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                   >

@@ -5,6 +5,8 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { motion, useReducedMotion } from "motion/react"
 import { GarnetLogo } from "@/components/GarnetLogo"
+import { AccentPicker } from "@/components/AccentPicker"
+import { CommandMenu, OPEN_COMMAND_EVENT } from "@/components/CommandMenu"
 import { ThemeToggle } from "@/components/ThemeToggle"
 import { GITHUB } from "@/content/catalogue"
 
@@ -69,6 +71,20 @@ export function SiteNav() {
         </nav>
 
         <div className="snav__actions">
+          <button
+            type="button"
+            className="snav__cmd"
+            onClick={() => window.dispatchEvent(new CustomEvent(OPEN_COMMAND_EVENT))}
+            aria-label="Search components (Ctrl+K)"
+            title="Search components (Ctrl+K)"
+          >
+            <svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.6" />
+              <path d="m10.5 10.5 2.8 2.8" />
+            </svg>
+            <kbd>⌘K</kbd>
+          </button>
+          <span className="snav__sep" aria-hidden="true" />
           <motion.a
             className="snav__gh"
             href={`https://github.com/${GITHUB}`}
@@ -90,8 +106,10 @@ export function SiteNav() {
             <span>{stars !== null ? stars.toLocaleString() : "GitHub"}</span>
           </motion.a>
         </div>
+        <AccentPicker />
         <ThemeToggle />
       </div>
+      <CommandMenu />
     </motion.header>
   )
 }

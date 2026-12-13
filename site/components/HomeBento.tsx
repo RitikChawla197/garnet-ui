@@ -3,19 +3,12 @@
 import * as React from "react"
 import Link from "next/link"
 import { DemoSlot } from "@/components/DemoSlot"
-import { ENTRIES, GITHUB } from "@/content/catalogue"
+import { GarnetLogo } from "@/components/GarnetLogo"
+import { ENTRIES } from "@/content/catalogue"
 
-/** Size each component gets on the home grid. Biggest goes to the best demo. */
-const SIZE: Record<string, "feature" | "tall" | "wide" | "small"> = {
-  "diff-proposal": "feature",
-  "agent-timeline": "tall",
-  "tool-call": "wide",
-  "token-meter": "small",
-  "reasoning-stream": "wide",
-  citation: "small",
-}
-
-const ORDER = ["diff-proposal", "agent-timeline", "tool-call", "token-meter", "reasoning-stream", "citation"]
+/** 5 featured demos + 1 CTA tile forming a closed 3x3 bento grid. */
+const FEATURE_SLUG = "diff-proposal"
+const ORDER = ["diff-proposal", "token-meter", "otp-input", "submit-morph", "citation"]
 
 export function HomeBento() {
   const entries = ORDER.map((s) => ENTRIES.find((e) => e.slug === s)!).filter(Boolean)
@@ -34,7 +27,7 @@ export function HomeBento() {
       {entries.map((e) => (
         <div
           key={e.slug}
-          className={`bento__card bento__card--${SIZE[e.slug] ?? "small"}`}
+          className={`bento__card${e.slug === FEATURE_SLUG ? " bento__card--feature" : ""}`}
           onMouseEnter={() => replayCard(e.slug)}
         >
           <div className="bento__stage">
@@ -43,18 +36,29 @@ export function HomeBento() {
             </div>
           </div>
           <Link href={`/components/${e.slug}`} className="bento__meta">
-            <div className="bento__head">
-              <h3>{e.title}</h3>
-              <span className="bento__arrow" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
-                </svg>
-              </span>
-            </div>
-            <code>{GITHUB}/{e.slug}</code>
+            <h3>{e.title}</h3>
+            <span className="bento__arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+              </svg>
+            </span>
           </Link>
         </div>
       ))}
+
+      <Link href="/components" className="bento__cta">
+        <span className="bento__cta-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
+        </span>
+        <GarnetLogo className="bento__cta-mark" variant="mono" size={250} aria-hidden />
+        <strong className="bento__cta-title">
+          View all
+          <br />
+          {ENTRIES.length} components
+        </strong>
+      </Link>
     </div>
   )
 }

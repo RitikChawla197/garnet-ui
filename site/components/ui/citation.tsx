@@ -113,7 +113,7 @@ function Chip({ index, source }: { index: number; source?: CitationSource }) {
         className="rg-cite__chip"
         onFocus={show}
         onBlur={hide}
-        initial={reduce ? false : { opacity: 0, scale: 0.72 }}
+        initial={{ opacity: 0, scale: 0.72 }}
         animate={{ opacity: 1, scale: 1 }}
         whileHover={reduce ? undefined : { y: -1 }}
         transition={
@@ -146,7 +146,7 @@ function Chip({ index, source }: { index: number; source?: CitationSource }) {
                   id={`rg-src-${index}`}
                   role="tooltip"
                   className={`rg-cite__card ${pos.below ? "rg-cite__card--below" : ""}`}
-                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: pos.below ? -6 : 6, scale: 0.94 }}
+                  initial={{ opacity: 0, y: pos.below ? -6 : 6, scale: 0.94 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={reduce ? { opacity: 0 } : { opacity: 0, y: pos.below ? -4 : 4, scale: 0.96 }}
                   transition={

@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { GarnetLogo } from "@/components/GarnetLogo"
 import { HeroShowcase } from "@/components/HeroShowcase"
 import { HomeBento } from "@/components/HomeBento"
 import { SiteFooter } from "@/components/SiteFooter"
@@ -61,9 +60,9 @@ const STACK_ITEMS = [
 export default function Home() {
   return (
     <>
-      <main id="top" style={{ paddingBottom: 64 }}>
-        <HeroShowcase />
+      <HeroShowcase />
 
+      <main id="top" style={{ paddingBottom: 64 }}>
         <Reveal>
           <section className="sec" id="components">
             <p className="sec__label">The catalogue</p>
@@ -74,19 +73,6 @@ export default function Home() {
             </p>
 
             <HomeBento />
-
-            <Link href="/components" className="bento__cta">
-              <div className="bento__cta-text">
-                <span className="bento__cta-eyebrow">Full Registry</span>
-                <strong>View all {ENTRIES.length} components</strong>
-              </div>
-              <span className="bento__cta-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M7 17 17 7M8 7h9v9" />
-                </svg>
-              </span>
-              <GarnetLogo className="bento__cta-mark" variant="mono" size={200} aria-hidden />
-            </Link>
           </section>
         </Reveal>
 

@@ -17,6 +17,7 @@ const FRAG_SRC = `
   uniform vec2 u_res;
   uniform float u_time;
   uniform float u_light;
+  uniform vec3 u_accent;
 
   float hash(vec2 p) {
     return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -65,16 +66,16 @@ const FRAG_SRC = `
     );
     intensity = pow(intensity, 1.32);
 
-    vec3 deepWine = vec3(0.427, 0.051, 0.165);
-    vec3 garnet = vec3(0.894, 0.275, 0.435);
-    vec3 rose = vec3(0.992, 0.643, 0.686);
+    vec3 deepWine = u_accent * 0.42;
+    vec3 garnet = u_accent;
+    vec3 rose = mix(u_accent, vec3(1.0), 0.56);
 
     vec3 col = mix(deepWine, garnet, smoothstep(0.18, 0.72, intensity));
     col = mix(col, rose, smoothstep(0.76, 1.0, intensity) * 0.42);
 
-    // Softer translucent rose blush in light mode so dark text stays high-contrast
+    // Softer translucent blush in light mode so dark text stays high-contrast
     float alpha = mix(intensity, intensity * 0.38, u_light);
-    vec3 lightCol = mix(vec3(0.988, 0.647, 0.686), vec3(0.882, 0.114, 0.282), smoothstep(0.2, 0.9, intensity));
+    vec3 lightCol = mix(rose, u_accent * 0.92, smoothstep(0.2, 0.9, intensity));
     vec3 finalCol = mix(col, lightCol, u_light);
 
     gl_FragColor = vec4(finalCol * alpha, alpha);
@@ -143,12 +144,40 @@ export function SiteFooter({ title = "Faceted Components" }: SiteFooterProps) {
     const uRes = gl.getUniformLocation(prog, "u_res")
     const uTime = gl.getUniformLocation(prog, "u_time")
     const uLight = gl.getUniformLocation(prog, "u_light")
+    const uAccent = gl.getUniformLocation(prog, "u_accent")
+
+    const parseAccent = (): [number, number, number] => {
+      const hex = getComputedStyle(document.documentElement)
+        .getPropertyValue("--accent")
+        .trim()
+      const m = /^#([0-9a-f]{6})$/i.exec(hex)
+      if (!m) return [0.894, 0.275, 0.435]
+      const n = parseInt(m[1], 16)
+      return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]
+    }
 
     let isLight = document.documentElement.classList.contains("light") ? 1.0 : 0.0
+    let accentRgb = parseAccent()
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    let raf = 0
+    const start = performance.now()
+
+    const drawFrame = (now: number) => {
+      gl.clearColor(0, 0, 0, 0)
+      gl.clear(gl.COLOR_BUFFER_BIT)
+      gl.uniform2f(uRes, canvas.width, canvas.height)
+      gl.uniform1f(uTime, reducedMotion ? 2.4 : (now - start) / 1000)
+      gl.uniform1f(uLight, isLight)
+      gl.uniform3f(uAccent, accentRgb[0], accentRgb[1], accentRgb[2])
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+    }
+
     const mo = new MutationObserver(() => {
       isLight = document.documentElement.classList.contains("light") ? 1.0 : 0.0
+      accentRgb = parseAccent()
+      if (reducedMotion) drawFrame(performance.now())
     })
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "style"] })
 
     const resize = () => {
       canvas.width = Math.max(1, Math.floor(canvas.clientWidth * 0.5))
@@ -160,17 +189,8 @@ export function SiteFooter({ title = "Faceted Components" }: SiteFooterProps) {
     const ro = new ResizeObserver(resize)
     ro.observe(canvas)
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    let raf = 0
-    const start = performance.now()
-
     const render = (now: number) => {
-      gl.clearColor(0, 0, 0, 0)
-      gl.clear(gl.COLOR_BUFFER_BIT)
-      gl.uniform2f(uRes, canvas.width, canvas.height)
-      gl.uniform1f(uTime, reducedMotion ? 2.4 : (now - start) / 1000)
-      gl.uniform1f(uLight, isLight)
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+      drawFrame(now)
       if (!reducedMotion) {
         raf = requestAnimationFrame(render)
       }

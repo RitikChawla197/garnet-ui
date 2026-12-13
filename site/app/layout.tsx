@@ -20,7 +20,7 @@ const fontMono = JetBrains_Mono({
   variable: "--font-mono",
 })
 
-const THEME_INIT = `(function(){try{var t=localStorage.getItem('garnet-theme');if(t==='light'){document.documentElement.classList.add('light');document.documentElement.style.colorScheme='light';}}catch(e){}})();`
+const THEME_INIT = `(function(){try{var t=localStorage.getItem('garnet-theme');if(t==='light'){document.documentElement.classList.add('light');document.documentElement.style.colorScheme='light';}var a=localStorage.getItem('garnet-accent');if(a&&/^#[0-9a-fA-F]{6}$/.test(a)){document.documentElement.style.setProperty('--accent',a);}}catch(e){}})();`
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://garnet-ui-lime.vercel.app"),

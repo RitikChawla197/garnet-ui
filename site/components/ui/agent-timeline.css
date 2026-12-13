@@ -1,6 +1,6 @@
 /* agent-timeline — self-contained. Override any token on .rg-tl to restyle. */
 .rg-tl{
-  --tl-accent:#e4466f; --tl-ok:#49d6a0; --tl-err:#ff6b6b;
+  --tl-accent:var(--accent,#e4466f); --tl-ok:#49d6a0; --tl-err:#ff6b6b;
   --tl-line:rgba(255,255,255,.1); --tl-dim:#5c5c68; --tl-muted:#8a8a96; --tl-fg:#ededf0;
   --tl-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
   list-style:none;margin:0;padding:0;color:var(--tl-fg)}
@@ -16,7 +16,7 @@
   box-shadow:0 0 0 1px rgba(255,255,255,.07)}
 .rg-tl__pulse{width:8px;height:8px;border-radius:50%;background:var(--tl-accent);
   animation:rg-tl-pulse 1.5s ease-out infinite}
-@keyframes rg-tl-pulse{0%{box-shadow:0 0 0 0 rgba(228,70,111,.55)}100%{box-shadow:0 0 0 9px rgba(228,70,111,0)}}
+@keyframes rg-tl-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--tl-accent) 55%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
 .rg-tl__line{flex:1;width:1.5px;margin:5px 0 2px;background:var(--tl-line);border-radius:2px;
   position:relative;overflow:hidden;min-height:14px}
 .rg-tl__line-fill{position:absolute;inset:0;background:var(--tl-ok);transform-origin:top;border-radius:2px}
