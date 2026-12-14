@@ -272,6 +272,46 @@
           "target": "components/ui/swipe-to-delete.css"
         }
       ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A faceted garnet orbital and prism loader for action buttons, tool calls, and AI thinking streams.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/spinner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/spinner.tsx"
+        },
+        {
+          "path": "site/components/ui/spinner.css",
+          "type": "registry:ui",
+          "target": "components/ui/spinner.css"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "A portaled spring tooltip with optional keyboard shortcut badge and automatic edge flipping.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tooltip.tsx"
+        },
+        {
+          "path": "site/components/ui/tooltip.css",
+          "type": "registry:ui",
+          "target": "components/ui/tooltip.css"
+        }
+      ]
     }
   ]
 }
