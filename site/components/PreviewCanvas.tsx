@@ -5,17 +5,19 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { DemoSlot } from "@/components/DemoSlot"
 import { highlightCode } from "@/lib/highlight"
 
-type TabMode = "preview" | "tsx" | "css"
+type TabMode = "preview" | "tsx" | "jsx" | "css"
 
 export function PreviewCanvas({
   slug,
   command,
   tsxSource,
+  jsxSource,
   cssSource,
 }: {
   slug: string
   command: string
   tsxSource?: string
+  jsxSource?: string
   cssSource?: string
 }) {
   const [tab, setTab] = React.useState<TabMode>("preview")
@@ -24,7 +26,8 @@ export function PreviewCanvas({
   const [key, setKey] = React.useState(0)
   const reduce = useReducedMotion()
 
-  const activeCode = tab === "tsx" ? tsxSource : tab === "css" ? cssSource : undefined
+  const activeCode =
+    tab === "tsx" ? tsxSource : tab === "jsx" ? jsxSource : tab === "css" ? cssSource : undefined
   const highlighted = React.useMemo(
     () => (activeCode ? highlightCode(activeCode, tab) : null),
     [activeCode, tab],
@@ -33,6 +36,7 @@ export function PreviewCanvas({
   const tabs: Array<{ id: TabMode; label: string }> = [
     { id: "preview", label: "Preview" },
     ...(tsxSource ? [{ id: "tsx" as const, label: "TSX" }] : []),
+    ...(jsxSource ? [{ id: "jsx" as const, label: "JSX" }] : []),
     ...(cssSource ? [{ id: "css" as const, label: "CSS" }] : []),
   ]
 

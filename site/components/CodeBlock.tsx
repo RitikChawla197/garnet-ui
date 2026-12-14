@@ -8,18 +8,29 @@ export function CodeBlock({
   code,
   lang = "tsx",
   filename,
+  jsxCode,
+  jsxFilename,
 }: {
   code: string
   lang?: string
   filename?: string
+  jsxCode?: string
+  jsxFilename?: string
 }) {
+  const [mode, setMode] = React.useState<"tsx" | "jsx">("tsx")
   const [copied, setCopied] = React.useState(false)
   const reduce = useReducedMotion()
-  const highlighted = React.useMemo(() => highlightCode(code, lang), [code, lang])
+  const activeCode = mode === "jsx" && jsxCode ? jsxCode : code
+  const activeLang = mode === "jsx" && jsxCode ? "jsx" : lang
+  const activeFilename = mode === "jsx" && jsxCode ? (jsxFilename ?? "example.jsx") : (filename ?? lang)
+  const highlighted = React.useMemo(
+    () => highlightCode(activeCode, activeLang),
+    [activeCode, activeLang],
+  )
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(code)
+      await navigator.clipboard.writeText(activeCode)
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1600)
     } catch {}
@@ -28,7 +39,23 @@ export function CodeBlock({
   return (
     <div className="code">
       <div className="code__bar">
-        <span className="code__lang">{filename ?? lang}</span>
+        <span className="code__lang">{activeFilename}</span>
+        {jsxCode && (
+          <div className="code__switch" role="tablist" aria-label="Language format">
+            {(["tsx", "jsx"] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                role="tab"
+                aria-selected={mode === m}
+                className="code__switch-btn"
+                onClick={() => setMode(m)}
+              >
+                {m.toUpperCase()}
+              </button>
+            ))}
+          </div>
+        )}
         <button className="code__copy" data-done={copied} onClick={copy}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.span

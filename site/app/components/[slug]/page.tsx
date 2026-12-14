@@ -10,6 +10,7 @@ import { CodeBlock } from "@/components/CodeBlock"
 import { DocInspector, type TocSection } from "@/components/DocInspector"
 import { TokenChips } from "@/components/TokenChips"
 import { extractCssTokens } from "@/lib/highlight"
+import { tsxToJsx } from "@/lib/tsx-to-jsx"
 import { ENTRIES, GITHUB, bySlug } from "@/content/catalogue"
 
 const SECTIONS: TocSection[] = [
@@ -66,6 +67,8 @@ async function ComponentContent({ params }: { params: Promise<{ slug: string }> 
     readComponentFile(`${entry.slug}.tsx`),
     readComponentFile(`${entry.slug}.css`),
   ])
+  const jsxSource = tsxSource ? tsxToJsx(tsxSource) : undefined
+  const jsxUsage = tsxToJsx(entry.usage)
 
   const behaviorPoints = entry.interaction
     .split(/(?<=\.)\s+/)
@@ -113,6 +116,7 @@ async function ComponentContent({ params }: { params: Promise<{ slug: string }> 
             slug={entry.slug}
             command={`npx shadcn@latest add ${item}`}
             tsxSource={tsxSource}
+            jsxSource={jsxSource}
             cssSource={cssSource}
           />
         </section>
@@ -143,7 +147,7 @@ async function ComponentContent({ params }: { params: Promise<{ slug: string }> 
           </div>
           <PackageTabs item={item} />
           <p className="doc__note">
-            Dependencies: {entry.dependencies.map((d) => <code key={d}>{d}</code>)} — installed automatically by the CLI.
+            Dependencies: {entry.dependencies.map((d) => <code key={d}>{d}</code>)} — installed automatically by the CLI. Supports both TypeScript (<code>.tsx</code>) and JavaScript (<code>.jsx</code> via <code>&quot;tsx&quot;: false</code> in <code>components.json</code>).
           </p>
         </section>
 
@@ -152,7 +156,12 @@ async function ComponentContent({ params }: { params: Promise<{ slug: string }> 
             <span className="doc__step-num">02</span>
             <h2>Usage</h2>
           </div>
-          <CodeBlock code={entry.usage} filename={`app/example-${entry.slug}.tsx`} />
+          <CodeBlock
+            code={entry.usage}
+            filename={`app/example-${entry.slug}.tsx`}
+            jsxCode={jsxUsage}
+            jsxFilename={`app/example-${entry.slug}.jsx`}
+          />
         </section>
 
         <section id="props" className="doc__sec">
