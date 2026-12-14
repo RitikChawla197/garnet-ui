@@ -14,7 +14,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 export function Stagger({
   children,
   delay = 0,
-  gap = 0.07,
+  gap = 0.055,
   className,
 }: {
   children: React.ReactNode
@@ -38,9 +38,10 @@ export function Item({ children, className }: { children: React.ReactNode; class
   return (
     <motion.div
       className={className}
+      style={{ willChange: "transform, opacity" }}
       variants={{
-        hidden: { opacity: 0, y: 14, filter: "blur(6px)" },
-        show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.55, ease: EASE } },
+        hidden: { opacity: 0, y: 12 },
+        show: { opacity: 1, y: 0, transition: { duration: 0.42, ease: EASE } },
       }}
     >
       {children}
@@ -52,7 +53,7 @@ export function Item({ children, className }: { children: React.ReactNode; class
 export function Reveal({
   children,
   delay = 0,
-  y = 20,
+  y = 14,
   className,
 }: {
   children: React.ReactNode
@@ -64,10 +65,11 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
+      style={{ willChange: "transform, opacity" }}
+      initial={reduce ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={reduce ? { duration: 0 } : { duration: 0.6, delay, ease: EASE }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={reduce ? { duration: 0 } : { duration: 0.44, delay, ease: EASE }}
     >
       {children}
     </motion.div>
@@ -80,9 +82,10 @@ export function RouteFade({ children, routeKey }: { children: React.ReactNode; r
   return (
     <motion.div
       key={routeKey}
-      initial={reduce ? false : { opacity: 0, y: 10 }}
+      style={{ willChange: "transform, opacity" }}
+      initial={reduce ? false : { opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={reduce ? { duration: 0 } : { duration: 0.36, ease: EASE }}
+      transition={reduce ? { duration: 0 } : { duration: 0.24, ease: EASE }}
     >
       {children}
     </motion.div>

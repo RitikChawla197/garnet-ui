@@ -14,7 +14,6 @@ export default function ComponentsIndex() {
     <>
       <main className="catalog">
         <header className="catalog__head">
-          <p className="catalog__eyebrow">{ENTRIES.length} live components</p>
           <h1>Everything, running live.</h1>
           <p className="catalog__lede">
             Not screenshots and not videos. Every preview below is the real component—hover a card to

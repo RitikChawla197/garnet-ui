@@ -3,6 +3,7 @@
 import * as React from "react"
 import "./tool-call.css"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { Spinner } from "./spinner"
 
 export type ToolCallStatus = "pending" | "running" | "success" | "error"
 
@@ -142,6 +143,18 @@ export function ToolCall({
                 }
               >
                 <Cross reduce={reduce} />
+              </motion.span>
+            ) : status === "running" ? (
+              <motion.span
+                key="spin"
+                className="rg-tool__glyph"
+                style={{ color: "var(--tc-accent)" }}
+                initial={{ scale: 0.5, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={reduce ? { opacity: 0 } : { scale: 0.5, opacity: 0 }}
+                transition={reduce ? { duration: 0 } : { duration: 0.18 }}
+              >
+                <Spinner size={16} variant="orbit" />
               </motion.span>
             ) : (
               <motion.span

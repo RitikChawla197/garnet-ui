@@ -3,6 +3,7 @@
 import * as React from "react"
 import "./submit-morph.css"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { Spinner } from "./spinner"
 
 export type SubmitStatus = "idle" | "loading" | "success" | "error"
 
@@ -19,24 +20,6 @@ export interface SubmitMorphProps {
   disabled?: boolean
   onClick?: React.MouseEventHandler<HTMLButtonElement>
   className?: string
-}
-
-function Spinner() {
-  return (
-    <svg className="rg-sub__spin" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true">
-      <circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" strokeWidth="2" opacity=".22" />
-      <circle
-        className="rg-sub__spin-arc"
-        cx="10"
-        cy="10"
-        r="7.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  )
 }
 
 function Check() {
@@ -89,7 +72,7 @@ export function SubmitMorph({
   const body =
     status === "loading" ? (
       <>
-        <Spinner />
+        <Spinner size={18} variant="orbit" />
         {!collapse && <span className="rg-sub__label">{children}</span>}
       </>
     ) : status === "success" ? (

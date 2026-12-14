@@ -1,0 +1,48 @@
+/* spinner — self-contained Garnet-cut orbital/prism loader. */
+.rg-spin{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  vertical-align:middle;line-height:0}
+.rg-spin__svg{display:block;width:100%;height:100%;overflow:visible}
+
+.rg-spin__track{opacity:.18}
+
+.rg-spin__rotor{transform-origin:12px 12px;will-change:transform;
+  animation:rg-spin-rot .9s cubic-bezier(.45,.05,.55,.95) infinite}
+.rg-spin--prism .rg-spin__rotor{animation:rg-spin-rot 1.9s linear infinite}
+
+.rg-spin__arc{stroke-dasharray:20 40;stroke-dashoffset:0;
+  animation:rg-spin-dash 1.35s cubic-bezier(.45,0,.55,1) infinite}
+
+.rg-spin__prism-ring{opacity:.65}
+
+.rg-spin__gem{transform-origin:12px 12px;will-change:transform,opacity;
+  animation:rg-spin-pulse 1.35s ease-in-out infinite}
+
+.rg-spin__star{transform-origin:12px 12px;will-change:transform,opacity;
+  animation:rg-spin-star 1.9s ease-in-out infinite}
+
+.rg-spin[data-paused="on"] .rg-spin__rotor,
+.rg-spin[data-paused="on"] .rg-spin__arc,
+.rg-spin[data-paused="on"] .rg-spin__gem,
+.rg-spin[data-paused="on"] .rg-spin__star{animation:none}
+.rg-spin[data-paused="on"] .rg-spin__prism-ring{opacity:.38}
+
+@keyframes rg-spin-rot{to{transform:rotate(360deg)}}
+@keyframes rg-spin-dash{
+  0%{stroke-dasharray:8 50;stroke-dashoffset:0}
+  50%{stroke-dasharray:32 26;stroke-dashoffset:-14}
+  100%{stroke-dasharray:8 50;stroke-dashoffset:-58}
+}
+@keyframes rg-spin-pulse{
+  0%,100%{transform:scale(.78) rotate(0deg);opacity:.72}
+  50%{transform:scale(1.06) rotate(45deg);opacity:1}
+}
+@keyframes rg-spin-star{
+  0%,100%{transform:scale(.88) rotate(0deg);opacity:.85}
+  50%{transform:scale(1.04) rotate(-45deg);opacity:1}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .rg-spin__rotor{animation-duration:2.4s}
+  .rg-spin__arc,.rg-spin__gem,.rg-spin__star{animation:none}
+}

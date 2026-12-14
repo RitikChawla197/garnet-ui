@@ -5,35 +5,16 @@ import Link from "next/link"
 import { motion, useReducedMotion } from "motion/react"
 import { DemoSlot } from "@/components/DemoSlot"
 import { OPEN_COMMAND_EVENT } from "@/components/CommandMenu"
+import { Tooltip } from "@/components/ui/tooltip"
 import { CATEGORIES, ENTRIES } from "@/content/catalogue"
 
 type FilterCat = "All" | (typeof CATEGORIES)[number]
 
 export function ComponentsCatalog() {
   const [category, setCategory] = React.useState<FilterCat>("All")
-  const [query, setQuery] = React.useState("")
   const [replayCount, setReplayCount] = React.useState<Record<string, number>>({})
   const lastHoverRef = React.useRef<Record<string, number>>({})
-  const inputRef = React.useRef<HTMLInputElement>(null)
   const reduce = useReducedMotion()
-
-  React.useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (
-        e.key === "/" &&
-        !e.metaKey &&
-        !e.ctrlKey &&
-        !e.altKey &&
-        !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)
-      ) {
-        e.preventDefault()
-        inputRef.current?.focus()
-        inputRef.current?.select()
-      }
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [])
 
   const replayCard = (slug: string) => {
     const now = Date.now()
@@ -42,21 +23,13 @@ export function ComponentsCatalog() {
     setReplayCount((prev) => ({ ...prev, [slug]: (prev[slug] ?? 0) + 1 }))
   }
 
-  const q = query.trim().toLowerCase()
   const activeCategories = CATEGORIES.filter((cat) => category === "All" || category === cat)
 
   const sections = activeCategories
-    .map((cat) => {
-      const items = ENTRIES.filter(
-        (e) =>
-          e.category === cat &&
-          (!q ||
-            e.title.toLowerCase().includes(q) ||
-            e.slug.toLowerCase().includes(q) ||
-            e.category.toLowerCase().includes(q)),
-      )
-      return { cat, items }
-    })
+    .map((cat) => ({
+      cat,
+      items: ENTRIES.filter((e) => e.category === cat),
+    }))
     .filter((s) => s.items.length > 0)
 
   const counts = React.useMemo(() => {
@@ -96,69 +69,44 @@ export function ComponentsCatalog() {
           })}
         </div>
 
-        <div className="catalog__search">
-          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-            <circle cx="7" cy="7" r="4.8" />
-            <path d="m10.8 10.8 2.9 2.9" strokeLinecap="round" />
-          </svg>
-          <input
-            ref={inputRef}
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Escape") {
-                setQuery("")
-                inputRef.current?.blur()
-              }
-            }}
-            placeholder="Search components…"
-            aria-label="Search components"
-          />
-          {query ? (
-            <button
-              type="button"
-              className="hsb__clear"
-              onClick={() => setQuery("")}
-              aria-label="Clear search"
-            >
-              ×
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="hsb__kbd"
-              onClick={() => window.dispatchEvent(new CustomEvent(OPEN_COMMAND_EVENT))}
-              title="Open quick search (Ctrl+K)"
-            >
-              ⌘K
-            </button>
-          )}
-        </div>
+        <Tooltip content="Search components" shortcut="Ctrl+K" side="bottom">
+          <button
+            type="button"
+            className="catalog__cmd"
+            onClick={() => window.dispatchEvent(new CustomEvent(OPEN_COMMAND_EVENT))}
+            aria-label="Search components (Ctrl+K)"
+          >
+            ⌘K
+          </button>
+        </Tooltip>
       </div>
 
-      {sections.length > 0 ? (
-        sections.map(({ cat, items }) => (
+      {sections.map(({ cat, items }) => (
           <section className="catalog__sec" key={cat}>
             <div className="catalog__bar">
-              <h2>{cat}</h2>
-              <span className="catalog__count">{items.length}</span>
+              <h2>
+                {cat}{" "}
+                <span className="catalog__count" aria-label={`${items.length} components`}>
+                  <span className="catalog__bracket">[</span>
+                  {items.length}
+                  <span className="catalog__bracket">]</span>
+                </span>
+              </h2>
             </div>
 
             <div className="cards">
               {items.map((e, i) => (
                 <motion.div
                   key={e.slug}
-                  layout={!reduce}
-                  initial={reduce ? false : { opacity: 0, y: 10 }}
+                  initial={reduce ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={
                     reduce
                       ? { duration: 0 }
                       : {
-                          layout: { type: "spring", stiffness: 360, damping: 32 },
-                          opacity: { duration: 0.25, delay: Math.min(i * 0.04, 0.16) },
-                          y: { duration: 0.3, delay: Math.min(i * 0.04, 0.16) },
+                          duration: 0.24,
+                          delay: Math.min(i * 0.025, 0.12),
+                          ease: [0.22, 1, 0.36, 1],
                         }
                   }
                   className="cards__cell"
@@ -183,22 +131,7 @@ export function ComponentsCatalog() {
               ))}
             </div>
           </section>
-        ))
-      ) : (
-        <div className="catalog__empty">
-          <p>No components match &ldquo;{query}&rdquo;.</p>
-          <button
-            type="button"
-            className="ctl"
-            onClick={() => {
-              setQuery("")
-              setCategory("All")
-            }}
-          >
-            Reset filters
-          </button>
-        </div>
-      )}
+        ))}
     </>
   )
 }

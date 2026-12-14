@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { Tooltip } from "@/components/ui/tooltip"
 
 export function ThemeToggle() {
   const [light, setLight] = React.useState(false)
@@ -23,13 +24,13 @@ export function ThemeToggle() {
   }
 
   return (
-    <button
-      type="button"
-      className="snav__theme"
-      onClick={toggle}
-      aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
-      title={light ? "Switch to dark mode" : "Switch to light mode"}
-    >
+    <Tooltip content={light ? "Dark mode" : "Light mode"} side="bottom">
+      <button
+        type="button"
+        className="snav__theme"
+        onClick={toggle}
+        aria-label={light ? "Switch to dark mode" : "Switch to light mode"}
+      >
       <AnimatePresence mode="wait" initial={false}>
         {light ? (
           <motion.svg
@@ -73,5 +74,6 @@ export function ThemeToggle() {
         )}
       </AnimatePresence>
     </button>
+    </Tooltip>
   )
 }

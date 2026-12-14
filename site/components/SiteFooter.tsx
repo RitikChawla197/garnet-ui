@@ -2,7 +2,9 @@
 
 import * as React from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { GarnetLogo } from "@/components/GarnetLogo"
+import { smoothScrollToTop } from "@/lib/scroll"
 import { GITHUB } from "@/content/catalogue"
 
 const VERT_SRC = `
@@ -91,6 +93,7 @@ export interface SiteFooterProps {
  * canvas, top fade overlay, and oversized display typography.
  */
 export function SiteFooter({ title = "Faceted Components" }: SiteFooterProps) {
+  const pathname = usePathname()
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
 
   React.useEffect(() => {
@@ -189,17 +192,38 @@ export function SiteFooter({ title = "Faceted Components" }: SiteFooterProps) {
     const ro = new ResizeObserver(resize)
     ro.observe(canvas)
 
+    let inView = true
     const render = (now: number) => {
+      if (!inView) {
+        raf = 0
+        return
+      }
       drawFrame(now)
       if (!reducedMotion) {
         raf = requestAnimationFrame(render)
       }
     }
 
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = Boolean(entries[0]?.isIntersecting)
+        inView = visible
+        if (visible && !raf && !reducedMotion) {
+          raf = requestAnimationFrame(render)
+        } else if (!visible && raf) {
+          cancelAnimationFrame(raf)
+          raf = 0
+        }
+      },
+      { rootMargin: "160px" },
+    )
+    io.observe(canvas)
+
     raf = requestAnimationFrame(render)
 
     return () => {
       cancelAnimationFrame(raf)
+      io.disconnect()
       mo.disconnect()
       ro.disconnect()
       gl.deleteBuffer(buf)
@@ -226,8 +250,28 @@ export function SiteFooter({ title = "Faceted Components" }: SiteFooterProps) {
           </Link>
 
           <nav className="gfoot__nav" aria-label="Footer navigation">
-            <Link href="/">Home</Link>
-            <Link href="/components">Components</Link>
+            <Link
+              href="/"
+              onClick={(e) => {
+                if (pathname === "/") {
+                  e.preventDefault()
+                  smoothScrollToTop()
+                }
+              }}
+            >
+              Home
+            </Link>
+            <Link
+              href="/components"
+              onClick={(e) => {
+                if (pathname === "/components") {
+                  e.preventDefault()
+                  smoothScrollToTop()
+                }
+              }}
+            >
+              Components
+            </Link>
             <a href={`https://github.com/${GITHUB}`} target="_blank" rel="noreferrer">
               GitHub
             </a>

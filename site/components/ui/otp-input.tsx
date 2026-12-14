@@ -179,8 +179,6 @@ export function OtpInput({
           )
         })}
       </div>
-
-      <div className="rg-otp__sweep" data-on={status === "success" ? "on" : undefined} />
     </div>
   )
 }

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { Tooltip } from "@/components/ui/tooltip"
 
 export const DEFAULT_ACCENT = "#e4466f"
 
@@ -72,17 +73,18 @@ export function AccentPicker() {
 
   return (
     <div className="snav__accent-wrap" ref={wrapRef}>
-      <button
-        type="button"
-        className="snav__accent"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-haspopup="dialog"
-        aria-label="Choose accent color"
-        title="Choose accent color"
-      >
-        <span className="snav__accent-dot" style={{ background: accent }} aria-hidden="true" />
-      </button>
+      <Tooltip content="Accent color" side="bottom" disabled={open}>
+        <button
+          type="button"
+          className="snav__accent"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-haspopup="dialog"
+          aria-label="Choose accent color"
+        >
+          <span className="snav__accent-dot" style={{ background: accent }} aria-hidden="true" />
+        </button>
+      </Tooltip>
 
       <AnimatePresence>
         {open && (

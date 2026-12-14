@@ -28,10 +28,6 @@
 .rg-sub[data-status="error"]{background:var(--sm-bad);
   box-shadow:0 8px 20px -10px rgba(240,85,107,.9)}
 
-.rg-sub__spin{display:block;animation:rg-sub-rot .72s linear infinite}
-.rg-sub__spin-arc{stroke-dasharray:14 33;stroke-dashoffset:0}
-@keyframes rg-sub-rot{to{transform:rotate(360deg)}}
-
 .rg-sub__draw{stroke-dasharray:26;stroke-dashoffset:26;
   animation:rg-sub-draw .34s cubic-bezier(.65,0,.35,1) .04s forwards}
 @keyframes rg-sub-draw{to{stroke-dashoffset:0}}
@@ -39,6 +35,5 @@
 
 @media (prefers-reduced-motion:reduce){
   .rg-sub,.rg-sub[data-status="loading"]{transition:none}
-  .rg-sub__spin{animation-duration:1.6s}
   .rg-sub__draw{animation:none;stroke-dashoffset:0}
 }

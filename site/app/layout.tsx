@@ -25,19 +25,19 @@ const THEME_INIT = `(function(){try{var t=localStorage.getItem('garnet-theme');i
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://garnet-ui-lime.vercel.app"),
   alternates: { canonical: "./" },
-  title: "Garnet UI — the AI interface components nobody ships",
+  title: "Garnet UI — The interface details nobody ships",
   description:
-    "Tool calls, reasoning, citations, agent timelines, diff proposals and token meters. Free, open source, installed one file at a time with the shadcn CLI.",
+    "OTP inputs, toasts, tooltips, AI tool calls, reasoning streams and agent timelines. Free, open source, installed one file at a time with the shadcn CLI.",
   icons: { icon: "/garnet-favicon.svg" },
   openGraph: {
     title: "Garnet UI",
-    description: "The AI interface components nobody ships.",
+    description: "The interface details nobody ships.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Garnet UI",
-    description: "The AI interface components nobody ships.",
+    description: "The interface details nobody ships.",
   },
 }
 
@@ -45,7 +45,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${fontDisplay.variable} ${fontSans.variable} ${fontMono.variable}`}
     >

@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { createPortal } from "react-dom"
 import { useRouter } from "next/navigation"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { DemoSlot } from "@/components/DemoSlot"
@@ -24,13 +25,19 @@ function HighlightMatch({ text, query }: { text: string; query: string }) {
 }
 
 export function CommandMenu() {
+  const [mounted, setMounted] = React.useState(false)
   const [open, setOpen] = React.useState(false)
   const [query, setQuery] = React.useState("")
   const [activeIndex, setActiveIndex] = React.useState(0)
+  const [scrollTick, setScrollTick] = React.useState(0)
+  const dialogRef = React.useRef<HTMLDivElement>(null)
   const inputRef = React.useRef<HTMLInputElement>(null)
+  const previousFocusRef = React.useRef<HTMLElement | null>(null)
   const optionRefs = React.useRef<Array<HTMLButtonElement | null>>([])
   const router = useRouter()
   const reduce = useReducedMotion()
+
+  React.useEffect(() => setMounted(true), [])
 
   const q = query.trim().toLowerCase()
 
@@ -58,7 +65,8 @@ export function CommandMenu() {
     }).filter((s) => s.items.length > 0)
   }, [q, flatEntries])
 
-  const activeEntry = flatEntries[activeIndex] ?? flatEntries[0]
+  const safeIndex = flatEntries.length > 0 ? Math.min(activeIndex, flatEntries.length - 1) : 0
+  const activeEntry = flatEntries[safeIndex]
 
   const close = React.useCallback(() => {
     setOpen(false)
@@ -67,9 +75,12 @@ export function CommandMenu() {
   }, [])
 
   const openModal = React.useCallback(() => {
-    setOpen(true)
+    if (document.activeElement instanceof HTMLElement) {
+      previousFocusRef.current = document.activeElement
+    }
     setQuery("")
     setActiveIndex(0)
+    setOpen(true)
   }, [])
 
   const selectEntry = React.useCallback(
@@ -90,9 +101,20 @@ export function CommandMenu() {
             setActiveIndex(0)
             return false
           }
+          if (document.activeElement instanceof HTMLElement) {
+            previousFocusRef.current = document.activeElement
+          }
           setQuery("")
           setActiveIndex(0)
           return true
+        })
+      } else if (e.key === "Escape") {
+        setOpen((prev) => {
+          if (!prev) return prev
+          e.preventDefault()
+          setQuery("")
+          setActiveIndex(0)
+          return false
         })
       }
     }
@@ -105,29 +127,55 @@ export function CommandMenu() {
     }
   }, [openModal])
 
+  // Lock body scroll cleanly without shifting layout by scrollbar width, and manage focus cleanly.
   React.useEffect(() => {
-    if (!open) return
-    const prevOverflow = document.body.style.overflow
+    if (!open) {
+      const prev = previousFocusRef.current
+      if (prev && document.body.contains(prev)) {
+        requestAnimationFrame(() => prev.focus())
+      }
+      previousFocusRef.current = null
+      return
+    }
+
+    const htmlEl = document.documentElement
+    const prevHtmlOverflow = htmlEl.style.overflow
+    const prevBodyOverflow = document.body.style.overflow
+    const prevBodyPad = document.body.style.paddingRight
+    const sbwBefore = Math.max(0, window.innerWidth - htmlEl.clientWidth)
+
+    htmlEl.style.overflow = "hidden"
     document.body.style.overflow = "hidden"
-    const raf = requestAnimationFrame(() => inputRef.current?.focus())
+    const gutterDiff = Math.max(0, sbwBefore - (window.innerWidth - htmlEl.clientWidth))
+    if (gutterDiff > 0) document.body.style.paddingRight = `${gutterDiff}px`
+
+    const focusTimer = window.setTimeout(() => {
+      inputRef.current?.focus({ preventScroll: true })
+    }, 24)
+
     return () => {
-      cancelAnimationFrame(raf)
-      document.body.style.overflow = prevOverflow
+      window.clearTimeout(focusTimer)
+      htmlEl.style.overflow = prevHtmlOverflow
+      document.body.style.overflow = prevBodyOverflow
+      document.body.style.paddingRight = prevBodyPad
     }
   }, [open])
 
+  // Trim stale option refs when list length changes
   React.useEffect(() => {
-    setActiveIndex(0)
-  }, [q])
+    optionRefs.current.length = flatEntries.length
+  }, [flatEntries.length])
 
+  // Only scroll list item into view on explicit keyboard navigation, preventing initial open jitter
   React.useEffect(() => {
-    if (!open) return
-    optionRefs.current[activeIndex]?.scrollIntoView({ block: "nearest" })
-  }, [activeIndex, open])
+    if (!open || scrollTick === 0) return
+    optionRefs.current[safeIndex]?.scrollIntoView({ block: "nearest" })
+  }, [scrollTick, safeIndex, open])
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") {
       e.preventDefault()
+      e.stopPropagation()
       close()
       return
     }
@@ -136,38 +184,51 @@ export function CommandMenu() {
     if (e.key === "ArrowDown") {
       e.preventDefault()
       setActiveIndex((i) => (i + 1) % flatEntries.length)
+      setScrollTick((t) => t + 1)
     } else if (e.key === "ArrowUp") {
       e.preventDefault()
       setActiveIndex((i) => (i - 1 + flatEntries.length) % flatEntries.length)
+      setScrollTick((t) => t + 1)
     } else if (e.key === "Enter" && activeEntry) {
       e.preventDefault()
       selectEntry(activeEntry)
     }
   }
 
-  return (
+  if (!mounted) return null
+
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
+          key="cmd-overlay"
           className="cmd__backdrop"
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={reduce ? { duration: 0 } : { duration: 0.16 }}
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) close()
+          transition={reduce ? { duration: 0 } : { duration: 0.16, ease: "easeOut" }}
+          onPointerDown={(e) => {
+            if (dialogRef.current && !dialogRef.current.contains(e.target as Node)) {
+              close()
+            }
           }}
         >
           <motion.div
+            ref={dialogRef}
+            key="cmd-dialog"
             role="dialog"
             aria-modal="true"
             aria-label="Search components"
             className="cmd"
             onKeyDown={handleKeyDown}
-            initial={reduce ? false : { opacity: 0, scale: 0.97, y: -8 }}
+            initial={reduce ? false : { opacity: 0, scale: 0.965, y: -10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: -6 }}
-            transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 460, damping: 34 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -6 }}
+            transition={
+              reduce
+                ? { duration: 0 }
+                : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
+            }
           >
             <label className="cmd__search">
               <svg
@@ -194,10 +255,14 @@ export function CommandMenu() {
                 aria-activedescendant={activeEntry ? `cmd-opt-${activeEntry.slug}` : undefined}
                 type="search"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value)
+                  setActiveIndex(0)
+                }}
                 placeholder="Search components"
                 spellCheck={false}
                 autoComplete="off"
+                autoFocus
               />
 
               <button
@@ -220,7 +285,7 @@ export function CommandMenu() {
                 >
                   {q ? (
                     flatEntries.map((entry, idx) => {
-                      const active = idx === activeIndex
+                      const active = idx === safeIndex
                       return (
                         <button
                           key={entry.slug}
@@ -255,7 +320,7 @@ export function CommandMenu() {
                         <div className="cmd__group-label">{cat}</div>
                         {items.map((entry, offsetIdx) => {
                           const idx = start + offsetIdx
-                          const active = idx === activeIndex
+                          const active = idx === safeIndex
                           return (
                             <button
                               key={entry.slug}
@@ -342,6 +407,7 @@ export function CommandMenu() {
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   )
 }

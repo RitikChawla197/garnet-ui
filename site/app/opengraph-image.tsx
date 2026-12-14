@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og"
 import { ENTRIES } from "@/content/catalogue"
 
-export const alt = "Garnet UI — The AI interface components nobody ships"
+export const alt = "Garnet UI — The interface details nobody ships"
 export const size = {
   width: 1200,
   height: 630,
@@ -83,11 +83,11 @@ export default function OpenGraphImage() {
               letterSpacing: "-0.04em",
             }}
           >
-            <span>The AI interface components&nbsp;</span>
+            <span>The interface details&nbsp;</span>
             <span style={{ color: "#e4466f" }}>nobody ships.</span>
           </div>
           <span style={{ fontSize: 28, color: "#9a9aa6", lineHeight: 1.4 }}>
-            Tool calls, reasoning streams, citations, timelines, diffs &amp; token meters for shadcn.
+            OTP inputs, toasts, tooltips, AI tool calls, timelines &amp; more for shadcn.
           </span>
         </div>
 

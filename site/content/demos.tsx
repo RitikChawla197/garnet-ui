@@ -14,6 +14,8 @@ import { HoldToDelete } from "@/components/ui/hold-to-delete"
 import { PasswordStrength } from "@/components/ui/password-strength"
 import { CopyButton } from "@/components/ui/copy-button"
 import { SwipeToDelete } from "@/components/ui/swipe-to-delete"
+import { Spinner, type SpinnerVariant } from "@/components/ui/spinner"
+import { Tooltip } from "@/components/ui/tooltip"
 
 
 
@@ -436,6 +438,43 @@ export function SwipeDemo() {
   )
 }
 
+export function SpinnerDemo() {
+  const [variant, setVariant] = React.useState<SpinnerVariant>("orbit")
+  const [paused, setPaused] = React.useState(false)
+
+  return (
+    <div className="demo-center">
+      <div style={{ display: "flex", alignItems: "center", gap: 22, color: "var(--accent, #e4466f)" }}>
+        <Spinner size={18} variant={variant} paused={paused} label="Loading preview" />
+        <Spinner size={26} variant={variant} paused={paused} />
+        <Spinner size={36} variant={variant} paused={paused} />
+      </div>
+      <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+        <button className="ctl" onClick={() => setVariant("orbit")}>Orbit</button>
+        <button className="ctl" onClick={() => setVariant("prism")}>Prism</button>
+        <button className="ctl" onClick={() => setPaused((p) => !p)}>
+          {paused ? "Resume" : "Pause"}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export function TooltipDemo() {
+  return (
+    <div className="demo-center">
+      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
+        <Tooltip content="Accent color" side="top">
+          <button type="button" className="ctl">Hover top</button>
+        </Tooltip>
+        <Tooltip content="Quick search" shortcut="Ctrl+K" side="bottom">
+          <button type="button" className="ctl">With shortcut</button>
+        </Tooltip>
+      </div>
+    </div>
+  )
+}
+
 /** slug → demo. One entry per catalogue entry. */
 export const DEMOS: Record<string, React.ComponentType> = {
   "tool-call": ToolCallDemo,
@@ -451,4 +490,6 @@ export const DEMOS: Record<string, React.ComponentType> = {
   "password-strength": PasswordDemo,
   "copy-button": CopyDemo,
   "swipe-to-delete": SwipeDemo,
+  "spinner": SpinnerDemo,
+  "tooltip": TooltipDemo,
 }

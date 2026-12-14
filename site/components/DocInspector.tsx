@@ -3,6 +3,7 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { BounceSidebar } from "@/components/ui/bounce-sidebar"
+import { smoothScrollToId } from "@/lib/scroll"
 
 export interface TocSection {
   id: string
@@ -114,7 +115,20 @@ export function DocInspector({
 
   return (
     <aside className="doc__rail" aria-label="Page inspector">
-      <div className="rail__block bsb">
+      <div
+        className="rail__block bsb"
+        onClickCapture={(e) => {
+          const anchor = (e.target as HTMLElement).closest('a[href^="#"]')
+          if (!anchor) return
+          const id = anchor.getAttribute("href")?.slice(1)
+          if (!id) return
+          e.preventDefault()
+          window.history.replaceState(null, "", `#${id}`)
+          clickLockUntilRef.current = performance.now() + 650
+          setActiveId(id)
+          smoothScrollToId(id, 96)
+        }}
+      >
         <p className="rail__heading">On this page</p>
         <BounceSidebar
           aria-label="Table of contents"
@@ -125,6 +139,7 @@ export function DocInspector({
             if (target) {
               clickLockUntilRef.current = performance.now() + 650
               setActiveId(target.id)
+              smoothScrollToId(target.id, 96)
             }
           }}
           items={sections.map((s) => ({

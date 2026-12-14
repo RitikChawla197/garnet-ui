@@ -48,15 +48,6 @@ const WHY_CARDS = [
   },
 ]
 
-const STACK_ITEMS = [
-  "Next.js 16",
-  "React 19",
-  "Tailwind CSS v4",
-  "shadcn CLI",
-  "Motion",
-  "Vite",
-]
-
 export default function Home() {
   return (
     <>
@@ -65,8 +56,7 @@ export default function Home() {
       <main id="top" style={{ paddingBottom: 64 }}>
         <Reveal>
           <section className="sec" id="components">
-            <p className="sec__label">The catalogue</p>
-            <h2>{ENTRIES.length} components built for AI interfaces.</h2>
+            <h2>{ENTRIES.length} components built for modern interfaces.</h2>
             <p className="sec__intro">
               One file each. Add any of them with the shadcn CLI, using whichever package manager you like.
               Every preview below is live and interactive.
@@ -78,7 +68,6 @@ export default function Home() {
 
         <Reveal>
           <section className="sec" id="why">
-            <p className="sec__label">Why it drops into anything</p>
             <h2>No package. No provider. No primitives.</h2>
             <div className="why">
               {WHY_CARDS.map((card) => (
@@ -88,21 +77,6 @@ export default function Home() {
                   <p>{card.body}</p>
                 </div>
               ))}
-            </div>
-          </section>
-        </Reveal>
-
-        <Reveal>
-          <section className="sec" aria-label="Supported stack">
-            <div className="stack">
-              <span className="stack__label">Drops cleanly into</span>
-              <div className="stack__list">
-                {STACK_ITEMS.map((item) => (
-                  <span className="stack__item" key={item}>
-                    {item}
-                  </span>
-                ))}
-              </div>
             </div>
           </section>
         </Reveal>

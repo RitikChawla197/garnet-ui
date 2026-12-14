@@ -3,6 +3,7 @@
 import * as React from "react"
 import { HookSidebar } from "@/components/ui/hook-sidebar"
 import { OPEN_COMMAND_EVENT } from "@/components/CommandMenu"
+import { Tooltip } from "@/components/ui/tooltip"
 import { CATEGORIES, byCategory } from "@/content/catalogue"
 
 /**
@@ -74,14 +75,16 @@ export function CatalogueSidebar() {
             ×
           </button>
         ) : (
-          <button
-            type="button"
-            className="hsb__kbd"
-            onClick={() => window.dispatchEvent(new CustomEvent(OPEN_COMMAND_EVENT))}
-            title="Open quick search (Ctrl+K)"
-          >
-            ⌘K
-          </button>
+          <Tooltip content="Quick search" shortcut="Ctrl+K" side="top">
+            <button
+              type="button"
+              className="hsb__kbd"
+              onClick={() => window.dispatchEvent(new CustomEvent(OPEN_COMMAND_EVENT))}
+              aria-label="Open quick search (Ctrl+K)"
+            >
+              Ctrl+K
+            </button>
+          </Tooltip>
         )}
       </div>
 

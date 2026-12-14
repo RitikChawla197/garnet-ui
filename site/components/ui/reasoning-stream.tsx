@@ -3,6 +3,7 @@
 import * as React from "react"
 import "./reasoning-stream.css"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { Spinner } from "./spinner"
 
 export interface ReasoningStreamProps {
   /** The reasoning text to stream in, word by word. */
@@ -82,23 +83,7 @@ export function ReasoningStream({
           aria-expanded={open}
         >
           <span className="rg-reason__spark" aria-hidden>
-            <motion.svg
-              viewBox="0 0 24 24"
-              fill="none"
-              animate={streaming && !reduce ? { rotate: 360 } : { rotate: 0 }}
-              transition={
-                streaming && !reduce
-                  ? { duration: 2.4, repeat: Infinity, ease: "linear" }
-                  : { duration: reduce ? 0 : 0.3 }
-              }
-            >
-              <path
-                d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"
-                stroke="currentColor"
-                strokeWidth={1.8}
-                strokeLinecap="round"
-              />
-            </motion.svg>
+            <Spinner size={15} variant="prism" paused={!streaming} />
           </span>
 
           <span className={`rg-reason__label ${streaming ? "rg-shimmer" : ""}`}>
@@ -143,9 +128,9 @@ export function ReasoningStream({
                 w.trim() ? (
                   <motion.span
                     key={i}
-                    initial={{ opacity: 0, filter: "blur(5px)", y: 3 }}
-                    animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
-                    transition={reduce ? { duration: 0 } : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+                    initial={{ opacity: 0, y: 3 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={reduce ? { duration: 0 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                   >
                     {w}
                   </motion.span>

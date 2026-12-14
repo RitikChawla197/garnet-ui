@@ -467,6 +467,57 @@ export function Inbox({ items }: { items: Item[] }) {
   ))
 }`,
   },
+  {
+    slug: "spinner",
+    title: "Spinner",
+    category: "Interaction",
+    drop: "04",
+    tagline: "A faceted garnet orbital loader used across actions and AI streams.",
+    why: "Generic rotating border circles clash with precision interfaces. This self-contained prism loader pairs a breathing garnet core with a sweeping orbital arc across buttons, tool runs, and thinking states.",
+    interaction:
+      "Orbit mode drives a smooth dash-morphing arc around a gently pulsing diamond core for buttons and active tool calls. Prism mode swirls a faceted four-point crystal for AI reasoning streams and freezes into an aligned spark when paused.",
+    dependencies: [],
+    props: [
+      { name: "size", type: "number", def: "18", desc: "Pixel diameter of the spinner glyph." },
+      { name: "variant", type: '"orbit" | "prism"', def: '"orbit"', desc: "Orbit for compact button/action loaders; prism for thinking indicators." },
+      { name: "paused", type: "boolean", def: "false", desc: "Halts rotation cleanly when work finishes." },
+      { name: "label", type: "string", desc: "Accessible screen-reader status label; omit inside buttons that already announce state." },
+      { name: "className", type: "string", desc: "Merged onto the root span." },
+    ],
+    usage: `import { Spinner } from "@/components/ui/spinner"
+
+export function Loading() {
+  return <Spinner size={20} variant="orbit" label="Loading" />
+}`,
+  },
+  {
+    slug: "tooltip",
+    title: "Tooltip",
+    category: "Interaction",
+    drop: "04",
+    tagline: "A portaled spring tooltip with optional keyboard shortcut badge.",
+    why: "Native browser title attributes arrive late, ignore theme tokens and get clipped inside overflow-hidden cards. This component portals cleanly to document.body, flips automatically near viewport edges, and opens identically on hover or keyboard focus.",
+    interaction:
+      "Hover or focus the trigger and the bubble springs into view after a brief delay. It measures the anchor's bounding box, flips between top and bottom placement when near a screen edge, and aligns its caret arrow even when clamped near horizontal corners.",
+    dependencies: ["motion"],
+    props: [
+      { name: "content", type: "React.ReactNode", desc: "Text or elements rendered inside the tooltip bubble." },
+      { name: "shortcut", type: "string", desc: "Optional keyboard shortcut pill shown beside the label, e.g. Ctrl+K." },
+      { name: "side", type: '"top" | "bottom"', def: '"top"', desc: "Preferred placement; flips automatically near viewport edges." },
+      { name: "delay", type: "number", def: "220", desc: "Hover delay in milliseconds before appearing." },
+      { name: "disabled", type: "boolean", def: "false", desc: "Suppresses the tooltip when open menus already cover the trigger." },
+      { name: "children", type: "React.ReactElement", desc: "The interactive trigger element." },
+    ],
+    usage: `import { Tooltip } from "@/components/ui/tooltip"
+
+export function Action() {
+  return (
+    <Tooltip content="Quick search" shortcut="Ctrl+K" side="bottom">
+      <button type="button">Search</button>
+    </Tooltip>
+  )
+}`,
+  },
 ]
 
 export const bySlug = (slug: string) => ENTRIES.find((e) => e.slug === slug)
