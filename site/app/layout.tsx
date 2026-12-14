@@ -20,16 +20,34 @@ const fontMono = JetBrains_Mono({
   variable: "--font-mono",
 })
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://garnet-ui-lime.vercel.app"
+
+const WEBSITE_JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Garnet UI",
+  alternateName: ["GarnetUI", "garnet-ui"],
+  url: SITE_URL,
+})
+
 const THEME_INIT = `(function(){try{var t=localStorage.getItem('garnet-theme');if(t==='light'){document.documentElement.classList.add('light');document.documentElement.style.colorScheme='light';}var a=localStorage.getItem('garnet-accent');if(a&&/^#[0-9a-fA-F]{6}$/.test(a)){document.documentElement.style.setProperty('--accent',a);}}catch(e){}})();`
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://garnet-ui-lime.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   alternates: { canonical: "./" },
   title: "Garnet UI — The interface details nobody ships",
   description:
     "OTP inputs, toasts, tooltips, AI tool calls, reasoning streams and agent timelines. Free, open source, installed one file at a time with the shadcn CLI.",
-  icons: { icon: "/garnet-favicon.svg" },
+  icons: {
+    icon: [
+      { url: "/icon", type: "image/png", sizes: "96x96" },
+      { url: "/garnet-favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
+  },
   openGraph: {
+    siteName: "Garnet UI",
+    url: SITE_URL,
     title: "Garnet UI",
     description: "The interface details nobody ships.",
     type: "website",
@@ -50,6 +68,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: WEBSITE_JSON_LD }}
+        />
       </head>
       <body>
         <MotionProvider>
