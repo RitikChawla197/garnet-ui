@@ -62,7 +62,7 @@ export function CatalogueSidebar() {
               inputRef.current?.blur()
             }
           }}
-          placeholder="Filter components…"
+          placeholder="Filter…"
           aria-label="Filter components"
         />
         {query ? (

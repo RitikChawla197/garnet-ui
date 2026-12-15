@@ -280,8 +280,8 @@ export function UndoDemo() {
             key={row.id}
             style={{
               display: "flex", alignItems: "center", justifyContent: "space-between",
-              gap: 12, padding: "10px 12px", fontSize: 13.5, color: "#ededf0",
-              background: "#111116", border: "1px solid rgba(255,255,255,.1)", borderRadius: 10,
+              gap: 12, padding: "11px 13px", fontSize: 13.5, color: "var(--fg)",
+              background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 11,
             }}
           >
             <span>{row.name}</span>
@@ -289,7 +289,7 @@ export function UndoDemo() {
           </div>
         ))}
         {rows.length === 0 && (
-          <p style={{ margin: 0, fontSize: 13, color: "#8a8a96" }}>Nothing left to delete.</p>
+          <p style={{ margin: 0, fontSize: 13, color: "var(--muted)" }}>Nothing left to delete.</p>
         )}
       </div>
 
@@ -320,14 +320,16 @@ export function HoldDemo() {
         style={{
           display: "flex", alignItems: "center", justifyContent: "space-between",
           gap: 16, padding: "14px 16px", width: "100%", maxWidth: 380,
-          background: "#111116", border: "1px solid rgba(240,85,107,.22)", borderRadius: 12,
+          background: "var(--surface)",
+          border: "1px solid color-mix(in srgb, #ef4444 26%, var(--line))",
+          borderRadius: 12,
         }}
       >
         <div>
-          <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600, color: "#ededf0" }}>
+          <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600, color: "var(--fg)" }}>
             {deleted ? "Workspace deleted" : "acme-production"}
           </p>
-          <p style={{ margin: "2px 0 0", fontSize: 12, color: "#8a8a96" }}>
+          <p style={{ margin: "2px 0 0", fontSize: 12, color: "var(--muted)" }}>
             {deleted ? "Undo while the window is open" : "14 members \u00b7 2.1 GB"}
           </p>
         </div>
@@ -376,14 +378,15 @@ export function CopyDemo() {
     <div className="demo-center">
       <div
         style={{
-          display: "flex", alignItems: "center", gap: 10, maxWidth: "100%",
-          padding: "9px 9px 9px 13px", background: "#101015",
-          border: "1px solid rgba(255,255,255,.1)", borderRadius: 11,
+          display: "flex", alignItems: "center", gap: 10, maxWidth: "100%", minWidth: 0,
+          padding: "9px 9px 9px 13px", background: "var(--surface)",
+          border: "1px solid var(--line)", borderRadius: 11,
         }}
       >
         <code
           style={{
-            fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", fontSize: 12, color: "#c3c3ce",
+            fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            fontSize: 12, color: "var(--fg)", minWidth: 0,
             whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
           }}
         >
@@ -413,26 +416,64 @@ export function SwipeDemo() {
 
   return (
     <div className="demo-center">
-      <p style={{ margin: 0, fontSize: 12, color: "#8a8a96" }}>
+      <p style={{ margin: 0, fontSize: 12, color: "var(--muted, #8a8a96)" }}>
         Drag a row left, or Tab to its Delete button.
       </p>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 8, width: "100%", maxWidth: 380 }}>
-        {rows.map((row) => (
+      <div style={{ display: "flex", flexDirection: "column", gap: 9, width: "100%", maxWidth: 390 }}>
+        {rows.map((row, idx) => (
           <SwipeToDelete
             key={row.id}
             onDelete={() => setRows((r) => r.filter((x) => x.id !== row.id))}
           >
+            <span
+              aria-hidden="true"
+              style={{
+                width: 32,
+                height: 32,
+                borderRadius: 10,
+                flex: "none",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: idx === 0 ? "var(--accent-dim)" : "rgba(128,128,144,0.12)",
+                color: idx === 0 ? "var(--accent)" : "var(--sw-muted, var(--muted, #8a8a96))",
+              }}
+            >
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="3.2" width="12" height="9.6" rx="2" />
+                <path d="m2.6 4.4 5.4 3.8 5.4-3.8" />
+              </svg>
+            </span>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <p style={{ margin: 0, fontSize: 13.5, fontWeight: 600, color: "#ededf0" }}>
+              <p style={{ margin: 0, fontSize: 13.5, fontWeight: 580, color: "var(--sw-fg, inherit)" }}>
                 {row.subject}
               </p>
-              <p style={{ margin: "2px 0 0", fontSize: 12, color: "#8a8a96" }}>{row.meta}</p>
+              <p style={{ margin: "2px 0 0", fontSize: 12, color: "var(--sw-muted, var(--muted, #8a8a96))" }}>
+                {row.meta}
+              </p>
             </div>
+            <span
+              aria-hidden="true"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 2,
+                color: "var(--sw-muted, var(--muted, #8a8a96))",
+                opacity: 0.45,
+                flex: "none",
+              }}
+            >
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9.5 4.2 5.7 8l3.8 3.8" />
+              </svg>
+            </span>
           </SwipeToDelete>
         ))}
         {rows.length === 0 && (
-          <p style={{ margin: 0, fontSize: 13, color: "#8a8a96" }}>Inbox zero.</p>
+          <p style={{ margin: 0, fontSize: 13, color: "var(--muted, #8a8a96)", textAlign: "center", padding: "12px 0" }}>
+            Inbox zero.
+          </p>
         )}
       </div>
 

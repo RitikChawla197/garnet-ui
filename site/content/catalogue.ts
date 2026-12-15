@@ -25,6 +25,7 @@ export interface Entry {
   /** How it behaves, in prose. */
   interaction: string
   dependencies: string[]
+  credits?: string[]
   props: PropRow[]
   usage: string
 }
@@ -42,6 +43,7 @@ export const ENTRIES: Entry[] = [
     interaction:
       "Collapsed, it shows the tool name, a status badge and a duration. While it runs, a conic highlight sweeps the border and the timer counts up live. On success a check draws itself along its own path; on failure the glyph shakes once. Click the header to expand the arguments the model passed and the result it got back — the height animates on a spring, and the sections fade in behind it.",
     dependencies: ["motion"],
+    credits: ["Tactile card & status pill craft inspired by Rare UI","Tool invocation disclosure seen in Claude, Cursor, and modern agent chats"],
     props: [
       { name: "name", type: "string", desc: "Name of the tool the model invoked, e.g. search_web. Rendered in monospace." },
       { name: "status", type: '"pending" | "running" | "success" | "error"', def: '"success"', desc: "Drives the glyph, the badge, the border colour and whether the sweeping highlight runs." },
@@ -75,6 +77,7 @@ export function Call() {
     interaction:
       "Words appear one at a time, each blurring into focus and rising a few pixels. While it streams, the label shimmers and a caret blinks at the end of the text. When it finishes it folds to a summary line reading how long it took. Click the header to open it again. Under prefers-reduced-motion the full text appears at once with no shimmer.",
     dependencies: ["motion"],
+    credits: ["Shimmer header & recessed text well craft inspired by Rare UI","Collapsible thinking stream pattern seen in Claude and reasoning chat UIs"],
     props: [
       { name: "text", type: "string", desc: "The reasoning to stream, word by word." },
       { name: "speed", type: "number", def: "34", desc: "Milliseconds between words. Whitespace advances at a third of this." },
@@ -99,6 +102,7 @@ export function Thinking({ text }: { text: string }) {
     interaction:
       "Write [1], [2] markers in your text and they become chips. Hover one, or tab to it, and a card springs up from the chip with the source's host, title and snippet. The card has a short close delay so you can move the pointer onto it. Keyboard focus opens it the same way, and it is wired up with aria-describedby.",
     dependencies: ["motion"],
+    credits: ["Portaled hover card & tonal badge craft inspired by Rare UI","Inline numeric citation pattern popularized by Perplexity"],
     props: [
       { name: "text", type: "string", desc: "Body text. Use [1], [2] markers where citations belong; they map to sources by index." },
       { name: "sources", type: "CitationSource[]", desc: "Array of { title, url, snippet? }. Marker [1] is sources[0]." },
@@ -131,6 +135,7 @@ export function Answer() {
     interaction:
       "Each step owns a node on the left rail. Pending steps are a dim dot, the active step pulses, finished steps draw a check. The rail segment below a step fills downward when that step completes, so progress reads as a line growing rather than icons changing. A failed step turns its node and the rail below it red and the fill stops there.",
     dependencies: ["motion"],
+    credits: ["Checkmark draw & completion nudge inspired by Rare UI Task List","Step-rail error tracing designed for multi-step AI workflows"],
     props: [
       { name: "steps", type: "AgentStep[]", desc: "Array of { label, detail?, status, meta? }. Status is pending, active, done or error." },
       { name: "className", type: "string", desc: "Merged onto the root list element." },
@@ -159,6 +164,7 @@ export function Progress() {
     interaction:
       "Lines stagger in from the left. Accept settles the card green and reports which file it was applied to; reject strikes through the added lines and fades them back. Either way an Undo returns the card to its undecided state, so the demo and the real thing behave identically.",
     dependencies: ["motion"],
+    credits: ["Code well & tactile action pills inspired by Rare UI","Inline accept/reject diff review flow seen in Cursor and AI code editors"],
     props: [
       { name: "filename", type: "string", desc: "File the change applies to. Shown in the header and in the accepted message." },
       { name: "lines", type: "DiffLine[]", desc: 'Array of { type, text }, where type is "add", "remove" or "context".' },
@@ -193,6 +199,7 @@ export function Change() {
     interaction:
       "The fill springs to its value rather than jumping, and the number counts up to match. A gloss band sweeps along the fill while it sits. Crossing the warn threshold shifts the bar amber, and the danger threshold shifts it red, along with the percentage below it. Tick marks every ten percent give the eye something to measure against.",
     dependencies: ["motion"],
+    credits: ["Specular capsule progress & threshold badge craft inspired by Rare UI"],
     props: [
       { name: "used", type: "number", desc: "Tokens consumed so far." },
       { name: "limit", type: "number", desc: "Context window or budget." },
@@ -226,6 +233,7 @@ export function Usage({ used }: { used: number }) {
     interaction:
       "A single caret slides between cells on a spring rather than jumping. Each digit drops in from above, unblurring as it settles, and a soft accent bloom spreads from under the cell and fades. Backspace animates the character back out downwards instead of blanking it. While verifying, the cells breathe in sequence; on success each one pops and lifts in turn as green cascades behind it; on failure the whole field shakes once and reddens. Under prefers-reduced-motion the caret stops blinking, the bloom is gone and nothing shakes, but every state is still legible.",
     dependencies: ["motion"],
+    credits: ["Measured caret & borderless tonal cell craft informed by Rare UI OTP Input","Single real <input> architecture built for native iOS one-time-code autofill"],
     props: [
       { name: "length", type: "number", def: "6", desc: "Number of cells. Styling supports up to eight." },
       { name: "value", type: "string", desc: "Controlled value. Omit to let the component hold its own." },
@@ -266,6 +274,7 @@ export function Verify() {
     interaction:
       "On submit the label slides up and out, the button collapses to a circle and an arc spins inside it. When the work finishes the circle expands back out, a check draws itself along its own path and the label slides in underneath. Failure shakes once and reddens instead. Under prefers-reduced-motion the width change is instant, the check appears already drawn, and the spinner slows.",
     dependencies: ["motion"],
+    credits: ["Morphing button pill physics inspired by Rare UI interactive controls"],
     props: [
       { name: "status", type: '"idle" | "loading" | "success" | "error"', def: '"idle"', desc: "Drives the shape, the colour and which glyph is shown." },
       { name: "children", type: "React.ReactNode", def: '"Submit"', desc: "The resting label." },
@@ -311,6 +320,7 @@ export function Form() {
     interaction:
       "The toast springs up as the row disappears, and a ring drains around the undo button for the length of the window. Hover it, or tab into it, and the ring freezes where it is — the timer stops too, not just the animation. Move away and both resume from the same point. When the ring empties the change commits.",
     dependencies: ["motion"],
+    credits: ["Concentric squircle toast surface inspired by Rare UI Toast and Sonner by Emil Kowalski"],
     props: [
       { name: "open", type: "boolean", desc: "Whether the toast is showing. Drives the enter and exit animation." },
       { name: "message", type: "string", desc: "What just happened, e.g. 'Invoice deleted'." },
@@ -353,6 +363,7 @@ export function Row({ item }: { item: Item }) {
     interaction:
       "Press and hold and a red fill sweeps across the button while the label changes. Let go early and the fill eases back to nothing. Hold it to the end and the button turns green, reads Deleted, and on a phone gives one short buzz. It works with a mouse, a finger or the keyboard \u2014 Space and Enter both hold, and releasing or tabbing away cancels. Pointer capture means dragging off the button mid-hold still counts as a release.",
     dependencies: [],
+    credits: ["Tactile destructive pill craft inspired by Rare UI Delete Button"],
     props: [
       { name: "duration", type: "number", def: "1200", desc: "Milliseconds the user must hold. Below about 600ms it stops reading as deliberate." },
       { name: "children", type: "React.ReactNode", def: '"Hold to delete"', desc: "The resting label." },
@@ -383,6 +394,7 @@ export function DangerZone({ id }: { id: string }) {
     interaction:
       "Each segment fills from the left on its own spring, staggered a few milliseconds apart, so the meter fills in the order the rules are met rather than as one block. A rule flipping true swaps its dot for a check that draws along its own path, and the row brightens. The colour of the whole meter moves weak, fair, good, strong as the count rises. The toggle switches the field between password and text without losing the caret, and the field is a plain input so password managers behave normally.",
     dependencies: ["motion"],
+    credits: ["Animated SVG eyelid toggle & password UX inspired by Rare UI Password Input"],
     props: [
       { name: "value", type: "string", desc: "Controlled value. Omit to let the component hold its own." },
       { name: "onChange", type: "(value: string) => void", desc: "Fires on every keystroke." },
@@ -415,6 +427,7 @@ export function SignUp() {
     interaction:
       "The clipboard glyph rotates out and the check rotates in, drawing along its own path, while the label slides up and the button width springs to fit the new word. It returns to rest after a moment. If the write is refused the glyph becomes a warning and the label tells the user to press the shortcut instead. Either outcome is announced to screen readers through a live region.",
     dependencies: ["motion"],
+    credits: ["Blurred glyph & label crossfade inspired by Rare UI Copy Button"],
     props: [
       { name: "value", type: "string", desc: "Text to put on the clipboard." },
       { name: "label", type: "string", def: '"Copy"', desc: "Resting label." },
@@ -448,6 +461,7 @@ export function Snippet({ code }: { code: string }) {
     interaction:
       "Drag the row left and the delete drawer fades and scales up behind it, tied to how far you have gone rather than to a timer. Release short of the threshold and it springs back; release past it and the row slides clear, collapses its own height and reports the deletion once the collapse finishes. Tab to the action and the row opens on its own; blur and it closes. Vertical scrolling still works because the drag is direction-locked to the horizontal axis.",
     dependencies: ["motion"],
+    credits: ["Recessed drawer & squircle surface craft inspired by iOS swipe gestures and Rare UI"],
     props: [
       { name: "children", type: "React.ReactNode", desc: "Row content. Rendered inside the draggable panel." },
       { name: "onDelete", type: "() => void", desc: "Fires once the row has finished collapsing, not when the drag ends." },
@@ -477,6 +491,7 @@ export function Inbox({ items }: { items: Item[] }) {
     interaction:
       "Orbit mode drives a smooth dash-morphing arc around a gently pulsing diamond core for buttons and active tool calls. Prism mode swirls a faceted four-point crystal for AI reasoning streams and freezes into an aligned spark when paused.",
     dependencies: [],
+    credits: ["Faceted orbital & prism SVG loader custom-crafted for Garnet UI"],
     props: [
       { name: "size", type: "number", def: "18", desc: "Pixel diameter of the spinner glyph." },
       { name: "variant", type: '"orbit" | "prism"', def: '"orbit"', desc: "Orbit for compact button/action loaders; prism for thinking indicators." },
@@ -500,6 +515,7 @@ export function Loading() {
     interaction:
       "Hover or focus the trigger and the bubble springs into view after a brief delay. It measures the anchor's bounding box, flips between top and bottom placement when near a screen edge, and aligns its caret arrow even when clamped near horizontal corners.",
     dependencies: ["motion"],
+    credits: ["Portaled spring bubble & keycap craft inspired by Rare UI Tooltip"],
     props: [
       { name: "content", type: "React.ReactNode", desc: "Text or elements rendered inside the tooltip bubble." },
       { name: "shortcut", type: "string", desc: "Optional keyboard shortcut pill shown beside the label, e.g. Ctrl+K." },
@@ -528,6 +544,7 @@ export function Action() {
     interaction:
       "Displays the pending action, risk level, and a live countdown bar toward automatic escalation. Clicking Approve authorizes immediately; Reject expands an inline reason input before denying the step.",
     dependencies: ["motion"],
+    credits: ["Tactile obsidian card & blur-swap transitions inspired by Rare UI"],
     props: [
       { name: "title", type: "string", desc: "Action awaiting human approval." },
       { name: "detail", type: "string", desc: "Optional payload or target summary." },
@@ -563,6 +580,7 @@ export function Gate() {
     interaction:
       "Filter events live by outcome (all, allowed, blocked, escalated) with animated row transitions. Click any row with a target to inspect its structured trace, or export the filtered log as JSON.",
     dependencies: ["motion"],
+    credits: ["Gliding hover-highlight tracker & pill tabs inspired by Rare UI"],
     props: [
       { name: "events", type: "AuditEvent[]", desc: "Array of { id, timestamp, actor, actorType?, action, target?, outcome }." },
       { name: "onExport", type: "(events: AuditEvent[]) => void", desc: "Custom export handler; defaults to copying filtered JSON." },
@@ -591,6 +609,7 @@ export function Log() {
     interaction:
       "Displays the severity state, policy rule ID, triggered reason, and optional matched snippet. Clicking Request exception opens an inline justification form that submits directly to your compliance callback.",
     dependencies: ["motion"],
+    credits: ["Specular surface layering & blur disclosure inspired by Rare UI"],
     props: [
       { name: "ruleId", type: "string", desc: "Short rule code, e.g. POL-204." },
       { name: "policyName", type: "string", desc: "Human-readable name of the policy that fired." },
@@ -622,6 +641,7 @@ export function GuardrailAlert() {
     interaction:
       "Write {{key}} tokens inside prose and each becomes an interactive masked chip. Authorized users click to unmask inline while recording the actor and timestamp below; unauthorized clicks shake with a permission notice.",
     dependencies: ["motion"],
+    credits: ["Tactile masked token & reveal transition craft inspired by Rare UI"],
     props: [
       { name: "text", type: "string", desc: "Message text using {{key}} placeholders matching keys in fields." },
       { name: "fields", type: "Record<string, PiiField>", desc: "Map of { label, category?, value } for each placeholder." },
@@ -653,6 +673,7 @@ export function Record() {
     interaction:
       "Lists each requested scope with a color-coded read, write, or exec badge. Users can uncheck optional scopes, pick Once or Session duration, and click Allow or Deny with instant confirmation.",
     dependencies: ["motion"],
+    credits: ["Scoped permission pill toggle & rim elevation craft inspired by Rare UI"],
     props: [
       { name: "toolName", type: "string", desc: "Monospace identifier of the tool requesting access." },
       { name: "description", type: "string", desc: "Short explanation of why the tool needs these capabilities." },

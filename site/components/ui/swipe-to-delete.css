@@ -1,11 +1,13 @@
 .rg-swipe {
   --sw-bad: #f87171;
-  --sw-bad-bg: rgba(239, 68, 68, 0.16);
-  --sw-panel: #141416;
+  --sw-bad-bg: rgba(239, 68, 68, 0.14);
+  --sw-panel: #161619;
   --sw-fg: #f4f4f5;
+  --sw-muted: #9898a6;
   --sw-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 4px 12px -6px rgba(0, 0, 0, 0.45);
 
   position: relative;
   width: 100%;
@@ -13,6 +15,7 @@
   corner-shape: squircle;
   overflow: hidden;
   background: var(--sw-bad-bg);
+  box-shadow: inset 0 0 0 1px rgba(239, 68, 68, 0.22);
 }
 
 .rg-swipe__drawer {
@@ -37,15 +40,27 @@
   cursor: pointer;
 }
 
+.rg-swipe__action:focus-visible {
+  outline: 2px solid var(--sw-bad);
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+
 .rg-swipe__panel {
   position: relative;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
   background: var(--sw-panel);
   box-shadow: var(--sw-shadow);
   color: var(--sw-fg);
   border-radius: 14px;
   corner-shape: squircle;
   touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
   cursor: grab;
 }
 

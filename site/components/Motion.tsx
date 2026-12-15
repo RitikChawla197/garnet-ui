@@ -80,16 +80,15 @@ export function Reveal({
   )
 }
 
-/** Fades + unblurs the doc body in whenever the route changes. */
+/** Fades the doc body in without creating a transform/filter containing block that traps fixed fullscreen overlays. */
 export function RouteFade({ children, routeKey }: { children: React.ReactNode; routeKey: string }) {
   const reduce = useReducedMotion()
   return (
     <motion.div
       key={routeKey}
-      style={{ willChange: "transform, opacity, filter" }}
-      initial={reduce ? false : { opacity: 0, y: 8, filter: "blur(3px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      transition={reduce ? { duration: 0 } : { duration: 0.26, ease: EASE }}
+      initial={reduce ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={reduce ? { duration: 0 } : { duration: 0.22, ease: EASE }}
     >
       {children}
     </motion.div>

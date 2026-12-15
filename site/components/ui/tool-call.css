@@ -196,6 +196,7 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 10.5px;
   line-height: 1.22;
+  white-space: pre;
   overflow-x: auto;
   max-height: 60px;
 }

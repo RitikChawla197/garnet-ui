@@ -6,6 +6,7 @@ import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { PreviewCanvas } from "@/components/PreviewCanvas"
 import { PackageTabs } from "@/components/PackageTabs"
+import { MotionIcon } from "@/components/BrandIcons"
 import { CodeBlock } from "@/components/CodeBlock"
 import { DocInspector, type TocSection } from "@/components/DocInspector"
 import { TokenChips } from "@/components/TokenChips"
@@ -122,10 +123,10 @@ async function ComponentContent({ params }: { params: Promise<{ slug: string }> 
         </section>
 
         <section id="overview" className="doc__overview">
-          <blockquote className="doc__quote">
-            <span className="doc__label">Why this exists</span>
-            <p>{entry.why}</p>
-          </blockquote>
+          <div className="doc__why">
+            <span className="doc__why-label">Why this exists</span>
+            <p className="doc__why-copy">{entry.why}</p>
+          </div>
 
           <div className="doc__behavior">
             <div className="doc__card-head">
@@ -145,10 +146,45 @@ async function ComponentContent({ params }: { params: Promise<{ slug: string }> 
             <span className="doc__step-num">01</span>
             <h2>Installation</h2>
           </div>
+          <div className="doc__deps">
+            <span className="doc__deps-label">Dependencies</span>
+            <div className="dep-pills">
+              {entry.dependencies.length > 0 ? (
+                entry.dependencies.map((d) => (
+                  <span key={d} className="dep-pill">
+                    {d === "motion" ? <MotionIcon className="dep-pill__ico" /> : null}
+                    <span>{d}</span>
+                  </span>
+                ))
+              ) : (
+                <span className="dep-pill dep-pill--zero">
+                  <span>Zero dependencies</span>
+                </span>
+              )}
+            </div>
+          </div>
           <PackageTabs item={item} />
-          <p className="doc__note">
-            Dependencies: {entry.dependencies.map((d) => <code key={d}>{d}</code>)} — installed automatically by the CLI. Supports both TypeScript (<code>.tsx</code>) and JavaScript (<code>.jsx</code> via <code>&quot;tsx&quot;: false</code> in <code>components.json</code>).
-          </p>
+          <div className="doc__note-card">
+            <div className="doc__note-main">
+              <span className="doc__note-ico" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="8" cy="8" r="6.25" />
+                  <path d="M8 7.2v3.6M8 4.8h.01" />
+                </svg>
+              </span>
+              <span>
+                {entry.dependencies.length > 0
+                  ? "Peer dependencies install automatically via the CLI."
+                  : "No third-party packages required — pure React & inline SVG."}
+              </span>
+            </div>
+            <div className="doc__note-meta" aria-label="Supported file formats">
+              <span className="doc__note-pill">.tsx</span>
+              <span className="doc__note-pill">
+                .jsx <span className="doc__note-dim">via &quot;tsx&quot;: false in components.json</span>
+              </span>
+            </div>
+          </div>
         </section>
 
         <section id="usage" className="doc__sec">
@@ -243,6 +279,16 @@ async function ComponentContent({ params }: { params: Promise<{ slug: string }> 
                 </a>
               </div>
             </div>
+            {entry.credits && entry.credits.length > 0 ? (
+              <div className="doc__legal-card doc__credits">
+                <h3>Credits &amp; inspiration</h3>
+                <ul className="doc__credits-list">
+                  {entry.credits.map((credit) => (
+                    <li key={credit}>{credit}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </div>
         </section>
 

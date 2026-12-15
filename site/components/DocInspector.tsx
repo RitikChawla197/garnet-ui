@@ -3,6 +3,7 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { BounceSidebar } from "@/components/ui/bounce-sidebar"
+import { MotionIcon } from "@/components/BrandIcons"
 import { smoothScrollToId } from "@/lib/scroll"
 
 export interface TocSection {
@@ -212,7 +213,20 @@ export function DocInspector({
           </div>
           <div>
             <dt>Deps</dt>
-            <dd>{dependencies.join(", ")}</dd>
+            <dd>
+              {dependencies.length > 0 ? (
+                <span className="rail__dep-pills">
+                  {dependencies.map((d) => (
+                    <span key={d} className="rail__dep-pill">
+                      {d === "motion" ? <MotionIcon className="rail__dep-ico" /> : null}
+                      <span>{d}</span>
+                    </span>
+                  ))}
+                </span>
+              ) : (
+                <span className="rail__dep-pill rail__dep-pill--zero">Zero</span>
+              )}
+            </dd>
           </div>
           <div>
             <dt>License</dt>

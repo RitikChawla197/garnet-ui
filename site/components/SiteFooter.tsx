@@ -4,6 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { GarnetLogo } from "@/components/GarnetLogo"
+import { MotionIcon, RareuiLogo, ReactIcon } from "@/components/BrandIcons"
 import { smoothScrollToTop } from "@/lib/scroll"
 import { GITHUB } from "@/content/catalogue"
 
@@ -286,12 +287,63 @@ export function SiteFooter({ title = "Faceted Components" }: SiteFooterProps) {
         </div>
 
         <div className="gfoot__bottom">
-          <span>Garnet UI · MIT License</span>
           <span className="gfoot__meta">
-            <span>React + Motion</span>
-            <span aria-hidden="true">·</span>
-            <a href="https://rareui.com" target="_blank" rel="noreferrer">
-              Sidebars by Rare UI
+            <Link href="/" className="gfoot__pill gfoot__pill--link">
+              <GarnetLogo size={13} />
+              <span>Garnet UI © 2026</span>
+            </Link>
+            <span className="gfoot__pill">
+              <svg
+                className="gfoot__pill-ico"
+                viewBox="0 0 16 16"
+                width="13"
+                height="13"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 2.2v11.6M4.5 13.8h7M3 5.2h10" />
+                <path d="M3 5.2 1.8 8.6a1.4 1.4 0 0 0 2.4 0L3 5.2ZM13 5.2l-1.2 3.4a1.4 1.4 0 0 0 2.4 0L13 5.2Z" />
+              </svg>
+              <span>MIT License</span>
+            </span>
+            <a
+              href={`https://github.com/${GITHUB}/issues`}
+              target="_blank"
+              rel="noreferrer"
+              className="gfoot__pill gfoot__pill--link"
+            >
+              <svg
+                className="gfoot__pill-ico"
+                viewBox="0 0 16 16"
+                width="13"
+                height="13"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden="true"
+              >
+                <circle cx="8" cy="8" r="6" />
+                <circle cx="8" cy="8" r="1.4" fill="currentColor" stroke="none" />
+              </svg>
+              <span>Issues</span>
+            </a>
+          </span>
+          <span className="gfoot__meta">
+            <span className="gfoot__pill">
+              <ReactIcon className="gfoot__pill-ico" />
+              <span>React</span>
+            </span>
+            <span className="gfoot__pill">
+              <MotionIcon className="gfoot__pill-ico" />
+              <span>Motion</span>
+            </span>
+            <a href="https://rareui.com" target="_blank" rel="noreferrer" className="gfoot__pill gfoot__pill--link">
+              <RareuiLogo className="gfoot__pill-ico" />
+              <span>Sidebars by Rare UI</span>
             </a>
           </span>
         </div>

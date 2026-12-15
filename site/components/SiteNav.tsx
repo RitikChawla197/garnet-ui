@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { motion, useReducedMotion } from "motion/react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { GarnetLogo } from "@/components/GarnetLogo"
 import { AccentPicker } from "@/components/AccentPicker"
 import { CommandMenu } from "@/components/CommandMenu"
@@ -17,16 +17,29 @@ const LINKS = [
 ]
 
 const NAV_LAYOUT_SPRING = { type: "spring" as const, stiffness: 300, damping: 30 }
-const MORPH_SPRING = { type: "spring" as const, stiffness: 250, damping: 24 }
-const POP_SPRING = { type: "spring" as const, stiffness: 320, damping: 15 }
-const FADE_TWEEN = { duration: 0.25, ease: "easeOut" as const }
+const MENU_MORPH_SPRING = { type: "spring" as const, stiffness: 260, damping: 24 }
+const MENU_POP_SPRING = { type: "spring" as const, stiffness: 320, damping: 18 }
+
+function GithubIcon() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      width="16"
+      height="16"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+    </svg>
+  )
+}
 
 export function SiteNav() {
   const path = usePathname()
   const reduce = useReducedMotion()
   const [stars, setStars] = React.useState<number | null>(null)
   const [scrolled, setScrolled] = React.useState(false)
-  const [starHovered, setStarHovered] = React.useState(false)
+  const [menuOpen, setMenuOpen] = React.useState(false)
   const linksRef = React.useRef<HTMLElement>(null)
   const linkRefs = React.useRef<Record<string, HTMLAnchorElement | null>>({})
   const [pill, setPill] = React.useState<{ x: number; y: number; w: number; h: number } | null>(null)
@@ -70,6 +83,28 @@ export function SiteNav() {
   }, [])
 
   React.useEffect(() => {
+    setMenuOpen(false)
+  }, [path])
+
+  React.useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false)
+    }
+    const htmlEl = document.documentElement
+    const prevHtmlOverflow = htmlEl.style.overflow
+    const prevBodyOverflow = document.body.style.overflow
+    htmlEl.style.overflow = "hidden"
+    document.body.style.overflow = "hidden"
+    window.addEventListener("keydown", onKey)
+    return () => {
+      htmlEl.style.overflow = prevHtmlOverflow
+      document.body.style.overflow = prevBodyOverflow
+      window.removeEventListener("keydown", onKey)
+    }
+  }, [menuOpen])
+
+  React.useEffect(() => {
     let active = true
     fetch(`https://api.github.com/repos/${GITHUB}`)
       .then((res) => (res.ok ? res.json() : null))
@@ -99,7 +134,7 @@ export function SiteNav() {
         animate={{ gap: scrolled ? 6 : 10 }}
         transition={reduce ? { duration: 0 } : NAV_LAYOUT_SPRING}
       >
-        <Link href="/" className="snav__brand">
+        <Link href="/" className="snav__brand" onClick={() => setMenuOpen(false)}>
           <GarnetLogo size={22} shine="hover" />
           <span>Garnet UI</span>
         </Link>
@@ -144,77 +179,15 @@ export function SiteNav() {
 
         <div className="snav__actions">
           <Tooltip content="View on GitHub" side="bottom">
-            <motion.a
+            <a
               className="snav__gh"
               href={`https://github.com/${GITHUB}`}
               target="_blank"
               rel="noreferrer"
-              onMouseEnter={() => setStarHovered(true)}
-              onMouseLeave={() => setStarHovered(false)}
-              onFocus={() => setStarHovered(true)}
-              onBlur={() => setStarHovered(false)}
             >
-              <span
-                style={{
-                  position: "relative",
-                  display: "inline-grid",
-                  placeItems: "center",
-                  width: 16,
-                  height: 16,
-                  flexShrink: 0,
-                }}
-              >
-                <motion.svg
-                  viewBox="0 0 16 16"
-                  width="15"
-                  height="15"
-                  fill="currentColor"
-                  aria-hidden
-                  initial={false}
-                  animate={{
-                    scale: starHovered ? 0.25 : 1,
-                    opacity: starHovered ? 0 : 1,
-                    rotate: reduce ? 0 : starHovered ? -60 : 0,
-                    filter: reduce ? "none" : starHovered ? "blur(3px)" : "blur(0px)",
-                  }}
-                  transition={
-                    reduce
-                      ? { duration: 0 }
-                      : { scale: MORPH_SPRING, rotate: MORPH_SPRING, opacity: FADE_TWEEN, filter: FADE_TWEEN }
-                  }
-                >
-                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
-                </motion.svg>
-                <motion.svg
-                  viewBox="0 0 24 24"
-                  width="15"
-                  height="15"
-                  fill="#FFC83D"
-                  aria-hidden
-                  style={{ position: "absolute", inset: 0, margin: "auto" }}
-                  initial={false}
-                  animate={{
-                    scale: starHovered ? 1 : 0.25,
-                    opacity: starHovered ? 1 : 0,
-                    rotate: reduce ? 0 : starHovered ? 0 : -150,
-                    filter: reduce ? "none" : starHovered ? "blur(0px)" : "blur(3px)",
-                  }}
-                  transition={
-                    reduce
-                      ? { duration: 0 }
-                      : {
-                          scale: starHovered ? POP_SPRING : MORPH_SPRING,
-                          rotate: starHovered ? POP_SPRING : MORPH_SPRING,
-                          opacity: FADE_TWEEN,
-                          filter: FADE_TWEEN,
-                        }
-                  }
-                >
-                  <path d="M12 2.2l2.9 6.2 6.8.9-5 4.8 1.2 6.8-5.9-3.2-5.9 3.2 1.2-6.8-5-4.8 6.8-.9z" />
-                </motion.svg>
-              </span>
+              <GithubIcon />
               <span>{stars !== null ? stars.toLocaleString() : "GitHub"}</span>
-            </motion.a>
+            </a>
           </Tooltip>
         </div>
 
@@ -223,7 +196,96 @@ export function SiteNav() {
           <span className="snav__sep" aria-hidden="true" />
           <ThemeToggle />
         </div>
+
+        <button
+          type="button"
+          className="snav__burger"
+          onClick={() => setMenuOpen((v) => !v)}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+        >
+          <span className="snav__burger-box" aria-hidden="true">
+            {[0, 1, 2].map((i) => (
+              <motion.span
+                key={i}
+                className="snav__burger-line"
+                initial={false}
+                animate={{
+                  rotate: menuOpen ? (i === 0 ? 45 : i === 2 ? -45 : 0) : 0,
+                  y: menuOpen ? (i === 0 ? 6 : i === 2 ? -6 : 0) : 0,
+                  opacity: menuOpen && i === 1 ? 0 : 1,
+                }}
+                transition={reduce ? { duration: 0 } : MENU_MORPH_SPRING}
+              />
+            ))}
+          </span>
+        </button>
       </motion.div>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            className="snav__mob"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.22, ease: "easeOut" }}
+          >
+            <div className="snav__mob-in">
+              {LINKS.map((l, i) => {
+                const on = isActive(l.href)
+                return (
+                  <motion.div
+                    key={l.href}
+                    initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(6px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, filter: "blur(4px)" }}
+                    transition={
+                      reduce ? { duration: 0 } : { ...MENU_POP_SPRING, delay: 0.04 + i * 0.05 }
+                    }
+                  >
+                    <Link
+                      href={l.href}
+                      className="snav__mob-link"
+                      aria-current={on ? "page" : undefined}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {l.label}
+                    </Link>
+                  </motion.div>
+                )
+              })}
+
+              <motion.div
+                className="snav__mob-actions"
+                initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, filter: "blur(4px)" }}
+                transition={
+                  reduce
+                    ? { duration: 0 }
+                    : { ...MENU_POP_SPRING, delay: 0.04 + LINKS.length * 0.05 }
+                }
+              >
+                <a
+                  className="snav__mob-gh"
+                  href={`https://github.com/${GITHUB}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                >
+                  <GithubIcon />
+                </a>
+                <div className="snav__mob-controls">
+                  <AccentPicker />
+                  <span className="snav__sep" aria-hidden="true" />
+                  <ThemeToggle />
+                </div>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <CommandMenu />
     </motion.header>
   )

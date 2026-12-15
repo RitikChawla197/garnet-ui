@@ -109,10 +109,12 @@ export function SwipeToDelete({
         dragMomentum={false}
         style={{ x }}
         onDragEnd={(_, info) => {
-          if (info.offset.x < -threshold) {
+          const curX = x.get()
+          const flickLeft = info.velocity.x < -520 && info.offset.x < -36
+          if (curX <= -threshold || flickLeft) {
             settle(-revealWidth * 1.6)
             commit()
-          } else if (info.offset.x < -revealWidth * 0.55) {
+          } else if (curX < -revealWidth * 0.45 && info.offset.x <= 24) {
             setOpen(true)
             settle(-revealWidth)
           } else {
