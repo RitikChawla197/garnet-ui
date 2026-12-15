@@ -67,7 +67,7 @@ export function SubmitMorph({
   const busy = status === "loading"
   const spring = reduce
     ? { duration: 0 }
-    : { type: "spring" as const, stiffness: 480, damping: 34, mass: 0.7 }
+    : { type: "spring" as const, stiffness: 500, damping: 34, mass: 0.65 }
 
   const body =
     status === "loading" ? (
@@ -93,12 +93,12 @@ export function SubmitMorph({
     <motion.button
       type={type}
       layout={reduce ? false : true}
-      animate={status === "error" ? { x: [0, -6, 5, -3, 2, 0] } : { x: 0 }}
-      whileTap={reduce || busy ? undefined : { scale: 0.975 }}
+      animate={status === "error" ? { x: [0, -5, 4, -3, 2, 0] } : { x: 0 }}
+      whileTap={reduce || busy ? undefined : { scale: 0.97 }}
       transition={
         reduce
           ? { duration: 0 }
-          : { ...spring, x: { duration: 0.4, ease: "easeInOut" } }
+          : { layout: spring, x: { duration: 0.34, ease: "easeInOut" }, scale: { duration: 0.1 } }
       }
       className={`rg-sub ${className}`}
       style={{ borderRadius: busy ? 999 : radius }}
@@ -113,11 +113,10 @@ export function SubmitMorph({
         <motion.span
           key={status}
           className="rg-sub__body"
-          layout={reduce ? false : true}
-          initial={{ opacity: 0, y: 8 }}
+          initial={reduce ? false : { opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={reduce ? { duration: 0 } : { duration: 0.17, ease: [0.22, 1, 0.36, 1] }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
+          transition={reduce ? { duration: 0 } : { duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
         >
           {body}
         </motion.span>

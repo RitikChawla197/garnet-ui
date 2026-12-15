@@ -16,6 +16,11 @@ import { CopyButton } from "@/components/ui/copy-button"
 import { SwipeToDelete } from "@/components/ui/swipe-to-delete"
 import { Spinner, type SpinnerVariant } from "@/components/ui/spinner"
 import { Tooltip } from "@/components/ui/tooltip"
+import { ApprovalGate } from "@/components/ui/approval-gate"
+import { AuditTrail, type AuditEvent } from "@/components/ui/audit-trail"
+import { PolicyViolation } from "@/components/ui/policy-violation"
+import { PiiRedaction } from "@/components/ui/pii-redaction"
+import { ToolPermission } from "@/components/ui/tool-permission"
 
 
 
@@ -444,7 +449,7 @@ export function SpinnerDemo() {
 
   return (
     <div className="demo-center">
-      <div style={{ display: "flex", alignItems: "center", gap: 22, color: "var(--accent, #e4466f)" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 22, color: "var(--accent, #c01c3c)" }}>
         <Spinner size={18} variant={variant} paused={paused} label="Loading preview" />
         <Spinner size={26} variant={variant} paused={paused} />
         <Spinner size={36} variant={variant} paused={paused} />
@@ -475,6 +480,94 @@ export function TooltipDemo() {
   )
 }
 
+export function ApprovalGateDemo() {
+  const [key, setKey] = React.useState(0)
+  return (
+    <>
+      <ApprovalGate
+        key={key}
+        title="Run production schema migration"
+        detail="ALTER TABLE sessions ADD COLUMN revoked_at;"
+        actor="db-migrator"
+        risk="high"
+        timeoutSeconds={45}
+      />
+      <div>
+        <button className="ctl" onClick={() => setKey((k) => k + 1)}>Reset gate</button>
+      </div>
+    </>
+  )
+}
+
+const AUDIT_SEED: AuditEvent[] = [
+  { id: "1", timestamp: "10:41:09", actor: "agent-04", actorType: "agent", action: "Read staging config", target: "env/staging.json", outcome: "allowed" },
+  { id: "2", timestamp: "10:41:24", actor: "agent-04", actorType: "agent", action: "Export customer emails", target: "api.external.io/hook", outcome: "blocked" },
+  { id: "3", timestamp: "10:42:02", actor: "maya@co", actorType: "human", action: "Escalate deploy request", target: "prod-eu-west", outcome: "escalated" },
+]
+
+export function AuditTrailDemo() {
+  return <AuditTrail events={AUDIT_SEED} />
+}
+
+export function PolicyViolationDemo() {
+  const [key, setKey] = React.useState(0)
+  return (
+    <>
+      <PolicyViolation
+        key={key}
+        ruleId="POL-204"
+        policyName="External Egress Guard"
+        reason="Output contained unmasked customer records targeting an external host."
+        severity="blocked"
+      />
+      <div>
+        <button className="ctl" onClick={() => setKey((k) => k + 1)}>Reset banner</button>
+      </div>
+    </>
+  )
+}
+
+export function PiiRedactionDemo() {
+  const [canReveal, setCanReveal] = React.useState(true)
+  return (
+    <>
+      <PiiRedaction
+        text="Ticket from {{email}} authenticated with token {{token}}."
+        canReveal={canReveal}
+        fields={{
+          email: { label: "Email", category: "PII", value: "maya@northstar.co" },
+          token: { label: "API Key", category: "KEY", value: "sk_live_98a7f2" },
+        }}
+      />
+      <div>
+        <button className="ctl" onClick={() => setCanReveal((v) => !v)}>
+          {canReveal ? "Simulate read-only" : "Grant reveal role"}
+        </button>
+      </div>
+    </>
+  )
+}
+
+export function ToolPermissionDemo() {
+  const [key, setKey] = React.useState(0)
+  return (
+    <>
+      <ToolPermission
+        key={key}
+        toolName="repo_ops_cli"
+        description="Read repository metadata and optionally run test suites."
+        scopes={[
+          { id: "read_files", label: "Read source files", access: "read", required: true },
+          { id: "run_tests", label: "Execute test runner", access: "exec" },
+        ]}
+      />
+      <div>
+        <button className="ctl" onClick={() => setKey((k) => k + 1)}>Reset prompt</button>
+      </div>
+    </>
+  )
+}
+
 /** slug → demo. One entry per catalogue entry. */
 export const DEMOS: Record<string, React.ComponentType> = {
   "tool-call": ToolCallDemo,
@@ -492,4 +585,9 @@ export const DEMOS: Record<string, React.ComponentType> = {
   "swipe-to-delete": SwipeDemo,
   "spinner": SpinnerDemo,
   "tooltip": TooltipDemo,
+  "approval-gate": ApprovalGateDemo,
+  "audit-trail": AuditTrailDemo,
+  "policy-violation": PolicyViolationDemo,
+  "pii-redaction": PiiRedactionDemo,
+  "tool-permission": ToolPermissionDemo,
 }

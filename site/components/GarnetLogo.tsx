@@ -106,7 +106,7 @@ export function GarnetLogo({
         {facets ? (
           facets.map(([points, fill], i) => <polygon key={i} points={points} fill={fill} />)
         ) : (
-          <use href={`#sil-${uid}`} fill={resolved === "mono" ? "currentColor" : "#e4466f"} />
+          <use href={`#sil-${uid}`} fill={resolved === "mono" ? "currentColor" : "#c01c3c"} />
         )}
 
         {shine !== "none" && (

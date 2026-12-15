@@ -1,130 +1,133 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { createPortal } from "react-dom"
-import "./citation.css"
-import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import "./citation.css";
 
 export interface CitationSource {
-  title: string
-  url: string
-  snippet?: string
+  title: string;
+  url: string;
+  snippet?: string;
 }
 
 export interface CitedTextProps {
-  /** Body text. Use `[1]`, `[2]` markers where citations belong. */
-  text: string
-  sources: CitationSource[]
-  className?: string
+  text: string;
+  sources: CitationSource[];
+  className?: string;
 }
 
-const CARD_WIDTH = 288
-const VIEWPORT_PAD = 12
+const CARD_WIDTH = 288;
+const VIEWPORT_PAD = 12;
+const POP = { type: "spring" as const, stiffness: 460, damping: 28, mass: 0.7 };
 
-function hostOf(url: string) {
+function getHost(url: string) {
   try {
-    return new URL(url).hostname.replace(/^www\./, "")
+    return new URL(url).hostname.replace(/^www\./, "");
   } catch {
-    return url
+    return url;
   }
 }
 
-interface PopoverPos {
-  left: number
-  top: number
-  below: boolean
-  arrowOffset: number
+interface ChipProps {
+  num: number;
+  source: CitationSource;
 }
 
-function Chip({ index, source }: { index: number; source?: CitationSource }) {
-  const [open, setOpen] = React.useState(false)
-  const [mounted, setMounted] = React.useState(false)
-  const [pos, setPos] = React.useState<PopoverPos>({
+function Chip({ num, source }: ChipProps) {
+  const reduced = Boolean(useReducedMotion());
+  const chipRef = useRef<HTMLButtonElement>(null);
+  const closeTimer = useRef<number | null>(null);
+  const cardId = useId();
+  const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [coords, setCoords] = useState<{ left: number; top: number; place: "top" | "bottom" }>({
     left: 0,
     top: 0,
-    below: false,
-    arrowOffset: 0,
-  })
-  const reduce = useReducedMotion()
-  const anchorRef = React.useRef<HTMLButtonElement>(null)
-  const closeTimer = React.useRef<number | undefined>(undefined)
+    place: "top",
+  });
 
-  React.useEffect(() => {
-    setMounted(true)
-    return () => window.clearTimeout(closeTimer.current)
-  }, [])
-
-  const measure = React.useCallback(() => {
-    const el = anchorRef.current
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    const halfW = CARD_WIDTH / 2
-    const chipCenter = rect.left + rect.width / 2
-    const minCenter = VIEWPORT_PAD + halfW
-    const maxCenter = window.innerWidth - VIEWPORT_PAD - halfW
-    const clampedCenter = Math.max(minCenter, Math.min(maxCenter, chipCenter))
-    const below = rect.top < 170
-
-    setPos({
-      left: clampedCenter,
-      top: below ? rect.bottom + 11 : rect.top - 11,
-      below,
-      arrowOffset: chipCenter - clampedCenter,
-    })
-  }, [])
-
-  const show = () => {
-    window.clearTimeout(closeTimer.current)
-    measure()
-    setOpen(true)
-  }
-
-  const hide = () => {
-    closeTimer.current = window.setTimeout(() => setOpen(false), 120)
-  }
-
-  React.useEffect(() => {
-    if (!open) return
-    const update = () => measure()
-    window.addEventListener("scroll", update, true)
-    window.addEventListener("resize", update)
+  useEffect(() => {
+    setMounted(true);
     return () => {
-      window.removeEventListener("scroll", update, true)
-      window.removeEventListener("resize", update)
+      if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+    };
+  }, []);
+
+  const clearTimer = useCallback(() => {
+    if (closeTimer.current !== null) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = null;
     }
-  }, [open, measure])
+  }, []);
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
-    if (e.key === "Escape") setOpen(false)
-  }
+  const scheduleClose = useCallback(() => {
+    clearTimer();
+    closeTimer.current = window.setTimeout(() => setOpen(false), 120);
+  }, [clearTimer]);
 
-  if (!source) return <sup className="rg-cite__chip">[{index}]</sup>
+  const updatePosition = useCallback(() => {
+    const el = chipRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const center = rect.left + rect.width / 2;
+    const left = Math.max(VIEWPORT_PAD, Math.min(vw - CARD_WIDTH - VIEWPORT_PAD, center - CARD_WIDTH / 2));
+    const roomAbove = rect.top;
+    const place: "top" | "bottom" = roomAbove > 170 || roomAbove > vh - rect.bottom ? "top" : "bottom";
+    const top = place === "top" ? rect.top - 8 : rect.bottom + 8;
+    setCoords({ left, top, place });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+    updatePosition();
+    const onMove = () => updatePosition();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("scroll", onMove, true);
+    window.addEventListener("resize", onMove);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", onMove, true);
+      window.removeEventListener("resize", onMove);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, updatePosition]);
+
+  const host = getHost(source.url);
+  const initial = (host[0] ?? "S").toUpperCase();
 
   return (
-    <span
-      className="rg-cite__anchor"
-      onMouseEnter={show}
-      onMouseLeave={hide}
-      onKeyDown={handleKeyDown}
-    >
+    <span className="rg-cite__wrap">
       <motion.button
-        ref={anchorRef}
+        ref={chipRef}
         type="button"
         className="rg-cite__chip"
-        onFocus={show}
-        onBlur={hide}
-        initial={{ opacity: 0, scale: 0.72 }}
-        animate={{ opacity: 1, scale: 1 }}
-        whileHover={reduce ? undefined : { y: -1 }}
-        transition={
-          reduce
-            ? { duration: 0 }
-            : { type: "spring", stiffness: 500, damping: 28, delay: index * 0.06 }
-        }
-        aria-describedby={open ? `rg-src-${index}` : undefined}
+        data-open={open || undefined}
         aria-expanded={open}
+        aria-describedby={open ? cardId : undefined}
+        onMouseEnter={() => {
+          clearTimer();
+          setOpen(true);
+        }}
+        onMouseLeave={scheduleClose}
+        onFocus={() => {
+          clearTimer();
+          setOpen(true);
+        }}
+        onBlur={scheduleClose}
+        onClick={() => {
+          clearTimer();
+          setOpen((v) => !v);
+        }}
+        whileHover={reduced ? undefined : { scale: 1.08, y: -1 }}
+        whileTap={reduced ? undefined : { scale: 0.94 }}
+        transition={POP}
       >
-        {index}
+        {num}
       </motion.button>
 
       {mounted &&
@@ -134,85 +137,92 @@ function Chip({ index, source }: { index: number; source?: CitationSource }) {
               <div
                 className="rg-cite__portal"
                 style={{
-                  left: pos.left,
-                  top: pos.top,
-                  transform: pos.below ? "translate(-50%, 0)" : "translate(-50%, -100%)",
+                  left: coords.left,
+                  top: coords.top,
+                  transform: coords.place === "top" ? "translateY(-100%)" : "none",
                 }}
-                onMouseEnter={show}
-                onMouseLeave={hide}
-                onKeyDown={handleKeyDown}
+                onMouseEnter={clearTimer}
+                onMouseLeave={scheduleClose}
               >
-                <motion.span
-                  id={`rg-src-${index}`}
+                <motion.a
+                  id={cardId}
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   role="tooltip"
-                  className={`rg-cite__card ${pos.below ? "rg-cite__card--below" : ""}`}
-                  initial={{ opacity: 0, y: pos.below ? -6 : 6, scale: 0.94 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: pos.below ? -4 : 4, scale: 0.96 }}
-                  transition={
-                    reduce
-                      ? { duration: 0 }
-                      : { type: "spring", stiffness: 480, damping: 32, mass: 0.6 }
+                  className="rg-cite__card"
+                  initial={
+                    reduced
+                      ? { opacity: 0 }
+                      : {
+                          opacity: 0,
+                          y: coords.place === "top" ? 6 : -6,
+                          scale: 0.96,
+                          filter: "blur(4px)",
+                        }
                   }
+                  animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                  exit={
+                    reduced
+                      ? { opacity: 0 }
+                      : {
+                          opacity: 0,
+                          y: coords.place === "top" ? 4 : -4,
+                          scale: 0.97,
+                          filter: "blur(3px)",
+                        }
+                  }
+                  transition={reduced ? { duration: 0.12 } : POP}
                 >
-                  <span className="rg-cite__card-head">
+                  <span className="rg-cite__card-top">
                     <span className="rg-cite__favicon" aria-hidden>
-                      {hostOf(source.url).charAt(0).toUpperCase()}
+                      {initial}
                     </span>
-                    <span className="rg-cite__host">{hostOf(source.url)}</span>
-                  </span>
-                  <a
-                    href={source.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rg-cite__title rg-cite__link"
-                    onFocus={show}
-                    onBlur={hide}
-                  >
-                    <span>{source.title}</span>
+                    <span className="rg-cite__host">{host}</span>
                     <svg
-                      viewBox="0 0 16 16"
                       width="12"
                       height="12"
+                      viewBox="0 0 12 12"
                       fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.75"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
+                      className="rg-cite__arrow"
+                      aria-hidden
                     >
-                      <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+                      <path
+                        d="M3.5 8.5L8.5 3.5M4.5 3.5H8.5V7.5"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
-                  </a>
-                  {source.snippet && <span className="rg-cite__snippet">{source.snippet}</span>}
-                  <span
-                    className={`rg-cite__arrow ${pos.below ? "rg-cite__arrow--below" : ""}`}
-                    style={{ left: `calc(50% + ${pos.arrowOffset}px)` }}
-                    aria-hidden
-                  />
-                </motion.span>
+                  </span>
+                  <span className="rg-cite__title">{source.title}</span>
+                  {source.snippet && <span className="rg-cite__snip">{source.snippet}</span>}
+                </motion.a>
               </div>
             )}
           </AnimatePresence>,
-          document.body,
+          document.body
         )}
     </span>
-  )
+  );
 }
 
 export function CitedText({ text, sources, className = "" }: CitedTextProps) {
-  const parts = React.useMemo(() => text.split(/(\[\d+\])/g).filter(Boolean), [text])
+  const parts = text.split(/(\[\d+\])/g);
 
   return (
-    <p className={`rg-cite ${className}`}>
+    <p className={`rg-cite ${className}`.trim()}>
       {parts.map((part, i) => {
-        const m = /^\[(\d+)\]$/.exec(part)
-        if (!m) return <React.Fragment key={i}>{part}</React.Fragment>
-        const n = Number(m[1])
-        return <Chip key={i} index={n} source={sources[n - 1]} />
+        const m = /^\[(\d+)\]$/.exec(part);
+        if (!m) return <span key={i}>{part}</span>;
+        const idx = Number(m[1]) - 1;
+        const source = sources[idx];
+        if (!source) return <span key={i}>{part}</span>;
+        return <Chip key={`${i}-${m[1]}`} num={Number(m[1])} source={source} />;
       })}
     </p>
-  )
+  );
 }
 
-export default CitedText
+export default CitedText;

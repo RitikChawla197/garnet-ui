@@ -214,6 +214,10 @@ export function DocInspector({
             <dt>Deps</dt>
             <dd>{dependencies.join(", ")}</dd>
           </div>
+          <div>
+            <dt>License</dt>
+            <dd>MIT</dd>
+          </div>
         </dl>
 
         <div className="rail__actions">

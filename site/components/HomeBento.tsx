@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
+import { motion, useReducedMotion } from "motion/react"
 import { DemoSlot } from "@/components/DemoSlot"
 import { GarnetLogo } from "@/components/GarnetLogo"
 import { ENTRIES } from "@/content/catalogue"
@@ -9,8 +10,10 @@ import { ENTRIES } from "@/content/catalogue"
 /** 5 featured demos + 1 CTA tile forming a closed 3x3 bento grid. */
 const FEATURE_SLUG = "diff-proposal"
 const ORDER = ["diff-proposal", "token-meter", "otp-input", "submit-morph", "citation"]
+const BENTO_SPRING = { type: "spring" as const, stiffness: 300, damping: 24 }
 
 export function HomeBento() {
+  const reduce = useReducedMotion()
   const entries = ORDER.map((s) => ENTRIES.find((e) => e.slug === s)!).filter(Boolean)
   const [replayCount, setReplayCount] = React.useState<Record<string, number>>({})
   const lastHoverRef = React.useRef<Record<string, number>>({})
@@ -24,9 +27,15 @@ export function HomeBento() {
 
   return (
     <div className="bento">
-      {entries.map((e) => (
-        <div
+      {entries.map((e, i) => (
+        <motion.div
           key={e.slug}
+          initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(4px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={
+            reduce ? { duration: 0 } : { ...BENTO_SPRING, delay: Math.min(i * 0.055, 0.22) }
+          }
           className={`bento__card${e.slug === FEATURE_SLUG ? " bento__card--feature" : ""}`}
           onMouseEnter={() => replayCard(e.slug)}
         >
@@ -43,7 +52,7 @@ export function HomeBento() {
               </svg>
             </span>
           </Link>
-        </div>
+        </motion.div>
       ))}
 
       <Link href="/components" className="bento__cta">

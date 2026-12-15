@@ -1,0 +1,68 @@
+/* tool-permission — self-contained. Override any token on .rg-perm to restyle. */
+.rg-perm{
+  --prm-surface:#141416; --prm-recess:#0c0c0f; --prm-raise:#242428; --prm-hover:rgba(255,255,255,.06);
+  --prm-fg:#ededf0; --prm-muted:#868593; --prm-dim:#5c5c68;
+  --prm-accent:var(--accent,#e4466f); --prm-ok:#34c759; --prm-warn:#f5a524; --prm-err:#ff5e57;
+  --prm-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(0,0,0,.35),0 6px 20px -8px rgba(0,0,0,.55);
+  --prm-pill-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 .5px 0 rgba(255,255,255,.12),0 1px 3px rgba(0,0,0,.3);
+  --prm-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
+  border-radius:18px;corner-shape:squircle;padding:14px 16px;
+  background:var(--prm-surface);color:var(--prm-fg);box-shadow:var(--prm-shadow);
+  display:flex;flex-direction:column;gap:8px}
+
+.rg-perm__head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rg-perm__tool{font-family:var(--prm-mono);font-size:12.5px;font-weight:620;color:var(--prm-fg)}
+.rg-perm__badge{font-size:11px;font-weight:600;color:var(--prm-muted);
+  background:var(--prm-recess);border-radius:999px;padding:3px 9px}
+.rg-perm--allowed .rg-perm__badge{color:var(--prm-ok)}
+.rg-perm--denied .rg-perm__badge{color:var(--prm-err)}
+
+.rg-perm__desc{margin:0;font-size:12px;line-height:1.45;color:var(--prm-muted)}
+
+.rg-perm__scopes{position:relative;list-style:none;margin:0;padding:3px;border-radius:12px;
+  corner-shape:squircle;background:var(--prm-recess);display:flex;flex-direction:column;gap:2px}
+.rg-perm__hover{position:absolute;top:0;left:3px;right:3px;border-radius:9px;corner-shape:squircle;
+  background:var(--prm-hover);pointer-events:none;z-index:0}
+.rg-perm__row{position:relative;z-index:1}
+.rg-perm__scope{width:100%;display:flex;align-items:center;gap:8px;padding:6px 9px;
+  border-radius:9px;border:0;background:transparent;
+  font:inherit;font-size:12px;font-weight:520;color:var(--prm-fg);text-align:left;cursor:pointer;
+  transition:opacity .14s,color .14s}
+.rg-perm__scope:disabled{cursor:default;opacity:.88}
+.rg-perm__scope[data-on=false]{color:var(--prm-dim);opacity:.65}
+.rg-perm__check{width:16px;height:16px;border-radius:5px;background:var(--prm-raise);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);
+  display:grid;place-items:center;flex:none;color:#fff;transition:background-color .15s}
+.rg-perm__scope[data-on=true] .rg-perm__check{background:var(--prm-accent);box-shadow:none}
+.rg-perm__scope-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.rg-perm__access{font-family:var(--prm-mono);font-size:9.5px;font-weight:650;letter-spacing:.05em;
+  text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--prm-surface)}
+.rg-perm__access--read{color:var(--prm-ok)}
+.rg-perm__access--write{color:var(--prm-warn)}
+.rg-perm__access--exec{color:var(--prm-err)}
+
+.rg-perm__foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:2px}
+.rg-perm__dur{display:inline-flex;padding:3px;border-radius:999px;background:var(--prm-recess)}
+.rg-perm__dur-btn{position:relative;isolation:isolate;font:inherit;font-size:11px;font-weight:580;
+  text-transform:capitalize;color:var(--prm-muted);padding:4px 10px;border-radius:999px;border:0;
+  background:none;cursor:pointer;transition:color .14s}
+.rg-perm__dur-btn:hover{color:var(--prm-fg)}
+.rg-perm__dur-btn[aria-checked=true]{color:var(--prm-fg)}
+.rg-perm__dur-pill{position:absolute;inset:0;border-radius:999px;background:var(--prm-raise);
+  box-shadow:var(--prm-pill-shadow);z-index:-1}
+.rg-perm__dur-label{position:relative}
+
+.rg-perm__actions{display:inline-flex;align-items:center;gap:7px;margin-left:auto}
+.rg-perm__btn{font:inherit;font-size:12px;font-weight:600;color:var(--prm-fg);
+  background:var(--prm-raise);border:0;border-radius:999px;padding:6px 13px;cursor:pointer;
+  box-shadow:var(--prm-pill-shadow);transition:background-color .14s}
+.rg-perm__btn:hover:not(:disabled){background:#2d2d32}
+.rg-perm__btn--allow{background:var(--prm-accent);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.rg-perm__btn--allow:hover:not(:disabled){background:color-mix(in srgb,var(--prm-accent) 88%,#000);color:#fff}
+.rg-perm__btn:disabled{opacity:.45;cursor:default}
+
+.rg-perm__result{font-size:12px;font-weight:550;color:var(--prm-muted);padding:7px 11px;
+  border-radius:11px;corner-shape:squircle;background:var(--prm-recess)}
+.rg-perm--allowed .rg-perm__result{color:var(--prm-ok)}
+.rg-perm--denied .rg-perm__result{color:var(--prm-err)}

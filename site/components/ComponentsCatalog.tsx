@@ -98,15 +98,16 @@ export function ComponentsCatalog() {
               {items.map((e, i) => (
                 <motion.div
                   key={e.slug}
-                  initial={reduce ? false : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                   transition={
                     reduce
                       ? { duration: 0 }
                       : {
-                          duration: 0.24,
-                          delay: Math.min(i * 0.025, 0.12),
-                          ease: [0.22, 1, 0.36, 1],
+                          type: "spring",
+                          stiffness: 320,
+                          damping: 26,
+                          delay: Math.min(i * 0.03, 0.14),
                         }
                   }
                   className="cards__cell"

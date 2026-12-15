@@ -4,11 +4,11 @@ import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { Tooltip } from "@/components/ui/tooltip"
 
-export const DEFAULT_ACCENT = "#e4466f"
+export const DEFAULT_ACCENT = "#c01c3c"
 
 const PRESETS = [
-  { name: "Crimson", hex: "#e4466f" },
-  { name: "Garnet", hex: "#ab465d" },
+  { name: "Garnet", hex: "#c01c3c" },
+  { name: "Ember", hex: "#e23e55" },
   { name: "Coral", hex: "#f97316" },
   { name: "Amber", hex: "#eab308" },
   { name: "Emerald", hex: "#10b981" },

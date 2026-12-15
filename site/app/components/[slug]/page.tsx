@@ -20,10 +20,10 @@ const SECTIONS: TocSection[] = [
   { id: "usage", label: "Usage" },
   { id: "props", label: "Props" },
   { id: "theming", label: "Theming" },
+  { id: "license", label: "License & Usage" },
 ]
 
 async function readComponentFile(filename: string) {
-  "use cache"
   try {
     return await readFile(join(process.cwd(), "components", "ui", filename), "utf8")
   } catch {
@@ -196,6 +196,54 @@ async function ComponentContent({ params }: { params: Promise<{ slug: string }> 
             own stylesheet without editing the installed file.
           </p>
           {cssTokens.length > 0 && <TokenChips tokens={cssTokens} />}
+        </section>
+
+        <section id="license" className="doc__sec">
+          <h2>
+            License &amp; Usage <span className="doc__count">MIT</span>
+          </h2>
+          <div className="doc__legal">
+            <div className="doc__legal-card">
+              <span className="doc__label">Ownership &amp; terms</span>
+              <ul className="doc__bullets">
+                <li>Free to copy, customise, and ship in personal or commercial products under the MIT License.</li>
+                <li>Zero runtime package lock-in — you own the generated source and stylesheet in your repository.</li>
+                <li>Attribution is optional in production apps, though linking back or starring is appreciated.</li>
+                <li>Please do not republish the raw component collection verbatim as a competing standalone kit.</li>
+              </ul>
+            </div>
+            <div className="doc__legal-card">
+              <span className="doc__label">Source &amp; feedback</span>
+              <p className="doc__prose">
+                Spotted an edge case, accessibility issue, or animation tweak for <strong>{entry.title}</strong>?
+                Inspect the source directly or open a quick report on GitHub.
+              </p>
+              <div className="doc__legal-links">
+                <a
+                  href={`https://github.com/${GITHUB}/blob/main/site/components/ui/${entry.slug}.tsx`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="doc__legal-link"
+                >
+                  <span>Component source</span>
+                  <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M3 9L9 3M4 3h5v5" />
+                  </svg>
+                </a>
+                <a
+                  href={`https://github.com/${GITHUB}/issues/new?title=${encodeURIComponent(`[${entry.slug}] `)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="doc__legal-link"
+                >
+                  <span>Report an issue</span>
+                  <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M3 9L9 3M4 3h5v5" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
         </section>
 
         <nav className="doc__pager">

@@ -312,6 +312,111 @@
           "target": "components/ui/tooltip.css"
         }
       ]
+    },
+    {
+      "name": "approval-gate",
+      "type": "registry:ui",
+      "title": "Approval Gate",
+      "description": "Human-in-the-loop gate where an agent pauses for approval or rejection with reason capture, countdown timer, and escalation.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/approval-gate.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/approval-gate.tsx"
+        },
+        {
+          "path": "site/components/ui/approval-gate.css",
+          "type": "registry:ui",
+          "target": "components/ui/approval-gate.css"
+        }
+      ]
+    },
+    {
+      "name": "audit-trail",
+      "type": "registry:ui",
+      "title": "Audit Trail Viewer",
+      "description": "Chronological log of agent and human actions with actor badges, outcome filtering, expandable target trace, and JSON export.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/audit-trail.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/audit-trail.tsx"
+        },
+        {
+          "path": "site/components/ui/audit-trail.css",
+          "type": "registry:ui",
+          "target": "components/ui/audit-trail.css"
+        }
+      ]
+    },
+    {
+      "name": "policy-violation",
+      "type": "registry:ui",
+      "title": "Policy Violation Banner",
+      "description": "Guardrail banner that flags blocked or redacted output, names the triggered policy rule, and offers an inline appeal route.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/policy-violation.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/policy-violation.tsx"
+        },
+        {
+          "path": "site/components/ui/policy-violation.css",
+          "type": "registry:ui",
+          "target": "components/ui/policy-violation.css"
+        }
+      ]
+    },
+    {
+      "name": "pii-redaction",
+      "type": "registry:ui",
+      "title": "PII Redaction Viewer",
+      "description": "Inline masked sensitive fields with permission-gated reveal and a live record of who uncovered each field.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/pii-redaction.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pii-redaction.tsx"
+        },
+        {
+          "path": "site/components/ui/pii-redaction.css",
+          "type": "registry:ui",
+          "target": "components/ui/pii-redaction.css"
+        }
+      ]
+    },
+    {
+      "name": "tool-permission",
+      "type": "registry:ui",
+      "title": "Tool Permission Consent",
+      "description": "Per-tool scoped permission prompt displaying read, write, and exec capabilities with selectable scopes and duration.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/tool-permission.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tool-permission.tsx"
+        },
+        {
+          "path": "site/components/ui/tool-permission.css",
+          "type": "registry:ui",
+          "target": "components/ui/tool-permission.css"
+        }
+      ]
     }
   ]
 }

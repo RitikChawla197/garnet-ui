@@ -38,13 +38,24 @@ const WORDS: Record<string, string> = {
   empty: "", weak: "Weak", fair: "Fair", good: "Good", strong: "Strong",
 }
 
-function Eye({ off }: { off: boolean }) {
+const EYE_OPEN = "M2 10C4.2 5.9 7 4.4 10 4.4C13 4.4 15.8 5.9 18 10C15.8 14.1 13 15.6 10 15.6C7 15.6 4.2 14.1 2 10Z"
+const EYE_CLOSED = "M2 10C4.2 12.6 7 13.8 10 13.8C13 13.8 15.8 12.6 18 10C15.8 12.6 13 13.8 10 13.8C7 13.8 4.2 12.6 2 10Z"
+
+function Eye({ off, reduce }: { off: boolean; reduce: boolean | null }) {
   return (
-    <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor"
-      strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M1.8 10S4.9 4.6 10 4.6 18.2 10 18.2 10 15.1 15.4 10 15.4 1.8 10 1.8 10Z" />
-      <circle cx="10" cy="10" r="2.4" />
-      {off && <path d="M3.5 3.5 16.5 16.5" />}
+    <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor"
+      strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <motion.path
+        animate={{ d: off ? EYE_CLOSED : EYE_OPEN }}
+        transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 500, damping: 34 }}
+      />
+      <motion.circle
+        cx="10"
+        cy="10"
+        r="2.2"
+        animate={{ scale: off ? 0 : 1, opacity: off ? 0 : 1 }}
+        transition={reduce ? { duration: 0 } : { duration: 0.14 }}
+      />
     </svg>
   )
 }
@@ -120,7 +131,7 @@ export function PasswordStrength({
             aria-pressed={visible}
             tabIndex={0}
           >
-            <Eye off={visible} />
+            <Eye off={visible} reduce={reduce} />
           </button>
         )}
       </div>
@@ -140,7 +151,18 @@ export function PasswordStrength({
 
       <div className="rg-pw__row">
         <span id={`${name}-meter`} className="rg-pw__word" role="status">
-          {value.length === 0 ? " " : `${WORDS[band]} password`}
+          <AnimatePresence mode="popLayout" initial={false}>
+            <motion.span
+              key={band}
+              initial={anim ? { opacity: 0, y: 3, filter: "blur(3px)" } : false}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={anim ? { opacity: 0, y: -3, filter: "blur(3px)" } : { opacity: 0 }}
+              transition={reduce ? { duration: 0 } : { duration: 0.16 }}
+              style={{ display: "inline-block" }}
+            >
+              {value.length === 0 ? " " : `${WORDS[band]} password`}
+            </motion.span>
+          </AnimatePresence>
         </span>
         <span className="rg-pw__count">
           {score}/{max}

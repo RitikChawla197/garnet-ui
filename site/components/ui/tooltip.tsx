@@ -28,6 +28,29 @@ interface TipCoords {
   arrowOffset: number
 }
 
+const NAV_KEYS = new Set(["Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"])
+let lastInputWasNavKey = false
+let modalityBound = false
+
+function bindModalityTracker() {
+  if (modalityBound || typeof window === "undefined") return
+  modalityBound = true
+  window.addEventListener(
+    "keydown",
+    (e) => {
+      lastInputWasNavKey = NAV_KEYS.has(e.key)
+    },
+    true,
+  )
+  window.addEventListener(
+    "pointerdown",
+    () => {
+      lastInputWasNavKey = false
+    },
+    true,
+  )
+}
+
 export function Tooltip({
   content,
   shortcut,
@@ -51,6 +74,7 @@ export function Tooltip({
   const reduce = useReducedMotion()
 
   React.useEffect(() => {
+    bindModalityTracker()
     setMounted(true)
     return () => window.clearTimeout(openTimer.current)
   }, [])
@@ -99,11 +123,16 @@ export function Tooltip({
   React.useEffect(() => {
     if (!open) return
     const update = () => measure()
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") hide()
+    }
     window.addEventListener("scroll", update, true)
     window.addEventListener("resize", update)
+    window.addEventListener("keydown", onKeyDown, true)
     return () => {
       window.removeEventListener("scroll", update, true)
       window.removeEventListener("resize", update)
+      window.removeEventListener("keydown", onKeyDown, true)
     }
   }, [open, measure])
 
@@ -128,7 +157,9 @@ export function Tooltip({
     },
     onFocus: (e: React.FocusEvent<HTMLElement>) => {
       childProps.onFocus?.(e)
-      show(true)
+      if (lastInputWasNavKey && e.currentTarget.matches(":focus-visible")) {
+        show(true)
+      }
     },
     onBlur: (e: React.FocusEvent<HTMLElement>) => {
       childProps.onBlur?.(e)
@@ -136,6 +167,11 @@ export function Tooltip({
     },
     onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
       childProps.onPointerDown?.(e)
+      lastInputWasNavKey = false
+      hide()
+    },
+    onClick: (e: React.MouseEvent<HTMLElement>) => {
+      childProps.onClick?.(e)
       hide()
     },
   } as React.HTMLAttributes<HTMLElement>)
@@ -162,9 +198,19 @@ export function Tooltip({
                   role="tooltip"
                   className={`rg-tip ${className}`}
                   data-side={pos.side}
-                  initial={reduce ? false : { opacity: 0, y: offsetY, scale: 0.94 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: offsetY, scale: 0.96 }}
+                  initial={reduce ? false : { opacity: 0, y: offsetY, scale: 0.94, filter: "blur(3px)" }}
+                  animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                  exit={
+                    reduce
+                      ? { opacity: 0 }
+                      : {
+                          opacity: 0,
+                          y: offsetY,
+                          scale: 0.96,
+                          filter: "blur(3px)",
+                          transition: { duration: 0.12, ease: "easeOut" },
+                        }
+                  }
                   transition={
                     reduce
                       ? { duration: 0 }

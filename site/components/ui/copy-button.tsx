@@ -137,9 +137,17 @@ export function CopyButton({
           <motion.span
             key={state}
             className="rg-copy__glyph"
-            initial={{ scale: 0.55, opacity: 0, rotate: reduce ? 0 : -25 }}
-            animate={{ scale: 1, opacity: 1, rotate: 0 }}
-            exit={{ scale: 0.55, opacity: 0, rotate: reduce ? 0 : 25 }}
+            initial={
+              reduce
+                ? { opacity: 0 }
+                : { scale: 0.55, opacity: 0, filter: "blur(3px)", rotate: -18 }
+            }
+            animate={{ scale: 1, opacity: 1, filter: "blur(0px)", rotate: 0 }}
+            exit={
+              reduce
+                ? { opacity: 0 }
+                : { scale: 0.55, opacity: 0, filter: "blur(3px)", rotate: 18 }
+            }
             transition={spring}
           >
             {state === "copied" ? <Tick /> : state === "error" ? <Warn /> : <Clipboard />}
@@ -149,15 +157,14 @@ export function CopyButton({
 
       {!iconOnly && (
         <span className="rg-copy__labels">
-          <AnimatePresence mode="popLayout" initial={false}>
+          <AnimatePresence mode="wait" initial={false}>
             <motion.span
               key={state}
               className="rg-copy__label"
-              layout={reduce ? false : true}
-              initial={{ opacity: 0, y: 9 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -9 }}
-              transition={reduce ? { duration: 0 } : { duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: 5, filter: "blur(3px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -5, filter: "blur(3px)" }}
+              transition={reduce ? { duration: 0 } : { duration: 0.13, ease: [0.22, 1, 0.36, 1] }}
             >
               {text}
             </motion.span>

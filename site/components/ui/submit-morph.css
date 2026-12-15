@@ -1,39 +1,85 @@
-/* submit-morph — self-contained. Override any token on .rg-sub to restyle.
-   border-radius is set inline by the component: motion can only scale-correct
-   a radius it finds in style, and from here it distorts as the button morphs.
-   The value below is only the pre-hydration fallback — use the radius prop. */
-.rg-sub{
-  --sm-accent:var(--accent,#e4466f); --sm-accent-hi:var(--accent-hi,#c83358);
-  --sm-ok:#3ddc97; --sm-bad:#f0556b;
-  --sm-fg:#ffffff; --sm-radius:11px; --sm-h:42px;
-  position:relative;display:inline-flex;align-items:center;justify-content:center;
-  
-  height:var(--sm-h);min-width:var(--sm-h);padding:0 20px;
-  font-family:inherit;font-size:14px;font-weight:600;letter-spacing:-.01em;
-  color:var(--sm-fg);background:var(--sm-accent);
-  border:0;border-radius:var(--sm-radius);cursor:pointer;overflow:hidden;
-  transition:background .22s ease,box-shadow .22s ease;
-  box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 8px 20px -10px color-mix(in srgb,var(--sm-accent) 85%,transparent)}
-.rg-sub:hover:not(:disabled){background:var(--sm-accent-hi)}
-.rg-sub:focus-visible{outline:2px solid var(--sm-accent);outline-offset:3px}
-.rg-sub:disabled{cursor:default}
+.rg-sub {
+  --sm-accent: var(--accent, #fb7185);
+  --sm-accent-hi: var(--accent-hi, #fda4af);
+  --sm-ok: #10b981;
+  --sm-bad: #ef4444;
+  --sm-fg: #ffffff;
 
-.rg-sub__body{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.rg-sub__label{display:block}
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 20px;
+  border: 0;
+  background: var(--sm-accent);
+  color: var(--sm-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  will-change: transform;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 10px 26px -12px color-mix(in srgb, var(--sm-accent) 70%, transparent);
+  transition: background-color 150ms ease;
+  overflow: hidden;
+}
 
-.rg-sub[data-status="loading"]{padding:0;width:var(--sm-h);
-  box-shadow:0 8px 20px -10px color-mix(in srgb,var(--sm-accent) 85%,transparent)}
-.rg-sub[data-status="success"]{background:var(--sm-ok);color:#06251a;
-  box-shadow:0 8px 20px -10px rgba(61,220,151,.9)}
-.rg-sub[data-status="error"]{background:var(--sm-bad);
-  box-shadow:0 8px 20px -10px rgba(240,85,107,.9)}
+.rg-sub:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
 
-.rg-sub__draw{stroke-dasharray:26;stroke-dashoffset:26;
-  animation:rg-sub-draw .34s cubic-bezier(.65,0,.35,1) .04s forwards}
-@keyframes rg-sub-draw{to{stroke-dashoffset:0}}
+.rg-sub:disabled {
+  cursor: default;
+}
 
+.rg-sub[data-status="loading"] {
+  padding: 0 12px;
+}
 
-@media (prefers-reduced-motion:reduce){
-  .rg-sub,.rg-sub[data-status="loading"]{transition:none}
-  .rg-sub__draw{animation:none;stroke-dashoffset:0}
+.rg-sub[data-status="success"] {
+  background: var(--sm-ok);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
+    0 10px 26px -12px rgba(16, 185, 129, 0.65);
+}
+
+.rg-sub[data-status="error"] {
+  background: var(--sm-bad);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 10px 26px -12px rgba(239, 68, 68, 0.65);
+}
+
+.rg-sub__body {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.rg-sub__label {
+  display: inline-block;
+}
+
+.rg-sub__draw {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  animation: rg-sub-draw 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes rg-sub-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-sub__draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }

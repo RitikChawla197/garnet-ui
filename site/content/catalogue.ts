@@ -17,7 +17,7 @@ export interface PropRow {
 export interface Entry {
   slug: string
   title: string
-  category: "AI Kit" | "Agent" | "Interaction"
+  category: "AI Kit" | "Agent" | "Governance" | "Interaction"
   drop: string
   tagline: string
   /** The gap it fills — Garnet's whole positioning, on every page. */
@@ -29,7 +29,7 @@ export interface Entry {
   usage: string
 }
 
-export const CATEGORIES = ["AI Kit", "Agent", "Interaction"] as const
+export const CATEGORIES = ["AI Kit", "Agent", "Governance", "Interaction"] as const
 
 export const ENTRIES: Entry[] = [
   {
@@ -515,6 +515,163 @@ export function Action() {
     <Tooltip content="Quick search" shortcut="Ctrl+K" side="bottom">
       <button type="button">Search</button>
     </Tooltip>
+  )
+}`,
+  },
+  {
+    slug: "approval-gate",
+    title: "Approval Gate",
+    category: "Governance",
+    drop: "05",
+    tagline: "Human-in-the-loop gate with rejection reason, countdown timer, and escalation.",
+    why: "Regulated agent workflows cannot run high-risk actions unsupervised, yet almost every team hand-rolls confirmation modals without timeouts or audit reasons.",
+    interaction:
+      "Displays the pending action, risk level, and a live countdown bar toward automatic escalation. Clicking Approve authorizes immediately; Reject expands an inline reason input before denying the step.",
+    dependencies: ["motion"],
+    props: [
+      { name: "title", type: "string", desc: "Action awaiting human approval." },
+      { name: "detail", type: "string", desc: "Optional payload or target summary." },
+      { name: "actor", type: "string", def: '"deploy-agent"', desc: "Agent or workflow requesting permission." },
+      { name: "risk", type: '"low" | "medium" | "high"', def: '"high"', desc: "Drives the severity pill." },
+      { name: "timeoutSeconds", type: "number", def: "45", desc: "Seconds before auto-escalation. Set 0 to disable timer." },
+      { name: "escalateTo", type: "string", def: '"sec-ops@company.com"', desc: "Fallback owner shown when the timer runs out." },
+      { name: "status", type: '"pending" | "approved" | "rejected" | "escalated"', desc: "Optional controlled state." },
+      { name: "onApprove", type: "() => void", desc: "Called when the reviewer approves." },
+      { name: "onReject", type: "(reason: string) => void", desc: "Called with the entered rejection reason." },
+      { name: "onEscalate", type: "() => void", desc: "Called when the countdown reaches zero." },
+    ],
+    usage: `import { ApprovalGate } from "@/components/ui/approval-gate"
+
+export function Gate() {
+  return (
+    <ApprovalGate
+      title="Drop stale staging table & run migration"
+      actor="db-migrator"
+      risk="high"
+      timeoutSeconds={30}
+    />
+  )
+}`,
+  },
+  {
+    slug: "audit-trail",
+    title: "Audit Trail Viewer",
+    category: "Governance",
+    drop: "05",
+    tagline: "Chronological action log with actor badges, outcome filters, and one-click export.",
+    why: "SOC 2, ISO 27001, and enterprise security reviews require a defensible, inspectable history of who ran what, when, and what policy allowed or blocked it.",
+    interaction:
+      "Filter events live by outcome (all, allowed, blocked, escalated) with animated row transitions. Click any row with a target to inspect its structured trace, or export the filtered log as JSON.",
+    dependencies: ["motion"],
+    props: [
+      { name: "events", type: "AuditEvent[]", desc: "Array of { id, timestamp, actor, actorType?, action, target?, outcome }." },
+      { name: "onExport", type: "(events: AuditEvent[]) => void", desc: "Custom export handler; defaults to copying filtered JSON." },
+      { name: "className", type: "string", desc: "Merged onto the root container." },
+    ],
+    usage: `import { AuditTrail } from "@/components/ui/audit-trail"
+
+export function Log() {
+  return (
+    <AuditTrail
+      events={[
+        { id: "1", timestamp: "10:42:08", actor: "agent-04", action: "read_env", target: ".env.prod", outcome: "blocked" },
+        { id: "2", timestamp: "10:42:19", actor: "maya@co", action: "approve_deploy", target: "prod-us-1", outcome: "allowed" },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "policy-violation",
+    title: "Policy Violation Banner",
+    category: "Governance",
+    drop: "05",
+    tagline: "Flags blocked or redacted output, names the triggered rule, and provides an appeal route.",
+    why: "Silent refusals frustrate users. When a guardrail blocks or redacts output, products must show which policy fired and give authorized users an escalation path.",
+    interaction:
+      "Displays the severity state, policy rule ID, triggered reason, and optional matched snippet. Clicking Request exception opens an inline justification form that submits directly to your compliance callback.",
+    dependencies: ["motion"],
+    props: [
+      { name: "ruleId", type: "string", desc: "Short rule code, e.g. POL-204." },
+      { name: "policyName", type: "string", desc: "Human-readable name of the policy that fired." },
+      { name: "reason", type: "string", desc: "Plain explanation of why output was blocked or redacted." },
+      { name: "severity", type: '"blocked" | "redacted" | "warning"', def: '"blocked"', desc: "Controls border tone, badge, and rule styling." },
+      { name: "excerpt", type: "string", desc: "Optional flagged snippet shown in monospace." },
+      { name: "onAppeal", type: "(justification: string) => void", desc: "Called when the user submits an exception request." },
+    ],
+    usage: `import { PolicyViolation } from "@/components/ui/policy-violation"
+
+export function GuardrailAlert() {
+  return (
+    <PolicyViolation
+      ruleId="POL-204"
+      policyName="External Egress Guard"
+      reason="Blocked attempt to post internal customer records to an unapproved webhook."
+      severity="blocked"
+    />
+  )
+}`,
+  },
+  {
+    slug: "pii-redaction",
+    title: "PII Redaction Viewer",
+    category: "Governance",
+    drop: "05",
+    tagline: "Inline masked fields with permission-gated reveal and a live access audit log.",
+    why: "GDPR and HIPAA interfaces need sensitive fields masked by default, revealed only for authorized roles, with a visible record of who uncovered each field.",
+    interaction:
+      "Write {{key}} tokens inside prose and each becomes an interactive masked chip. Authorized users click to unmask inline while recording the actor and timestamp below; unauthorized clicks shake with a permission notice.",
+    dependencies: ["motion"],
+    props: [
+      { name: "text", type: "string", desc: "Message text using {{key}} placeholders matching keys in fields." },
+      { name: "fields", type: "Record<string, PiiField>", desc: "Map of { label, category?, value } for each placeholder." },
+      { name: "actor", type: "string", def: '"sec-analyst"', desc: "Current viewer recorded in the access log." },
+      { name: "canReveal", type: "boolean", def: "true", desc: "Whether clicking a chip is permitted to unmask its value." },
+      { name: "onReveal", type: "(entry: PiiAccessEntry) => void", desc: "Fires whenever a field is revealed." },
+    ],
+    usage: `import { PiiRedaction } from "@/components/ui/pii-redaction"
+
+export function Record() {
+  return (
+    <PiiRedaction
+      text="Reset link sent to {{email}} for account {{ssn}}."
+      fields={{
+        email: { label: "Email", category: "PII", value: "maya@northstar.co" },
+        ssn: { label: "Tax ID", category: "SENSITIVE", value: "884-21-9042" },
+      }}
+    />
+  )
+}`,
+  },
+  {
+    slug: "tool-permission",
+    title: "Tool Permission Consent",
+    category: "Governance",
+    drop: "05",
+    tagline: "Scoped per-tool permission prompt showing read, write, and exec capabilities.",
+    why: "Blanket 'Allow tool' prompts violate least-privilege security. Users should see exact capabilities requested and toggle optional scopes before granting session or one-time access.",
+    interaction:
+      "Lists each requested scope with a color-coded read, write, or exec badge. Users can uncheck optional scopes, pick Once or Session duration, and click Allow or Deny with instant confirmation.",
+    dependencies: ["motion"],
+    props: [
+      { name: "toolName", type: "string", desc: "Monospace identifier of the tool requesting access." },
+      { name: "description", type: "string", desc: "Short explanation of why the tool needs these capabilities." },
+      { name: "scopes", type: "ToolScope[]", desc: "Array of { id, label, access: 'read' | 'write' | 'exec', required? }." },
+      { name: "onAllow", type: "(grantedScopeIds: string[], duration: 'once' | 'session') => void", desc: "Called with selected scope IDs and chosen duration." },
+      { name: "onDeny", type: "() => void", desc: "Called when access is denied." },
+    ],
+    usage: `import { ToolPermission } from "@/components/ui/tool-permission"
+
+export function Consent() {
+  return (
+    <ToolPermission
+      toolName="github_repo_sync"
+      description="Inspect open pull requests and post a review comment."
+      scopes={[
+        { id: "pr_read", label: "Read pull requests", access: "read", required: true },
+        { id: "pr_comment", label: "Post PR comments", access: "write" },
+      ]}
+    />
   )
 }`,
   },

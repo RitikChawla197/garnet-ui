@@ -1,42 +1,212 @@
-/* tool-call — self-contained. Override any token on .rg-tool to restyle. */
-.rg-tool{
-  --tc-bg:#0c0c10; --tc-line:rgba(255,255,255,.075); --tc-dim:#5c5c68;
-  --tc-fg:#ededf0; --tc-accent:var(--accent,#e4466f); --tc-ok:#49d6a0; --tc-err:#ff6b6b;
-  --tc-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
-  position:relative;border:1px solid var(--tc-line);border-radius:12px;
-  background:var(--tc-bg);color:var(--tc-fg);transition:border-color .35s ease}
-.rg-tool--success{border-color:rgba(73,214,160,.26)}
-.rg-tool--error{border-color:rgba(255,107,107,.3)}
-.rg-tool__sweep{position:absolute;inset:-1px;border-radius:13px;padding:1px;pointer-events:none;
-  background:conic-gradient(from var(--a,0deg),transparent 0deg,var(--tc-accent) 50deg,transparent 110deg);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;animation:rg-tc-spin 1.5s linear infinite}
-@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
-@keyframes rg-tc-spin{to{--a:360deg}}
-.rg-tool__head{display:flex;align-items:center;gap:11px;width:100%;padding:13px 15px;text-align:left;
-  font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.rg-tool__head:disabled{cursor:default}
-.rg-tool__status{width:17px;height:17px;display:grid;place-items:center;flex:none}
-.rg-tool__glyph{width:17px;height:17px;display:block}
-.rg-tool__glyph svg{width:100%;height:100%;display:block}
-.rg-tool--success .rg-tool__glyph{color:var(--tc-ok)}
-.rg-tool--error .rg-tool__glyph{color:var(--tc-err)}
-.rg-tool__dot{width:7px;height:7px;border-radius:50%;background:var(--tc-accent);
-  animation:rg-tc-pulse 1.4s ease-out infinite}
-@keyframes rg-tc-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--tc-accent) 50%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
-.rg-tool__name{font-family:var(--tc-mono);font-size:13px;letter-spacing:-.01em}
-.rg-tool__badge{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--tc-dim);
-  border:1px solid var(--tc-line);padding:2px 7px;border-radius:5px}
-.rg-tool--success .rg-tool__badge{color:var(--tc-ok);border-color:rgba(73,214,160,.25)}
-.rg-tool--error .rg-tool__badge{color:var(--tc-err);border-color:rgba(255,107,107,.28)}
-.rg-tool__time{font-size:11.5px;color:var(--tc-dim);margin-left:auto;font-family:var(--tc-mono)}
-.rg-tool__chev{width:15px;height:15px;color:var(--tc-dim);display:block}
-.rg-tool__chev svg{width:100%;height:100%;display:block}
-.rg-tool__body{overflow:hidden}
-.rg-tool__inner{padding:2px 15px 15px;display:flex;flex-direction:column;gap:12px}
-.rg-tool__inner h4{margin:0 0 6px;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--tc-dim)}
-.rg-tool__inner pre{margin:0;font-family:var(--tc-mono);font-size:12px;line-height:1.6;color:#b9b9c6;
-  background:#08080b;border:1px solid var(--tc-line);border-radius:8px;padding:11px 13px;
-  overflow-x:auto;white-space:pre-wrap;word-break:break-word}
-.rg-tool__result{color:#9fe6c8}
-@media (prefers-reduced-motion:reduce){.rg-tool__sweep,.rg-tool__dot{animation:none}}
+.rg-tool {
+  --tc-bg: #141416;
+  --tc-well: #0c0c0f;
+  --tc-pill: #242428;
+  --tc-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 8px 22px -10px rgba(0, 0, 0, 0.55);
+  --tc-well-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --tc-dim: #71717a;
+  --tc-fg: #f4f4f5;
+  --tc-code: #d4d4d8;
+  --tc-ok: #34d399;
+  --tc-ok-bg: rgba(52, 211, 153, 0.12);
+  --tc-err: #f87171;
+  --tc-err-bg: rgba(248, 113, 113, 0.12);
+  --tc-run: #f59e0b;
+  --tc-run-bg: rgba(245, 158, 11, 0.12);
+
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: var(--tc-bg);
+  box-shadow: var(--tc-shadow);
+  color: var(--tc-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  transition: box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.rg-tool[data-status="running"] {
+  box-shadow:
+    inset 0 1px 0 0 rgba(245, 158, 11, 0.18),
+    inset 0 0 0 1px rgba(245, 158, 11, 0.14),
+    0 8px 24px -10px rgba(0, 0, 0, 0.6);
+}
+
+.rg-tool__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 11px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rg-tool__head:disabled {
+  cursor: default;
+}
+
+.rg-tool__glyph {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: var(--tc-pill);
+  color: var(--tc-dim);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.rg-tool__glyph[data-status="running"] {
+  background: var(--tc-run-bg);
+  color: var(--tc-run);
+}
+
+.rg-tool__glyph[data-status="success"] {
+  background: var(--tc-ok-bg);
+  color: var(--tc-ok);
+}
+
+.rg-tool__glyph[data-status="error"] {
+  background: var(--tc-err-bg);
+  color: var(--tc-err);
+}
+
+.rg-tool__glyph-inner {
+  display: grid;
+  place-items: center;
+}
+
+.rg-tool__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.rg-tool__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+
+.rg-tool__pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tc-pill);
+  color: var(--tc-dim);
+  font-size: 10.5px;
+  font-weight: 560;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.rg-tool__pill[data-status="running"] {
+  background: var(--tc-run-bg);
+  color: var(--tc-run);
+}
+
+.rg-tool__pill[data-status="success"] {
+  background: var(--tc-ok-bg);
+  color: var(--tc-ok);
+}
+
+.rg-tool__pill[data-status="error"] {
+  background: var(--tc-err-bg);
+  color: var(--tc-err);
+}
+
+.rg-tool__pill-text {
+  display: inline-block;
+  line-height: 1.3;
+}
+
+.rg-tool__meta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tc-dim);
+  flex-shrink: 0;
+}
+
+.rg-tool__time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rg-tool__chev {
+  opacity: 0.75;
+}
+
+.rg-tool__body {
+  overflow: hidden;
+}
+
+.rg-tool__inner {
+  padding: 0 9px 7px;
+  display: grid;
+  gap: 4px;
+}
+
+.rg-tool__sec {
+  display: grid;
+  gap: 2px;
+}
+
+.rg-tool__k {
+  padding-left: 2px;
+  font-size: 9.5px;
+  font-weight: 560;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tc-dim);
+}
+
+.rg-tool__pre {
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 9px;
+  corner-shape: squircle;
+  background: var(--tc-well);
+  box-shadow: var(--tc-well-shadow);
+  color: var(--tc-code);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  line-height: 1.22;
+  overflow-x: auto;
+  max-height: 60px;
+}
+
+.rg-tool__result {
+  color: var(--tc-ok);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-tool,
+  .rg-tool__glyph {
+    transition: none;
+  }
+}

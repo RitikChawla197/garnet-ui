@@ -80,9 +80,9 @@ export function UndoToast({
           aria-live="polite"
           data-paused={paused ? "on" : undefined}
           style={{ ["--ut-dur" as string]: `${duration}ms` }}
-          initial={{ opacity: 0, y: 14, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 8, scale: 0.97 }}
+          initial={reduce ? false : { opacity: 0, y: 12, scale: 0.95, filter: "blur(4px)" }}
+          animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96, filter: "blur(3px)" }}
           transition={spring}
           onMouseEnter={hold}
           onMouseLeave={resume}
@@ -92,7 +92,13 @@ export function UndoToast({
           <span className="rg-undo__dot" aria-hidden="true" />
           <span className="rg-undo__msg">{message}</span>
 
-          <button type="button" className="rg-undo__action" onClick={onUndo}>
+          <motion.button
+            type="button"
+            className="rg-undo__action"
+            onClick={onUndo}
+            whileTap={reduce ? undefined : { scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 520, damping: 26 }}
+          >
             <span className="rg-undo__ring" aria-hidden="true">
               <svg viewBox="0 0 28 28" width="28" height="28">
                 <circle className="rg-undo__track" cx="14" cy="14" r="12" fill="none" strokeWidth="2" />
@@ -100,7 +106,7 @@ export function UndoToast({
               </svg>
             </span>
             <span className="rg-undo__action-label">{actionLabel}</span>
-          </button>
+          </motion.button>
         </motion.div>
       )}
     </AnimatePresence>

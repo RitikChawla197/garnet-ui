@@ -68,7 +68,7 @@ export default function OpenGraphImage() {
             }}
           >
             <span>The interface details&nbsp;</span>
-            <span style={{ color: "#e4466f" }}>nobody ships.</span>
+            <span style={{ color: "#c01c3c" }}>nobody ships.</span>
           </div>
           <span style={{ fontSize: 28, color: "#9a9aa6", lineHeight: 1.4 }}>
             OTP inputs, toasts, tooltips, AI tool calls, timelines &amp; more for shadcn.

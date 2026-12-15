@@ -61,11 +61,7 @@ export function PreviewCanvas({
   }, [full])
 
   return (
-    <motion.div
-      layout
-      className={`canvas ${full ? "canvas--full" : ""}`}
-      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 30 }}
-    >
+    <div className={`canvas ${full ? "canvas--full" : ""}`}>
       <div className="canvas__bar">
         <div className="canvas__tabs" role="tablist" aria-label="Component view">
           {tabs.map((t) => {
@@ -158,6 +154,6 @@ export function PreviewCanvas({
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   )
 }

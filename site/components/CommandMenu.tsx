@@ -139,15 +139,22 @@ export function CommandMenu() {
     }
 
     const htmlEl = document.documentElement
+    const navEl = document.querySelector<HTMLElement>(".snav")
     const prevHtmlOverflow = htmlEl.style.overflow
     const prevBodyOverflow = document.body.style.overflow
     const prevBodyPad = document.body.style.paddingRight
+    const prevNavPad = navEl?.style.paddingRight ?? ""
     const sbwBefore = Math.max(0, window.innerWidth - htmlEl.clientWidth)
 
     htmlEl.style.overflow = "hidden"
     document.body.style.overflow = "hidden"
-    const gutterDiff = Math.max(0, sbwBefore - (window.innerWidth - htmlEl.clientWidth))
-    if (gutterDiff > 0) document.body.style.paddingRight = `${gutterDiff}px`
+    if (sbwBefore > 0) {
+      document.body.style.paddingRight = `${sbwBefore}px`
+      if (navEl) {
+        const basePad = parseFloat(getComputedStyle(navEl).paddingRight) || 20
+        navEl.style.paddingRight = `${basePad + sbwBefore}px`
+      }
+    }
 
     const focusTimer = window.setTimeout(() => {
       inputRef.current?.focus({ preventScroll: true })
@@ -158,6 +165,7 @@ export function CommandMenu() {
       htmlEl.style.overflow = prevHtmlOverflow
       document.body.style.overflow = prevBodyOverflow
       document.body.style.paddingRight = prevBodyPad
+      if (navEl) navEl.style.paddingRight = prevNavPad
     }
   }, [open])
 
