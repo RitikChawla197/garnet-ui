@@ -135,7 +135,7 @@ export function SiteNav() {
         transition={reduce ? { duration: 0 } : NAV_LAYOUT_SPRING}
       >
         <Link href="/" className="snav__brand" onClick={() => setMenuOpen(false)}>
-          <GarnetLogo size={22} shine="hover" />
+          <GarnetLogo size={22} shine="loop" shineInterval={10} />
           <span>Garnet UI</span>
         </Link>
 

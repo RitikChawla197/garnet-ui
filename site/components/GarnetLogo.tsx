@@ -45,6 +45,8 @@ export interface GarnetLogoProps extends React.SVGProps<SVGSVGElement> {
   variant?: "auto" | "full" | "compact" | "solid" | "mono"
   /** Specular sweep, clipped to the silhouette. */
   shine?: "none" | "hover" | "loop"
+  /** Loop cycle duration in seconds when `shine="loop"`. Defaults to 3s. */
+  shineInterval?: number
   size?: number
 }
 
@@ -56,6 +58,7 @@ export interface GarnetLogoProps extends React.SVGProps<SVGSVGElement> {
 export function GarnetLogo({
   variant = "auto",
   shine = "none",
+  shineInterval = 3,
   size = 32,
   className,
   ...props
@@ -65,6 +68,10 @@ export function GarnetLogo({
   const compact = resolved === "compact" || resolved === "solid"
   const sil = compact ? SIL_COMPACT : SIL_FULL
   const facets = resolved === "compact" ? FACETS_COMPACT : resolved === "full" ? FACETS_FULL : null
+  const loopSec = Math.max(2, shineInterval)
+  const sweepPct = Math.min(60, Math.max(10, Math.round((1.8 / loopSec) * 1000) / 10))
+  const fadeOutPct = Math.min(99, sweepPct + 2)
+  const loopKeyframes = `0%{transform:translateX(-18px);opacity:0}2%{opacity:1}${sweepPct}%{transform:translateX(96px);opacity:1}${fadeOutPct}%,100%{transform:translateX(96px);opacity:0}`
 
   return (
     <svg
@@ -81,9 +88,9 @@ export function GarnetLogo({
         <style>{`
           .gl-${uid}-sheen{opacity:0}
           ${shine === "loop"
-            ? `.gl-${uid}-sheen{opacity:1;animation:gl-${uid} 3s cubic-bezier(.45,0,.25,1) infinite}`
-            : `.gl-${uid}-root:hover .gl-${uid}-sheen{opacity:1;animation:gl-${uid} 1.1s cubic-bezier(.45,0,.25,1)}`}
-          @keyframes gl-${uid}{0%{transform:translateX(-44px)}${shine === "loop" ? "60%," : ""}100%{transform:translateX(112px)}}
+            ? `.gl-${uid}-sheen{animation:gl-${uid} ${loopSec}s linear infinite}`
+            : `.gl-${uid}-root:hover .gl-${uid}-sheen{opacity:1;animation:gl-${uid} 1.4s ease-in-out}`}
+          @keyframes gl-${uid}{${shine === "loop" ? loopKeyframes : "0%{transform:translateX(-18px)}100%{transform:translateX(96px)}"}}
           @media (prefers-reduced-motion:reduce){.gl-${uid}-sheen{animation:none;opacity:0}}
         `}</style>
       )}
