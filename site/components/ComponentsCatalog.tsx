@@ -12,16 +12,7 @@ type FilterCat = "All" | (typeof CATEGORIES)[number]
 
 export function ComponentsCatalog() {
   const [category, setCategory] = React.useState<FilterCat>("All")
-  const [replayCount, setReplayCount] = React.useState<Record<string, number>>({})
-  const lastHoverRef = React.useRef<Record<string, number>>({})
   const reduce = useReducedMotion()
-
-  const replayCard = (slug: string) => {
-    const now = Date.now()
-    if (now - (lastHoverRef.current[slug] ?? 0) < 400) return
-    lastHoverRef.current[slug] = now
-    setReplayCount((prev) => ({ ...prev, [slug]: (prev[slug] ?? 0) + 1 }))
-  }
 
   const activeCategories = CATEGORIES.filter((cat) => category === "All" || category === cat)
 
@@ -112,10 +103,10 @@ export function ComponentsCatalog() {
                   }
                   className="cards__cell"
                 >
-                  <article className="card" onMouseEnter={() => replayCard(e.slug)}>
+                  <article className="card">
                     <div className="card__stage">
                       <div className="card__fit">
-                        <DemoSlot key={`${e.slug}-${replayCount[e.slug] ?? 0}`} slug={e.slug} />
+                        <DemoSlot slug={e.slug} />
                       </div>
                     </div>
 

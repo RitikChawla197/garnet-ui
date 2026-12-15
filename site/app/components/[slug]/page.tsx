@@ -13,6 +13,7 @@ import { TokenChips } from "@/components/TokenChips"
 import { extractCssTokens } from "@/lib/highlight"
 import { tsxToJsx } from "@/lib/tsx-to-jsx"
 import { ENTRIES, GITHUB, bySlug } from "@/content/catalogue"
+import { DocSkeleton } from "@/components/DocSkeleton"
 
 const SECTIONS: TocSection[] = [
   { id: "preview", label: "Preview & Source" },
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default function ComponentPage({ params }: { params: Promise<{ slug: string }> }) {
   return (
-    <Suspense fallback={<div className="doc__grid" aria-hidden="true" />}>
+    <Suspense fallback={<DocSkeleton />}>
       <ComponentContent params={params} />
     </Suspense>
   )
@@ -56,6 +57,11 @@ export default function ComponentPage({ params }: { params: Promise<{ slug: stri
 
 async function ComponentContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
+  return <CachedComponentDoc slug={slug} />
+}
+
+async function CachedComponentDoc({ slug }: { slug: string }) {
+  "use cache"
   const entry = bySlug(slug)
   if (!entry) notFound()
 

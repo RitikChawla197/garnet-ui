@@ -240,9 +240,9 @@ export function PreviewCanvas({
             <motion.div
               className="canvas__inner"
               key={key}
-              initial={reduce ? false : { opacity: 0, y: 8 }}
+              initial={reduce || key === 0 ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={reduce ? { duration: 0 } : { duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+              transition={reduce ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
               <DemoSlot slug={slug} />
             </motion.div>

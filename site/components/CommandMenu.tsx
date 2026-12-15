@@ -180,6 +180,12 @@ export function CommandMenu() {
     optionRefs.current[safeIndex]?.scrollIntoView({ block: "nearest" })
   }, [scrollTick, safeIndex, open])
 
+  // Prefetch highlighted component route so Enter/click opens immediately
+  React.useEffect(() => {
+    if (!open || !activeEntry) return
+    router.prefetch(`/components/${activeEntry.slug}`)
+  }, [open, activeEntry, router])
+
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") {
       e.preventDefault()

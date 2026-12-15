@@ -80,15 +80,15 @@ export function Reveal({
   )
 }
 
-/** Fades the doc body in without creating a transform/filter containing block that traps fixed fullscreen overlays. */
+/** Lightly crossfades route switches without starting at opacity 0 or trapping fixed overlays. */
 export function RouteFade({ children, routeKey }: { children: React.ReactNode; routeKey: string }) {
   const reduce = useReducedMotion()
   return (
     <motion.div
       key={routeKey}
-      initial={reduce ? false : { opacity: 0 }}
+      initial={reduce ? false : { opacity: 0.78 }}
       animate={{ opacity: 1 }}
-      transition={reduce ? { duration: 0 } : { duration: 0.22, ease: EASE }}
+      transition={reduce ? { duration: 0 } : { duration: 0.14, ease: EASE }}
     >
       {children}
     </motion.div>
