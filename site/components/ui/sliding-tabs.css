@@ -1,0 +1,85 @@
+/* sliding-tabs — dual-pill segmented tabs with gliding hover + active spring pills. */
+.rg-tabs {
+  --st-track: #111114;
+  --st-pill: #f4f4f6;
+  --st-pill-fg: #111114;
+  --st-fg: #9898a6;
+  --st-fg-hover: #f4f4f6;
+  --st-hover-bg: rgba(255, 255, 255, 0.06);
+  --st-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 8px 24px -10px rgba(0, 0, 0, 0.6);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--st-track);
+  box-shadow: var(--st-shadow);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.rg-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.rg-tabs__tab {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--st-fg);
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.16s ease;
+}
+
+.rg-tabs__tab:hover {
+  color: var(--st-fg-hover);
+}
+
+.rg-tabs__tab[data-active="on"] {
+  color: var(--st-pill-fg);
+}
+
+.rg-tabs__tab:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--accent, #c01c3c);
+}
+
+.rg-tabs__active {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background: var(--st-pill);
+  box-shadow: 0 2px 10px -2px rgba(255, 255, 255, 0.26);
+}
+
+.rg-tabs__hover {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: 999px;
+  background: var(--st-hover-bg);
+}
+
+.rg-tabs__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

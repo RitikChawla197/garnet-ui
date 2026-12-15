@@ -834,8 +834,20 @@ html.light .pm__pill{background:var(--surface);border-color:rgba(9,9,11,.1);box-
 .doc__legal-link:hover{color:var(--fg);border-color:var(--line-2);background:var(--hover-bg)}
 @media (max-width:720px){.doc__legal{grid-template-columns:1fr}}
 .doc__credits{margin-top:14px}
+.doc__authors{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px;padding-top:10px;
+  border-top:1px solid var(--line)}
+.doc__author-avatar-link{display:inline-flex;align-items:center;justify-content:center;
+  border-radius:999px;padding:2px;border:1px solid var(--line-2);background:var(--raised);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.doc__author-avatar-link:hover,.doc__author-avatar-link:focus-visible{transform:scale(1.06);
+  border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim);outline:none}
+.doc__author-avatar{width:42px;height:42px;border-radius:999px;object-fit:cover;display:block;
+  background:var(--surface-2)}
 .doc__credits-list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;
   color:var(--muted);font-size:13px;line-height:1.6}
+.doc__credit-link{display:inline-flex;align-items:center;gap:4px;color:var(--fg);font-weight:580;
+  text-decoration:none;border-bottom:1px solid var(--line-2);transition:color .16s,border-color .16s}
+.doc__credit-link:hover{color:var(--accent);border-bottom-color:var(--accent)}
 
 /* ---------- pager ---------- */
 .doc__pager{display:flex;justify-content:space-between;gap:14px;margin-top:62px;
@@ -1041,6 +1053,8 @@ html.light .pm__pill{background:var(--surface);border-color:rgba(9,9,11,.1);box-
 :root .rg-policy{--pv-accent:var(--accent)}
 :root .rg-pii{--pr-accent:var(--accent)}
 :root .rg-perm{--prm-accent:var(--accent)}
+:root .rg-lb{--lb-accent:var(--accent)}
+:root .rg-sbt{--sb-active:var(--accent)}
 
 /* ---------- Light-mode overrides for self-contained UI components ----------
    Scoped outside .bento__stage / .card__stage so preview cards stay dark obsidian. */
@@ -1175,6 +1189,23 @@ html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-perm{
   --prm-pill-shadow:0 0 0 1px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.06),inset 0 .5px 0 rgba(255,255,255,.9)}
 html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-perm__check{box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-perm__btn:hover:not(:disabled){background:#fafafd}
+
+/* ---- light theme for drop 06 interaction components ---- */
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-tabs{
+  --st-track:#f1f2f6; --st-pill:#18181b; --st-pill-fg:#ffffff; --st-fg:#6b7280; --st-fg-hover:#18181b;
+  --st-hover-bg:rgba(9,9,11,.06);
+  --st-shadow:inset 0 0 0 1px rgba(0,0,0,.07),0 4px 12px -6px rgba(0,0,0,.08)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-sbt{
+  --sb-surface:#ffffff; --sb-hover:#f4f4f9; --sb-fg:#18181b;
+  --sb-shadow:0 0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.06),inset 0 .5px 0 rgba(255,255,255,.9)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-lb{
+  --lb-focus-offset:#f3f4f6}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-lb--obsidian{
+  --lb-fill:#ffffff; --lb-drop-col:#ffffff; --lb-fg:#18181b;
+  --lb-rim:0 0 0 1px rgba(0,0,0,.065),0 1px 2px rgba(0,0,0,.05),inset 0 .5px 0 rgba(255,255,255,.95);
+  --lb-shadow:var(--lb-rim),0 8px 20px -8px rgba(0,0,0,.14)}
 
 /* light preview panel sits on grey, page stays white */
 html.light .canvas__stage{background:#f3f4f6}

@@ -21,6 +21,10 @@ import { AuditTrail, type AuditEvent } from "@/components/ui/audit-trail"
 import { PolicyViolation } from "@/components/ui/policy-violation"
 import { PiiRedaction } from "@/components/ui/pii-redaction"
 import { ToolPermission } from "@/components/ui/tool-permission"
+import { LiquidTooltip } from "@/components/ui/liquid-tooltip"
+import { LiquidButton } from "@/components/ui/liquid-button"
+import { SlidingTabs } from "@/components/ui/sliding-tabs"
+import { SidebarToggle } from "@/components/ui/sidebar-toggle"
 
 
 
@@ -609,6 +613,108 @@ export function ToolPermissionDemo() {
   )
 }
 
+export function LiquidTooltipDemo() {
+  return (
+    <div className="demo-center">
+      <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
+        <LiquidTooltip text="Glides & tilts with cursor" shortcut="⌘D" placement="top">
+          <button type="button" className="ctl" style={{ padding: "8px 18px" }}>
+            Sweep across me
+          </button>
+        </LiquidTooltip>
+        <LiquidTooltip text="Auto-flips at viewport edges" placement="bottom">
+          <button type="button" className="ctl" style={{ padding: "8px 16px" }}>
+            Bottom side
+          </button>
+        </LiquidTooltip>
+      </div>
+    </div>
+  )
+}
+
+export function LiquidButtonDemo() {
+  const [dripping, setDripping] = React.useState(false)
+  const [variant, setVariant] = React.useState<"accent" | "obsidian">("accent")
+  const [clicks, setClicks] = React.useState(0)
+
+  return (
+    <div className="demo-center" style={{ gap: 22 }}>
+      <LiquidButton
+        label={clicks > 0 ? `Deployed (${clicks})` : "Hover to drip"}
+        variant={variant}
+        dripping={dripping}
+        onClick={() => setClicks((c) => c + 1)}
+      />
+      <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
+        <button className="ctl" onClick={() => setDripping((d) => !d)}>
+          {dripping ? "Stop drip" : "Always drip"}
+        </button>
+        <button className="ctl" onClick={() => setVariant((v) => (v === "accent" ? "obsidian" : "accent"))}>
+          {variant === "accent" ? "Obsidian" : "Accent"}
+        </button>
+        {clicks > 0 && (
+          <button className="ctl" onClick={() => setClicks(0)}>Reset</button>
+        )}
+      </div>
+    </div>
+  )
+}
+
+const TAB_ITEMS = [
+  { id: "overview", label: "Overview" },
+  { id: "activity", label: "Activity" },
+  { id: "settings", label: "Settings" },
+]
+
+export function SlidingTabsDemo() {
+  const [tab, setTab] = React.useState("overview")
+  const tabId = React.useId()
+  const blurbs: Record<string, string> = {
+    overview: "Summary metrics and live telemetry.",
+    activity: "14 commits and 3 deploys today.",
+    settings: "Access keys, webhooks, and billing.",
+  }
+
+  return (
+    <div className="demo-center" style={{ gap: 14 }}>
+      <SlidingTabs tabs={TAB_ITEMS} value={tab} onChange={setTab} layoutId={`demo-${tabId}`} />
+      <p style={{ margin: 0, fontSize: 12.5, color: "var(--muted, #8a8a96)", textAlign: "center" }}>
+        {blurbs[tab]}
+      </p>
+    </div>
+  )
+}
+
+export function SidebarToggleDemo() {
+  const [open, setOpen] = React.useState(true)
+
+  return (
+    <div className="demo-center" style={{ gap: 14 }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 14,
+          padding: "12px 16px",
+          borderRadius: 14,
+          background: "var(--surface)",
+          border: "1px solid var(--line)",
+        }}
+      >
+        <SidebarToggle open={open} onOpenChange={setOpen} size="lg" />
+        <div style={{ minWidth: 120 }}>
+          <p style={{ margin: 0, fontSize: 13, fontWeight: 600, color: "var(--fg)" }}>
+            {open ? "Sidebar expanded" : "Sidebar collapsed"}
+          </p>
+          <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "var(--muted)" }}>
+            Hover to preview direction
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 /** slug → demo. One entry per catalogue entry. */
 export const DEMOS: Record<string, React.ComponentType> = {
   "tool-call": ToolCallDemo,
@@ -631,4 +737,8 @@ export const DEMOS: Record<string, React.ComponentType> = {
   "policy-violation": PolicyViolationDemo,
   "pii-redaction": PiiRedactionDemo,
   "tool-permission": ToolPermissionDemo,
+  "liquid-tooltip": LiquidTooltipDemo,
+  "liquid-button": LiquidButtonDemo,
+  "sliding-tabs": SlidingTabsDemo,
+  "sidebar-toggle": SidebarToggleDemo,
 }

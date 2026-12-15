@@ -7,6 +7,7 @@ import { join } from "node:path"
 import { PreviewCanvas } from "@/components/PreviewCanvas"
 import { PackageTabs } from "@/components/PackageTabs"
 import { MotionIcon } from "@/components/BrandIcons"
+import { LiquidTooltip } from "@/components/ui/liquid-tooltip"
 import { CodeBlock } from "@/components/CodeBlock"
 import { DocInspector, type TocSection } from "@/components/DocInspector"
 import { TokenChips } from "@/components/TokenChips"
@@ -285,14 +286,64 @@ async function CachedComponentDoc({ slug }: { slug: string }) {
                 </a>
               </div>
             </div>
-            {entry.credits && entry.credits.length > 0 ? (
+            {(entry.contributors && entry.contributors.length > 0) ||
+            (entry.credits && entry.credits.length > 0) ? (
               <div className="doc__legal-card doc__credits">
                 <h3>Credits &amp; inspiration</h3>
-                <ul className="doc__credits-list">
-                  {entry.credits.map((credit) => (
-                    <li key={credit}>{credit}</li>
-                  ))}
-                </ul>
+                {entry.credits && entry.credits.length > 0 ? (
+                  <ul className="doc__credits-list">
+                    {entry.credits.map((credit) =>
+                      typeof credit === "string" ? (
+                        <li key={credit}>{credit}</li>
+                      ) : (
+                        <li key={credit.href + credit.label}>
+                          {credit.note ? `${credit.note} by ` : "Inspired by "}
+                          <a
+                            href={credit.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="doc__credit-link"
+                          >
+                            <span>{credit.label}</span>
+                            <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <path d="M3 9L9 3M4 3h5v5" />
+                            </svg>
+                          </a>
+                        </li>
+                      ),
+                    )}
+                  </ul>
+                ) : null}
+                {entry.contributors && entry.contributors.length > 0 ? (
+                  <div className="doc__authors">
+                    {entry.contributors.map((c) => (
+                      <LiquidTooltip
+                        key={c.github}
+                        text={c.name}
+                        shortcut={`@${c.github}`}
+                        placement="top"
+                      >
+                        <a
+                          href={`https://github.com/${c.github}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${c.name} (@${c.github}) on GitHub`}
+                          className="doc__author-avatar-link"
+                        >
+                          <img
+                            src={`https://github.com/${c.github}.png?size=96`}
+                            alt={c.name}
+                            width={42}
+                            height={42}
+                            loading="lazy"
+                            decoding="async"
+                            className="doc__author-avatar"
+                          />
+                        </a>
+                      </LiquidTooltip>
+                    ))}
+                  </div>
+                ) : null}
               </div>
             ) : null}
           </div>

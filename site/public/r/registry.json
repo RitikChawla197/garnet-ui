@@ -417,6 +417,90 @@
           "target": "components/ui/tool-permission.css"
         }
       ]
+    },
+    {
+      "name": "liquid-tooltip",
+      "type": "registry:ui",
+      "title": "Liquid Tooltip",
+      "description": "A pointer-tracking tooltip that glides and tilts smoothly with your cursor.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/liquid-tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/liquid-tooltip.tsx"
+        },
+        {
+          "path": "site/components/ui/liquid-tooltip.css",
+          "type": "registry:ui",
+          "target": "components/ui/liquid-tooltip.css"
+        }
+      ]
+    },
+    {
+      "name": "liquid-button",
+      "type": "registry:ui",
+      "title": "Liquid Button",
+      "description": "A tactile gooey pill button with cursor-tracked liquid droplets.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/liquid-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/liquid-button.tsx"
+        },
+        {
+          "path": "site/components/ui/liquid-button.css",
+          "type": "registry:ui",
+          "target": "components/ui/liquid-button.css"
+        }
+      ]
+    },
+    {
+      "name": "sliding-tabs",
+      "type": "registry:ui",
+      "title": "Sliding Tabs",
+      "description": "Dual-pill segmented tabs with spring active transfer and gliding hover highlight.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/sliding-tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sliding-tabs.tsx"
+        },
+        {
+          "path": "site/components/ui/sliding-tabs.css",
+          "type": "registry:ui",
+          "target": "components/ui/sliding-tabs.css"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-toggle",
+      "type": "registry:ui",
+      "title": "Sidebar Toggle",
+      "description": "An animated window-and-pane sidebar toggle with directional hover cue.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/sidebar-toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sidebar-toggle.tsx"
+        },
+        {
+          "path": "site/components/ui/sidebar-toggle.css",
+          "type": "registry:ui",
+          "target": "components/ui/sidebar-toggle.css"
+        }
+      ]
     }
   ]
 }

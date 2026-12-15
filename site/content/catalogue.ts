@@ -14,6 +14,20 @@ export interface PropRow {
   desc: string
 }
 
+export interface CreditContributor {
+  name: string
+  github: string
+  role?: string
+}
+
+export type CreditItem =
+  | string
+  | {
+      label: string
+      href: string
+      note?: string
+    }
+
 export interface Entry {
   slug: string
   title: string
@@ -25,7 +39,8 @@ export interface Entry {
   /** How it behaves, in prose. */
   interaction: string
   dependencies: string[]
-  credits?: string[]
+  credits?: CreditItem[]
+  contributors?: CreditContributor[]
   props: PropRow[]
   usage: string
 }
@@ -694,6 +709,131 @@ export function Consent() {
       ]}
     />
   )
+}`,
+  },
+  {
+    slug: "liquid-tooltip",
+    title: "Liquid Tooltip",
+    category: "Interaction",
+    drop: "06",
+    tagline: "A pointer-tracking tooltip that glides and tilts smoothly with your cursor.",
+    why: "Static tooltips freeze at one rigid pixel while your cursor sweeps across wide actions. Spring-linked pointer tracking gives tooltips physical weight, auto-flips near screen edges, and counter-shifts the arrow cleanly.",
+    interaction:
+      "Tracks pointer offset across the trigger with spring physics for translational glide and tilt, auto-flips between top/bottom/left/right when clipped, skips sticky hover on touch screens, and honors reduced motion.",
+    dependencies: ["motion"],
+    credits: [
+      "Adapted from PhiTech UI by Saurabh Jaiswal",
+      { label: "ShitUI", href: "https://shitui.in", note: "Pointer-tracking tooltip craft" },
+    ],
+    contributors: [{ name: "Saurabh Jaiswal", github: "Saurabh-J14", role: "Creator" }],
+    props: [
+      { name: "text", type: "React.ReactNode", desc: "Content displayed inside the floating tooltip bubble." },
+      { name: "shortcut", type: "string", desc: "Optional keyboard shortcut pill rendered beside the tooltip label." },
+      { name: "placement", type: '"top" | "bottom" | "left" | "right"', def: '"top"', desc: "Preferred side relative to the trigger. Auto-flips near viewport edges." },
+      { name: "disabled", type: "boolean", def: "false", desc: "Disables opening while still rendering the wrapped trigger." },
+      { name: "children", type: "React.ReactNode", desc: "Trigger content wrapped by the pointer listener." },
+    ],
+    usage: `import { LiquidTooltip } from "@/components/ui/liquid-tooltip"
+
+export function ActionHint() {
+  return (
+    <LiquidTooltip text="Move cursor across me" placement="top">
+      <button type="button">Deploy preview</button>
+    </LiquidTooltip>
+  )
+}`,
+  },
+  {
+    slug: "liquid-button",
+    title: "Liquid Button",
+    category: "Interaction",
+    drop: "06",
+    tagline: "A tactile gooey pill button with cursor-tracked liquid droplets.",
+    why: "Hero actions often settle for a flat hover tint. Layering an SVG gooey filter beneath razor-sharp text lets viscous droplets merge out of the pill toward the cursor without blurring the label.",
+    interaction:
+      "Applies an SVG Gaussian blur and alpha contrast filter to the button pill and droplets while keeping the foreground label separate. Tracks pointer X across the button to steer a trailing droplet and disables drip loops under reduced motion.",
+    dependencies: ["motion"],
+    credits: [
+      "Adapted from PhiTech UI by Saurabh Jaiswal",
+      { label: "ShitUI", href: "https://shitui.in", note: "Gooey SVG liquid droplet CTA craft" },
+    ],
+    contributors: [{ name: "Saurabh Jaiswal", github: "Saurabh-J14", role: "Creator" }],
+    props: [
+      { name: "label", type: "string", def: '"Hover me"', desc: "Button label shown when children are omitted." },
+      { name: "variant", type: '"accent" | "obsidian"', def: '"accent"', desc: "Garnet accent pill or tactile obsidian/white neutral surface." },
+      { name: "dripping", type: "boolean", def: "false", desc: "Keep liquid droplet motion active even when not hovered." },
+      { name: "disabled", type: "boolean", def: "false", desc: "Locks interaction and disables droplet motion." },
+      { name: "onClick", type: "MouseEventHandler<HTMLButtonElement>", desc: "Click handler forwarded to the underlying button." },
+    ],
+    usage: `import { LiquidButton } from "@/components/ui/liquid-button"
+
+export function LaunchCta() {
+  return <LiquidButton label="Deploy release" onClick={() => console.log("deploy")} />
+}`,
+  },
+  {
+    slug: "sliding-tabs",
+    title: "Sliding Tabs",
+    category: "Interaction",
+    drop: "06",
+    tagline: "Dual-pill segmented tabs with spring active transfer and gliding hover highlight.",
+    why: "Ordinary tabs snap borders on click and show harsh color blocks on hover. Separating the active spring pill from a soft hover pill gives instant tactile feedback with keyboard arrow navigation.",
+    interaction:
+      "Renders a shared Framer Motion layoutId pill behind the selected tab plus a second ghost pill gliding under hovered tabs. Supports controlled/uncontrolled state, Left/Right/Home/End keyboard navigation, and tap compression.",
+    dependencies: ["motion"],
+    credits: [
+      "Adapted from PhiTech UI by Saurabh Jaiswal",
+      { label: "ShitUI", href: "https://shitui.in", note: "Dual-pill gliding tabs craft" },
+    ],
+    contributors: [{ name: "Saurabh Jaiswal", github: "Saurabh-J14", role: "Creator" }],
+    props: [
+      { name: "tabs", type: "SlidingTabItem[]", desc: "Array of { id: string, label: React.ReactNode } items." },
+      { name: "value", type: "string", desc: "Controlled active tab id." },
+      { name: "defaultValue", type: "string", desc: "Initial active tab id when uncontrolled." },
+      { name: "onChange", type: "(id: string) => void", desc: "Called when the selected tab changes." },
+      { name: "layoutId", type: "string", def: '"rg-sliding-tabs"', desc: "Unique Framer Motion layout namespace per tab group." },
+    ],
+    usage: `import { SlidingTabs } from "@/components/ui/sliding-tabs"
+
+export function ViewSwitch() {
+  return (
+    <SlidingTabs
+      defaultValue="overview"
+      tabs={[
+        { id: "overview", label: "Overview" },
+        { id: "metrics", label: "Metrics" },
+        { id: "logs", label: "Logs" },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "sidebar-toggle",
+    title: "Sidebar Toggle",
+    category: "Interaction",
+    drop: "06",
+    tagline: "An animated window-and-pane sidebar toggle with directional hover cue.",
+    why: "Generic hamburger lines say nothing about what opens or which way it slides. Showing a live pane inside a window frame that fills, shifts its divider, and reveals a directional chevron on hover communicates intent at a glance.",
+    interaction:
+      "Spring-animates the inner sidebar fill and vertical divider between open and collapsed states while revealing a directional chevron on hover or focus. Supports controlled/uncontrolled usage and reduced motion.",
+    dependencies: ["motion"],
+    credits: [
+      "Animated window-pane sidebar icon built in PhiTech UI by Saurabh Jaiswal",
+      { label: "ShitUI", href: "https://shitui.in", note: "UI component ecosystem & motion credit" },
+    ],
+    contributors: [{ name: "Saurabh Jaiswal", github: "Saurabh-J14", role: "Creator" }],
+    props: [
+      { name: "open", type: "boolean", desc: "Controlled sidebar open state." },
+      { name: "defaultOpen", type: "boolean", def: "true", desc: "Initial state when uncontrolled." },
+      { name: "onOpenChange", type: "(open: boolean) => void", desc: "Called when toggled." },
+      { name: "size", type: '"sm" | "md" | "lg"', def: '"md"', desc: "Button footprint size." },
+      { name: "label", type: "string", def: '"Toggle sidebar"', desc: "Accessible aria-label for the toggle button." },
+    ],
+    usage: `import { SidebarToggle } from "@/components/ui/sidebar-toggle"
+
+export function ShellBar() {
+  return <SidebarToggle defaultOpen onOpenChange={(open) => console.log(open)} />
 }`,
   },
 ]

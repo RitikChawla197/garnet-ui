@@ -1,0 +1,78 @@
+/* sidebar-toggle — morphing window & animated pane trigger with hover cue. */
+.rg-sbt {
+  --sb-surface: #1b1b20;
+  --sb-hover: #26262d;
+  --sb-fg: #e4e4e9;
+  --sb-active: var(--accent, #c01c3c);
+  --sb-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    0 4px 12px -4px rgba(0, 0, 0, 0.5);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 11px;
+  corner-shape: squircle;
+  background: var(--sb-surface);
+  color: var(--sb-fg);
+  box-shadow: var(--sb-shadow);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.rg-sbt--sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.rg-sbt--md {
+  width: 38px;
+  height: 38px;
+}
+
+.rg-sbt--lg {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+}
+
+.rg-sbt:hover {
+  background: var(--sb-hover);
+}
+
+.rg-sbt[data-open="on"] .rg-sbt__pane {
+  color: var(--sb-active);
+}
+
+.rg-sbt:focus-visible {
+  box-shadow: var(--sb-shadow), 0 0 0 2px var(--sb-active);
+}
+
+.rg-sbt__svg {
+  width: 19px;
+  height: 19px;
+}
+
+.rg-sbt--sm .rg-sbt__svg {
+  width: 16px;
+  height: 16px;
+}
+
+.rg-sbt--lg .rg-sbt__svg {
+  width: 21px;
+  height: 21px;
+}
+
+.rg-sbt__cue {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.rg-sbt:hover .rg-sbt__cue,
+.rg-sbt:focus-visible .rg-sbt__cue {
+  opacity: 1;
+}
