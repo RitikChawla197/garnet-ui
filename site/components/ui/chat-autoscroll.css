@@ -1,0 +1,118 @@
+/* chat-autoscroll — Garnet sticky stream viewport with manual scroll release & jump-to-latest pill. */
+.rg-cas {
+  --cas-shell: #141416;
+  --cas-recess: #0d0d10;
+  --cas-raise: #262629;
+  --cas-fg: #ededef;
+  --cas-muted: #868593;
+  --cas-ok: #34d399;
+  --cas-warn: #fbbf24;
+  --cas-accent: var(--accent, #c01c3c);
+  --cas-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+
+  width: 100%;
+  max-width: 440px;
+  padding: 9px 11px;
+  border-radius: 18px;
+  corner-shape: squircle;
+  background: var(--cas-shell);
+  color: var(--cas-fg);
+  box-shadow: var(--cas-shadow);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-cas__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.rg-cas__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--cas-muted);
+}
+
+.rg-cas__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cas-warn);
+}
+
+.rg-cas__state[data-pinned="on"] .rg-cas__dot {
+  background: var(--cas-ok);
+}
+
+.rg-cas__count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: var(--cas-muted);
+}
+
+.rg-cas__box {
+  position: relative;
+  border-radius: 11px;
+  background: var(--cas-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+}
+
+.rg-cas__feed {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.rg-cas__msg {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.rg-cas__msg[data-role="user"] {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.rg-cas__role {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cas-muted);
+}
+
+.rg-cas__text {
+  margin: 2px 0 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--cas-fg);
+}
+
+.rg-cas__jump {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  translate: -50% 0;
+  z-index: 5;
+  border: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--cas-accent);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.65);
+}

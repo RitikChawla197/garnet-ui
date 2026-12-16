@@ -1,0 +1,13 @@
+/* number-ticker — tabular numeric readout with viewport-triggered eased counting. */
+.rg-nt {
+  --nt-fg: #ededef;
+  --nt-accent: var(--accent, #c01c3c);
+
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  color: var(--nt-fg);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}

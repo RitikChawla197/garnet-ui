@@ -1,0 +1,267 @@
+/* testimonial-wall — Garnet social proof wall with masonry grid and paused marquee lanes. */
+.rg-tw {
+  --tw-shell: #141416;
+  --tw-recess: #0d0d10;
+  --tw-raise: #262629;
+  --tw-hover: #1b1b20;
+  --tw-fg: #ededef;
+  --tw-muted: #868593;
+  --tw-accent: var(--accent, #c01c3c);
+  --tw-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.35),
+    0 4px 16px -6px rgba(0, 0, 0, 0.5);
+  --tw-dur: 28s;
+
+  position: relative;
+  width: 100%;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-tw--grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.rg-tw--grid[data-cols="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+  .rg-tw--grid,
+  .rg-tw--grid[data-cols="2"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.rg-tw--marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.rg-tw--vertical {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  height: var(--tw-vh, 280px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+@media (max-width: 420px) {
+  .rg-tw--vertical {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.rg-tw__lane {
+  width: 100%;
+  overflow: hidden;
+  padding: 2px 0;
+}
+
+.rg-tw--vertical .rg-tw__lane {
+  height: 100%;
+  padding: 0 2px;
+}
+
+.rg-tw__track {
+  display: flex;
+  width: max-content;
+  gap: 10px;
+  animation: rg-tw-scroll var(--tw-dur) linear infinite;
+  will-change: transform;
+}
+
+.rg-tw--vertical .rg-tw__track {
+  flex-direction: column;
+  width: 100%;
+  height: max-content;
+  animation-name: rg-tw-scroll-y;
+}
+
+.rg-tw__lane[data-reverse="on"] .rg-tw__track {
+  animation-direction: reverse;
+}
+
+.rg-tw--marquee[data-pause="on"]:hover .rg-tw__track,
+.rg-tw--marquee[data-pause="on"]:focus-within .rg-tw__track {
+  animation-play-state: paused;
+}
+
+.rg-tw--marquee[data-reduced="on"] .rg-tw__track {
+  animation: none;
+}
+
+.rg-tw__group {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.rg-tw--vertical .rg-tw__group {
+  flex-direction: column;
+}
+
+.rg-tw__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: var(--tw-shell);
+  color: var(--tw-fg);
+  box-shadow: var(--tw-shadow);
+  text-align: left;
+  transition: background-color 0.16s ease, box-shadow 0.18s ease;
+}
+
+.rg-tw--marquee .rg-tw__card {
+  width: 248px;
+  flex: none;
+}
+
+.rg-tw--vertical .rg-tw__card {
+  width: 100%;
+  padding: 10px 12px;
+  gap: 7px;
+}
+
+.rg-tw__card--interactive {
+  cursor: pointer;
+}
+
+.rg-tw__card--interactive:hover,
+.rg-tw__card:hover {
+  background: var(--tw-hover);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--tw-accent) 26%, rgba(255, 255, 255, 0.1)),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.11),
+    0 8px 22px -10px rgba(0, 0, 0, 0.58);
+}
+
+.rg-tw__card--interactive:focus-visible {
+  outline: none;
+  box-shadow: var(--tw-shadow), 0 0 0 2px var(--tw-accent);
+}
+
+.rg-tw__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-tw__author-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.rg-tw__avatar,
+.rg-tw__initials {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 999px;
+}
+
+.rg-tw__avatar {
+  object-fit: cover;
+}
+
+.rg-tw__initials {
+  display: inline-grid;
+  place-items: center;
+  background: var(--tw-recess);
+  color: var(--tw-fg);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.rg-tw__meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rg-tw__author {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--tw-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-tw__badge {
+  flex: none;
+  color: var(--tw-accent);
+}
+
+.rg-tw__role {
+  font-size: 11px;
+  color: var(--tw-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-tw__source {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--tw-recess);
+  color: var(--tw-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.rg-tw__quote {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: color-mix(in srgb, var(--tw-fg) 88%, transparent);
+}
+
+@keyframes rg-tw-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(-50% - 5px), 0, 0);
+  }
+}
+
+@keyframes rg-tw-scroll-y {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, calc(-50% - 5px), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-tw__track {
+    animation: none;
+  }
+}

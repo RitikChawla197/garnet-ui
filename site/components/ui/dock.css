@@ -1,0 +1,107 @@
+/* dock — magnifying frosted glass icon rail with floating blur-reveal labels. */
+.rg-dock {
+  --dk-rail: rgba(20, 20, 23, 0.88);
+  --dk-tile: #222227;
+  --dk-tile-hover: #2d2d34;
+  --dk-fg: #f1f1f4;
+  --dk-muted: #9898a6;
+  --dk-accent: var(--accent, #c01c3c);
+  --dk-tip-bg: #141416;
+  --dk-tip-fg: #ededef;
+  --dk-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    0 16px 38px -12px rgba(0, 0, 0, 0.72);
+  --dk-tile-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 4px 10px -4px rgba(0, 0, 0, 0.45);
+  --dk-base: 42px;
+
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: calc(var(--dk-base) + 18px);
+  padding: 9px 11px;
+  border-radius: 20px;
+  corner-shape: squircle;
+  background: var(--dk-rail);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--dk-shadow);
+}
+
+.rg-dock__slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.rg-dock__tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 13px;
+  corner-shape: squircle;
+  background: var(--dk-tile);
+  color: var(--dk-muted);
+  text-decoration: none;
+  box-shadow: var(--dk-tile-shadow);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.rg-dock__tile:hover,
+.rg-dock__tile[data-active="on"] {
+  background: var(--dk-tile-hover);
+  color: var(--dk-fg);
+}
+
+.rg-dock__tile:focus-visible {
+  box-shadow: var(--dk-tile-shadow), 0 0 0 2px var(--dk-accent);
+}
+
+.rg-dock__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.rg-dock__dot {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--dk-accent);
+  translate: -50% 0;
+}
+
+.rg-dock__tip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 4px 9px;
+  border-radius: 8px;
+  corner-shape: squircle;
+  background: var(--dk-tip-bg);
+  color: var(--dk-tip-fg);
+  font-size: 11px;
+  font-weight: 560;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 8px 20px -6px rgba(0, 0, 0, 0.65);
+}

@@ -1,0 +1,132 @@
+/* carousel — Garnet swipeable showcase deck with autoplay, loop & TRACK dots. */
+.rg-car {
+  --car-shell: #141416;
+  --car-recess: #0d0d10;
+  --car-raise: #262629;
+  --car-fg: #ededef;
+  --car-muted: #868593;
+  --car-accent: var(--accent, #c01c3c);
+  --car-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 410px;
+  padding: 10px;
+  border-radius: 18px;
+  corner-shape: squircle;
+  background: var(--car-shell);
+  color: var(--car-fg);
+  box-shadow: var(--car-shadow);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-car__viewport {
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--car-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+}
+
+.rg-car__slide {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  min-height: 106px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.rg-car__slide:active {
+  cursor: grabbing;
+}
+
+.rg-car__shead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-car__tag {
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--car-accent) 16%, var(--car-shell));
+  color: var(--car-fg);
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.rg-car__metric {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: var(--car-muted);
+}
+
+.rg-car__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rg-car__cap {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.44;
+  color: var(--car-muted);
+}
+
+.rg-car__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-car__dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rg-car__dot {
+  position: relative;
+  width: 18px;
+  height: 5px;
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.rg-car__dot-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--car-accent);
+}
+
+.rg-car__nav {
+  display: flex;
+  gap: 4px;
+}
+
+.rg-car__nbtn {
+  width: 24px;
+  height: 22px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--car-recess);
+  color: var(--car-fg);
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+}

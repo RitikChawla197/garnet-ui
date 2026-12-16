@@ -1,0 +1,75 @@
+/* text-animations — split blur-rise, cipher scramble, typewriter & metallic sweep text. */
+.rg-tx {
+  --tx-fg: #ededef;
+  --tx-muted: #9898a6;
+  --tx-accent: var(--accent, #c01c3c);
+  --tx-dur: 2.2s;
+
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  color: var(--tx-fg);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+.rg-tx__word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+.rg-tx--scramble,
+.rg-tx--typewriter {
+  font-variant-numeric: tabular-nums;
+}
+
+.rg-tx__caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  border-radius: 999px;
+  background: var(--tx-accent);
+  vertical-align: -0.14em;
+  animation: rgTxBlink 0.9s steps(1) infinite;
+}
+
+.rg-tx--shimmer {
+  background: linear-gradient(
+    110deg,
+    var(--tx-muted) 22%,
+    var(--tx-fg) 46%,
+    color-mix(in srgb, var(--tx-accent) 70%, var(--tx-fg)) 52%,
+    var(--tx-fg) 58%,
+    var(--tx-muted) 78%
+  );
+  background-size: 240% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: rgTxShimmer var(--tx-dur) linear infinite;
+}
+
+@keyframes rgTxBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes rgTxShimmer {
+  0% { background-position: 110% 0; }
+  100% { background-position: -110% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-tx__caret {
+    display: none;
+  }
+  .rg-tx--shimmer {
+    animation: none;
+    background: none;
+    color: var(--tx-fg);
+    -webkit-text-fill-color: currentColor;
+  }
+}

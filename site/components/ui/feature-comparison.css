@@ -1,0 +1,235 @@
+/* feature-comparison — Garnet obsidian comparison matrix with pointer row tracker & segmented filter. */
+.rg-fc {
+  --fc-shell: #141416;
+  --fc-recess: #0d0d10;
+  --fc-raise: #262629;
+  --fc-hover: rgba(255, 255, 255, 0.045);
+  --fc-fg: #ededef;
+  --fc-muted: #868593;
+  --fc-ok: #34d399;
+  --fc-warn: #fbbf24;
+  --fc-no: #52525e;
+  --fc-accent: var(--accent, #c01c3c);
+  --fc-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.35),
+    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+
+  width: 100%;
+  max-width: 440px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  corner-shape: squircle;
+  background: var(--fc-shell);
+  color: var(--fc-fg);
+  box-shadow: var(--fc-shadow);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-fc__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(84px, 0.85fr) minmax(72px, 0.75fr);
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.rg-fc__col-head {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.rg-fc__col-head--primary,
+.rg-fc__col-head--comp {
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rg-fc__tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--fc-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+}
+
+.rg-fc__tab {
+  position: relative;
+  border: 0;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--fc-muted);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.15s ease;
+}
+
+.rg-fc__tab[data-active="on"],
+.rg-fc__tab:hover {
+  color: var(--fc-fg);
+}
+
+.rg-fc__tab:focus-visible {
+  box-shadow: 0 0 0 2px var(--fc-accent);
+}
+
+.rg-fc__tab-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  background: var(--fc-raise);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+}
+
+.rg-fc__tab-label {
+  position: relative;
+  z-index: 1;
+}
+
+.rg-fc__label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fc-muted);
+}
+
+.rg-fc__prod {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fc-fg);
+}
+
+.rg-fc__badge {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fc-accent) 18%, transparent);
+  color: color-mix(in srgb, var(--fc-accent) 76%, #ffffff);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.rg-fc__comp {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--fc-muted);
+}
+
+.rg-fc__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 6px;
+}
+
+.rg-fc__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(84px, 0.85fr) minmax(72px, 0.75fr);
+  align-items: center;
+  gap: 8px;
+  padding: 7px 6px;
+  border-radius: 10px;
+}
+
+.rg-fc__row-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: var(--fc-hover);
+  pointer-events: none;
+}
+
+.rg-fc__cell {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.rg-fc__cell--feature {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.rg-fc__cell--primary,
+.rg-fc__cell--comp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rg-fc__feat {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fc-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-fc__hint {
+  font-size: 10.5px;
+  color: var(--fc-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-fc__glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+}
+
+.rg-fc__glyph--ok {
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--fc-ok);
+}
+
+.rg-fc__glyph--ok[data-hi="on"] {
+  background: color-mix(in srgb, var(--fc-accent) 18%, transparent);
+  color: color-mix(in srgb, var(--fc-accent) 78%, #ffffff);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fc-accent) 30%, transparent);
+}
+
+.rg-fc__glyph--no {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--fc-no);
+}
+
+.rg-fc__pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--fc-recess);
+  color: var(--fc-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.rg-fc__pill[data-hi="on"] {
+  background: color-mix(in srgb, var(--fc-accent) 14%, var(--fc-recess));
+  color: var(--fc-fg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fc-accent) 32%, transparent);
+}
+
+.rg-fc__pill--warn {
+  background: rgba(251, 191, 36, 0.1);
+  color: var(--fc-warn);
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.22);
+}

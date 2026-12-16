@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentProps } from "react";
 import Link from "next/link";
-import { motion, useAnimate } from "motion/react";
+import { motion, useAnimate, useReducedMotion } from "motion/react";
 import { arc } from "motion";
 import { cn } from "@/lib/utils";
 
@@ -33,6 +33,7 @@ export function BounceSidebar({
   className,
   ...props
 }: BounceSidebarProps) {
+  const reduced = useReducedMotion();
   const [internalValue, setInternalValue] = useState(defaultValue);
   const activeIndex = value ?? internalValue;
 
@@ -99,9 +100,9 @@ export function BounceSidebar({
     animate(
       dot.current,
       { x: 0, y: toY },
-      { duration: 0.25, ease: "easeOut", path },
+      reduced ? { duration: 0 } : { duration: 0.25, ease: "easeOut", path },
     );
-  }, [activeIndex, animate, dot, dotSize]);
+  }, [activeIndex, animate, dot, dotSize, reduced]);
 
   const select = (index: number) => {
     if (value === undefined) setInternalValue(index);

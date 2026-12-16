@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "border-beam",
+  "title": "Border Beam",
+  "description": "Animated conic gradient beam travelling smoothly around any rounded container.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "site/components/ui/border-beam.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport \"./border-beam.css\"\nimport { useReducedMotion } from \"motion/react\"\n\nexport interface BorderBeamProps {\n  /** Sweep cycle duration in seconds. Defaults to 5. */\n  duration?: number\n  /** Beam border stroke thickness in pixels. Defaults to 1.5. */\n  borderWidth?: number\n  /** Initial animation delay in seconds. Defaults to 0. */\n  delay?: number\n  /** Leading beam color (CSS color). Defaults to Garnet accent. */\n  colorFrom?: string\n  /** Trailing fade color (CSS color). Defaults to warm highlight. */\n  colorTo?: string\n  /** Toggle beam sweep without unmounting. Defaults to true. */\n  active?: boolean\n  className?: string\n}\n\nexport function BorderBeam({\n  duration = 5,\n  borderWidth = 1.5,\n  delay = 0,\n  colorFrom,\n  colorTo,\n  active = true,\n  className = \"\",\n}: BorderBeamProps) {\n  const reduce = useReducedMotion()\n\n  const style: React.CSSProperties = {\n    [\"--bb-dur\" as string]: `${duration}s`,\n    [\"--bb-delay\" as string]: `${delay}s`,\n    [\"--bb-width\" as string]: `${borderWidth}px`,\n    ...(colorFrom ? { [\"--bb-from\" as string]: colorFrom } : null),\n    ...(colorTo ? { [\"--bb-to\" as string]: colorTo } : null),\n  }\n\n  return (\n    <span\n      aria-hidden=\"true\"\n      className={`rg-beam ${className}`}\n      data-active={active && !reduce ? \"on\" : \"off\"}\n      style={style}\n    >\n      <span className=\"rg-beam__sweep\" />\n    </span>\n  )\n}\n\nexport default BorderBeam\n",
+      "type": "registry:ui",
+      "target": "components/ui/border-beam.tsx"
+    },
+    {
+      "path": "site/components/ui/border-beam.css",
+      "content": "/* border-beam — masked conic gradient beam travelling smoothly around any rounded container. */\n.rg-beam {\n  --bb-from: var(--accent, #c01c3c);\n  --bb-to: #fda4af;\n  --bb-dur: 5s;\n  --bb-delay: 0s;\n  --bb-width: 1.5px;\n\n  position: absolute;\n  inset: 0;\n  border-radius: inherit;\n  padding: var(--bb-width);\n  pointer-events: none;\n  overflow: hidden;\n  -webkit-mask:\n    linear-gradient(#fff 0 0) content-box,\n    linear-gradient(#fff 0 0);\n  -webkit-mask-composite: xor;\n  mask:\n    linear-gradient(#fff 0 0) content-box,\n    linear-gradient(#fff 0 0);\n  mask-composite: exclude;\n  opacity: 0;\n  transition: opacity 0.25s ease;\n}\n\n.rg-beam[data-active=\"on\"] {\n  opacity: 1;\n}\n\n.rg-beam__sweep {\n  position: absolute;\n  left: 50%;\n  top: 50%;\n  width: max(220%, 360px);\n  aspect-ratio: 1;\n  translate: -50% -50%;\n  background: conic-gradient(\n    from 0deg,\n    transparent 0deg 280deg,\n    var(--bb-to) 320deg,\n    var(--bb-from) 348deg,\n    transparent 360deg\n  );\n  animation: rgBeamSpin var(--bb-dur) linear var(--bb-delay) infinite;\n  will-change: transform;\n}\n\n.rg-beam[data-active=\"off\"] .rg-beam__sweep {\n  animation-play-state: paused;\n}\n\n@keyframes rgBeamSpin {\n  from { transform: rotate(0deg); }\n  to { transform: rotate(360deg); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .rg-beam {\n    opacity: 0;\n  }\n  .rg-beam__sweep {\n    animation: none;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/border-beam.css"
+    }
+  ]
+}

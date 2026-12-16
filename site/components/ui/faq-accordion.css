@@ -1,0 +1,218 @@
+/* faq-accordion — Garnet grouped FAQ disclosure with instant search & category filter. */
+.rg-faq {
+  --faq-shell: #141416;
+  --faq-recess: #0d0d10;
+  --faq-raise: #262629;
+  --faq-fg: #ededef;
+  --faq-muted: #868593;
+  --faq-accent: var(--accent, #c01c3c);
+  --faq-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 460px;
+  padding: 10px;
+  border-radius: 18px;
+  corner-shape: squircle;
+  background: var(--faq-shell);
+  color: var(--faq-fg);
+  box-shadow: var(--faq-shadow);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-faq__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.rg-faq__search {
+  flex: 1 1 160px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 9px;
+  background: var(--faq-recess);
+  color: var(--faq-muted);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.rg-faq__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--faq-fg);
+  font-size: 11px;
+  outline: none;
+}
+
+.rg-faq__input::placeholder {
+  color: var(--faq-muted);
+}
+
+.rg-faq__input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.rg-faq__clear {
+  border: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--faq-raise);
+  color: var(--faq-fg);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rg-faq__tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--faq-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+}
+
+.rg-faq__tab {
+  position: relative;
+  border: 0;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--faq-muted);
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.14s ease;
+}
+
+.rg-faq__tab[data-active="on"] {
+  color: var(--faq-fg);
+}
+
+.rg-faq__tab-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  background: var(--faq-raise);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+}
+
+.rg-faq__tab-label {
+  position: relative;
+  z-index: 1;
+}
+
+.rg-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rg-faq__item {
+  border-radius: 11px;
+  background: var(--faq-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+  overflow: hidden;
+  transition: box-shadow 0.16s ease;
+}
+
+.rg-faq__item[data-open="on"] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--faq-accent) 34%, rgba(255, 255, 255, 0.08));
+}
+
+.rg-faq__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  padding: 7px 9px;
+  background: transparent;
+  color: var(--faq-fg);
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+
+.rg-faq__qwrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.rg-faq__badge {
+  flex: none;
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--faq-muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.rg-faq__q {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-faq__chev {
+  flex: none;
+  color: var(--faq-muted);
+}
+
+.rg-faq__panel {
+  overflow: hidden;
+}
+
+.rg-faq__a {
+  margin: 0;
+  padding: 0 9px 8px;
+  font-size: 10.5px;
+  line-height: 1.44;
+  color: var(--faq-muted);
+}
+
+.rg-faq__empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 11px;
+  background: var(--faq-recess);
+  color: var(--faq-muted);
+  font-size: 11px;
+}
+
+.rg-faq__reset {
+  border: 0;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--faq-raise);
+  color: var(--faq-fg);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}

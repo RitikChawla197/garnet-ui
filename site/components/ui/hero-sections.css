@@ -1,0 +1,163 @@
+/* hero-sections — Garnet sequential blur-rise hero layouts with coordinated peer-push CTA pair. */
+.rg-hs {
+  --hs-shell: #141416;
+  --hs-recess: #0d0d10;
+  --hs-raise: #262629;
+  --hs-fg: #ededef;
+  --hs-muted: #868593;
+  --hs-ok: #34d399;
+  --hs-accent: var(--accent, #c01c3c);
+  --hs-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 8px 24px -10px rgba(0, 0, 0, 0.6);
+
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 470px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  corner-shape: squircle;
+  background: var(--hs-shell);
+  color: var(--hs-fg);
+  box-shadow: var(--hs-shadow);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-hs__glow {
+  position: absolute;
+  inset: -40% 10% auto 10%;
+  height: 140px;
+  border-radius: 999px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--hs-accent) 22%, transparent), transparent 68%);
+  pointer-events: none;
+}
+
+.rg-hs__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.rg-hs--centered .rg-hs__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.rg-hs--split .rg-hs__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.rg-hs__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--hs-recess);
+  color: var(--hs-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.rg-hs__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--hs-accent);
+}
+
+.rg-hs__title {
+  margin: 8px 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  color: var(--hs-fg);
+}
+
+.rg-hs__sub {
+  margin: 0;
+  max-width: 340px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--hs-muted);
+}
+
+.rg-hs__ctas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.rg-hs__btn {
+  border: 0;
+  padding: 6px 12px;
+  border-radius: 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.rg-hs__btn--primary {
+  background: var(--hs-accent);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+}
+
+.rg-hs__btn--ghost {
+  background: var(--hs-raise);
+  color: var(--hs-fg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.rg-hs__aside {
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: var(--hs-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.rg-hs__aside-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rg-hs__aside-lbl {
+  font-size: 10.5px;
+  color: var(--hs-muted);
+}
+
+.rg-hs__aside-live {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--hs-ok);
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.rg-hs__aside-val {
+  margin-top: 6px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.rg-hs__aside-sub {
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: var(--hs-muted);
+}

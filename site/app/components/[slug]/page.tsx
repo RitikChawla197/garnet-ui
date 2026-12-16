@@ -297,7 +297,7 @@ async function CachedComponentDoc({ slug }: { slug: string }) {
                         <li key={credit}>{credit}</li>
                       ) : (
                         <li key={credit.href + credit.label}>
-                          {credit.note ? `${credit.note} by ` : "Inspired by "}
+                          {credit.note ? `${credit.note} ` : "Inspired by "}
                           <a
                             href={credit.href}
                             target="_blank"

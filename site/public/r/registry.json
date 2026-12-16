@@ -440,27 +440,6 @@
       ]
     },
     {
-      "name": "liquid-button",
-      "type": "registry:ui",
-      "title": "Liquid Button",
-      "description": "A tactile gooey pill button with cursor-tracked liquid droplets.",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "site/components/ui/liquid-button.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/liquid-button.tsx"
-        },
-        {
-          "path": "site/components/ui/liquid-button.css",
-          "type": "registry:ui",
-          "target": "components/ui/liquid-button.css"
-        }
-      ]
-    },
-    {
       "name": "sliding-tabs",
       "type": "registry:ui",
       "title": "Sliding Tabs",
@@ -499,6 +478,1161 @@
           "path": "site/components/ui/sidebar-toggle.css",
           "type": "registry:ui",
           "target": "components/ui/sidebar-toggle.css"
+        }
+      ]
+    },
+    {
+      "name": "number-ticker",
+      "type": "registry:ui",
+      "title": "Number Ticker",
+      "description": "Animated numeric counting with easing, Intl formatting, and scroll triggers.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/number-ticker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/number-ticker.tsx"
+        },
+        {
+          "path": "site/components/ui/number-ticker.css",
+          "type": "registry:ui",
+          "target": "components/ui/number-ticker.css"
+        }
+      ]
+    },
+    {
+      "name": "text-animations",
+      "type": "registry:ui",
+      "title": "Text Animations",
+      "description": "Split blur-reveal, cipher scramble, typewriter caret, and metallic gradient-sweep text.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/text-animations.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/text-animations.tsx"
+        },
+        {
+          "path": "site/components/ui/text-animations.css",
+          "type": "registry:ui",
+          "target": "components/ui/text-animations.css"
+        }
+      ]
+    },
+    {
+      "name": "spotlight-card",
+      "type": "registry:ui",
+      "title": "Spotlight Card",
+      "description": "Cursor-tracking radial spotlight and subtle spring 3D tilt on hover.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/spotlight-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/spotlight-card.tsx"
+        },
+        {
+          "path": "site/components/ui/spotlight-card.css",
+          "type": "registry:ui",
+          "target": "components/ui/spotlight-card.css"
+        }
+      ]
+    },
+    {
+      "name": "border-beam",
+      "type": "registry:ui",
+      "title": "Border Beam",
+      "description": "Animated conic gradient beam travelling smoothly around any rounded container.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/border-beam.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/border-beam.tsx"
+        },
+        {
+          "path": "site/components/ui/border-beam.css",
+          "type": "registry:ui",
+          "target": "components/ui/border-beam.css"
+        }
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "title": "Marquee",
+      "description": "Infinite GPU-composited horizontal ticker with edge fade and hover pause.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/marquee.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/marquee.tsx"
+        },
+        {
+          "path": "site/components/ui/marquee.css",
+          "type": "registry:ui",
+          "target": "components/ui/marquee.css"
+        }
+      ]
+    },
+    {
+      "name": "dock",
+      "type": "registry:ui",
+      "title": "Dock",
+      "description": "macOS-style frosted glass magnifying icon dock with floating labels.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/dock.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dock.tsx"
+        },
+        {
+          "path": "site/components/ui/dock.css",
+          "type": "registry:ui",
+          "target": "components/ui/dock.css"
+        }
+      ]
+    },
+    {
+      "name": "animated-button",
+      "type": "registry:ui",
+      "title": "Animated Button",
+      "description": "Shimmer, magnetic pull, radial ripple, gradient-border, and morph-to-loading button variants.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/animated-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/animated-button.tsx"
+        },
+        {
+          "path": "site/components/ui/animated-button.css",
+          "type": "registry:ui",
+          "target": "components/ui/animated-button.css"
+        }
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "type": "registry:ui",
+      "title": "Bento Grid",
+      "description": "Asymmetric multi-span feature grid with hover elevation and accent CTA tiles.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/bento-grid.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bento-grid.tsx"
+        },
+        {
+          "path": "site/components/ui/bento-grid.css",
+          "type": "registry:ui",
+          "target": "components/ui/bento-grid.css"
+        }
+      ]
+    },
+    {
+      "name": "testimonial-wall",
+      "type": "registry:ui",
+      "title": "Testimonial Wall",
+      "description": "Masonry grid or infinite marquee wall in horizontal or opposing vertical dual lanes.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/testimonial-wall.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/testimonial-wall.tsx"
+        },
+        {
+          "path": "site/components/ui/testimonial-wall.css",
+          "type": "registry:ui",
+          "target": "components/ui/testimonial-wall.css"
+        }
+      ]
+    },
+    {
+      "name": "feature-comparison",
+      "type": "registry:ui",
+      "title": "Feature Comparison",
+      "description": "Product-vs-competitor matrix with animated checkmarks, partial pills, and row-advantage filtering.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/feature-comparison.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/feature-comparison.tsx"
+        },
+        {
+          "path": "site/components/ui/feature-comparison.css",
+          "type": "registry:ui",
+          "target": "components/ui/feature-comparison.css"
+        }
+      ]
+    },
+    {
+      "name": "footer-blocks",
+      "type": "registry:ui",
+      "title": "Footer Blocks",
+      "description": "Multi-column obsidian footer with live status pill, social icons, and stateful newsletter capture.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/footer-blocks.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/footer-blocks.tsx"
+        },
+        {
+          "path": "site/components/ui/footer-blocks.css",
+          "type": "registry:ui",
+          "target": "components/ui/footer-blocks.css"
+        }
+      ]
+    },
+    {
+      "name": "prompt-version-history",
+      "type": "registry:ui",
+      "title": "Prompt Version History",
+      "description": "Prompt revision switcher with automatic line diffing, author metadata, and one-click rollback.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/prompt-version-history.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/prompt-version-history.tsx"
+        },
+        {
+          "path": "site/components/ui/prompt-version-history.css",
+          "type": "registry:ui",
+          "target": "components/ui/prompt-version-history.css"
+        }
+      ]
+    },
+    {
+      "name": "data-grid",
+      "type": "registry:ui",
+      "title": "Data Grid",
+      "description": "Virtualized large-dataset table with row grouping, pivot summary matrix, column resize, and CSV export.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/data-grid.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/data-grid.tsx"
+        },
+        {
+          "path": "site/components/ui/data-grid.css",
+          "type": "registry:ui",
+          "target": "components/ui/data-grid.css"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Core click target with five variants, four sizes, icon slots, blur-swap loading, and tactile spring press.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button.tsx"
+        },
+        {
+          "path": "site/components/ui/button.css",
+          "type": "registry:ui",
+          "target": "components/ui/button.css"
+        }
+      ]
+    },
+    {
+      "name": "date-range-picker",
+      "type": "registry:ui",
+      "title": "Date Range Picker",
+      "description": "Dual-calendar date range selector with quick presets and comparison-period highlighting.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/date-range-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/date-range-picker.tsx"
+        },
+        {
+          "path": "site/components/ui/date-range-picker.css",
+          "type": "registry:ui",
+          "target": "components/ui/date-range-picker.css"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "Hierarchical tree with drag-and-drop reorder, async lazy loading, and multi-select checkboxes.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/tree-view.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tree-view.tsx"
+        },
+        {
+          "path": "site/components/ui/tree-view.css",
+          "type": "registry:ui",
+          "target": "components/ui/tree-view.css"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Searchable typeahead select with async loading, multi-select chips, and full keyboard navigation.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/combobox.tsx"
+        },
+        {
+          "path": "site/components/ui/combobox.css",
+          "type": "registry:ui",
+          "target": "components/ui/combobox.css"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "Command Palette",
+      "description": "Cmd-K search over actions, pages, and records with grouped results and keyboard navigation.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/command-palette.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/command-palette.tsx"
+        },
+        {
+          "path": "site/components/ui/command-palette.css",
+          "type": "registry:ui",
+          "target": "components/ui/command-palette.css"
+        }
+      ]
+    },
+    {
+      "name": "file-upload-dropzone",
+      "type": "registry:ui",
+      "title": "File Upload Dropzone",
+      "description": "Drag-and-drop file uploader with per-file progress bars, type/size validation, and instant retry.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/file-upload-dropzone.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/file-upload-dropzone.tsx"
+        },
+        {
+          "path": "site/components/ui/file-upload-dropzone.css",
+          "type": "registry:ui",
+          "target": "components/ui/file-upload-dropzone.css"
+        }
+      ]
+    },
+    {
+      "name": "form-wizard",
+      "type": "registry:ui",
+      "title": "Form Wizard",
+      "description": "Multi-step onboarding and checkout wizard with per-step validation, draft persistence, and back navigation.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/form-wizard.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/form-wizard.tsx"
+        },
+        {
+          "path": "site/components/ui/form-wizard.css",
+          "type": "registry:ui",
+          "target": "components/ui/form-wizard.css"
+        }
+      ]
+    },
+    {
+      "name": "pricing-table",
+      "type": "registry:ui",
+      "title": "Pricing Table",
+      "description": "Tiered SaaS pricing cards with animated monthly/yearly toggle, highlighted tier, and feature checklists.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/pricing-table.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pricing-table.tsx"
+        },
+        {
+          "path": "site/components/ui/pricing-table.css",
+          "type": "registry:ui",
+          "target": "components/ui/pricing-table.css"
+        }
+      ]
+    },
+    {
+      "name": "hero-sections",
+      "type": "registry:ui",
+      "title": "Hero Sections",
+      "description": "Composed centered and split SaaS hero layouts with staggered blur-rise entrance and peer-push CTAs.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/hero-sections.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hero-sections.tsx"
+        },
+        {
+          "path": "site/components/ui/hero-sections.css",
+          "type": "registry:ui",
+          "target": "components/ui/hero-sections.css"
+        }
+      ]
+    },
+    {
+      "name": "cost-usage-dashboard",
+      "type": "registry:ui",
+      "title": "Cost and Usage Dashboard",
+      "description": "FinOps AI spend breakdown by team, model, and user across 7d/30d windows with budget threshold alerts.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/cost-usage-dashboard.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/cost-usage-dashboard.tsx"
+        },
+        {
+          "path": "site/components/ui/cost-usage-dashboard.css",
+          "type": "registry:ui",
+          "target": "components/ui/cost-usage-dashboard.css"
+        }
+      ]
+    },
+    {
+      "name": "quota-rate-limit",
+      "type": "registry:ui",
+      "title": "Quota and Rate Limit Indicator",
+      "description": "Live remaining API quota meter, window reset countdown timer, and graceful fallback degradation banner.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/quota-rate-limit.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/quota-rate-limit.tsx"
+        },
+        {
+          "path": "site/components/ui/quota-rate-limit.css",
+          "type": "registry:ui",
+          "target": "components/ui/quota-rate-limit.css"
+        }
+      ]
+    },
+    {
+      "name": "retry-backoff-banner",
+      "type": "registry:ui",
+      "title": "Retry with Backoff Banner",
+      "description": "Exponential backoff retry banner showing attempt count, live SVG countdown ring, and manual cancel.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/retry-backoff-banner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/retry-backoff-banner.tsx"
+        },
+        {
+          "path": "site/components/ui/retry-backoff-banner.css",
+          "type": "registry:ui",
+          "target": "components/ui/retry-backoff-banner.css"
+        }
+      ]
+    },
+    {
+      "name": "chat-autoscroll",
+      "type": "registry:ui",
+      "title": "Chat Autoscroll",
+      "description": "Sticky streaming feed that releases cleanly on manual scroll up and offers a Jump to latest pill.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/chat-autoscroll.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chat-autoscroll.tsx"
+        },
+        {
+          "path": "site/components/ui/chat-autoscroll.css",
+          "type": "registry:ui",
+          "target": "components/ui/chat-autoscroll.css"
+        }
+      ]
+    },
+    {
+      "name": "slash-command",
+      "type": "registry:ui",
+      "title": "Slash Command Palette",
+      "description": "Discoverable /command popup menu embedded cleanly inside a chat prompt composer.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/slash-command.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/slash-command.tsx"
+        },
+        {
+          "path": "site/components/ui/slash-command.css",
+          "type": "registry:ui",
+          "target": "components/ui/slash-command.css"
+        }
+      ]
+    },
+    {
+      "name": "session-handoff",
+      "type": "registry:ui",
+      "title": "Session Handoff Card",
+      "description": "Human-agent escalation card carrying conversation context, stated reason, queue ETA, and transfer state.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/session-handoff.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/session-handoff.tsx"
+        },
+        {
+          "path": "site/components/ui/session-handoff.css",
+          "type": "registry:ui",
+          "target": "components/ui/session-handoff.css"
+        }
+      ]
+    },
+    {
+      "name": "confidence-indicator",
+      "type": "registry:ui",
+      "title": "Confidence Indicator",
+      "description": "Epistemic uncertainty signal pairing numeric confidence bars with a collapsible scoring basis drawer.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/confidence-indicator.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/confidence-indicator.tsx"
+        },
+        {
+          "path": "site/components/ui/confidence-indicator.css",
+          "type": "registry:ui",
+          "target": "components/ui/confidence-indicator.css"
+        }
+      ]
+    },
+    {
+      "name": "streaming-file-drop",
+      "type": "registry:ui",
+      "title": "Streaming File Drop",
+      "description": "Chat attachment dropzone displaying real-time Uploading, Indexing, Analyzing, and Ready token states.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/streaming-file-drop.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/streaming-file-drop.tsx"
+        },
+        {
+          "path": "site/components/ui/streaming-file-drop.css",
+          "type": "registry:ui",
+          "target": "components/ui/streaming-file-drop.css"
+        }
+      ]
+    },
+    {
+      "name": "model-comparison-split",
+      "type": "registry:ui",
+      "title": "Model Comparison Split",
+      "description": "Evaluate one prompt across multiple models side by side with latency, token, and cost telemetry.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/model-comparison-split.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/model-comparison-split.tsx"
+        },
+        {
+          "path": "site/components/ui/model-comparison-split.css",
+          "type": "registry:ui",
+          "target": "components/ui/model-comparison-split.css"
+        }
+      ]
+    },
+    {
+      "name": "rag-source-inspector",
+      "type": "registry:ui",
+      "title": "RAG Source Inspector",
+      "description": "Traceable RAG panel inspecting retrieved documents, relevance scores, chunk excerpts, and source links.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/rag-source-inspector.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/rag-source-inspector.tsx"
+        },
+        {
+          "path": "site/components/ui/rag-source-inspector.css",
+          "type": "registry:ui",
+          "target": "components/ui/rag-source-inspector.css"
+        }
+      ]
+    },
+    {
+      "name": "faq-accordion",
+      "type": "registry:ui",
+      "title": "FAQ Accordion",
+      "description": "Grouped FAQ disclosure with live search filtering, category tabs, and spring height reveals.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/faq-accordion.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/faq-accordion.tsx"
+        },
+        {
+          "path": "site/components/ui/faq-accordion.css",
+          "type": "registry:ui",
+          "target": "components/ui/faq-accordion.css"
+        }
+      ]
+    },
+    {
+      "name": "consent-cookie-manager",
+      "type": "registry:ui",
+      "title": "Consent / Cookie Manager",
+      "description": "Granular cookie consent preferences with local persistence and timestamped policy audit trail.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/consent-cookie-manager.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/consent-cookie-manager.tsx"
+        },
+        {
+          "path": "site/components/ui/consent-cookie-manager.css",
+          "type": "registry:ui",
+          "target": "components/ui/consent-cookie-manager.css"
+        }
+      ]
+    },
+    {
+      "name": "conversation-branch-tree",
+      "type": "registry:ui",
+      "title": "Conversation Branch Tree",
+      "description": "Fork a conversation at any turn, trace tree lineage, and compare sibling branches side by side.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/conversation-branch-tree.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/conversation-branch-tree.tsx"
+        },
+        {
+          "path": "site/components/ui/conversation-branch-tree.css",
+          "type": "registry:ui",
+          "target": "components/ui/conversation-branch-tree.css"
+        }
+      ]
+    },
+    {
+      "name": "evaluation-scorecard",
+      "type": "registry:ui",
+      "title": "Evaluation Scorecard",
+      "description": "Rate outputs against weighted rubric criteria, compute live aggregates, and compare version deltas.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/evaluation-scorecard.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/evaluation-scorecard.tsx"
+        },
+        {
+          "path": "site/components/ui/evaluation-scorecard.css",
+          "type": "registry:ui",
+          "target": "components/ui/evaluation-scorecard.css"
+        }
+      ]
+    },
+    {
+      "name": "input-field",
+      "type": "registry:ui",
+      "title": "Input Field",
+      "description": "Text input with floating label, prefix/suffix chips, validation path-draw, and error shake.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/input-field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input-field.tsx"
+        },
+        {
+          "path": "site/components/ui/input-field.css",
+          "type": "registry:ui",
+          "target": "components/ui/input-field.css"
+        }
+      ]
+    },
+    {
+      "name": "modal-dialog",
+      "type": "registry:ui",
+      "title": "Modal / Dialog",
+      "description": "Accessible dialog overlay with focus trapping, body scroll lock, Escape dismiss, and POP spring.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/modal-dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/modal-dialog.tsx"
+        },
+        {
+          "path": "site/components/ui/modal-dialog.css",
+          "type": "registry:ui",
+          "target": "components/ui/modal-dialog.css"
+        }
+      ]
+    },
+    {
+      "name": "toast-stack",
+      "type": "registry:ui",
+      "title": "Toast / Notification Stack",
+      "description": "Stacked notification queue with progressive depth layering, hover fan-out, and swipe-to-dismiss.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/toast-stack.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/toast-stack.tsx"
+        },
+        {
+          "path": "site/components/ui/toast-stack.css",
+          "type": "registry:ui",
+          "target": "components/ui/toast-stack.css"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Collapsible content sections with active accent rails, rotating chevrons, and spring height disclosure.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/accordion.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/accordion.tsx"
+        },
+        {
+          "path": "site/components/ui/accordion.css",
+          "type": "registry:ui",
+          "target": "components/ui/accordion.css"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Nested action menu with arrow-key navigation, checkbox items, and keyboard shortcut badges.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dropdown-menu.tsx"
+        },
+        {
+          "path": "site/components/ui/dropdown-menu.css",
+          "type": "registry:ui",
+          "target": "components/ui/dropdown-menu.css"
+        }
+      ]
+    },
+    {
+      "name": "switch-toggle",
+      "type": "registry:ui",
+      "title": "Switch / Toggle",
+      "description": "Binary switch control with tactile spring thumb travel and built-in async loading spinner.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/switch-toggle.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/switch-toggle.tsx"
+        },
+        {
+          "path": "site/components/ui/switch-toggle.css",
+          "type": "registry:ui",
+          "target": "components/ui/switch-toggle.css"
+        }
+      ]
+    },
+    {
+      "name": "slider-range",
+      "type": "registry:ui",
+      "title": "Slider / Range",
+      "description": "Single and dual-handle range slider with step ticks, arrow-key nudging, and live drag tooltips.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/slider-range.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/slider-range.tsx"
+        },
+        {
+          "path": "site/components/ui/slider-range.css",
+          "type": "registry:ui",
+          "target": "components/ui/slider-range.css"
+        }
+      ]
+    },
+    {
+      "name": "stepper-progress",
+      "type": "registry:ui",
+      "title": "Stepper / Progress",
+      "description": "Multi-step pipeline stepper with animated checkmarks, connector fills, and error-branch recovery.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/stepper-progress.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/stepper-progress.tsx"
+        },
+        {
+          "path": "site/components/ui/stepper-progress.css",
+          "type": "registry:ui",
+          "target": "components/ui/stepper-progress.css"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-loader",
+      "type": "registry:ui",
+      "title": "Skeleton Loader",
+      "description": "Content-shaped loading placeholders with specular sweep shimmer and smooth reveal handoff.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/skeleton-loader.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/skeleton-loader.tsx"
+        },
+        {
+          "path": "site/components/ui/skeleton-loader.css",
+          "type": "registry:ui",
+          "target": "components/ui/skeleton-loader.css"
+        }
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Swipeable showcase deck with hover-paused autoplay, loop wraparound, and TRACK dot indicators.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/carousel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/carousel.tsx"
+        },
+        {
+          "path": "site/components/ui/carousel.css",
+          "type": "registry:ui",
+          "target": "components/ui/carousel.css"
+        }
+      ]
+    },
+    {
+      "name": "avatar-group",
+      "type": "registry:ui",
+      "title": "Avatar Group",
+      "description": "Overlapping collaborator stack with spring hover lift, presence status dots, and +N overflow list.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/avatar-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar-group.tsx"
+        },
+        {
+          "path": "site/components/ui/avatar-group.css",
+          "type": "registry:ui",
+          "target": "components/ui/avatar-group.css"
+        }
+      ]
+    },
+    {
+      "name": "badge-pill",
+      "type": "registry:ui",
+      "title": "Badge / Status Pill",
+      "description": "Tactile status pill supporting pulsing live dots, inline icons, six semantic tones, and dismissible chips.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/badge-pill.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/badge-pill.tsx"
+        },
+        {
+          "path": "site/components/ui/badge-pill.css",
+          "type": "registry:ui",
+          "target": "components/ui/badge-pill.css"
+        }
+      ]
+    },
+    {
+      "name": "pivot-table",
+      "type": "registry:ui",
+      "title": "Pivot Table",
+      "description": "Multi-dimension pivot grid with drag-or-swap axis wells, Sum/Avg rollups, and live subtotals.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/pivot-table.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pivot-table.tsx"
+        },
+        {
+          "path": "site/components/ui/pivot-table.css",
+          "type": "registry:ui",
+          "target": "components/ui/pivot-table.css"
+        }
+      ]
+    },
+    {
+      "name": "gantt-scheduler",
+      "type": "registry:ui",
+      "title": "Gantt / Scheduler",
+      "description": "Resource timeline grid with spring-animated task bars, schedule shifting, and dependency cues.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/gantt-scheduler.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gantt-scheduler.tsx"
+        },
+        {
+          "path": "site/components/ui/gantt-scheduler.css",
+          "type": "registry:ui",
+          "target": "components/ui/gantt-scheduler.css"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-editor",
+      "type": "registry:ui",
+      "title": "Rich Text Editor",
+      "description": "WYSIWYG document canvas with inline tables, margin comments, and clickable tracked revisions.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/rich-text-editor.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/rich-text-editor.tsx"
+        },
+        {
+          "path": "site/components/ui/rich-text-editor.css",
+          "type": "registry:ui",
+          "target": "components/ui/rich-text-editor.css"
+        }
+      ]
+    },
+    {
+      "name": "org-chart",
+      "type": "registry:ui",
+      "title": "Org Chart",
+      "description": "Collapsible organizational hierarchy tree with active node selection and one-click JSON export.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/org-chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/org-chart.tsx"
+        },
+        {
+          "path": "site/components/ui/org-chart.css",
+          "type": "registry:ui",
+          "target": "components/ui/org-chart.css"
+        }
+      ]
+    },
+    {
+      "name": "kanban-board",
+      "type": "registry:ui",
+      "title": "Kanban Board",
+      "description": "Draggable workflow columns with swimlane filtering, card movement, and live WIP limit indicators.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/kanban-board.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/kanban-board.tsx"
+        },
+        {
+          "path": "site/components/ui/kanban-board.css",
+          "type": "registry:ui",
+          "target": "components/ui/kanban-board.css"
+        }
+      ]
+    },
+    {
+      "name": "agent-run-replay",
+      "type": "registry:ui",
+      "title": "Agent Run Replay",
+      "description": "Deterministic timeline scrubber inspecting state transitions and tool payloads of a completed run.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/agent-run-replay.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/agent-run-replay.tsx"
+        },
+        {
+          "path": "site/components/ui/agent-run-replay.css",
+          "type": "registry:ui",
+          "target": "components/ui/agent-run-replay.css"
+        }
+      ]
+    },
+    {
+      "name": "latency-breakdown-waterfall",
+      "type": "registry:ui",
+      "title": "Latency Breakdown Waterfall",
+      "description": "Pipeline latency waterfall splitting end-to-end duration across retrieval, tools, inference, and post-processing.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/latency-breakdown-waterfall.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/latency-breakdown-waterfall.tsx"
+        },
+        {
+          "path": "site/components/ui/latency-breakdown-waterfall.css",
+          "type": "registry:ui",
+          "target": "components/ui/latency-breakdown-waterfall.css"
         }
       ]
     }

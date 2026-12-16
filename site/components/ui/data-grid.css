@@ -1,0 +1,320 @@
+/* data-grid — Garnet virtualized table with grouping, pivot matrix, column resize & CSV export. */
+.rg-dg {
+  --dg-shell: #141416;
+  --dg-recess: #0d0d10;
+  --dg-raise: #262629;
+  --dg-hover: #1e1e23;
+  --dg-fg: #ededef;
+  --dg-muted: #868593;
+  --dg-ok: #34d399;
+  --dg-accent: var(--accent, #c01c3c);
+  --dg-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.35),
+    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+
+  width: 100%;
+  max-width: 470px;
+  border-radius: 18px;
+  corner-shape: squircle;
+  overflow: hidden;
+  background: var(--dg-shell);
+  color: var(--dg-fg);
+  box-shadow: var(--dg-shadow);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-dg__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.rg-dg__modes {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--dg-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+}
+
+.rg-dg__mode {
+  position: relative;
+  border: 0;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dg-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.15s ease;
+}
+
+.rg-dg__mode[data-active="on"],
+.rg-dg__mode:hover {
+  color: var(--dg-fg);
+}
+
+.rg-dg__mode:focus-visible {
+  box-shadow: 0 0 0 2px var(--dg-accent);
+}
+
+.rg-dg__mode-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: var(--dg-raise);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+}
+
+.rg-dg__mode-label {
+  position: relative;
+  z-index: 1;
+}
+
+.rg-dg__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rg-dg__count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  color: var(--dg-muted);
+}
+
+.rg-dg__export {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 25px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--dg-raise);
+  color: var(--dg-fg);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+.rg-dg__export:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--dg-accent);
+}
+
+.rg-dg__export-in {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.rg-dg__scroll-x {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.rg-dg__header {
+  display: grid;
+  min-width: 100%;
+  width: max-content;
+  height: 30px;
+  background: var(--dg-recess);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.rg-dg__th {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--dg-muted);
+  cursor: pointer;
+  user-select: none;
+  min-width: 0;
+}
+
+.rg-dg__th[data-align="right"] {
+  justify-content: flex-end;
+}
+
+.rg-dg__th:hover {
+  color: var(--dg-fg);
+}
+
+.rg-dg__th-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-dg__sort {
+  flex: none;
+  font-size: 10px;
+  color: var(--dg-accent);
+}
+
+.rg-dg__resizer {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  right: 0;
+  width: 6px;
+  cursor: col-resize;
+}
+
+.rg-dg__resizer::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  right: 2px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: background-color 0.15s ease;
+}
+
+.rg-dg__resizer:hover::after {
+  background: var(--dg-accent);
+}
+
+.rg-dg__viewport {
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+  min-width: max-content;
+}
+
+.rg-dg__spacer {
+  position: relative;
+  width: 100%;
+}
+
+.rg-dg__row,
+.rg-dg__group-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: grid;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background-color 0.12s ease;
+}
+
+.rg-dg__row:hover {
+  background: var(--dg-hover);
+}
+
+.rg-dg__td {
+  padding: 0 10px;
+  font-size: 11.5px;
+  color: var(--dg-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-dg__td[data-align="right"] {
+  justify-self: end;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.rg-dg__group-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 0 10px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--dg-recess);
+  color: var(--dg-fg);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rg-dg__caret {
+  font-size: 10px;
+  color: var(--dg-muted);
+  transition: transform 0.15s ease;
+}
+
+.rg-dg__caret[data-open="on"] {
+  transform: rotate(90deg);
+}
+
+.rg-dg__gcount {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dg-accent) 18%, transparent);
+  color: color-mix(in srgb, var(--dg-accent) 76%, #ffffff);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.rg-dg__pivot-wrap {
+  overflow: auto;
+}
+
+.rg-dg__pivot {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+}
+
+.rg-dg__pivot th {
+  position: sticky;
+  top: 0;
+  padding: 7px 10px;
+  background: var(--dg-recess);
+  color: var(--dg-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.rg-dg__pivot td {
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.rg-dg__pivot th.rg-dg__num,
+.rg-dg__pivot td.rg-dg__num {
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.rg-dg__pivot-key {
+  font-weight: 600;
+}
+
+.rg-dg__pivot-total {
+  font-weight: 600;
+  color: var(--dg-ok);
+}

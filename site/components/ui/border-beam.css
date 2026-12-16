@@ -1,0 +1,65 @@
+/* border-beam — masked conic gradient beam travelling smoothly around any rounded container. */
+.rg-beam {
+  --bb-from: var(--accent, #c01c3c);
+  --bb-to: #fda4af;
+  --bb-dur: 5s;
+  --bb-delay: 0s;
+  --bb-width: 1.5px;
+
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--bb-width);
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.rg-beam[data-active="on"] {
+  opacity: 1;
+}
+
+.rg-beam__sweep {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(220%, 360px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 280deg,
+    var(--bb-to) 320deg,
+    var(--bb-from) 348deg,
+    transparent 360deg
+  );
+  animation: rgBeamSpin var(--bb-dur) linear var(--bb-delay) infinite;
+  will-change: transform;
+}
+
+.rg-beam[data-active="off"] .rg-beam__sweep {
+  animation-play-state: paused;
+}
+
+@keyframes rgBeamSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-beam {
+    opacity: 0;
+  }
+  .rg-beam__sweep {
+    animation: none;
+  }
+}

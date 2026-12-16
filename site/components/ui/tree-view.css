@@ -1,0 +1,228 @@
+/* tree-view — Garnet obsidian hierarchy with pointer DnD reorder, async lazy loading & multi-select. */
+.rg-tv {
+  --tv-shell: #141416;
+  --tv-recess: #0d0d10;
+  --tv-raise: #262629;
+  --tv-hover: rgba(255, 255, 255, 0.045);
+  --tv-fg: #ededef;
+  --tv-muted: #868593;
+  --tv-accent: var(--accent, #c01c3c);
+  --tv-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.35),
+    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+
+  width: 100%;
+  max-width: 440px;
+  padding: 10px 11px;
+  border-radius: 18px;
+  corner-shape: squircle;
+  background: var(--tv-shell);
+  color: var(--tv-fg);
+  box-shadow: var(--tv-shadow);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-tv__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 22px;
+  margin-bottom: 7px;
+  padding: 0 2px;
+}
+
+.rg-tv__hint {
+  font-size: 10.5px;
+  color: var(--tv-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-tv__head-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.rg-tv__sel-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tv-accent) 18%, transparent);
+  color: color-mix(in srgb, var(--tv-accent) 76%, #ffffff);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.rg-tv__clear {
+  border: 0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--tv-recess);
+  color: var(--tv-muted);
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rg-tv__clear:hover {
+  color: var(--tv-fg);
+}
+
+.rg-tv__well {
+  max-height: 168px;
+  overflow-y: auto;
+  padding: 4px;
+  border-radius: 11px;
+  background: var(--tv-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+}
+
+.rg-tv__children {
+  overflow: hidden;
+}
+
+.rg-tv__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding-right: 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  cursor: grab;
+  transition: background-color 0.14s ease, opacity 0.14s ease;
+}
+
+.rg-tv__row:hover {
+  background: var(--tv-hover);
+}
+
+.rg-tv__row[data-selected="on"] {
+  background: color-mix(in srgb, var(--tv-accent) 12%, transparent);
+}
+
+.rg-tv__row[data-dragging="on"] {
+  opacity: 0.45;
+}
+
+.rg-tv__row[data-drop="before"]::before,
+.rg-tv__row[data-drop="after"]::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--tv-accent);
+  pointer-events: none;
+}
+
+.rg-tv__row[data-drop="before"]::before {
+  top: -1px;
+}
+
+.rg-tv__row[data-drop="after"]::after {
+  bottom: -1px;
+}
+
+.rg-tv__row[data-drop="inside"] {
+  box-shadow: inset 0 0 0 1px var(--tv-accent);
+  background: color-mix(in srgb, var(--tv-accent) 14%, transparent);
+}
+
+.rg-tv__chev {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--tv-muted);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.rg-tv__chev[data-hidden="on"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.rg-tv__arrow {
+  display: inline-block;
+}
+
+.rg-tv__check {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 0;
+  padding: 0;
+  border-radius: 4px;
+  background: var(--tv-shell);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rg-tv__check[data-checked="on"] {
+  background: var(--tv-accent);
+  box-shadow: none;
+}
+
+.rg-tv__label {
+  flex: 1;
+  min-width: 0;
+  color: var(--tv-fg);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.rg-tv__meta {
+  flex: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: var(--tv-muted);
+}
+
+.rg-tv__grip {
+  flex: none;
+  font-size: 10px;
+  letter-spacing: -1px;
+  color: var(--tv-muted);
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.rg-tv__row:hover .rg-tv__grip {
+  opacity: 0.7;
+}
+
+.rg-tv__spin {
+  animation: rg-tv-spin 0.8s linear infinite;
+}
+
+@keyframes rg-tv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-tv__spin {
+    animation-duration: 2s;
+  }
+}

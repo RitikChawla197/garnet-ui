@@ -1,0 +1,49 @@
+/* spotlight-card — cursor-tracking radial glow and spring 3D tilt container. */
+.rg-spot__stage {
+  perspective: 900px;
+  width: 100%;
+}
+
+.rg-spot {
+  --sc-surface: #141416;
+  --sc-fg: #ededef;
+  --sc-muted: #868593;
+  --sc-accent: var(--accent, #c01c3c);
+  --sc-spot: color-mix(in srgb, var(--sc-accent) 22%, rgba(255, 255, 255, 0.08));
+  --sc-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    0 14px 32px -14px rgba(0, 0, 0, 0.65);
+
+  position: relative;
+  overflow: hidden;
+  padding: 18px 20px;
+  border-radius: 18px;
+  corner-shape: squircle;
+  background: var(--sc-surface);
+  color: var(--sc-fg);
+  box-shadow: var(--sc-shadow);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: box-shadow 0.2s ease;
+}
+
+.rg-spot[data-hover="on"] {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--sc-accent) 34%, rgba(255, 255, 255, 0.12)),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+    0 18px 40px -14px rgba(0, 0, 0, 0.72);
+}
+
+.rg-spot__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  z-index: 0;
+}
+
+.rg-spot__content {
+  position: relative;
+  z-index: 1;
+}

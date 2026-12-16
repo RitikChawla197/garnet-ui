@@ -1,0 +1,236 @@
+/* file-upload-dropzone — Garnet obsidian dropzone with progress, validation & retry. */
+.rg-fup {
+  --fup-shell: #141416;
+  --fup-recess: #0d0d10;
+  --fup-raise: #262629;
+  --fup-fg: #ededef;
+  --fup-muted: #868593;
+  --fup-ok: #34d399;
+  --fup-bad: #f87171;
+  --fup-accent: var(--accent, #c01c3c);
+  --fup-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+
+  width: 100%;
+  max-width: 440px;
+  padding: 10px 11px;
+  border-radius: 18px;
+  corner-shape: squircle;
+  background: var(--fup-shell);
+  color: var(--fup-fg);
+  box-shadow: var(--fup-shadow);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-fup__hidden {
+  display: none;
+}
+
+.rg-fup__zone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: var(--fup-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+  outline: none;
+  transition: box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.rg-fup__zone:hover,
+.rg-fup__zone[data-drag="on"] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fup-accent) 48%, rgba(255, 255, 255, 0.12));
+  background: color-mix(in srgb, var(--fup-accent) 6%, var(--fup-recess));
+}
+
+.rg-fup__zone[data-err="on"] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fup-bad) 60%, transparent);
+}
+
+.rg-fup__zone:focus-visible {
+  box-shadow: 0 0 0 2px var(--fup-accent);
+}
+
+.rg-fup__zone-main {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.rg-fup__ico {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 8px;
+  background: var(--fup-raise);
+  color: var(--fup-fg);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rg-fup__copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rg-fup__title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--fup-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-fup__sub {
+  font-size: 10px;
+  color: var(--fup-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-fup__demo-btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.rg-fup__mini-btn {
+  border: 0;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: var(--fup-raise);
+  color: var(--fup-fg);
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.rg-fup__mini-btn:hover {
+  background: #303036;
+}
+
+.rg-fup__alert {
+  overflow: hidden;
+  margin-top: 6px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(248, 113, 113, 0.12);
+  color: var(--fup-bad);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.rg-fup__queue {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+  max-height: 114px;
+  overflow-y: auto;
+}
+
+.rg-fup__item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: var(--fup-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+}
+
+.rg-fup__row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-fup__name {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--fup-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-fup__row-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.rg-fup__size {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: var(--fup-muted);
+}
+
+.rg-fup__item[data-status="error"] .rg-fup__size {
+  color: var(--fup-bad);
+}
+
+.rg-fup__retry {
+  border: 0;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--fup-accent) 20%, transparent);
+  color: color-mix(in srgb, var(--fup-accent) 82%, #ffffff);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rg-fup__ok {
+  color: var(--fup-ok);
+}
+
+.rg-fup__rm {
+  border: 0;
+  padding: 0 3px;
+  background: transparent;
+  color: var(--fup-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.rg-fup__rm:hover {
+  color: var(--fup-fg);
+}
+
+.rg-fup__track {
+  height: 3px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.rg-fup__bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--fup-accent);
+}
+
+.rg-fup__bar[data-status="done"] {
+  background: var(--fup-ok);
+}
+
+.rg-fup__bar[data-status="error"] {
+  background: var(--fup-bad);
+}

@@ -1,0 +1,158 @@
+/* toast-stack — Garnet queued notification stack with swipe dismiss & fan-out. */
+.rg-tst {
+  --tst-shell: #141416;
+  --tst-recess: #0d0d10;
+  --tst-raise: #262629;
+  --tst-fg: #ededef;
+  --tst-muted: #868593;
+  --tst-ok: #34d399;
+  --tst-warn: #fbbf24;
+  --tst-err: #f87171;
+  --tst-accent: var(--accent, #c01c3c);
+  --tst-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 10px 26px -10px rgba(0, 0, 0, 0.65);
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 380px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-tst__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-tst__count {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: var(--tst-muted);
+}
+
+.rg-tst__controls {
+  display: flex;
+  gap: 5px;
+}
+
+.rg-tst__fan,
+.rg-tst__add {
+  border: 0;
+  padding: 4px 9px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rg-tst__fan {
+  background: var(--tst-recess);
+  color: var(--tst-muted);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.rg-tst__add {
+  background: var(--tst-accent);
+  color: #ffffff;
+}
+
+.rg-tst__stack {
+  position: relative;
+  min-height: 152px;
+}
+
+.rg-tst__card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 13px;
+  corner-shape: squircle;
+  background: var(--tst-shell);
+  color: var(--tst-fg);
+  box-shadow: var(--tst-shadow);
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.rg-tst__card:active {
+  cursor: grabbing;
+}
+
+.rg-tst__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--tst-accent);
+}
+
+.rg-tst__card[data-tone="success"] .rg-tst__dot {
+  background: var(--tst-ok);
+}
+
+.rg-tst__card[data-tone="warning"] .rg-tst__dot {
+  background: var(--tst-warn);
+}
+
+.rg-tst__card[data-tone="error"] .rg-tst__dot {
+  background: var(--tst-err);
+}
+
+.rg-tst__copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.rg-tst__title {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-tst__desc {
+  font-size: 10px;
+  color: var(--tst-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-tst__close {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tst-recess);
+  color: var(--tst-muted);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rg-tst__empty {
+  display: grid;
+  place-items: center;
+  min-height: 92px;
+  padding: 12px;
+  border-radius: 13px;
+  background: var(--tst-recess);
+  color: var(--tst-muted);
+  font-size: 10.5px;
+  text-align: center;
+}

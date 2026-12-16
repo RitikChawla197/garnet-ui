@@ -52,6 +52,7 @@
   width: var(--ot-size);
   height: var(--ot-size);
   border-radius: var(--ot-radius);
+  corner-shape: squircle;
   background: var(--ot-cell);
   box-shadow: var(--ot-shadow);
   color: var(--ot-fg);

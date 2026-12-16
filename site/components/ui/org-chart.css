@@ -1,0 +1,156 @@
+/* org-chart — Garnet collapsible hierarchy chart with JSON export & spring stems. */
+.rg-org {
+  --org-shell: #141416;
+  --org-recess: #0d0d10;
+  --org-raise: #262629;
+  --org-fg: #ededef;
+  --org-muted: #868593;
+  --org-line: rgba(255, 255, 255, 0.16);
+  --org-accent: var(--accent, #c01c3c);
+  --org-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 450px;
+  padding: 9px 10px;
+  border-radius: 18px;
+  corner-shape: squircle;
+  background: var(--org-shell);
+  color: var(--org-fg);
+  box-shadow: var(--org-shadow);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-org__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-org__title {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.rg-org__export {
+  border: 0;
+  padding: 3.5px 9px;
+  border-radius: 8px;
+  background: var(--org-recess);
+  color: var(--org-fg);
+  font-size: 10px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.rg-org__canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--org-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+}
+
+.rg-org__root-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.rg-org__card,
+.rg-org__leaf {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--org-shell);
+  color: var(--org-fg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.rg-org__card[data-active="on"],
+.rg-org__leaf[data-active="on"] {
+  box-shadow: inset 0 0 0 1.5px var(--org-accent);
+}
+
+.rg-org__name {
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rg-org__role {
+  font-size: 9px;
+  color: var(--org-muted);
+  white-space: nowrap;
+}
+
+.rg-org__toggle {
+  position: absolute;
+  bottom: -8px;
+  padding: 0 5px;
+  height: 15px;
+  border-radius: 999px;
+  background: var(--org-raise);
+  color: var(--org-fg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 15px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.rg-org__children-wrap {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rg-org__stem {
+  width: 1.5px;
+  height: 12px;
+  margin-top: 6px;
+  background: var(--org-line);
+}
+
+.rg-org__grid {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding-top: 6px;
+  border-top: 1.5px solid var(--org-line);
+}
+
+.rg-org__branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.rg-org__leaf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+}
+
+.rg-org__leaf {
+  padding: 4.5px 8px;
+  background: var(--org-raise);
+}

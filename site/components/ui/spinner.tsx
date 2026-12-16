@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import "./spinner.css"
+import { useReducedMotion } from "motion/react"
 
 export type SpinnerVariant = "orbit" | "prism"
 
@@ -24,12 +25,14 @@ export function Spinner({
   label,
   className = "",
 }: SpinnerProps) {
+  const reduce = useReducedMotion()
   const decorative = !label
 
   return (
     <span
       className={`rg-spin rg-spin--${variant} ${className}`}
       data-paused={paused ? "on" : undefined}
+      data-reduced={reduce ? "on" : undefined}
       style={{ width: size, height: size }}
       role={decorative ? undefined : "status"}
       aria-label={label}

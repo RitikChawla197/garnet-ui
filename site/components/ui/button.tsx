@@ -1,0 +1,289 @@
+"use client"
+
+import * as React from "react"
+import "./button.css"
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  type Variants,
+} from "motion/react"
+
+export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "destructive"
+export type ButtonSize = "sm" | "md" | "lg" | "icon"
+
+interface ClickPulse {
+  id: number
+  x: number
+  y: number
+  size: number
+}
+
+export interface ButtonProps {
+  children?: React.ReactNode
+  /** Visual surface hierarchy variant. Defaults to "primary". */
+  variant?: ButtonVariant
+  /** Control dimensions: sm (32px), md (38px), lg (44px), or square icon (38x38px). */
+  size?: ButtonSize
+  /** Optional leading icon slot rendered before children. */
+  leftIcon?: React.ReactNode
+  /** Optional trailing icon slot rendered after children (nudges dynamically on hover). */
+  rightIcon?: React.ReactNode
+  /** Morph label smoothly into an inline loading spinner state. */
+  loading?: boolean
+  /** Optional label shown beside the spinner while loading. */
+  loadingLabel?: React.ReactNode
+  /** Morph label smoothly into an animated checkmark completion state. */
+  success?: boolean
+  /** Optional label shown beside the checkmark when success=true. */
+  successLabel?: React.ReactNode
+  /** Stretch button across the full container width. */
+  fullWidth?: boolean
+  disabled?: boolean
+  type?: "button" | "submit" | "reset"
+  ariaLabel?: string
+  onClick?: React.MouseEventHandler<HTMLButtonElement>
+  className?: string
+}
+
+const INSTANT = { duration: 0 } as const
+const SWAP = { type: "spring" as const, duration: 0.44, bounce: 0.14 }
+const POP = { type: "spring" as const, stiffness: 460, damping: 20, mass: 0.55 }
+const PRESS = { type: "spring" as const, stiffness: 600, damping: 18, mass: 0.45 }
+const TRACK = { stiffness: 420, damping: 36, mass: 0.35 } as const
+const EASE_OUT = [0.22, 1, 0.36, 1] as const
+
+const swapVariants: Variants = {
+  enter: { y: 6, opacity: 0, filter: "blur(4px)" },
+  center: { y: 0, opacity: 1, filter: "blur(0px)" },
+  exit: { y: -6, opacity: 0, filter: "blur(4px)" },
+}
+
+function InlineSpinner() {
+  return (
+    <svg className="rg-btn__spin" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="6" stroke="currentColor" strokeOpacity="0.22" strokeWidth="1.8" />
+      <path d="M14 8 A6 6 0 0 0 8 2" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+function InlineCheck({ reduce }: { reduce: boolean | null }) {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+      <motion.path
+        d="M3.5 8.4 L6.7 11.4 L12.5 4.8"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={reduce ? false : { pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={reduce ? INSTANT : { duration: 0.28, ease: EASE_OUT }}
+      />
+    </svg>
+  )
+}
+
+export function Button({
+  children,
+  variant = "primary",
+  size = "md",
+  leftIcon,
+  rightIcon,
+  loading = false,
+  loadingLabel,
+  success = false,
+  successLabel,
+  fullWidth = false,
+  disabled = false,
+  type = "button",
+  ariaLabel,
+  onClick,
+  className = "",
+}: ButtonProps) {
+  const reduce = useReducedMotion()
+  const btnRef = React.useRef<HTMLButtonElement | null>(null)
+  const measureRef = React.useRef<HTMLSpanElement | null>(null)
+  const firstMeasureRef = React.useRef(true)
+  const pulseIdRef = React.useRef(0)
+
+  const [hovered, setHovered] = React.useState(false)
+  const [measuredWidth, setMeasuredWidth] = React.useState<number | null>(null)
+  const [animateWidth, setAnimateWidth] = React.useState(false)
+  const [pulses, setPulses] = React.useState<ClickPulse[]>([])
+
+  const mouseX = useMotionValue(60)
+  const mouseY = useMotionValue(19)
+  const smoothX = useSpring(mouseX, TRACK)
+  const smoothY = useSpring(mouseY, TRACK)
+  const spotBg = useTransform([smoothX, smoothY], ([x, y]) => {
+    return `radial-gradient(84px circle at ${x}px ${y}px, var(--bn-spot-col), transparent 72%)`
+  })
+
+  const shouldGlideWidth = !fullWidth && size !== "icon"
+
+  React.useEffect(() => {
+    if (!shouldGlideWidth) return
+    const el = measureRef.current
+    if (!el || typeof ResizeObserver === "undefined") return
+    const update = () => {
+      const next = Math.ceil(el.getBoundingClientRect().width)
+      setMeasuredWidth((prev) => (prev === next ? prev : next))
+      if (firstMeasureRef.current) {
+        firstMeasureRef.current = false
+        window.requestAnimationFrame(() => setAnimateWidth(true))
+      }
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [shouldGlideWidth])
+
+  const track = (clientX: number, clientY: number) => {
+    const el = btnRef.current
+    if (!el || reduce) return
+    const rect = el.getBoundingClientRect()
+    mouseX.set(clientX - rect.left)
+    mouseY.set(clientY - rect.top)
+  }
+
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (!reduce && !disabled && !loading && btnRef.current) {
+      const rect = btnRef.current.getBoundingClientRect()
+      const pulseSize = Math.max(rect.width, rect.height) * 1.85
+      const x = e.clientX === 0 && e.clientY === 0 ? rect.width / 2 : e.clientX - rect.left
+      const y = e.clientX === 0 && e.clientY === 0 ? rect.height / 2 : e.clientY - rect.top
+      const id = ++pulseIdRef.current
+      setPulses((prev) => [...prev.slice(-2), { id, x, y, size: pulseSize }])
+      window.setTimeout(() => {
+        setPulses((prev) => prev.filter((p) => p.id !== id))
+      }, 480)
+    }
+    onClick?.(e)
+  }
+
+  const isDisabled = disabled || loading
+  const stateKey = loading
+    ? `loading:${typeof loadingLabel === "string" ? loadingLabel : "1"}`
+    : success
+      ? `success:${typeof successLabel === "string" ? successLabel : "1"}`
+      : `idle:${typeof children === "string" || typeof children === "number" ? String(children) : "node"}`
+
+  const innerContent = loading ? (
+    <>
+      <InlineSpinner />
+      {size !== "icon" && (loadingLabel !== undefined ? <span>{loadingLabel}</span> : children ? <span>{children}</span> : null)}
+    </>
+  ) : success ? (
+    <>
+      <InlineCheck reduce={reduce} />
+      {size !== "icon" && (successLabel !== undefined ? <span>{successLabel}</span> : children ? <span>{children}</span> : null)}
+    </>
+  ) : (
+    <>
+      {leftIcon && (
+        <motion.span
+          className="rg-btn__slot rg-btn__slot--left"
+          animate={!reduce && hovered && !isDisabled ? { scale: 1.12 } : { scale: 1 }}
+          transition={reduce ? INSTANT : POP}
+          aria-hidden="true"
+        >
+          {leftIcon}
+        </motion.span>
+      )}
+      {children !== undefined && children !== null && <span className="rg-btn__txt">{children}</span>}
+      {rightIcon && (
+        <motion.span
+          className="rg-btn__slot rg-btn__slot--right"
+          animate={!reduce && hovered && !isDisabled ? { x: 3 } : { x: 0 }}
+          transition={reduce ? INSTANT : POP}
+          aria-hidden="true"
+        >
+          {rightIcon}
+        </motion.span>
+      )}
+    </>
+  )
+
+  const tapScale = size === "icon" ? 0.91 : 0.945
+
+  return (
+    <motion.button
+      ref={btnRef}
+      type={type}
+      disabled={isDisabled}
+      aria-busy={loading || undefined}
+      aria-label={ariaLabel}
+      onClick={handleClick}
+      className={`rg-btn rg-btn--${variant} rg-btn--${size} ${fullWidth ? "rg-btn--full" : ""} ${className}`}
+      data-hovered={hovered && !isDisabled ? "on" : undefined}
+      data-loading={loading ? "on" : undefined}
+      data-success={success && !loading ? "on" : undefined}
+      animate={
+        shouldGlideWidth && measuredWidth !== null && !reduce
+          ? { width: measuredWidth }
+          : undefined
+      }
+      whileTap={reduce || isDisabled ? undefined : { scale: tapScale, transition: PRESS }}
+      transition={reduce || !animateWidth ? INSTANT : SWAP}
+      onMouseEnter={(e) => {
+        setHovered(true)
+        track(e.clientX, e.clientY)
+      }}
+      onMouseMove={(e) => track(e.clientX, e.clientY)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      {shouldGlideWidth && (
+        <span ref={measureRef} className="rg-btn__measure" aria-hidden="true">
+          {innerContent}
+        </span>
+      )}
+
+      {!reduce && (
+        <motion.span
+          className="rg-btn__spot"
+          style={{ background: spotBg }}
+          aria-hidden="true"
+        />
+      )}
+
+      {!reduce && (
+        <span className="rg-btn__pulses" aria-hidden="true">
+          {pulses.map((p) => (
+            <motion.span
+              key={p.id}
+              className="rg-btn__pulse"
+              style={{ left: p.x, top: p.y, width: p.size, height: p.size }}
+              initial={{ scale: 0.08, opacity: 0.52 }}
+              animate={{ scale: 1, opacity: 0 }}
+              transition={{ duration: 0.46, ease: EASE_OUT }}
+            />
+          ))}
+        </span>
+      )}
+
+      <span className={shouldGlideWidth ? "rg-btn__stage" : "rg-btn__stage rg-btn__stage--flow"}>
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.span
+            key={stateKey}
+            className="rg-btn__in"
+            variants={swapVariants}
+            initial={reduce ? false : "enter"}
+            animate="center"
+            exit={reduce ? { opacity: 0, transition: INSTANT } : "exit"}
+            transition={reduce ? INSTANT : SWAP}
+          >
+            {innerContent}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+    </motion.button>
+  )
+}
+
+export default Button

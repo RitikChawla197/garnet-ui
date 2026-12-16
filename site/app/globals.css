@@ -359,9 +359,18 @@ main{max-width:1080px;margin:0 auto;padding:0 24px 120px;overflow-x:clip}
   padding:18px 20px;overflow:hidden}
 .bento__card:has(.rg-cite) .bento__stage,.card:has(.rg-cite) .card__stage{overflow:visible}
 .bento__fit{position:relative;z-index:1;width:100%;max-width:460px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.bento__card--feature .bento__fit{max-width:560px}
+.bento__card--feature .rg-tw--vertical{height:460px}
 .bento__card:not(.bento__card--feature) .bento__fit{max-width:320px}
 .bento__card:not(.bento__card--feature) .rg-otp,.card .rg-otp{--ot-size:38px;--ot-gap:6px;--ot-radius:10px}
 .bento__card:not(.bento__card--feature) .rg-otp__char,.card .rg-otp__char{font-size:17px}
+.card .rg-fb{zoom:.88}
+.card .rg-drp{zoom:.88}
+.card .rg-pt{zoom:.86}
+.card .rg-hs{zoom:.88}
+.card .rg-cud{zoom:.92}
+.card .rg-tool{zoom:.89}
+.card .rg-tl{zoom:.89}
 
 .bento__meta{display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:4px 6px 2px;text-decoration:none;border-radius:8px;transition:color .16s}
@@ -389,11 +398,13 @@ main{max-width:1080px;margin:0 auto;padding:0 24px 120px;overflow-x:clip}
 @media (max-width:1000px){
   .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:276px}
   .bento__card--feature{grid-column:span 2;grid-row:span 1}
+  .bento__card--feature .rg-tw--vertical{height:186px}
   .bento__cta{grid-column:span 2}
 }
 @media (max-width:640px){
   .bento{grid-template-columns:1fr;grid-auto-rows:260px}
   .bento__card--feature,.bento__cta{grid-column:span 1}
+  .bento__card--feature .rg-tw--vertical{height:176px}
 }
 
 /* ---------- install ---------- */
@@ -1053,8 +1064,58 @@ html.light .pm__pill{background:var(--surface);border-color:rgba(9,9,11,.1);box-
 :root .rg-policy{--pv-accent:var(--accent)}
 :root .rg-pii{--pr-accent:var(--accent)}
 :root .rg-perm{--prm-accent:var(--accent)}
-:root .rg-lb{--lb-accent:var(--accent)}
 :root .rg-sbt{--sb-active:var(--accent)}
+:root .rg-nt{--nt-accent:var(--accent)}
+:root .rg-tx{--tx-accent:var(--accent)}
+:root .rg-spot{--sc-accent:var(--accent)}
+:root .rg-beam{--bb-from:var(--accent)}
+:root .rg-dock{--dk-accent:var(--accent)}
+:root .rg-ab{--ab-accent:var(--accent)}
+:root .rg-bento{--bt-accent:var(--accent);--bt-accent-hi:var(--accent-hi)}
+:root .rg-tw{--tw-accent:var(--accent)}
+:root .rg-fc{--fc-accent:var(--accent)}
+:root .rg-fb{--fb-accent:var(--accent)}
+:root .rg-pvh{--pvh-accent:var(--accent)}
+:root .rg-dg{--dg-accent:var(--accent)}
+:root .rg-btn{--bn-accent:var(--accent)}
+:root .rg-drp{--drp-accent:var(--accent)}
+:root .rg-tv{--tv-accent:var(--accent)}
+:root .rg-cb{--cb-accent:var(--accent)}
+:root .rg-cmdp{--cmdp-accent:var(--accent)}
+:root .rg-fup{--fup-accent:var(--accent)}
+:root .rg-fw{--fw-accent:var(--accent)}
+:root .rg-pt{--pt-accent:var(--accent)}
+:root .rg-hs{--hs-accent:var(--accent)}
+:root .rg-cud{--cud-accent:var(--accent)}
+:root .rg-qrl{--qrl-accent:var(--accent)}
+:root .rg-rbb{--rbb-accent:var(--accent)}
+:root .rg-cas{--cas-accent:var(--accent)}
+:root .rg-scmd{--scmd-accent:var(--accent)}
+:root .rg-shc{--shc-accent:var(--accent)}
+:root .rg-sfd{--sfd-accent:var(--accent)}
+:root .rg-mcs{--mcs-accent:var(--accent)}
+:root .rg-rsi{--rsi-accent:var(--accent)}
+:root .rg-faq{--faq-accent:var(--accent)}
+:root .rg-ccm{--ccm-accent:var(--accent)}
+:root .rg-cbt{--cbt-accent:var(--accent)}
+:root .rg-evl{--evl-accent:var(--accent)}
+:root .rg-inp{--inp-accent:var(--accent)}
+:root .rg-mdl{--mdl-accent:var(--accent)}
+:root .rg-tst{--tst-accent:var(--accent)}
+:root .rg-acc{--acc-accent:var(--accent)}
+:root .rg-ddm{--ddm-accent:var(--accent)}
+:root .rg-swt{--swt-accent:var(--accent)}
+:root .rg-sld{--sld-accent:var(--accent)}
+:root .rg-stp{--stp-accent:var(--accent)}
+:root .rg-car{--car-accent:var(--accent)}
+:root .rg-bdg{--bdg-accent:var(--accent)}
+:root .rg-pvt{--pvt-accent:var(--accent)}
+:root .rg-gnt{--gnt-accent:var(--accent)}
+:root .rg-rte{--rte-accent:var(--accent)}
+:root .rg-org{--org-accent:var(--accent)}
+:root .rg-knb{--knb-accent:var(--accent)}
+:root .rg-arr{--arr-accent:var(--accent)}
+:root .rg-lbw{--lbw-accent:var(--accent)}
 
 /* ---------- Light-mode overrides for self-contained UI components ----------
    Scoped outside .bento__stage / .card__stage so preview cards stay dark obsidian. */
@@ -1200,12 +1261,449 @@ html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-sbt{
   --sb-surface:#ffffff; --sb-hover:#f4f4f9; --sb-fg:#18181b;
   --sb-shadow:0 0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.06),inset 0 .5px 0 rgba(255,255,255,.9)}
 
-html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-lb{
-  --lb-focus-offset:#f3f4f6}
-html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-lb--obsidian{
-  --lb-fill:#ffffff; --lb-drop-col:#ffffff; --lb-fg:#18181b;
-  --lb-rim:0 0 0 1px rgba(0,0,0,.065),0 1px 2px rgba(0,0,0,.05),inset 0 .5px 0 rgba(255,255,255,.95);
-  --lb-shadow:var(--lb-rim),0 8px 20px -8px rgba(0,0,0,.14)}
+/* ---- light theme for drop 07 motion components ---- */
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-nt{--nt-fg:#18181b}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-tx{--tx-fg:#18181b; --tx-muted:#6c6b78}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-spot{
+  --sc-surface:#ffffff; --sc-fg:#18181b; --sc-muted:#6c6b78;
+  --sc-spot:color-mix(in srgb,var(--sc-accent) 16%,rgba(0,0,0,.04));
+  --sc-shadow:0 0 0 1px rgba(0,0,0,.05),0 4px 16px -6px rgba(0,0,0,.09),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-spot[data-hover="on"]{
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--sc-accent) 34%,rgba(0,0,0,.1)),0 12px 28px -10px rgba(0,0,0,.14),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-dock{
+  --dk-rail:rgba(255,255,255,.86); --dk-tile:#f4f4f9; --dk-tile-hover:#ffffff;
+  --dk-fg:#18181b; --dk-muted:#52525b; --dk-tip-bg:#18181b; --dk-tip-fg:#ffffff;
+  --dk-shadow:0 0 0 1px rgba(0,0,0,.06),0 12px 28px -10px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.95);
+  --dk-tile-shadow:0 0 0 1px rgba(0,0,0,.06),0 2px 6px -2px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+.ctl-num{font-size:32px}
+.ctl[data-on="on"]{color:var(--fg);border-color:var(--accent);background:var(--accent-dim)}
+
+/* ---- light theme for drop 08 components ---- */
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-ab{
+  --ab-surface:#ffffff; --ab-hover:#fafafa; --ab-fg:#18181b;
+  --ab-shadow:0 0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.05),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-ab__shimmer{
+  background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--ab-accent) 16%,transparent) 50%,transparent 100%)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-bento{
+  --bt-shell:#ffffff; --bt-stage:#f4f4f9; --bt-fg:#18181b; --bt-muted:#6c6b78;
+  --bt-shadow:0 0 0 1px rgba(0,0,0,.05),0 4px 16px -6px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-bento__stage{box-shadow:inset 0 0 0 1px rgba(0,0,0,.045)}
+
+/* ---- light theme for drop 09 marketing components ---- */
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-tw{
+  --tw-shell:#ffffff; --tw-recess:#f4f4f9; --tw-raise:#ffffff; --tw-hover:#fafafd;
+  --tw-fg:#18181b; --tw-muted:#6c6b78;
+  --tw-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 6px 16px -6px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-tw__card:hover{
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--tw-accent) 28%,rgba(0,0,0,.06)),0 8px 20px -8px rgba(0,0,0,.1),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-tw__initials,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-tw__source{
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fc{
+  --fc-shell:#ffffff; --fc-recess:#f4f4f9; --fc-raise:#ffffff; --fc-hover:rgba(9,9,11,.045);
+  --fc-fg:#18181b; --fc-muted:#6c6b78; --fc-ok:#059669; --fc-warn:#d97706; --fc-no:#9ca3af;
+  --fc-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fc__head{border-bottom-color:rgba(0,0,0,.06)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fc__tabs{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fc__tab-pill{box-shadow:0 1px 2px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fc__badge,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fc__glyph--ok[data-hi="on"]{color:var(--fc-accent)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fc__glyph--no{background:rgba(0,0,0,.04)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fc__pill{box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fb{
+  --fb-shell:#ffffff; --fb-recess:#f4f4f9; --fb-raise:#ffffff; --fb-hover:#fafafd;
+  --fb-fg:#18181b; --fb-muted:#6c6b78; --fb-ok:#059669; --fb-bad:#dc2626;
+  --fb-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fb__logo-pill,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fb__status,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fb__form,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fb__social{
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fb__sub-btn{
+  box-shadow:0 0 0 1px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.06),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fb__bottom{border-top-color:rgba(0,0,0,.06)}
+
+/* ---- light theme for drop 10 enterprise & prompt ops components ---- */
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pvh{
+  --pvh-shell:#ffffff; --pvh-recess:#f4f4f9; --pvh-raise:#ffffff; --pvh-hover:#fafafd;
+  --pvh-fg:#18181b; --pvh-muted:#6c6b78; --pvh-ok:#059669; --pvh-bad:#dc2626;
+  --pvh-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pvh__strip,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pvh__well{
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pvh__vtab-bg{
+  box-shadow:0 1px 2px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pvh__rollback{
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--pvh-accent) 32%,rgba(0,0,0,.08)),0 1px 2px rgba(0,0,0,.06),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pvh__badge--ok{
+  color:#18181b}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pvh__line--add{
+  background:rgba(5,150,105,.1); color:#047857}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pvh__line--del{
+  background:rgba(220,38,38,.1); color:#b91c1c}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-dg{
+  --dg-shell:#ffffff; --dg-recess:#f4f4f9; --dg-raise:#ffffff; --dg-hover:#fafafd;
+  --dg-fg:#18181b; --dg-muted:#6c6b78; --dg-ok:#059669;
+  --dg-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-dg__toolbar,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-dg__header,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-dg__pivot th{
+  border-bottom-color:rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-dg__modes{
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-dg__mode-bg{
+  box-shadow:0 1px 2px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-dg__export{
+  box-shadow:0 0 0 1px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.06),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-dg__resizer::after{
+  background:rgba(0,0,0,.1)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-dg__row,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-dg__group-row,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-dg__pivot td{
+  border-bottom-color:rgba(0,0,0,.055)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-dg__gcount{
+  color:var(--dg-accent)}
+
+/* ---- light theme for drop 11 core ui button ---- */
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-btn{
+  --bn-focus-offset:#f3f4f6}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-btn--secondary{
+  --bn-bg:#ffffff; --bn-hover:#fafafd; --bn-fg:#18181b;
+  --bn-spot-col:color-mix(in srgb,var(--bn-accent) 14%,transparent);
+  --bn-pulse-col:color-mix(in srgb,var(--bn-accent) 22%,transparent);
+  --bn-shadow:0 0 0 1px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-btn--outline{
+  --bn-bg:#f4f4f9; --bn-hover:#ffffff; --bn-fg:#18181b;
+  --bn-spot-col:color-mix(in srgb,var(--bn-accent) 14%,transparent);
+  --bn-pulse-col:color-mix(in srgb,var(--bn-accent) 22%,transparent);
+  --bn-shadow:0 0 0 1px rgba(0,0,0,.09),inset 0 .5px 0 rgba(255,255,255,.9)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-btn--ghost{
+  --bn-bg:transparent; --bn-hover:rgba(9,9,11,.06); --bn-fg:#18181b;
+  --bn-spot-col:color-mix(in srgb,var(--bn-accent) 12%,transparent);
+  --bn-pulse-col:color-mix(in srgb,var(--bn-accent) 18%,transparent)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-btn--ghost:hover:not(:disabled){
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+
+/* ---- light theme for drop 12 enterprise date range & tree view ---- */
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-drp{
+  --drp-shell:#ffffff; --drp-recess:#f4f4f9; --drp-raise:#ffffff; --drp-fg:#18181b; --drp-muted:#6c6b78; --drp-cmp:#059669;
+  --drp-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-drp__top{border-bottom-color:rgba(0,0,0,.06)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-drp__pill,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-drp__presets,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-drp__nav-btn,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-drp__today,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-drp__sel-tabs,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-drp__track{box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-drp__preset-bg,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-drp__sel-bg{box-shadow:0 1px 2px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-drp__day[data-in="on"]{color:#18181b}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-tv{
+  --tv-shell:#ffffff; --tv-recess:#f4f4f9; --tv-raise:#ffffff; --tv-hover:rgba(9,9,11,.045); --tv-fg:#18181b; --tv-muted:#6c6b78;
+  --tv-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-tv__well{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-tv__check{box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-tv__sel-pill{color:var(--tv-accent)}
+
+/* ---- light theme for drop 13 core ui workflows ---- */
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cb{
+  --cb-shell:#ffffff; --cb-recess:#f4f4f9; --cb-raise:#f4f4f9; --cb-fg:#18181b; --cb-muted:#6c6b78;
+  --cb-shadow:0 0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cb__chip{box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cmdp{
+  --cmdp-shell:#ffffff; --cmdp-recess:#f4f4f9; --cmdp-raise:#f4f4f9; --cmdp-fg:#18181b; --cmdp-muted:#6c6b78;
+  --cmdp-shadow:0 0 0 1px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.07),0 14px 32px -12px rgba(0,0,0,.12),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cmdp__bar{border-bottom-color:rgba(0,0,0,.06)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cmdp__kbd,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cmdp__shortcut{box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cmdp__row-bg{box-shadow:inset 0 0 0 1px rgba(0,0,0,.055)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cmdp__ran{color:var(--cmdp-accent)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fup{
+  --fup-shell:#ffffff; --fup-recess:#f4f4f9; --fup-raise:#ffffff; --fup-fg:#18181b; --fup-muted:#6c6b78; --fup-ok:#059669; --fup-bad:#dc2626;
+  --fup-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fup__zone,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fup__item{box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fup__mini-btn{box-shadow:0 0 0 1px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.05)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fup__mini-btn:hover{background:#fafafa}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fup__track{background:rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fup__retry{color:var(--fup-accent)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fw{
+  --fw-shell:#ffffff; --fw-recess:#f4f4f9; --fw-raise:#ffffff; --fw-fg:#18181b; --fw-muted:#6c6b78; --fw-ok:#059669; --fw-bad:#dc2626;
+  --fw-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fw__num,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fw__input,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fw__btn--ghost{box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fw__prog{background:rgba(0,0,0,.07)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-fw__foot{border-top-color:rgba(0,0,0,.06)}
+
+/* ---- light theme for drop 14 marketing & finops components ---- */
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pt{
+  --pt-shell:#ffffff; --pt-recess:#f4f4f9; --pt-raise:#ffffff; --pt-fg:#18181b; --pt-muted:#6c6b78; --pt-ok:#059669;
+  --pt-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pt__toggle{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pt__tab-bg{box-shadow:0 1px 2px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pt__disc,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pt__badge{color:var(--pt-accent)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pt__cta:not(.rg-pt__cta--hi){box-shadow:0 0 0 1px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-hs{
+  --hs-shell:#ffffff; --hs-recess:#f4f4f9; --hs-raise:#f4f4f9; --hs-fg:#18181b; --hs-muted:#6c6b78; --hs-ok:#059669;
+  --hs-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-hs__eyebrow,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-hs__aside,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-hs__btn--ghost{box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cud{
+  --cud-shell:#ffffff; --cud-recess:#f4f4f9; --cud-raise:#ffffff; --cud-fg:#18181b; --cud-muted:#6c6b78; --cud-ok:#059669; --cud-warn:#d97706; --cud-bad:#dc2626;
+  --cud-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cud__tabs,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cud__budget{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cud__tab-bg{box-shadow:0 1px 2px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cud__track,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cud__rmid{background:rgba(0,0,0,.07)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cud__row{background:rgba(0,0,0,.02)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-qrl{
+  --qrl-shell:#ffffff; --qrl-recess:#f4f4f9; --qrl-raise:#ffffff; --qrl-fg:#18181b; --qrl-muted:#6c6b78; --qrl-ok:#059669; --qrl-warn:#d97706; --qrl-bad:#dc2626;
+  --qrl-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-qrl__timer{box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-qrl__track{background:rgba(0,0,0,.07)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-qrl__btn{box-shadow:0 0 0 1px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05)}
+
+/* ---- light theme for drop 15 chat & streaming components ---- */
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-rbb{
+  --rbb-shell:#ffffff; --rbb-recess:#f4f4f9; --rbb-raise:#f4f4f9; --rbb-fg:#18181b; --rbb-muted:#6c6b78; --rbb-warn:#d97706; --rbb-ok:#059669; --rbb-bad:#dc2626;
+  --rbb-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-rbb__ring,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-rbb__btn--primary,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-rbb__btn--ghost{box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cas{
+  --cas-shell:#ffffff; --cas-recess:#f4f4f9; --cas-raise:#ffffff; --cas-fg:#18181b; --cas-muted:#6c6b78; --cas-ok:#059669; --cas-warn:#d97706;
+  --cas-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cas__box{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cas__msg{background:#ffffff}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cas__msg[data-role="user"]{background:#ededf5}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-scmd{
+  --scmd-shell:#ffffff; --scmd-recess:#f4f4f9; --scmd-raise:#f4f4f9; --scmd-fg:#18181b; --scmd-muted:#6c6b78;
+  --scmd-shadow:0 0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-scmd__opt-cmd{color:var(--scmd-accent)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-scmd__opt-bg{box-shadow:inset 0 0 0 1px rgba(0,0,0,.055)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-scmd__note{color:#047857}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-shc{
+  --shc-shell:#ffffff; --shc-recess:#f4f4f9; --shc-raise:#f4f4f9; --shc-fg:#18181b; --shc-muted:#6c6b78; --shc-warn:#d97706; --shc-ok:#059669;
+  --shc-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-shc__queue,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-shc__chip{box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-shc__foot{border-top-color:rgba(0,0,0,.06)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-conf{
+  --conf-shell:#ffffff; --conf-recess:#f4f4f9; --conf-fg:#18181b; --conf-muted:#6c6b78; --conf-high:#059669; --conf-med:#d97706; --conf-low:#dc2626;
+  --conf-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-conf__pip{background:rgba(0,0,0,.12)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-conf__panel{border-top-color:rgba(0,0,0,.06)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-sfd{
+  --sfd-shell:#ffffff; --sfd-recess:#f4f4f9; --sfd-raise:#ffffff; --sfd-fg:#18181b; --sfd-muted:#6c6b78; --sfd-ok:#059669;
+  --sfd-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-sfd__drop,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-sfd__item{box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-sfd__attach{box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-sfd__track{background:rgba(0,0,0,.07)}
+
+/* ---- light theme for drop 16 evaluation & retrieval components ---- */
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-mcs{
+  --mcs-shell:#ffffff; --mcs-recess:#f4f4f9; --mcs-raise:#ffffff; --mcs-fg:#18181b; --mcs-muted:#6c6b78; --mcs-ok:#059669;
+  --mcs-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-mcs__rerun{box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-mcs__pick:not([data-picked="on"]),
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-mcs__out{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-rsi{
+  --rsi-shell:#ffffff; --rsi-recess:#f4f4f9; --rsi-raise:#ffffff; --rsi-fg:#18181b; --rsi-muted:#6c6b78; --rsi-ok:#059669; --rsi-warn:#d97706;
+  --rsi-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-rsi__rail,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-rsi__preview{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-rsi__doc-bg{box-shadow:0 1px 2px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-rsi__link{color:var(--rsi-accent)}
+
+/* ---- light theme for drop 17 marketing, governance, chat & eval components ---- */
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-faq{
+  --faq-shell:#ffffff; --faq-recess:#f4f4f9; --faq-raise:#ffffff; --faq-fg:#18181b; --faq-muted:#6c6b78;
+  --faq-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-faq__search,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-faq__tabs,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-faq__item{box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-faq__tab-bg{box-shadow:0 1px 2px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-faq__badge{background:rgba(0,0,0,.055)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-ccm{
+  --ccm-shell:#ffffff; --ccm-recess:#f4f4f9; --ccm-raise:#ffffff; --ccm-fg:#18181b; --ccm-muted:#6c6b78; --ccm-ok:#059669;
+  --ccm-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-ccm__seg,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-ccm__row,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-ccm__audit-row,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-ccm__btn--ghost{box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-ccm__seg-bg{box-shadow:0 1px 2px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-ccm__switch:not([data-on="on"]){background:rgba(0,0,0,.16)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cbt{
+  --cbt-shell:#ffffff; --cbt-recess:#f4f4f9; --cbt-raise:#ffffff; --cbt-fg:#18181b; --cbt-muted:#6c6b78; --cbt-ok:#059669;
+  --cbt-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cbt__tree,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cbt__detail,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cbt__mode,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cbt__cmp-card:not([data-primary="on"]){box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cbt__node-bg{box-shadow:0 1px 2px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cbt__turn{background:rgba(0,0,0,.06)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-evl{
+  --evl-shell:#ffffff; --evl-recess:#f4f4f9; --evl-raise:#ffffff; --evl-fg:#18181b; --evl-muted:#6c6b78; --evl-ok:#059669; --evl-warn:#d97706;
+  --evl-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-evl__versions,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-evl__row{box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-evl__ver-bg{box-shadow:0 1px 2px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-evl__track{background:rgba(0,0,0,.09)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-evl__dot:not([data-fill="on"]){background:rgba(0,0,0,.07)}
+
+/* ---- light theme for drop 18 core UI primitives ---- */
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-inp{
+  --inp-shell:#ffffff; --inp-recess:#ffffff; --inp-raise:#f1f1f6; --inp-fg:#18181b; --inp-muted:#6c6b78; --inp-ok:#059669; --inp-err:#dc2626;
+  --inp-shadow:inset 0 0 0 1px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.04)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-mdl{
+  --mdl-shell:#ffffff; --mdl-recess:#f4f4f9; --mdl-raise:#ffffff; --mdl-fg:#18181b; --mdl-muted:#6c6b78;
+  --mdl-shadow:0 0 0 1px rgba(0,0,0,.06),0 18px 36px -14px rgba(0,0,0,.18),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-mdl__trigger,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-mdl__body,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-mdl__btn--ghost{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-mdl__backdrop{background:rgba(24,24,27,.18)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-tst{
+  --tst-shell:#ffffff; --tst-recess:#f4f4f9; --tst-raise:#ffffff; --tst-fg:#18181b; --tst-muted:#6c6b78; --tst-ok:#059669; --tst-warn:#d97706; --tst-err:#dc2626;
+  --tst-shadow:0 0 0 1px rgba(0,0,0,.06),0 6px 18px -6px rgba(0,0,0,.12),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-tst__fan{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-acc{
+  --acc-shell:#ffffff; --acc-recess:#f4f4f9; --acc-raise:#ffffff; --acc-fg:#18181b; --acc-muted:#6c6b78;
+  --acc-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-acc__item:not([data-open="on"]){box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-ddm{
+  --ddm-shell:#ffffff; --ddm-recess:#f4f4f9; --ddm-raise:#f1f1f6; --ddm-fg:#18181b; --ddm-muted:#6c6b78; --ddm-err:#dc2626;
+  --ddm-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 22px -8px rgba(0,0,0,.12),inset 0 .5px 0 rgba(255,255,255,.95)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-ddm__check:not([data-on="on"]){box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-swt{
+  --swt-shell:#ffffff; --swt-recess:#ffffff; --swt-fg:#18181b; --swt-muted:#6c6b78;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.04)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-swt__track:not([data-on="on"]){background:rgba(0,0,0,.16)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-sld{
+  --sld-shell:#ffffff; --sld-recess:#f4f4f9; --sld-raise:#18181b; --sld-fg:#18181b; --sld-muted:#6c6b78;
+  --sld-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-sld__track{background:rgba(0,0,0,.1)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-sld__tip{color:#ffffff}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-stp{
+  --stp-shell:#ffffff; --stp-recess:#f4f4f9; --stp-raise:#ffffff; --stp-fg:#18181b; --stp-muted:#6c6b78; --stp-ok:#059669; --stp-err:#dc2626;
+  --stp-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-stp__node:not([data-status="active"]){box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-stp__conn{background:rgba(0,0,0,.1)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-stp__retry{box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-skl{
+  --skl-shell:#ffffff; --skl-recess:#f4f4f9; --skl-bone:rgba(0,0,0,.075); --skl-hi:rgba(255,255,255,.75); --skl-fg:#18181b; --skl-muted:#6c6b78;
+  --skl-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-car{
+  --car-shell:#ffffff; --car-recess:#f4f4f9; --car-raise:#ffffff; --car-fg:#18181b; --car-muted:#6c6b78;
+  --car-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-car__viewport,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-car__nbtn{box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-car__dot{background:rgba(0,0,0,.14)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-avg{
+  --avg-shell:#ffffff; --avg-recess:#f4f4f9; --avg-fg:#18181b; --avg-muted:#6c6b78; --avg-ring:#ffffff;
+  --avg-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-bdg[data-tone="neutral"]{
+  --bdg-bg:rgba(0,0,0,.06); --bdg-fg:#18181b; box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-bdg[data-tone="success"]{color:#047857}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-bdg[data-tone="warning"]{color:#b45309}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-bdg[data-tone="danger"]{color:#dc2626}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-bdg[data-tone="info"]{color:#2563eb}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-bdg__close{background:rgba(0,0,0,.08)}
+
+/* ---- light theme for drop 19 enterprise components ---- */
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pvt{
+  --pvt-shell:#ffffff; --pvt-recess:#f4f4f9; --pvt-raise:#ffffff; --pvt-fg:#18181b; --pvt-muted:#6c6b78; --pvt-ok:#059669;
+  --pvt-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pvt__well,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pvt__table-wrap,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pvt__swap{box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pvt__table th,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-pvt__table td{border-bottom-color:rgba(0,0,0,.06)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-gnt{
+  --gnt-shell:#ffffff; --gnt-recess:#f4f4f9; --gnt-raise:#ffffff; --gnt-fg:#18181b; --gnt-muted:#6c6b78; --gnt-ok:#047857; --gnt-info:#2563eb;
+  --gnt-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-gnt__grid,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-gnt__sbtn{box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-gnt__lane{background:rgba(0,0,0,.04)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-gnt__bar[data-active="on"]{box-shadow:0 0 0 1.5px #18181b}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-rte{
+  --rte-shell:#ffffff; --rte-recess:#f4f4f9; --rte-raise:#ffffff; --rte-fg:#18181b; --rte-muted:#6c6b78; --rte-ok:#059669; --rte-err:#dc2626;
+  --rte-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-rte__toolbar,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-rte__main,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-rte__cmt{box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-rte__tbl th,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-rte__tbl td{border-bottom-color:rgba(0,0,0,.06)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-org{
+  --org-shell:#ffffff; --org-recess:#f4f4f9; --org-raise:#ffffff; --org-fg:#18181b; --org-muted:#6c6b78; --org-line:rgba(0,0,0,.18);
+  --org-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-org__canvas,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-org__export,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-org__card:not([data-active="on"]),
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-org__leaf:not([data-active="on"]),
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-org__toggle{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-knb{
+  --knb-shell:#ffffff; --knb-recess:#f4f4f9; --knb-raise:#ffffff; --knb-fg:#18181b; --knb-muted:#6c6b78; --knb-warn:#b45309;
+  --knb-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-knb__col,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-knb__card,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-knb__mv{box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-knb__wip:not([data-over="on"]){background:rgba(0,0,0,.06)}
+
+/* ---- light theme for drop 20 observability components ---- */
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-arr{
+  --arr-shell:#ffffff; --arr-recess:#f4f4f9; --arr-raise:#ffffff; --arr-fg:#18181b; --arr-muted:#6c6b78; --arr-ok:#047857; --arr-warn:#d97706;
+  --arr-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-arr__cbtn:not(.rg-arr__cbtn--play),
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-arr__scrubber,
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-arr__pane{box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-arr__step-bg{box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-lbw{
+  --lbw-shell:#ffffff; --lbw-recess:#f4f4f9; --lbw-raise:#ffffff; --lbw-fg:#18181b; --lbw-muted:#6c6b78; --lbw-ok:#059669; --lbw-info:#2563eb; --lbw-warn:#d97706;
+  --lbw-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-lbw__rows{box-shadow:inset 0 0 0 1px rgba(0,0,0,.065)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-lbw__row[data-active="on"]{box-shadow:0 1px 2px rgba(0,0,0,.08)}
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-lbw__lane{background:rgba(0,0,0,.08)}
 
 /* light preview panel sits on grey, page stays white */
 html.light .canvas__stage{background:#f3f4f6}

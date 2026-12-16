@@ -1,0 +1,156 @@
+/* dropdown-menu — Garnet nested action menu with checkboxes & keyboard shortcuts. */
+.rg-ddm {
+  --ddm-shell: #141416;
+  --ddm-recess: #0d0d10;
+  --ddm-raise: #262629;
+  --ddm-fg: #ededef;
+  --ddm-muted: #868593;
+  --ddm-err: #f87171;
+  --ddm-accent: var(--accent, #c01c3c);
+  --ddm-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 12px 30px -12px rgba(0, 0, 0, 0.65);
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 360px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-ddm__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-ddm__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  padding: 6px 11px;
+  border-radius: 10px;
+  corner-shape: squircle;
+  background: var(--ddm-shell);
+  color: var(--ddm-fg);
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: var(--ddm-shadow);
+  cursor: pointer;
+}
+
+.rg-ddm__feedback {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  color: var(--ddm-muted);
+}
+
+.rg-ddm__menus {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.rg-ddm__panel,
+.rg-ddm__sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 14px;
+  corner-shape: squircle;
+  background: var(--ddm-shell);
+  color: var(--ddm-fg);
+  box-shadow: var(--ddm-shadow);
+}
+
+.rg-ddm__panel {
+  flex: 1.2;
+  min-width: 0;
+}
+
+.rg-ddm__sub {
+  flex: 0.9;
+  min-width: 118px;
+}
+
+.rg-ddm__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  padding: 5.5px 8px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ddm-fg);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+
+.rg-ddm__item[data-danger="on"] {
+  color: var(--ddm-err);
+}
+
+.rg-ddm__hi {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: var(--ddm-raise);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+}
+
+.rg-ddm__lead,
+.rg-ddm__kbd,
+.rg-ddm__arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.rg-ddm__lead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.rg-ddm__check {
+  display: inline-grid;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  background: var(--ddm-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  font-size: 9px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.rg-ddm__check[data-on="on"] {
+  background: var(--ddm-accent);
+  box-shadow: none;
+}
+
+.rg-ddm__kbd {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--ddm-recess);
+  color: var(--ddm-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+}
+
+.rg-ddm__arrow {
+  color: var(--ddm-muted);
+  font-size: 13px;
+  line-height: 1;
+}

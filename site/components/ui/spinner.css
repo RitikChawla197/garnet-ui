@@ -24,8 +24,13 @@
 .rg-spin[data-paused="on"] .rg-spin__rotor,
 .rg-spin[data-paused="on"] .rg-spin__arc,
 .rg-spin[data-paused="on"] .rg-spin__gem,
-.rg-spin[data-paused="on"] .rg-spin__star{animation:none}
-.rg-spin[data-paused="on"] .rg-spin__prism-ring{opacity:.38}
+.rg-spin[data-paused="on"] .rg-spin__star,
+.rg-spin[data-reduced="on"] .rg-spin__rotor,
+.rg-spin[data-reduced="on"] .rg-spin__arc,
+.rg-spin[data-reduced="on"] .rg-spin__gem,
+.rg-spin[data-reduced="on"] .rg-spin__star{animation:none}
+.rg-spin[data-paused="on"] .rg-spin__prism-ring,
+.rg-spin[data-reduced="on"] .rg-spin__prism-ring{opacity:.38}
 
 @keyframes rg-spin-rot{to{transform:rotate(360deg)}}
 @keyframes rg-spin-dash{
@@ -43,6 +48,5 @@
 }
 
 @media (prefers-reduced-motion:reduce){
-  .rg-spin__rotor{animation-duration:2.4s}
-  .rg-spin__arc,.rg-spin__gem,.rg-spin__star{animation:none}
+  .rg-spin__rotor,.rg-spin__arc,.rg-spin__gem,.rg-spin__star{animation:none}
 }

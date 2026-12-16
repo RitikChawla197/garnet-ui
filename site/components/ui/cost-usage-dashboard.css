@@ -1,0 +1,223 @@
+/* cost-usage-dashboard — Garnet FinOps spend breakdown by team/model/user with budget threshold alerts. */
+.rg-cud {
+  --cud-shell: #141416;
+  --cud-recess: #0d0d10;
+  --cud-raise: #262629;
+  --cud-fg: #ededef;
+  --cud-muted: #868593;
+  --cud-ok: #34d399;
+  --cud-warn: #fbbf24;
+  --cud-bad: #f87171;
+  --cud-accent: var(--accent, #c01c3c);
+  --cud-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+
+  width: 100%;
+  max-width: 450px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  corner-shape: squircle;
+  background: var(--cud-shell);
+  color: var(--cud-fg);
+  box-shadow: var(--cud-shadow);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-cud__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-cud__tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--cud-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+}
+
+.rg-cud__tab {
+  position: relative;
+  border: 0;
+  padding: 3.5px 8px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cud-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+.rg-cud__tab[data-active="on"],
+.rg-cud__tab:hover {
+  color: var(--cud-fg);
+}
+
+.rg-cud__tab-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: var(--cud-raise);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+}
+
+.rg-cud__tab-lbl {
+  position: relative;
+  z-index: 1;
+}
+
+.rg-cud__budget {
+  margin-top: 8px;
+  padding: 8px 9px;
+  border-radius: 11px;
+  background: var(--cud-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+}
+
+.rg-cud__budget-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-cud__total-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.rg-cud__total {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.rg-cud__cap {
+  font-size: 10.5px;
+  color: var(--cud-muted);
+}
+
+.rg-cud__alert {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.rg-cud__alert[data-status="ok"] {
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--cud-ok);
+}
+
+.rg-cud__alert[data-status="warn"] {
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--cud-warn);
+}
+
+.rg-cud__alert[data-status="critical"] {
+  background: rgba(248, 113, 113, 0.14);
+  color: var(--cud-bad);
+}
+
+.rg-cud__track {
+  position: relative;
+  height: 5px;
+  margin-top: 7px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.rg-cud__marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.rg-cud__bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--cud-ok);
+}
+
+.rg-cud__bar[data-status="warn"] {
+  background: var(--cud-warn);
+}
+
+.rg-cud__bar[data-status="critical"] {
+  background: var(--cud-bad);
+}
+
+.rg-cud__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.rg-cud__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(70px, 1fr) 54px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.rg-cud__rleft {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rg-cud__rname {
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-cud__rcalls {
+  font-size: 10px;
+  color: var(--cud-muted);
+  white-space: nowrap;
+}
+
+.rg-cud__rmid {
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rg-cud__rbar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  border-radius: 999px;
+  background: var(--cud-accent);
+}
+
+.rg-cud__ramt {
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+}

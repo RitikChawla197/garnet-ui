@@ -16,6 +16,7 @@
   max-width: 100%;
   padding: 4px;
   border-radius: 999px;
+  corner-shape: squircle;
   background: var(--st-track);
   box-shadow: var(--st-shadow);
   overflow-x: auto;

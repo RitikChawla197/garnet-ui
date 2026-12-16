@@ -2,6 +2,12 @@
 
 import * as React from "react"
 import "./hold-to-delete.css"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+
+const INSTANT = { duration: 0 } as const
+const SWAP = { type: "spring" as const, duration: 0.28, bounce: 0.12 }
+const PRESS = { type: "spring" as const, stiffness: 520, damping: 20, mass: 0.5 }
+const POP = { type: "spring" as const, duration: 0.36, bounce: 0.3 }
 
 export interface HoldToDeleteProps {
   /** Milliseconds the user must hold before it fires. */
@@ -29,6 +35,7 @@ export function HoldToDelete({
   disabled = false,
   className = "",
 }: HoldToDeleteProps) {
+  const reduce = useReducedMotion()
   const rootRef = React.useRef<HTMLButtonElement>(null)
   const raf = React.useRef(0)
   const startedAt = React.useRef(0)
@@ -106,8 +113,11 @@ export function HoldToDelete({
     cancel()
   }
 
+  const statusKey = done ? "done" : holding ? "holding" : "idle"
+  const statusText = done ? "Deleted" : holding ? holdingLabel : children
+
   return (
-    <button
+    <motion.button
       ref={rootRef}
       type="button"
       className={`rg-hold ${className}`}
@@ -116,6 +126,8 @@ export function HoldToDelete({
       style={{ ["--hd-ms" as string]: `${duration}ms` }}
       disabled={disabled}
       aria-label={typeof children === "string" ? children : undefined}
+      animate={reduce ? undefined : { scale: done ? 1.03 : holding ? 0.97 : 1 }}
+      transition={reduce ? INSTANT : done ? POP : PRESS}
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId)
         begin()
@@ -128,10 +140,19 @@ export function HoldToDelete({
       onBlur={cancel}
     >
       <span className="rg-hold__fill" aria-hidden="true" />
-      <span className="rg-hold__label">
-        {done ? "Deleted" : holding ? holdingLabel : children}
-      </span>
-    </button>
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={statusKey}
+          className="rg-hold__label"
+          initial={reduce ? false : { opacity: 0, y: 4, filter: "blur(3px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4, filter: "blur(3px)" }}
+          transition={reduce ? INSTANT : SWAP}
+        >
+          {statusText}
+        </motion.span>
+      </AnimatePresence>
+    </motion.button>
   )
 }
 

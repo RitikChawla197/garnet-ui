@@ -1,0 +1,144 @@
+/* confidence-indicator — Garnet epistemic certainty meter with collapsible basis disclosure. */
+.rg-conf {
+  --conf-shell: #141416;
+  --conf-recess: #0d0d10;
+  --conf-fg: #ededef;
+  --conf-muted: #868593;
+  --conf-high: #34d399;
+  --conf-med: #fbbf24;
+  --conf-low: #f87171;
+  --conf-tone: var(--conf-high);
+  --conf-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+
+  width: 100%;
+  max-width: 430px;
+  border-radius: 15px;
+  corner-shape: squircle;
+  overflow: hidden;
+  background: var(--conf-shell);
+  color: var(--conf-fg);
+  box-shadow: var(--conf-shadow);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-conf[data-band="medium"] {
+  --conf-tone: var(--conf-med);
+}
+
+.rg-conf[data-band="low"] {
+  --conf-tone: var(--conf-low);
+}
+
+.rg-conf__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  padding: 9px 12px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+  text-align: left;
+}
+
+.rg-conf__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.rg-conf__bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 16px;
+}
+
+.rg-conf__pip {
+  width: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.rg-conf__pip[data-on="on"] {
+  background: var(--conf-tone);
+}
+
+.rg-conf__pct {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--conf-tone);
+}
+
+.rg-conf__label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--conf-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-conf__basis-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--conf-recess);
+  color: var(--conf-muted);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.rg-conf__chev {
+  display: inline-block;
+}
+
+.rg-conf__panel {
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--conf-recess);
+}
+
+.rg-conf__list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 8px 12px;
+  list-style: none;
+}
+
+.rg-conf__item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--conf-muted);
+}
+
+.rg-conf__dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--conf-high);
+}
+
+.rg-conf__item[data-tone="warn"] .rg-conf__dot {
+  background: var(--conf-med);
+}
+
+.rg-conf__item[data-tone="weak"] .rg-conf__dot {
+  background: var(--conf-low);
+}

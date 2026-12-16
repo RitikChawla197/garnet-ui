@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spotlight-card",
+  "title": "Spotlight Card",
+  "description": "Cursor-tracking radial spotlight and subtle spring 3D tilt on hover.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "site/components/ui/spotlight-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport \"./spotlight-card.css\"\nimport { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from \"motion/react\"\n\nexport interface SpotlightCardProps {\n  children: React.ReactNode\n  /** Maximum 3D tilt angle in degrees. Defaults to 8. */\n  maxTilt?: number\n  /** Spotlight radial radius in pixels. Defaults to 220. */\n  spotlightSize?: number\n  /** Optional custom CSS spotlight color. Defaults to theme accent mix. */\n  spotlightColor?: string\n  className?: string\n}\n\nconst TILT_SPRING = { stiffness: 260, damping: 24, mass: 0.5 } as const\n\nexport function SpotlightCard({\n  children,\n  maxTilt = 8,\n  spotlightSize = 220,\n  spotlightColor,\n  className = \"\",\n}: SpotlightCardProps) {\n  const cardRef = React.useRef<HTMLDivElement | null>(null)\n  const reduce = useReducedMotion()\n  const [hovered, setHovered] = React.useState(false)\n\n  const px = useMotionValue(0.5)\n  const py = useMotionValue(0.5)\n  const spotX = useMotionValue(0)\n  const spotY = useMotionValue(0)\n\n  const rx = useSpring(0, TILT_SPRING)\n  const ry = useSpring(0, TILT_SPRING)\n  const smoothX = useSpring(spotX, TILT_SPRING)\n  const smoothY = useSpring(spotY, TILT_SPRING)\n\n  const spotBg = useMotionTemplate`radial-gradient(${spotlightSize}px circle at ${smoothX}px ${smoothY}px, ${\n    spotlightColor ?? \"var(--sc-spot)\"\n  }, transparent 75%)`\n\n  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {\n    const el = cardRef.current\n    if (!el || reduce) return\n    const rect = el.getBoundingClientRect()\n    const x = e.clientX - rect.left\n    const y = e.clientY - rect.top\n    const nx = x / rect.width - 0.5\n    const ny = y / rect.height - 0.5\n    px.set(nx + 0.5)\n    py.set(ny + 0.5)\n    spotX.set(x)\n    spotY.set(y)\n    rx.set(-ny * maxTilt * 2)\n    ry.set(nx * maxTilt * 2)\n  }\n\n  const reset = () => {\n    setHovered(false)\n    rx.set(0)\n    ry.set(0)\n  }\n\n  return (\n    <div className=\"rg-spot__stage\">\n      <motion.div\n        ref={cardRef}\n        className={`rg-spot ${className}`}\n        data-hover={hovered ? \"on\" : undefined}\n        onMouseEnter={(e) => {\n          setHovered(true)\n          handleMove(e)\n        }}\n        onMouseMove={handleMove}\n        onMouseLeave={reset}\n        style={reduce ? undefined : { rotateX: rx, rotateY: ry }}\n      >\n        <motion.span\n          className=\"rg-spot__glow\"\n          style={{ backgroundImage: spotBg, opacity: hovered && !reduce ? 1 : 0 }}\n          aria-hidden=\"true\"\n        />\n        <div className=\"rg-spot__content\">{children}</div>\n      </motion.div>\n    </div>\n  )\n}\n\nexport default SpotlightCard\n",
+      "type": "registry:ui",
+      "target": "components/ui/spotlight-card.tsx"
+    },
+    {
+      "path": "site/components/ui/spotlight-card.css",
+      "content": "/* spotlight-card — cursor-tracking radial glow and spring 3D tilt container. */\n.rg-spot__stage {\n  perspective: 900px;\n  width: 100%;\n}\n\n.rg-spot {\n  --sc-surface: #141416;\n  --sc-fg: #ededef;\n  --sc-muted: #868593;\n  --sc-accent: var(--accent, #c01c3c);\n  --sc-spot: color-mix(in srgb, var(--sc-accent) 22%, rgba(255, 255, 255, 0.08));\n  --sc-shadow:\n    inset 0 0 0 1px rgba(255, 255, 255, 0.08),\n    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),\n    0 14px 32px -14px rgba(0, 0, 0, 0.65);\n\n  position: relative;\n  overflow: hidden;\n  padding: 18px 20px;\n  border-radius: 18px;\n  corner-shape: squircle;\n  background: var(--sc-surface);\n  color: var(--sc-fg);\n  box-shadow: var(--sc-shadow);\n  transform-style: preserve-3d;\n  will-change: transform;\n  transition: box-shadow 0.2s ease;\n}\n\n.rg-spot[data-hover=\"on\"] {\n  box-shadow:\n    inset 0 0 0 1px color-mix(in srgb, var(--sc-accent) 34%, rgba(255, 255, 255, 0.12)),\n    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),\n    0 18px 40px -14px rgba(0, 0, 0, 0.72);\n}\n\n.rg-spot__glow {\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n  transition: opacity 0.22s ease;\n  z-index: 0;\n}\n\n.rg-spot__content {\n  position: relative;\n  z-index: 1;\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/spotlight-card.css"
+    }
+  ]
+}
