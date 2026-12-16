@@ -3,7 +3,7 @@
   --tx-fg: #ededef;
   --tx-muted: #9898a6;
   --tx-accent: var(--accent, #c01c3c);
-  --tx-dur: 2.2s;
+  --tx-dur: 3.06s;
 
   display: inline-flex;
   flex-wrap: wrap;
@@ -36,15 +36,19 @@
 }
 
 .rg-tx--shimmer {
+  display: inline-block;
   background: linear-gradient(
     110deg,
-    var(--tx-muted) 22%,
+    var(--tx-muted) 0%,
+    var(--tx-muted) 35%,
     var(--tx-fg) 46%,
-    color-mix(in srgb, var(--tx-accent) 70%, var(--tx-fg)) 52%,
-    var(--tx-fg) 58%,
-    var(--tx-muted) 78%
+    color-mix(in srgb, var(--tx-accent) 75%, var(--tx-fg)) 50%,
+    var(--tx-fg) 54%,
+    var(--tx-muted) 65%,
+    var(--tx-muted) 100%
   );
-  background-size: 240% 100%;
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -58,8 +62,8 @@
 }
 
 @keyframes rgTxShimmer {
-  0% { background-position: 110% 0; }
-  100% { background-position: -110% 0; }
+  0% { background-position: 100% 0; }
+  100% { background-position: 0% 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

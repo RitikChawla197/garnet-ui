@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reveal-on-enter",
+  "title": "Reveal on Enter",
+  "description": "Viewport-triggered blur-to-focus stagger with configurable direction, distance, and once-only control.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "site/components/ui/reveal-on-enter.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport \"./reveal-on-enter.css\"\nimport { AnimatePresence, motion, useInView, useReducedMotion } from \"motion/react\"\n\nexport type RevealDirection = \"up\" | \"down\" | \"left\" | \"right\"\n\nexport interface RevealItem {\n  id: string\n  title: string\n  meta?: string\n}\n\nexport interface RevealOnEnterProps {\n  items: RevealItem[]\n  direction?: RevealDirection\n  /** Travel distance in pixels. Defaults to 16. */\n  distance?: number\n  /** Per-item stagger delay in seconds. Defaults to 0.08. */\n  stagger?: number\n  /** Trigger only on first viewport intersection. Defaults to true. */\n  once?: boolean\n  className?: string\n}\n\nconst INSTANT = { duration: 0 } as const\nconst HERO_SPRING = { type: \"spring\", stiffness: 300, damping: 22 } as const\n\nfunction getOffset(direction: RevealDirection, distance: number) {\n  if (direction === \"up\") return { x: 0, y: distance }\n  if (direction === \"down\") return { x: 0, y: -distance }\n  if (direction === \"left\") return { x: distance, y: 0 }\n  return { x: -distance, y: 0 }\n}\n\n/**\n * Reveal on Enter — Viewport-triggered blur-to-focus stagger with configurable\n * travel direction, distance, and once-only observation.\n */\nexport function RevealOnEnter({\n  items,\n  direction = \"up\",\n  distance = 16,\n  stagger = 0.08,\n  once = true,\n  className = \"\",\n}: RevealOnEnterProps) {\n  const reduced = Boolean(useReducedMotion())\n  const rootRef = React.useRef<HTMLDivElement | null>(null)\n  const inView = useInView(rootRef, { once, amount: 0.15 })\n  const offset = getOffset(direction, distance)\n\n  return (\n    <div ref={rootRef} className={`rg-roe ${className}`.trim()}>\n      <AnimatePresence>\n        {items.map((item, idx) => (\n          <motion.div\n            key={item.id}\n            className=\"rg-roe__item\"\n            initial={\n              reduced\n                ? false\n                : { opacity: 0, x: offset.x, y: offset.y, filter: \"blur(5px)\" }\n            }\n            animate={\n              reduced || inView\n                ? { opacity: 1, x: 0, y: 0, filter: \"blur(0px)\" }\n                : { opacity: 0, x: offset.x, y: offset.y, filter: \"blur(5px)\" }\n            }\n            transition={\n              reduced ? INSTANT : { ...HERO_SPRING, delay: idx * stagger }\n            }\n          >\n            <span className=\"rg-roe__idx\">{String(idx + 1).padStart(2, \"0\")}</span>\n            <span className=\"rg-roe__title\">{item.title}</span>\n            {item.meta ? <span className=\"rg-roe__meta\">{item.meta}</span> : null}\n          </motion.div>\n        ))}\n      </AnimatePresence>\n    </div>\n  )\n}\n\nexport default RevealOnEnter\n",
+      "type": "registry:ui",
+      "target": "components/ui/reveal-on-enter.tsx"
+    },
+    {
+      "path": "site/components/ui/reveal-on-enter.css",
+      "content": "/* reveal-on-enter — viewport-triggered directional blur-rise stagger. */\n.rg-roe {\n  --roe-shell: #141416;\n  --roe-recess: #0d0d10;\n  --roe-fg: #ededef;\n  --roe-muted: #868593;\n  --roe-accent: var(--accent, #c01c3c);\n  --roe-shadow:\n    inset 0 0 0 1px rgba(255, 255, 255, 0.07),\n    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),\n    0 10px 24px -12px rgba(0, 0, 0, 0.6);\n\n  width: 100%;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n\n.rg-roe__item {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 9px 12px;\n  border-radius: 13px;\n  corner-shape: squircle;\n  background: var(--roe-shell);\n  color: var(--roe-fg);\n  box-shadow: var(--roe-shadow);\n  will-change: transform, opacity, filter;\n}\n\n.rg-roe__idx {\n  font-family: var(--mono, ui-monospace, monospace);\n  font-size: 10.5px;\n  font-weight: 640;\n  color: var(--roe-accent);\n  padding: 2px 6px;\n  border-radius: 999px;\n  background: color-mix(in srgb, var(--roe-accent) 14%, var(--roe-recess));\n}\n\n.rg-roe__title {\n  flex: 1;\n  font-size: 12.5px;\n  font-weight: 590;\n  color: var(--roe-fg);\n}\n\n.rg-roe__meta {\n  font-family: var(--mono, ui-monospace, monospace);\n  font-size: 10.5px;\n  color: var(--roe-muted);\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/reveal-on-enter.css"
+    }
+  ]
+}

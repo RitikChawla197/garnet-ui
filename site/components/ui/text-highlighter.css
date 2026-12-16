@@ -1,0 +1,36 @@
+/* text-highlighter — animated marker sweep & hand-drawn underline accent. */
+.rg-thl {
+  --thl-fg: #ededef;
+  --thl-accent: var(--accent, #c01c3c);
+
+  position: relative;
+  display: inline-block;
+  padding: 0 3px;
+  color: var(--thl-fg);
+  font-weight: 640;
+}
+
+.rg-thl__band {
+  position: absolute;
+  inset: 2px -1px 1px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--thl-accent) 26%, transparent);
+  transform-origin: left center;
+  z-index: 0;
+}
+
+.rg-thl__svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(-7px, -0.07em, -3px);
+  width: 100%;
+  height: clamp(7px, 0.22em, 14px);
+  overflow: visible;
+  z-index: 0;
+}
+
+.rg-thl__text {
+  position: relative;
+  z-index: 1;
+}

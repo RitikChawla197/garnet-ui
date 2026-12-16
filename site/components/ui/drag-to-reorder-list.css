@@ -1,0 +1,132 @@
+/* drag-to-reorder-list — pointer & keyboard reorderable list with spring settle. */
+.rg-drl {
+  --drl-shell: #141416;
+  --drl-recess: #0d0d10;
+  --drl-raise: #232328;
+  --drl-fg: #ededef;
+  --drl-muted: #868593;
+  --drl-accent: var(--accent, #c01c3c);
+  --drl-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 8px 20px -12px rgba(0, 0, 0, 0.6);
+
+  width: 100%;
+  padding: 8px;
+  border-radius: 20px;
+  corner-shape: squircle;
+  background: var(--drl-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.rg-drl__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.rg-drl__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rg-drl__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 13px;
+  corner-shape: squircle;
+  background: var(--drl-shell);
+  color: var(--drl-fg);
+  box-shadow: var(--drl-shadow);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.rg-drl__row:active {
+  cursor: grabbing;
+}
+
+.rg-drl__row:focus-visible {
+  outline: 2px solid var(--drl-accent);
+  outline-offset: 1px;
+}
+
+.rg-drl__grip {
+  display: inline-flex;
+  color: var(--drl-muted);
+  opacity: 0.7;
+  flex: none;
+}
+
+.rg-drl__pos {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 640;
+  color: var(--drl-accent);
+  width: 18px;
+  text-align: center;
+  flex: none;
+}
+
+.rg-drl__label {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 590;
+  color: var(--drl-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-drl__meta {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  color: var(--drl-muted);
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--drl-recess);
+}
+
+.rg-drl__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: none;
+}
+
+.rg-drl__mv {
+  width: 22px;
+  height: 22px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: var(--drl-raise);
+  color: var(--drl-fg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+  transition: opacity 0.14s ease, background 0.14s ease;
+}
+
+.rg-drl__mv:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.rg-drl__mv:focus-visible {
+  outline: 2px solid var(--drl-accent);
+  outline-offset: 1px;
+}

@@ -1,0 +1,82 @@
+/* magnifier-lens-card — circular optical zoom lens tracking cursor coordinates. */
+.rg-mlc {
+  --mlc-shell: #141416;
+  --mlc-recess: #0d0d10;
+  --mlc-raise: #232328;
+  --mlc-fg: #ededef;
+  --mlc-muted: #868593;
+  --mlc-accent: var(--accent, #c01c3c);
+  --mlc-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 12px 28px -12px rgba(0, 0, 0, 0.65);
+
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  corner-shape: squircle;
+  background: var(--mlc-shell);
+  color: var(--mlc-fg);
+  box-shadow: var(--mlc-shadow);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.rg-mlc__base {
+  position: relative;
+  z-index: 1;
+}
+
+.rg-mlc__toggle {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mlc-recess);
+  color: var(--mlc-muted);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rg-mlc__toggle:hover,
+.rg-mlc__toggle[aria-pressed="true"] {
+  color: var(--mlc-fg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mlc-accent) 48%, rgba(255, 255, 255, 0.14));
+}
+
+.rg-mlc__toggle:focus-visible {
+  outline: 2px solid var(--mlc-accent);
+  outline-offset: 2px;
+}
+
+.rg-mlc__lens {
+  position: absolute;
+  z-index: 3;
+  border-radius: 999px;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--mlc-shell);
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--mlc-accent) 55%, rgba(255, 255, 255, 0.25)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 14px 30px -8px rgba(0, 0, 0, 0.78);
+}
+
+.rg-mlc__zoom {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  background: var(--mlc-shell);
+}

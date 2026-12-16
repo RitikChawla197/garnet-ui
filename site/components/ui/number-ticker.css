@@ -1,4 +1,4 @@
-/* number-ticker — tabular numeric readout with viewport-triggered eased counting. */
+/* number-ticker — mechanical odometer digit roll with vertical depth mask fade. */
 .rg-nt {
   --nt-fg: #ededef;
   --nt-accent: var(--accent, #c01c3c);
@@ -9,5 +9,73 @@
   color: var(--nt-fg);
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.05;
+  line-height: 1.15;
+}
+
+.rg-nt__digits {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.rg-nt__window {
+  position: relative;
+  display: inline-block;
+  height: 1.2em;
+  line-height: 1.2em;
+  width: 1ch;
+  overflow: hidden;
+  vertical-align: -0.15em;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 16%,
+    #000 84%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 16%,
+    #000 84%,
+    transparent 100%
+  );
+}
+
+.rg-nt__spacer {
+  display: block;
+  height: 1.2em;
+  line-height: 1.2em;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.rg-nt__strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.rg-nt__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.2em;
+  line-height: 1.2em;
+}
+
+.rg-nt__mark {
+  display: inline-block;
+  overflow: hidden;
+  white-space: pre;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-nt__window {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
 }

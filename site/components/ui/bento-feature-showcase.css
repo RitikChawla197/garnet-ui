@@ -1,0 +1,109 @@
+/* bento-feature-showcase — interactive bento cards with embedded live mini-widgets. */
+.rg-bfs {
+  --bfs-shell: #141416;
+  --bfs-recess: #0d0d10;
+  --bfs-raise: #242429;
+  --bfs-fg: #ededef;
+  --bfs-muted: #868593;
+  --bfs-line: rgba(255, 255, 255, 0.14);
+  --bfs-ok: #34d399;
+  --bfs-accent: var(--accent, #c01c3c);
+  --bfs-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 10px 24px -12px rgba(0, 0, 0, 0.62);
+
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rg-bfs__card {
+  padding: 10px 11px;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: var(--bfs-shell);
+  color: var(--bfs-fg);
+  box-shadow: var(--bfs-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  outline: none;
+  transition: box-shadow 0.2s ease;
+}
+
+.rg-bfs__card[data-span="2"] {
+  grid-column: span 2;
+}
+
+.rg-bfs__card[data-active="on"],
+.rg-bfs__card:focus-visible {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--bfs-accent) 44%, rgba(255, 255, 255, 0.12)),
+    0 12px 26px -12px rgba(0, 0, 0, 0.72);
+}
+
+.rg-bfs__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rg-bfs__title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--bfs-fg);
+}
+
+.rg-bfs__badge {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 620;
+  color: var(--bfs-accent);
+  background: color-mix(in srgb, var(--bfs-accent) 14%, transparent);
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.rg-bfs__desc {
+  margin: 0;
+  font-size: 11px;
+  color: var(--bfs-muted);
+  line-height: 1.35;
+}
+
+.rg-bfs__viz {
+  margin-top: 3px;
+  padding: 6px 8px;
+  border-radius: 11px;
+  background: var(--bfs-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.rg-bfs__term {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--bfs-fg);
+}
+
+.rg-bfs__term-line:last-child {
+  color: var(--bfs-ok);
+}
+
+.rg-bfs__svg {
+  display: block;
+  width: 100%;
+  height: 44px;
+}
+
+.rg-bfs__ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--bfs-accent) 45%, var(--bfs-line));
+  stroke-width: 1;
+}

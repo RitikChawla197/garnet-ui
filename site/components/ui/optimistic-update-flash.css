@@ -1,0 +1,158 @@
+/* optimistic-update-flash — immediate optimistic toggle with specular flash & rollback. */
+.rg-ouf {
+  --ouf-shell: #141416;
+  --ouf-recess: #0d0d10;
+  --ouf-raise: #242429;
+  --ouf-fg: #ededef;
+  --ouf-muted: #868593;
+  --ouf-ok: #34d399;
+  --ouf-err: #f87171;
+  --ouf-accent: var(--accent, #c01c3c);
+  --ouf-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 10px 26px -12px rgba(0, 0, 0, 0.65);
+
+  width: 100%;
+  padding: 8px;
+  border-radius: 20px;
+  corner-shape: squircle;
+  background: var(--ouf-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rg-ouf__row {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  corner-shape: squircle;
+  background: var(--ouf-shell);
+  color: var(--ouf-fg);
+  box-shadow: var(--ouf-shadow);
+  transition: box-shadow 0.22s ease;
+}
+
+.rg-ouf__row[data-state="saved"] {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ouf-ok) 38%, rgba(255, 255, 255, 0.08)),
+    0 10px 26px -12px rgba(0, 0, 0, 0.65);
+}
+
+.rg-ouf__row[data-state="error"] {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ouf-err) 52%, rgba(255, 255, 255, 0.08)),
+    0 10px 26px -12px rgba(0, 0, 0, 0.65);
+}
+
+.rg-ouf__flash {
+  position: absolute;
+  inset: 0;
+  width: 65%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--ouf-ok) 18%, rgba(255, 255, 255, 0.06)),
+    transparent
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rg-ouf__info {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rg-ouf__title-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.rg-ouf__title {
+  font-size: 13px;
+  font-weight: 590;
+  color: var(--ouf-fg);
+}
+
+.rg-ouf__detail {
+  font-size: 11.5px;
+  color: var(--ouf-muted);
+}
+
+.rg-ouf__badge {
+  font-size: 10px;
+  font-weight: 620;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: var(--ouf-muted);
+  background: var(--ouf-raise);
+}
+
+.rg-ouf__badge[data-state="syncing"] {
+  color: var(--ouf-accent);
+  background: color-mix(in srgb, var(--ouf-accent) 16%, transparent);
+}
+
+.rg-ouf__badge[data-state="saved"] {
+  color: var(--ouf-ok);
+  background: color-mix(in srgb, var(--ouf-ok) 15%, transparent);
+}
+
+.rg-ouf__badge[data-state="error"] {
+  color: var(--ouf-err);
+  background: color-mix(in srgb, var(--ouf-err) 16%, transparent);
+}
+
+.rg-ouf__switch {
+  position: relative;
+  z-index: 1;
+  width: 36px;
+  height: 21px;
+  padding: 2px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  flex: none;
+  transition: background 0.18s ease, opacity 0.15s ease;
+}
+
+.rg-ouf__switch[data-on="on"] {
+  background: var(--ouf-accent);
+  justify-content: flex-end;
+}
+
+.rg-ouf__switch:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.rg-ouf__switch:focus-visible {
+  outline: 2px solid var(--ouf-accent);
+  outline-offset: 2px;
+}
+
+.rg-ouf__thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}

@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useCanvasFullscreen } from "@/components/PreviewContext"
 import { ToolCall, type ToolCallStatus } from "@/components/ui/tool-call"
 import { ReasoningStream } from "@/components/ui/reasoning-stream"
 import { CitedText } from "@/components/ui/citation"
@@ -79,6 +80,38 @@ import { OrgChart } from "@/components/ui/org-chart"
 import { KanbanBoard } from "@/components/ui/kanban-board"
 import { AgentRunReplay } from "@/components/ui/agent-run-replay"
 import { LatencyBreakdownWaterfall } from "@/components/ui/latency-breakdown-waterfall"
+import { StickyCardStack } from "@/components/ui/sticky-card-stack"
+import { PinnedHorizontalScroll } from "@/components/ui/pinned-horizontal-scroll"
+import { SharedElementTransition } from "@/components/ui/shared-element-transition"
+import { FlipListReorder } from "@/components/ui/flip-list-reorder"
+import { LiveValuePulse } from "@/components/ui/live-value-pulse"
+import { OptimisticUpdateFlash } from "@/components/ui/optimistic-update-flash"
+import { AnimatedChartDrawIn } from "@/components/ui/animated-chart-draw-in"
+import { SkeletonToContentMorph } from "@/components/ui/skeleton-to-content-morph"
+import { DragToReorderList } from "@/components/ui/drag-to-reorder-list"
+import { InteractiveGridPattern } from "@/components/ui/interactive-grid-pattern"
+import { MagnifierLensCard } from "@/components/ui/magnifier-lens-card"
+import { CodeComparisonSlider } from "@/components/ui/code-comparison-slider"
+import { MorphingActionBar, type ActionBarMode } from "@/components/ui/morphing-action-bar"
+import { ScrollDrivenImageSequence } from "@/components/ui/scroll-driven-image-sequence"
+import { MultiStepOnboardingSpotlight } from "@/components/ui/multi-step-onboarding-spotlight"
+import { MultiModalAiPromptComposer } from "@/components/ui/multi-modal-ai-prompt-composer"
+import { IsometricLayeredMockup } from "@/components/ui/isometric-layered-mockup"
+import { BentoFeatureShowcase } from "@/components/ui/bento-feature-showcase"
+import { ParallaxLayers } from "@/components/ui/parallax-layers"
+import { RevealOnEnter, type RevealDirection } from "@/components/ui/reveal-on-enter"
+import { DottedWorldMap } from "@/components/ui/dotted-world-map"
+import { TextHighlighter, type HighlighterVariant } from "@/components/ui/text-highlighter"
+import { MorphingDialog } from "@/components/ui/morphing-dialog"
+import { SwipeableCardDeck } from "@/components/ui/swipeable-card-deck"
+import { InteractiveHeroShowcase } from "@/components/ui/interactive-hero-showcase"
+import { ProPricingMatrix } from "@/components/ui/pro-pricing-matrix"
+import { RouteTransitionWrapper } from "@/components/ui/route-transition-wrapper"
+import { ScrollVelocitySkew } from "@/components/ui/scroll-velocity-skew"
+import { MagneticCursor } from "@/components/ui/magnetic-cursor"
+import { ImageTrail } from "@/components/ui/image-trail"
+import { GooeyHover } from "@/components/ui/gooey-hover"
+import { AnimatedGlobe } from "@/components/ui/animated-globe"
 
 
 
@@ -802,9 +835,10 @@ export function TextAnimationsDemo() {
 }
 
 export function SpotlightCardDemo() {
+  const full = useCanvasFullscreen()
   return (
     <div className="demo-center">
-      <div style={{ width: "100%", maxWidth: 340 }}>
+      <div style={{ width: "100%", maxWidth: full ? 680 : 340 }}>
         <SpotlightCard>
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <span style={{ fontSize: 11, fontWeight: 650, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--sc-accent, var(--accent))" }}>
@@ -824,6 +858,7 @@ export function SpotlightCardDemo() {
 }
 
 export function BorderBeamDemo() {
+  const full = useCanvasFullscreen()
   const [active, setActive] = React.useState(true)
 
   return (
@@ -832,7 +867,7 @@ export function BorderBeamDemo() {
         style={{
           position: "relative",
           width: "100%",
-          maxWidth: 340,
+          maxWidth: full ? 680 : 340,
           padding: "16px 18px",
           borderRadius: 16,
           background: "var(--surface)",
@@ -979,9 +1014,10 @@ export function AnimatedButtonDemo() {
 }
 
 export function BentoGridDemo() {
+  const full = useCanvasFullscreen()
   return (
     <div className="demo-center">
-      <div style={{ width: "100%", maxWidth: 400 }}>
+      <div style={{ width: "100%", maxWidth: full ? 960 : 400 }}>
         <BentoGrid columns={2}>
           <BentoCard
             colSpan={2}
@@ -1015,6 +1051,7 @@ const TESTIMONIALS = [
 ]
 
 export function TestimonialWallDemo() {
+  const full = useCanvasFullscreen()
   const [mode, setMode] = React.useState<"marquee" | "vertical" | "grid">("marquee")
 
   return (
@@ -1022,11 +1059,11 @@ export function TestimonialWallDemo() {
       {mode === "marquee" ? (
         <TestimonialWall items={TESTIMONIALS} variant="marquee" speed={24} />
       ) : mode === "vertical" ? (
-        <div style={{ width: "100%", maxWidth: 440 }}>
-          <TestimonialWall items={TESTIMONIALS} variant="marquee" direction="vertical" height={186} speed={20} />
+        <div style={{ width: "100%", maxWidth: full ? 820 : 440 }}>
+          <TestimonialWall items={TESTIMONIALS} variant="marquee" direction="vertical" height={full ? 420 : 186} speed={20} />
         </div>
       ) : (
-        <div style={{ width: "100%", maxWidth: 440 }}>
+        <div style={{ width: "100%", maxWidth: full ? 900 : 440 }}>
           <TestimonialWall items={TESTIMONIALS.slice(0, 2)} variant="grid" columns={2} />
         </div>
       )}
@@ -1163,6 +1200,7 @@ const GRID_ROWS = Array.from({ length: 1000 }, (_, i) => ({
 }))
 
 export function DataGridDemo() {
+  const full = useCanvasFullscreen()
   return (
     <div className="demo-center">
       <DataGrid
@@ -1170,7 +1208,7 @@ export function DataGridDemo() {
         groupBy="region"
         pivotBy="tier"
         metricKey="tokens"
-        height={138}
+        height={full ? 380 : 138}
         columns={[
           { key: "id", label: "Run ID", width: 102 },
           { key: "region", label: "Region", width: 148 },
@@ -1526,6 +1564,7 @@ export function ChatAutoscrollDemo() {
   const [msgs, setMsgs] = React.useState<ChatMessageItem[]>(STREAM_INIT)
   const nRef = React.useRef(5)
 
+  const full = useCanvasFullscreen()
   const appendTurn = () => {
     const n = nRef.current++
     setMsgs((prev) => [
@@ -1536,7 +1575,7 @@ export function ChatAutoscrollDemo() {
 
   return (
     <div className="demo-center" style={{ gap: 8 }}>
-      <ChatAutoscroll messages={msgs} height={132} streaming />
+      <ChatAutoscroll messages={msgs} height={full ? 380 : 132} streaming />
       <div style={{ display: "flex", gap: 8 }}>
         <button className="ctl" onClick={appendTurn}>Append chunk</button>
       </div>
@@ -2274,6 +2313,737 @@ export function LatencyBreakdownWaterfallDemo() {
   )
 }
 
+export function StickyCardStackDemo() {
+  const full = useCanvasFullscreen()
+  return (
+    <div className="demo-center">
+      <StickyCardStack
+        height={full ? 480 : 214}
+        items={[
+          {
+            id: "s1",
+            eyebrow: "Layer 01",
+            tag: "Scroll",
+            title: "Context Ingestion",
+            description: "Tokenizes repository files and pins the active index.",
+            metric: "14.2k tokens",
+          },
+          {
+            id: "s2",
+            eyebrow: "Layer 02",
+            tag: "Verify",
+            title: "Policy Sandbox",
+            description: "Validates tool schemas before execution begins.",
+            metric: "0 violations",
+          },
+          {
+            id: "s3",
+            eyebrow: "Layer 03",
+            tag: "Ship",
+            title: "Deterministic Diff",
+            description: "Applies scoped edits and runs type verification.",
+            metric: "42ms apply",
+          },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function PinnedHorizontalScrollDemo() {
+  const full = useCanvasFullscreen()
+  return (
+    <div className="demo-center">
+      <PinnedHorizontalScroll
+        height={full ? 440 : 214}
+        items={[
+          { id: "p1", step: "01", badge: "Capture", title: "Prompt Intent", subtitle: "Parse constraints and workspace context." },
+          { id: "p2", step: "02", badge: "Route", title: "Tool Selection", subtitle: "Match typed actions to safe primitives." },
+          { id: "p3", step: "03", badge: "Guard", title: "Policy Check", subtitle: "Inspect arguments before side effects." },
+          { id: "p4", step: "04", badge: "Commit", title: "Live Output", subtitle: "Stream verified results back to the UI." },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function SharedElementTransitionDemo() {
+  return (
+    <div className="demo-center">
+      <SharedElementTransition
+        columns={2}
+        items={[
+          {
+            id: "flash",
+            title: "Flash 4",
+            subtitle: "Sub-100ms routing",
+            tag: "Fast",
+            metric: "94ms",
+            details: "Ideal for intent classification, inline autocomplete, and high-throughput tool calls.",
+            specs: [
+              { label: "Context", value: "256k" },
+              { label: "Throughput", value: "184 tok/s" },
+            ],
+          },
+          {
+            id: "hydro",
+            title: "Hydrogen",
+            subtitle: "Deep synthesis",
+            tag: "Pro",
+            metric: "98.4%",
+            details: "Designed for multi-file refactors, architectural reasoning, and complex verification.",
+            specs: [
+              { label: "Context", value: "1.0M" },
+              { label: "SWE Score", value: "98.4%" },
+            ],
+          },
+          {
+            id: "guard",
+            title: "Sentinel",
+            subtitle: "Policy firewall",
+            tag: "Safety",
+            metric: "0.2ms",
+            details: "Deterministic PII scrubbing and schema enforcement at the edge of every tool invocation.",
+            specs: [
+              { label: "Rules", value: "42 active" },
+              { label: "Overhead", value: "< 1ms" },
+            ],
+          },
+          {
+            id: "embed",
+            title: "Vector v3",
+            subtitle: "Hybrid retrieval",
+            tag: "RAG",
+            metric: "18ms",
+            details: "Dense + sparse retrieval tuned for codebases, docs, and structured registry manifests.",
+            specs: [
+              { label: "Dims", value: "1536" },
+              { label: "Recall@5", value: "99.1%" },
+            ],
+          },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function FlipListReorderDemo() {
+  return (
+    <div className="demo-center">
+      <FlipListReorder
+        items={[
+          { id: "m1", label: "Hydrogen Pro", group: "Reasoning", score: 98.4, latencyMs: 410, status: "healthy" },
+          { id: "m2", label: "Flash Router", group: "Fast", score: 92.8, latencyMs: 84, status: "healthy" },
+          { id: "m3", label: "Carbon Mini", group: "Fast", score: 89.5, latencyMs: 62, status: "idle" },
+          { id: "m4", label: "Audit Verifier", group: "Reasoning", score: 96.1, latencyMs: 235, status: "degraded" },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function LiveValuePulseDemo() {
+  const [tps, setTps] = React.useState(142.8)
+  const [auto, setAuto] = React.useState(false)
+
+  React.useEffect(() => {
+    if (!auto) return
+    const id = window.setInterval(() => {
+      setTps((v) => Number(Math.max(60, Math.min(240, v + (Math.random() - 0.44) * 26)).toFixed(1)))
+    }, 1350)
+    return () => window.clearInterval(id)
+  }, [auto])
+
+  const nudge = (delta: number) => {
+    setTps((v) => Number(Math.max(40, v + delta).toFixed(1)))
+  }
+
+  return (
+    <div className="demo-center" style={{ gap: 12 }}>
+      <LiveValuePulse
+        label="Stream Throughput"
+        value={tps}
+        decimals={1}
+        unit="tok / sec"
+      />
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center" }}>
+        <button className="ctl" onClick={() => nudge(18.4)}>+ Spike</button>
+        <button className="ctl" onClick={() => nudge(-12.6)}>- Drop</button>
+        <button className="ctl" data-on={auto ? "on" : undefined} onClick={() => setAuto((a) => !a)}>
+          {auto ? "Auto: On" : "Auto stream"}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export function OptimisticUpdateFlashDemo() {
+  const [failNext, setFailNext] = React.useState(false)
+  const failRef = React.useRef(failNext)
+  failRef.current = failNext
+
+  const handleCommit = React.useCallback(async () => {
+    await new Promise((resolve) => window.setTimeout(resolve, 420))
+    if (failRef.current) {
+      throw new Error("Simulated write failure")
+    }
+  }, [])
+
+  return (
+    <div className="demo-center" style={{ gap: 10 }}>
+      <OptimisticUpdateFlash
+        items={[
+          { id: "pii", title: "Strict PII redaction", detail: "Scrub tokens before dispatch", enabled: true },
+          { id: "cache", title: "Semantic prompt cache", detail: "Reuse verified tool outputs", enabled: false },
+        ]}
+        onCommit={handleCommit}
+      />
+      <button
+        className="ctl"
+        data-on={failNext ? "on" : undefined}
+        onClick={() => setFailNext((v) => !v)}
+      >
+        {failNext ? "Failure mode: On (will roll back)" : "Simulate write failure"}
+      </button>
+    </div>
+  )
+}
+
+export function AnimatedChartDrawInDemo() {
+  const full = useCanvasFullscreen()
+  const [variant, setVariant] = React.useState<"line" | "bar">("line")
+  const [run, setRun] = React.useState(0)
+
+  return (
+    <div className="demo-center" style={{ gap: 10 }}>
+      <AnimatedChartDrawIn
+        key={`${variant}-${run}`}
+        variant={variant}
+        title="Token Throughput"
+        unit=" tok/s"
+        height={full ? 186 : 102}
+        data={[
+          { label: "Mon", value: 94 },
+          { label: "Tue", value: 128 },
+          { label: "Wed", value: 112 },
+          { label: "Thu", value: 164 },
+          { label: "Fri", value: 189 },
+        ]}
+      />
+      <div style={{ display: "flex", gap: 8 }}>
+        <button className="ctl" data-on={variant === "line" ? "on" : undefined} onClick={() => setVariant("line")}>
+          Line
+        </button>
+        <button className="ctl" data-on={variant === "bar" ? "on" : undefined} onClick={() => setVariant("bar")}>
+          Bar
+        </button>
+        <button className="ctl" onClick={() => setRun((r) => r + 1)}>
+          Replay
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export function SkeletonToContentMorphDemo() {
+  const [loading, setLoading] = React.useState(true)
+
+  return (
+    <div className="demo-center" style={{ gap: 10 }}>
+      <SkeletonToContentMorph
+        loading={loading}
+        title="Hydrogen Cluster"
+        subtitle="6 edge POPs active · zero policy drift"
+        tag="Healthy"
+        metrics={[
+          { label: "P95 Latency", value: "84ms" },
+          { label: "Throughput", value: "184/s" },
+        ]}
+      />
+      <button className="ctl" data-on={!loading ? "on" : undefined} onClick={() => setLoading((v) => !v)}>
+        {loading ? "Resolve content" : "Back to skeleton"}
+      </button>
+    </div>
+  )
+}
+
+export function DragToReorderListDemo() {
+  return (
+    <div className="demo-center">
+      <DragToReorderList
+        items={[
+          { id: "r1", label: "Semantic prompt cache", meta: "12ms" },
+          { id: "r2", label: "Hybrid vector lookup", meta: "44ms" },
+          { id: "r3", label: "Policy PII guardrail", meta: "8ms" },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function InteractiveGridPatternDemo() {
+  const full = useCanvasFullscreen()
+  return (
+    <div className="demo-center">
+      <InteractiveGridPattern columns={full ? 18 : 11} rows={full ? 9 : 5}>
+        <div
+          style={{
+            display: "inline-flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 4,
+            padding: "8px 14px",
+            borderRadius: 999,
+            background: "color-mix(in srgb, var(--igp-shell) 86%, transparent)",
+            boxShadow: "inset 0 0 0 1px rgba(128, 128, 144, 0.22)",
+          }}
+        >
+          <span style={{ fontSize: 12.5, fontWeight: 620, color: "var(--igp-fg)" }}>
+            Hover &amp; click grid cells
+          </span>
+          <span style={{ fontSize: 11, color: "var(--igp-muted)" }}>
+            Pure SVG radial proximity + ripple
+          </span>
+        </div>
+      </InteractiveGridPattern>
+    </div>
+  )
+}
+
+export function MagnifierLensCardDemo() {
+  const full = useCanvasFullscreen()
+  return (
+    <div className="demo-center">
+      <MagnifierLensCard zoomFactor={1.65} lensSize={full ? 164 : 106}>
+        <div style={{ padding: "14px 16px", display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <span style={{ fontSize: 11, fontWeight: 650, letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--mlc-accent)" }}>
+              Trace #8841
+            </span>
+            <span style={{ fontFamily: "var(--mono, monospace)", fontSize: 11, color: "var(--mlc-muted)" }}>
+              99.4% confidence
+            </span>
+          </div>
+          <div style={{ fontSize: 13.5, fontWeight: 620, color: "var(--mlc-fg)" }}>
+            Inspect micro-details with optical zoom
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
+            <div style={{ padding: "7px 9px", borderRadius: 10, background: "var(--mlc-recess)" }}>
+              <div style={{ fontSize: 10, color: "var(--mlc-muted)" }}>TTFT</div>
+              <div style={{ fontFamily: "var(--mono, monospace)", fontSize: 12, fontWeight: 620 }}>142ms</div>
+            </div>
+            <div style={{ padding: "7px 9px", borderRadius: 10, background: "var(--mlc-recess)" }}>
+              <div style={{ fontSize: 10, color: "var(--mlc-muted)" }}>Guardrail</div>
+              <div style={{ fontFamily: "var(--mono, monospace)", fontSize: 12, fontWeight: 620 }}>0 leaks</div>
+            </div>
+          </div>
+        </div>
+      </MagnifierLensCard>
+    </div>
+  )
+}
+
+export function CodeComparisonSliderDemo() {
+  return (
+    <div className="demo-center">
+      <CodeComparisonSlider
+        beforeTitle="Before"
+        afterTitle="After"
+        beforeCode={`async function run(q: string) {\n  const r = await fetch("/api?q=" + q)\n  return r.json()\n}`}
+        afterCode={`async function run(q: string) {\n  const r = await safeFetch("/api", { q })\n  return TraceSchema.parse(await r.json())\n}`}
+      />
+    </div>
+  )
+}
+
+export function MorphingActionBarDemo() {
+  const [mode, setMode] = React.useState<ActionBarMode>("idle")
+
+  return (
+    <div className="demo-center" style={{ gap: 14 }}>
+      <MorphingActionBar mode={mode} onModeChange={setMode} progress={72} />
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
+        {(["idle", "progress", "input", "done"] as const).map((m) => (
+          <button
+            key={m}
+            className="ctl"
+            data-on={mode === m ? "on" : undefined}
+            onClick={() => setMode(m)}
+          >
+            {m}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function ScrollDrivenImageSequenceDemo() {
+  const full = useCanvasFullscreen()
+  return (
+    <div className="demo-center">
+      <ScrollDrivenImageSequence height={full ? 460 : 196} frameCount={36} title="Hardware Explode" />
+    </div>
+  )
+}
+
+export function MultiStepOnboardingSpotlightDemo() {
+  return (
+    <div className="demo-center">
+      <MultiStepOnboardingSpotlight
+        steps={[
+          {
+            id: "s1",
+            targetLabel: "Search",
+            title: "Command Palette",
+            description: "Jump across all 96 components instantly with Ctrl+K.",
+          },
+          {
+            id: "s2",
+            targetLabel: "Verify",
+            title: "Live Stage",
+            description: "Inspect dark and light tokens directly in the canvas.",
+          },
+          {
+            id: "s3",
+            targetLabel: "Ship",
+            title: "Own the Code",
+            description: "Install straight into components/ui via shadcn CLI.",
+          },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function MultiModalAiPromptComposerDemo() {
+  return (
+    <div className="demo-center">
+      <MultiModalAiPromptComposer
+        models={["Flash 4", "Hydrogen", "Audit"]}
+        initialAttachments={["schema.ts", "trace.json"]}
+      />
+    </div>
+  )
+}
+
+export function IsometricLayeredMockupDemo() {
+  return (
+    <div className="demo-center">
+      <IsometricLayeredMockup
+        layers={[
+          { id: "l1", title: "Vector Store", subtitle: "Hybrid cosine + BM25 retrieval index", metric: "14ms" },
+          { id: "l2", title: "Policy Guard", subtitle: "Deterministic PII & schema firewall", metric: "0.4ms" },
+          { id: "l3", title: "Garnet Surface", subtitle: "Zero-primitive Motion UI layer", metric: "60fps" },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function BentoFeatureShowcaseDemo() {
+  return (
+    <div className="demo-center">
+      <BentoFeatureShowcase
+        cards={[
+          {
+            id: "b1",
+            title: "Zero-dependency registry",
+            description: "Installs directly into your repo.",
+            kind: "terminal",
+            badge: "CLI",
+            colSpan: 2,
+          },
+          {
+            id: "b2",
+            title: "Policy radar",
+            description: "Live guardrail checks.",
+            kind: "radar",
+          },
+          {
+            id: "b3",
+            title: "Edge routing",
+            description: "Low-latency dispatch.",
+            kind: "nodes",
+          },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function ParallaxLayersDemo() {
+  const full = useCanvasFullscreen()
+  return (
+    <div className="demo-center">
+      <ParallaxLayers height={full ? 460 : 196} />
+    </div>
+  )
+}
+
+export function RevealOnEnterDemo() {
+  const [dir, setDir] = React.useState<RevealDirection>("up")
+  const [run, setRun] = React.useState(0)
+
+  return (
+    <div className="demo-center" style={{ gap: 10 }}>
+      <RevealOnEnter
+        key={`${dir}-${run}`}
+        direction={dir}
+        items={[
+          { id: "i1", title: "Zero-primitive UI", meta: "React 19" },
+          { id: "i2", title: "Blur-to-focus motion", meta: "Spring" },
+          { id: "i3", title: "Reduced-motion safe", meta: "A11y" },
+        ]}
+      />
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
+        {(["up", "left", "right"] as const).map((d) => (
+          <button
+            key={d}
+            className="ctl"
+            data-on={dir === d ? "on" : undefined}
+            onClick={() => {
+              setDir(d)
+              setRun((r) => r + 1)
+            }}
+          >
+            {d}
+          </button>
+        ))}
+        <button className="ctl" onClick={() => setRun((r) => r + 1)}>
+          Replay
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export function DottedWorldMapDemo() {
+  return (
+    <div className="demo-center">
+      <DottedWorldMap />
+    </div>
+  )
+}
+
+export function TextHighlighterDemo() {
+  const [variant, setVariant] = React.useState<HighlighterVariant>("marker")
+  const [run, setRun] = React.useState(0)
+
+  return (
+    <div className="demo-center" style={{ gap: 14 }}>
+      <p
+        style={{
+          margin: 0,
+          fontSize: 15,
+          lineHeight: 1.55,
+          textAlign: "center",
+          maxWidth: 320,
+          color: "var(--muted, #8a8a96)",
+        }}
+      >
+        Build{" "}
+        <TextHighlighter key={`${variant}-${run}`} variant={variant}>
+          faceted AI interfaces
+        </TextHighlighter>{" "}
+        you actually own.
+      </p>
+      <div style={{ display: "flex", gap: 8 }}>
+        {(["marker", "underline"] as const).map((v) => (
+          <button
+            key={v}
+            className="ctl"
+            data-on={variant === v ? "on" : undefined}
+            onClick={() => {
+              setVariant(v)
+              setRun((r) => r + 1)
+            }}
+          >
+            {v}
+          </button>
+        ))}
+        <button className="ctl" onClick={() => setRun((r) => r + 1)}>
+          Replay
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export function MorphingDialogDemo() {
+  return (
+    <div className="demo-center">
+      <MorphingDialog
+        badge="Sandbox"
+        title="Deterministic Guardrail"
+        subtitle="Click to morph into policy spec dialog"
+        description="Validates tool arguments against strict JSON schemas before any side effect executes."
+        specs={[
+          { label: "Latency", value: "0.4ms" },
+          { label: "Coverage", value: "100%" },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function SwipeableCardDeckDemo() {
+  return (
+    <div className="demo-center">
+      <SwipeableCardDeck
+        cards={[
+          { id: "d1", tag: "Prompt", title: "Enforce JSON schema", detail: "Reject malformed tool payloads automatically." },
+          { id: "d2", tag: "Cache", title: "Semantic lookup", detail: "Reuse verified embeddings under 15ms." },
+          { id: "d3", tag: "Audit", title: "Mask PII tokens", detail: "Scrub emails and tax IDs before dispatch." },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function InteractiveHeroShowcaseDemo() {
+  return (
+    <div className="demo-center">
+      <InteractiveHeroShowcase
+        tabs={[
+          { id: "prompt", label: "Prompt", headline: "Ship AI interfaces faster", command: "npx shadcn add garnet-ui/tool-call", metric: "0 deps" },
+          { id: "preview", label: "Preview", headline: "Dark & light out of box", command: "tsc -p site/tsconfig.json --noEmit", metric: "104 items" },
+          { id: "deploy", label: "Deploy", headline: "Own every line of TSX", command: "components/ui/morphing-dialog.tsx", metric: "MIT" },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function ProPricingMatrixDemo() {
+  return (
+    <div className="demo-center">
+      <ProPricingMatrix
+        tiers={[
+          { id: "core", name: "Core", monthly: 19, annual: 15, features: ["104 components", "MIT license"] },
+          { id: "team", name: "Team", monthly: 49, annual: 39, featured: true, features: ["Unlimited seats", "Design specs"] },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function RouteTransitionWrapperDemo() {
+  return (
+    <div className="demo-center">
+      <RouteTransitionWrapper
+        routes={[
+          {
+            key: "overview",
+            label: "/overview",
+            title: "Workspace Overview",
+            badge: "200 OK",
+            summary: "Switches routes using document.startViewTransition or Motion blur-fade fallback.",
+          },
+          {
+            key: "traces",
+            label: "/traces",
+            title: "Agent Trace Log",
+            badge: "14 spans",
+            summary: "Inspect tool invocations, token budgets, and deterministic state transitions.",
+          },
+          {
+            key: "policies",
+            label: "/policies",
+            title: "Guardrail Rules",
+            badge: "Active",
+            summary: "Manage PII redaction gates, approval thresholds, and schema locks.",
+          },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function ScrollVelocitySkewDemo() {
+  const full = useCanvasFullscreen()
+  return (
+    <div className="demo-center">
+      <ScrollVelocitySkew
+        height={full ? 440 : 178}
+        items={[
+          { id: "v1", tag: "0.2s", title: "Velocity Coupling", detail: "useVelocity tracks scroll speed in px/s." },
+          { id: "v2", tag: "±4.5°", title: "Clamped Spring Skew", detail: "Damped spring settles cleanly back to 0deg." },
+          { id: "v3", tag: "GPU", title: "Composite Transform", detail: "Zero layout shifts during rapid wheel flicks." },
+          { id: "v4", tag: "A11y", title: "Reduced-Motion Lock", detail: "Disables skew transforms automatically." },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function MagneticCursorDemo() {
+  return (
+    <div className="demo-center">
+      <MagneticCursor
+        targets={[
+          { id: "t1", label: "Explore docs" },
+          { id: "t2", label: "Copy CLI" },
+          { id: "t3", label: "Star repo" },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function ImageTrailDemo() {
+  return (
+    <div className="demo-center">
+      <ImageTrail />
+    </div>
+  )
+}
+
+export function GooeyHoverDemo() {
+  return (
+    <div className="demo-center">
+      <GooeyHover />
+    </div>
+  )
+}
+
+export function AnimatedGlobeDemo() {
+  const full = useCanvasFullscreen()
+  const [focusId, setFocusId] = React.useState("sfo")
+  const [autoRotate, setAutoRotate] = React.useState(true)
+
+  return (
+    <div className="demo-center" style={{ gap: 10 }}>
+      <div style={{ width: full ? "min(560px, 68dvh)" : 210 }}>
+        <AnimatedGlobe focusId={focusId} autoRotate={autoRotate} />
+      </div>
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
+        {[
+          { id: "sfo", label: "San Francisco" },
+          { id: "fra", label: "Frankfurt" },
+          { id: "tyo", label: "Tokyo" },
+        ].map((loc) => (
+          <button
+            key={loc.id}
+            className="ctl"
+            data-on={focusId === loc.id ? "on" : undefined}
+            onClick={() => setFocusId(loc.id)}
+          >
+            {loc.label}
+          </button>
+        ))}
+        <button
+          className="ctl"
+          data-on={!autoRotate ? "on" : undefined}
+          onClick={() => setAutoRotate((v) => !v)}
+        >
+          {autoRotate ? "Pause" : "Spin"}
+        </button>
+      </div>
+    </div>
+  )
+}
+
 /** slug → demo. One entry per catalogue entry. */
 export const DEMOS: Record<string, React.ComponentType> = {
   "tool-call": ToolCallDemo,
@@ -2354,4 +3124,36 @@ export const DEMOS: Record<string, React.ComponentType> = {
   "kanban-board": KanbanBoardDemo,
   "agent-run-replay": AgentRunReplayDemo,
   "latency-breakdown-waterfall": LatencyBreakdownWaterfallDemo,
+  "sticky-card-stack": StickyCardStackDemo,
+  "pinned-horizontal-scroll": PinnedHorizontalScrollDemo,
+  "shared-element-transition": SharedElementTransitionDemo,
+  "flip-list-reorder": FlipListReorderDemo,
+  "live-value-pulse": LiveValuePulseDemo,
+  "optimistic-update-flash": OptimisticUpdateFlashDemo,
+  "animated-chart-draw-in": AnimatedChartDrawInDemo,
+  "skeleton-to-content-morph": SkeletonToContentMorphDemo,
+  "drag-to-reorder-list": DragToReorderListDemo,
+  "interactive-grid-pattern": InteractiveGridPatternDemo,
+  "magnifier-lens-card": MagnifierLensCardDemo,
+  "code-comparison-slider": CodeComparisonSliderDemo,
+  "morphing-action-bar": MorphingActionBarDemo,
+  "scroll-driven-image-sequence": ScrollDrivenImageSequenceDemo,
+  "multi-step-onboarding-spotlight": MultiStepOnboardingSpotlightDemo,
+  "multi-modal-ai-prompt-composer": MultiModalAiPromptComposerDemo,
+  "isometric-layered-mockup": IsometricLayeredMockupDemo,
+  "bento-feature-showcase": BentoFeatureShowcaseDemo,
+  "parallax-layers": ParallaxLayersDemo,
+  "reveal-on-enter": RevealOnEnterDemo,
+  "dotted-world-map": DottedWorldMapDemo,
+  "text-highlighter": TextHighlighterDemo,
+  "morphing-dialog": MorphingDialogDemo,
+  "swipeable-card-deck": SwipeableCardDeckDemo,
+  "interactive-hero-showcase": InteractiveHeroShowcaseDemo,
+  "pro-pricing-matrix": ProPricingMatrixDemo,
+  "route-transition-wrapper": RouteTransitionWrapperDemo,
+  "scroll-velocity-skew": ScrollVelocitySkewDemo,
+  "magnetic-cursor": MagneticCursorDemo,
+  "image-trail": ImageTrailDemo,
+  "gooey-hover": GooeyHoverDemo,
+  "animated-globe": AnimatedGlobeDemo,
 }

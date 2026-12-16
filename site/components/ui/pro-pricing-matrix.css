@@ -1,0 +1,176 @@
+/* pro-pricing-matrix — tiered pricing cards with sliding billing toggle. */
+.rg-ppm {
+  --ppm-shell: #141416;
+  --ppm-recess: #0d0d10;
+  --ppm-raise: #242429;
+  --ppm-fg: #ededef;
+  --ppm-muted: #868593;
+  --ppm-accent: var(--accent, #c01c3c);
+  --ppm-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 12px 28px -12px rgba(0, 0, 0, 0.65);
+
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rg-ppm__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.rg-ppm__seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--ppm-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.rg-ppm__tab {
+  position: relative;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ppm-muted);
+  font-size: 11px;
+  font-weight: 560;
+  cursor: pointer;
+}
+
+.rg-ppm__tab[data-active="on"] {
+  color: var(--ppm-fg);
+}
+
+.rg-ppm__tab-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--ppm-raise);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  z-index: 0;
+}
+
+.rg-ppm__tab-lbl {
+  position: relative;
+  z-index: 1;
+}
+
+.rg-ppm__disc {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 640;
+  color: var(--ppm-accent);
+  background: color-mix(in srgb, var(--ppm-accent) 14%, var(--ppm-recess));
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.rg-ppm__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rg-ppm__card {
+  padding: 11px 12px;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: var(--ppm-shell);
+  color: var(--ppm-fg);
+  box-shadow: var(--ppm-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rg-ppm__card[data-featured="on"] {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--ppm-accent) 44%, rgba(255, 255, 255, 0.12)),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 12px 26px -12px rgba(0, 0, 0, 0.72);
+}
+
+.rg-ppm__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rg-ppm__name {
+  font-size: 12.5px;
+  font-weight: 620;
+  color: var(--ppm-fg);
+}
+
+.rg-ppm__badge {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 650;
+  color: var(--ppm-accent);
+  background: color-mix(in srgb, var(--ppm-accent) 15%, transparent);
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.rg-ppm__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+}
+
+.rg-ppm__price {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ppm-fg);
+}
+
+.rg-ppm__per {
+  font-size: 11px;
+  color: var(--ppm-muted);
+}
+
+.rg-ppm__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10.8px;
+  color: var(--ppm-muted);
+}
+
+.rg-ppm__cta {
+  margin-top: 2px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ppm-raise);
+  color: var(--ppm-fg);
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+}
+
+.rg-ppm__cta--hi {
+  background: var(--ppm-accent);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.rg-ppm__tab:focus-visible,
+.rg-ppm__cta:focus-visible {
+  outline: 2px solid var(--ppm-accent);
+  outline-offset: 2px;
+}

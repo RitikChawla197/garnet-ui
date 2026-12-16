@@ -1,0 +1,159 @@
+/* morphing-dialog — shared layoutId trigger card morphing into a focused dialog. */
+.rg-mdg {
+  --mdg-shell: #141416;
+  --mdg-recess: #0d0d10;
+  --mdg-raise: #242429;
+  --mdg-fg: #ededef;
+  --mdg-muted: #868593;
+  --mdg-accent: var(--accent, #c01c3c);
+  --mdg-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 12px 28px -12px rgba(0, 0, 0, 0.65);
+
+  position: relative;
+  width: 100%;
+  min-height: 186px;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  border-radius: 20px;
+  corner-shape: squircle;
+  background: var(--mdg-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.rg-mdg__trigger {
+  width: 88%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 15px 16px;
+  border: 0;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: var(--mdg-shell);
+  color: var(--mdg-fg);
+  box-shadow: var(--mdg-shadow);
+  text-align: left;
+  cursor: pointer;
+}
+
+.rg-mdg__trigger:focus-visible,
+.rg-mdg__close:focus-visible {
+  outline: 2px solid var(--mdg-accent);
+  outline-offset: 2px;
+}
+
+.rg-mdg__top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-mdg__badge {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 640;
+  color: var(--mdg-accent);
+  background: color-mix(in srgb, var(--mdg-accent) 14%, transparent);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.rg-mdg__expand {
+  font-size: 10.5px;
+  color: var(--mdg-muted);
+}
+
+.rg-mdg__title,
+.rg-mdg__dialog-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 630;
+  letter-spacing: -0.02em;
+  color: var(--mdg-fg);
+}
+
+.rg-mdg__sub {
+  font-size: 12px;
+  color: var(--mdg-muted);
+}
+
+.rg-mdg__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  padding: 10px;
+  border-radius: 20px;
+  background: rgba(8, 8, 12, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.rg-mdg__dialog {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: var(--mdg-shell);
+  color: var(--mdg-fg);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--mdg-accent) 36%, rgba(255, 255, 255, 0.12)),
+    0 20px 40px -14px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-mdg__close {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--mdg-raise);
+  color: var(--mdg-fg);
+  cursor: pointer;
+}
+
+.rg-mdg__desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.44;
+  color: var(--mdg-muted);
+}
+
+.rg-mdg__specs {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.rg-mdg__spec {
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: var(--mdg-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.rg-mdg__spec dt {
+  font-size: 10px;
+  color: var(--mdg-muted);
+}
+
+.rg-mdg__spec dd {
+  margin: 2px 0 0;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11.5px;
+  font-weight: 620;
+  color: var(--mdg-fg);
+}

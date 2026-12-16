@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-highlighter",
+  "title": "Text Highlighter",
+  "description": "Animated accent marker sweep and hand-drawn SVG underline highlight behind emphasized phrases.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "site/components/ui/text-highlighter.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport \"./text-highlighter.css\"\nimport { motion, useInView, useReducedMotion } from \"motion/react\"\n\nexport type HighlighterVariant = \"marker\" | \"underline\"\n\nexport interface TextHighlighterProps {\n  children: React.ReactNode\n  variant?: HighlighterVariant\n  delay?: number\n  className?: string\n}\n\nconst INSTANT = { duration: 0 } as const\nconst SWEEP_EASE = [0.22, 1, 0.36, 1] as const\n\n/**\n * Text Highlighter — Sweeps an accent marker band or animated SVG stroke\n * behind emphasized phrases when entering view or replayed.\n */\nexport function TextHighlighter({\n  children,\n  variant = \"marker\",\n  delay = 0.08,\n  className = \"\",\n}: TextHighlighterProps) {\n  const reduced = Boolean(useReducedMotion())\n  const ref = React.useRef<HTMLSpanElement | null>(null)\n  const inView = useInView(ref, { once: true, amount: 0.4 })\n\n  return (\n    <span\n      ref={ref}\n      className={`rg-thl rg-thl--${variant} ${className}`.trim()}\n    >\n      {variant === \"marker\" ? (\n        <motion.span\n          className=\"rg-thl__band\"\n          aria-hidden=\"true\"\n          initial={reduced ? false : { scaleX: 0 }}\n          animate={reduced || inView ? { scaleX: 1 } : { scaleX: 0 }}\n          transition={reduced ? INSTANT : { duration: 0.55, delay, ease: SWEEP_EASE }}\n        />\n      ) : (\n        <svg\n          viewBox=\"0 0 120 10\"\n          preserveAspectRatio=\"none\"\n          className=\"rg-thl__svg\"\n          aria-hidden=\"true\"\n        >\n          <motion.path\n            d=\"M 2 6 Q 60 2 118 6\"\n            fill=\"none\"\n            stroke=\"var(--thl-accent)\"\n            strokeWidth=\"2.4\"\n            strokeLinecap=\"round\"\n            initial={reduced ? false : { pathLength: 0 }}\n            animate={reduced || inView ? { pathLength: 1 } : { pathLength: 0 }}\n            transition={reduced ? INSTANT : { duration: 0.6, delay, ease: SWEEP_EASE }}\n          />\n        </svg>\n      )}\n      <span className=\"rg-thl__text\">{children}</span>\n    </span>\n  )\n}\n\nexport default TextHighlighter\n",
+      "type": "registry:ui",
+      "target": "components/ui/text-highlighter.tsx"
+    },
+    {
+      "path": "site/components/ui/text-highlighter.css",
+      "content": "/* text-highlighter — animated marker sweep & hand-drawn underline accent. */\n.rg-thl {\n  --thl-fg: #ededef;\n  --thl-accent: var(--accent, #c01c3c);\n\n  position: relative;\n  display: inline-block;\n  padding: 0 3px;\n  color: var(--thl-fg);\n  font-weight: 640;\n}\n\n.rg-thl__band {\n  position: absolute;\n  inset: 2px -1px 1px;\n  border-radius: 6px;\n  background: color-mix(in srgb, var(--thl-accent) 26%, transparent);\n  transform-origin: left center;\n  z-index: 0;\n}\n\n.rg-thl__svg {\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: clamp(-7px, -0.07em, -3px);\n  width: 100%;\n  height: clamp(7px, 0.22em, 14px);\n  overflow: visible;\n  z-index: 0;\n}\n\n.rg-thl__text {\n  position: relative;\n  z-index: 1;\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/text-highlighter.css"
+    }
+  ]
+}

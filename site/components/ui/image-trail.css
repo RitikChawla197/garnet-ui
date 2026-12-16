@@ -1,0 +1,111 @@
+/* image-trail — pointer-following media stamps with scale & blur fade-out. */
+.rg-itr {
+  --itr-shell: #141416;
+  --itr-recess: #0d0d10;
+  --itr-raise: #242429;
+  --itr-fg: #ededef;
+  --itr-muted: #868593;
+  --itr-accent: var(--accent, #c01c3c);
+  --itr-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 14px 28px -12px rgba(0, 0, 0, 0.75);
+
+  position: relative;
+  width: 100%;
+  height: 174px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  corner-shape: squircle;
+  background: var(--itr-recess);
+  color: var(--itr-fg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  user-select: none;
+  cursor: crosshair;
+}
+
+.rg-itr__chrome {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-itr__hint {
+  font-size: 11px;
+  color: var(--itr-muted);
+}
+
+.rg-itr__btn {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--itr-raise);
+  color: var(--itr-fg);
+  font-size: 11px;
+  font-weight: 580;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+.rg-itr__btn:focus-visible {
+  outline: 2px solid var(--itr-accent);
+  outline-offset: 2px;
+}
+
+.rg-itr__static {
+  height: calc(100% - 28px);
+  display: grid;
+  place-items: center;
+}
+
+.rg-itr__card {
+  position: absolute;
+  z-index: 4;
+  width: 78px;
+  padding: 6px;
+  border-radius: 13px;
+  corner-shape: squircle;
+  background: var(--itr-shell);
+  box-shadow: var(--itr-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.rg-itr__card--static {
+  position: relative;
+}
+
+.rg-itr__art {
+  display: block;
+  width: 100%;
+  height: 44px;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 28% 30%, color-mix(in srgb, var(--itr-accent) 46%, transparent), transparent 65%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.rg-itr__img {
+  width: 100%;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.rg-itr__label {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--itr-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

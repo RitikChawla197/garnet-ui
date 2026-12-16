@@ -1635,6 +1635,679 @@
           "target": "components/ui/latency-breakdown-waterfall.css"
         }
       ]
+    },
+    {
+      "name": "sticky-card-stack",
+      "type": "registry:ui",
+      "title": "Sticky Card Stack",
+      "description": "Cards pin at the viewport and scale down smoothly as later cards slide over them.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/sticky-card-stack.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sticky-card-stack.tsx"
+        },
+        {
+          "path": "site/components/ui/sticky-card-stack.css",
+          "type": "registry:ui",
+          "target": "components/ui/sticky-card-stack.css"
+        }
+      ]
+    },
+    {
+      "name": "pinned-horizontal-scroll",
+      "type": "registry:ui",
+      "title": "Pinned Horizontal Scroll",
+      "description": "Pins a stage while vertical scroll scrubs panels sideways, then releases back to vertical flow.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/pinned-horizontal-scroll.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pinned-horizontal-scroll.tsx"
+        },
+        {
+          "path": "site/components/ui/pinned-horizontal-scroll.css",
+          "type": "registry:ui",
+          "target": "components/ui/pinned-horizontal-scroll.css"
+        }
+      ]
+    },
+    {
+      "name": "shared-element-transition",
+      "type": "registry:ui",
+      "title": "Shared Element Transition",
+      "description": "Cards morph seamlessly into their detail view via shared layoutId instead of cutting between views.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/shared-element-transition.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shared-element-transition.tsx"
+        },
+        {
+          "path": "site/components/ui/shared-element-transition.css",
+          "type": "registry:ui",
+          "target": "components/ui/shared-element-transition.css"
+        }
+      ]
+    },
+    {
+      "name": "flip-list-reorder",
+      "type": "registry:ui",
+      "title": "FLIP List Reorder",
+      "description": "Rows glide smoothly to new positions on sort or filter with a pointer-tracked row highlight.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/flip-list-reorder.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/flip-list-reorder.tsx"
+        },
+        {
+          "path": "site/components/ui/flip-list-reorder.css",
+          "type": "registry:ui",
+          "target": "components/ui/flip-list-reorder.css"
+        }
+      ]
+    },
+    {
+      "name": "live-value-pulse",
+      "type": "registry:ui",
+      "title": "Live Value Pulse",
+      "description": "Streaming numbers count smoothly to each arriving value with a brief pulse ring and delta chip.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/live-value-pulse.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/live-value-pulse.tsx"
+        },
+        {
+          "path": "site/components/ui/live-value-pulse.css",
+          "type": "registry:ui",
+          "target": "components/ui/live-value-pulse.css"
+        }
+      ]
+    },
+    {
+      "name": "optimistic-update-flash",
+      "type": "registry:ui",
+      "title": "Optimistic Update Flash",
+      "description": "Rows confirm changes immediately on click, sweep a save highlight, or roll back visibly on failure.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/optimistic-update-flash.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/optimistic-update-flash.tsx"
+        },
+        {
+          "path": "site/components/ui/optimistic-update-flash.css",
+          "type": "registry:ui",
+          "target": "components/ui/optimistic-update-flash.css"
+        }
+      ]
+    },
+    {
+      "name": "animated-chart-draw-in",
+      "type": "registry:ui",
+      "title": "Animated Chart Draw-In",
+      "description": "Pure SVG line path draw and baseline-growing bars with interactive hover readout.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/animated-chart-draw-in.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/animated-chart-draw-in.tsx"
+        },
+        {
+          "path": "site/components/ui/animated-chart-draw-in.css",
+          "type": "registry:ui",
+          "target": "components/ui/animated-chart-draw-in.css"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-to-content-morph",
+      "type": "registry:ui",
+      "title": "Skeleton to Content Morph",
+      "description": "Skeleton bones morph smoothly into live content bounds instead of snapping out.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/skeleton-to-content-morph.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/skeleton-to-content-morph.tsx"
+        },
+        {
+          "path": "site/components/ui/skeleton-to-content-morph.css",
+          "type": "registry:ui",
+          "target": "components/ui/skeleton-to-content-morph.css"
+        }
+      ]
+    },
+    {
+      "name": "drag-to-reorder-list",
+      "type": "registry:ui",
+      "title": "Drag-to-Reorder List",
+      "description": "Pointer drag and full keyboard arrow reordering with spring settle and live announcements.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/drag-to-reorder-list.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/drag-to-reorder-list.tsx"
+        },
+        {
+          "path": "site/components/ui/drag-to-reorder-list.css",
+          "type": "registry:ui",
+          "target": "components/ui/drag-to-reorder-list.css"
+        }
+      ]
+    },
+    {
+      "name": "interactive-grid-pattern",
+      "type": "registry:ui",
+      "title": "Interactive Grid Pattern",
+      "description": "Pure inline-SVG grid matrix where cells glow radially around the cursor and ripple on click.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/interactive-grid-pattern.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/interactive-grid-pattern.tsx"
+        },
+        {
+          "path": "site/components/ui/interactive-grid-pattern.css",
+          "type": "registry:ui",
+          "target": "components/ui/interactive-grid-pattern.css"
+        }
+      ]
+    },
+    {
+      "name": "magnifier-lens-card",
+      "type": "registry:ui",
+      "title": "Magnifier Lens Card",
+      "description": "Circular optical zoom lens tracking pointer movement with a pin-to-center keyboard toggle.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/magnifier-lens-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/magnifier-lens-card.tsx"
+        },
+        {
+          "path": "site/components/ui/magnifier-lens-card.css",
+          "type": "registry:ui",
+          "target": "components/ui/magnifier-lens-card.css"
+        }
+      ]
+    },
+    {
+      "name": "code-comparison-slider",
+      "type": "registry:ui",
+      "title": "Code Comparison Slider",
+      "description": "Draggable and keyboard-accessible before/after split comparator for code transformations.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/code-comparison-slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/code-comparison-slider.tsx"
+        },
+        {
+          "path": "site/components/ui/code-comparison-slider.css",
+          "type": "registry:ui",
+          "target": "components/ui/code-comparison-slider.css"
+        }
+      ]
+    },
+    {
+      "name": "morphing-action-bar",
+      "type": "registry:ui",
+      "title": "Morphing Action Bar",
+      "description": "Dynamic Island-style floating pill that morphs smoothly between status, progress, input, and confirmation.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/morphing-action-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/morphing-action-bar.tsx"
+        },
+        {
+          "path": "site/components/ui/morphing-action-bar.css",
+          "type": "registry:ui",
+          "target": "components/ui/morphing-action-bar.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-driven-image-sequence",
+      "type": "registry:ui",
+      "title": "Scroll-Driven Image Sequence",
+      "description": "HiDPI canvas scrubber that plays preloaded image frames or procedural 3D geometry against scroll.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/scroll-driven-image-sequence.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-driven-image-sequence.tsx"
+        },
+        {
+          "path": "site/components/ui/scroll-driven-image-sequence.css",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-driven-image-sequence.css"
+        }
+      ]
+    },
+    {
+      "name": "multi-step-onboarding-spotlight",
+      "type": "registry:ui",
+      "title": "Multi-Step Onboarding Spotlight",
+      "description": "Guided product tour with an animated spotlight cutout gliding across workspace targets.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/multi-step-onboarding-spotlight.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/multi-step-onboarding-spotlight.tsx"
+        },
+        {
+          "path": "site/components/ui/multi-step-onboarding-spotlight.css",
+          "type": "registry:ui",
+          "target": "components/ui/multi-step-onboarding-spotlight.css"
+        }
+      ]
+    },
+    {
+      "name": "multi-modal-ai-prompt-composer",
+      "type": "registry:ui",
+      "title": "Multi-Modal AI Prompt Composer",
+      "description": "Tactile obsidian AI prompt input with sliding model selector, attachment chips, and Send/Stop morph.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/multi-modal-ai-prompt-composer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/multi-modal-ai-prompt-composer.tsx"
+        },
+        {
+          "path": "site/components/ui/multi-modal-ai-prompt-composer.css",
+          "type": "registry:ui",
+          "target": "components/ui/multi-modal-ai-prompt-composer.css"
+        }
+      ]
+    },
+    {
+      "name": "isometric-layered-mockup",
+      "type": "registry:ui",
+      "title": "3D Isometric Layered Mockup",
+      "description": "Stacked translucent architecture planes that fan apart in 3D isometric perspective on hover or toggle.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/isometric-layered-mockup.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/isometric-layered-mockup.tsx"
+        },
+        {
+          "path": "site/components/ui/isometric-layered-mockup.css",
+          "type": "registry:ui",
+          "target": "components/ui/isometric-layered-mockup.css"
+        }
+      ]
+    },
+    {
+      "name": "bento-feature-showcase",
+      "type": "registry:ui",
+      "title": "Bento Feature Showcase",
+      "description": "Marketing bento grid embedding live CLI terminal, radar pulse, and bezier node flow widgets.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/bento-feature-showcase.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bento-feature-showcase.tsx"
+        },
+        {
+          "path": "site/components/ui/bento-feature-showcase.css",
+          "type": "registry:ui",
+          "target": "components/ui/bento-feature-showcase.css"
+        }
+      ]
+    },
+    {
+      "name": "parallax-layers",
+      "type": "registry:ui",
+      "title": "Parallax Layers",
+      "description": "Multi-depth GPU transform bands moving at distinct velocities against scroll progress.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/parallax-layers.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/parallax-layers.tsx"
+        },
+        {
+          "path": "site/components/ui/parallax-layers.css",
+          "type": "registry:ui",
+          "target": "components/ui/parallax-layers.css"
+        }
+      ]
+    },
+    {
+      "name": "reveal-on-enter",
+      "type": "registry:ui",
+      "title": "Reveal on Enter",
+      "description": "Viewport-triggered blur-to-focus stagger with configurable direction, distance, and once-only control.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/reveal-on-enter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/reveal-on-enter.tsx"
+        },
+        {
+          "path": "site/components/ui/reveal-on-enter.css",
+          "type": "registry:ui",
+          "target": "components/ui/reveal-on-enter.css"
+        }
+      ]
+    },
+    {
+      "name": "dotted-world-map",
+      "type": "registry:ui",
+      "title": "Dotted World Map",
+      "description": "Zero-dependency inline SVG dot matrix world map with animated latency arcs and region hubs.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/dotted-world-map.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dotted-world-map.tsx"
+        },
+        {
+          "path": "site/components/ui/dotted-world-map.css",
+          "type": "registry:ui",
+          "target": "components/ui/dotted-world-map.css"
+        }
+      ]
+    },
+    {
+      "name": "text-highlighter",
+      "type": "registry:ui",
+      "title": "Text Highlighter",
+      "description": "Animated accent marker sweep and hand-drawn SVG underline highlight behind emphasized phrases.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/text-highlighter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/text-highlighter.tsx"
+        },
+        {
+          "path": "site/components/ui/text-highlighter.css",
+          "type": "registry:ui",
+          "target": "components/ui/text-highlighter.css"
+        }
+      ]
+    },
+    {
+      "name": "morphing-dialog",
+      "type": "registry:ui",
+      "title": "Morphing Dialog",
+      "description": "Shared layoutId trigger card that morphs smoothly into a focused modal dialog with focus restoration.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/morphing-dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/morphing-dialog.tsx"
+        },
+        {
+          "path": "site/components/ui/morphing-dialog.css",
+          "type": "registry:ui",
+          "target": "components/ui/morphing-dialog.css"
+        }
+      ]
+    },
+    {
+      "name": "swipeable-card-deck",
+      "type": "registry:ui",
+      "title": "Swipeable Card Deck",
+      "description": "Spring-stacked triage cards supporting horizontal drag fling, arrow keys, and single-click undo.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/swipeable-card-deck.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/swipeable-card-deck.tsx"
+        },
+        {
+          "path": "site/components/ui/swipeable-card-deck.css",
+          "type": "registry:ui",
+          "target": "components/ui/swipeable-card-deck.css"
+        }
+      ]
+    },
+    {
+      "name": "interactive-hero-showcase",
+      "type": "registry:ui",
+      "title": "Interactive Hero Showcase",
+      "description": "Compact hero block with TRACK mode tabs, blurred preview stage, and peer-push CTAs.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/interactive-hero-showcase.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/interactive-hero-showcase.tsx"
+        },
+        {
+          "path": "site/components/ui/interactive-hero-showcase.css",
+          "type": "registry:ui",
+          "target": "components/ui/interactive-hero-showcase.css"
+        }
+      ]
+    },
+    {
+      "name": "pro-pricing-matrix",
+      "type": "registry:ui",
+      "title": "Pro Pricing Matrix",
+      "description": "Multi-tier pricing grid with TRACK billing toggle, blurred price swaps, and featured rim elevation.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/pro-pricing-matrix.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pro-pricing-matrix.tsx"
+        },
+        {
+          "path": "site/components/ui/pro-pricing-matrix.css",
+          "type": "registry:ui",
+          "target": "components/ui/pro-pricing-matrix.css"
+        }
+      ]
+    },
+    {
+      "name": "route-transition-wrapper",
+      "type": "registry:ui",
+      "title": "Route Transition Wrapper",
+      "description": "Native View Transitions API wrapper with an automatic Motion blur-fade fallback.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/route-transition-wrapper.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/route-transition-wrapper.tsx"
+        },
+        {
+          "path": "site/components/ui/route-transition-wrapper.css",
+          "type": "registry:ui",
+          "target": "components/ui/route-transition-wrapper.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-velocity-skew",
+      "type": "registry:ui",
+      "title": "Scroll Velocity Skew",
+      "description": "Elements skew subtly with scroll speed and settle smoothly to rest when scrolling stops.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/scroll-velocity-skew.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-velocity-skew.tsx"
+        },
+        {
+          "path": "site/components/ui/scroll-velocity-skew.css",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-velocity-skew.css"
+        }
+      ]
+    },
+    {
+      "name": "magnetic-cursor",
+      "type": "registry:ui",
+      "title": "Magnetic Cursor",
+      "description": "Scoped spring pointer that locks onto interactive targets and morphs cleanly around them.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/magnetic-cursor.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/magnetic-cursor.tsx"
+        },
+        {
+          "path": "site/components/ui/magnetic-cursor.css",
+          "type": "registry:ui",
+          "target": "components/ui/magnetic-cursor.css"
+        }
+      ]
+    },
+    {
+      "name": "image-trail",
+      "type": "registry:ui",
+      "title": "Image Trail",
+      "description": "Pointer-following media cards that spawn on movement and blur-fade out behind the cursor.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/image-trail.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/image-trail.tsx"
+        },
+        {
+          "path": "site/components/ui/image-trail.css",
+          "type": "registry:ui",
+          "target": "components/ui/image-trail.css"
+        }
+      ]
+    },
+    {
+      "name": "gooey-hover",
+      "type": "registry:ui",
+      "title": "Gooey Hover",
+      "description": "Liquid SVG metaball blend splitting action satellites cleanly out of a central orb.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/gooey-hover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gooey-hover.tsx"
+        },
+        {
+          "path": "site/components/ui/gooey-hover.css",
+          "type": "registry:ui",
+          "target": "components/ui/gooey-hover.css"
+        }
+      ]
+    },
+    {
+      "name": "animated-globe",
+      "type": "registry:ui",
+      "title": "Animated Globe",
+      "description": "Borderless 3D WebGL dotted world globe powered by Cobe with drag inertia, beacons, and latency arcs.",
+      "dependencies": [
+        "motion",
+        "cobe"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/animated-globe.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/animated-globe.tsx"
+        },
+        {
+          "path": "site/components/ui/animated-globe.css",
+          "type": "registry:ui",
+          "target": "components/ui/animated-globe.css"
+        }
+      ]
     }
   ]
 }

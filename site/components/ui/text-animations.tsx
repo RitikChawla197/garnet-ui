@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import "./text-animations.css"
-import { motion, useReducedMotion } from "motion/react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 export type TextAnimationVariant = "split" | "scramble" | "typewriter" | "shimmer"
 
@@ -13,13 +13,13 @@ export interface TextAnimationsProps {
   variant?: TextAnimationVariant
   /** Initial delay in seconds before starting. */
   delay?: number
-  /** Duration in seconds for scramble / sweep timing. */
+  /** Duration in seconds for scramble, typewriter, or shimmer timing. */
   duration?: number
   className?: string
 }
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+"
-const SPLIT_SPRING = { type: "spring" as const, stiffness: 320, damping: 24 }
+const SPLIT_SPRING = { type: "spring" as const, stiffness: 260, damping: 22 }
 
 export function TextAnimations({
   text,
@@ -90,23 +90,25 @@ export function TextAnimations({
   if (variant === "split") {
     const words = text.split(" ")
     return (
-      <span className={`rg-tx rg-tx--split ${className}`}>
-        {words.map((word, idx) => (
-          <motion.span
-            key={`${word}-${idx}`}
-            className="rg-tx__word"
-            initial={reduce ? false : { opacity: 0, y: 10, filter: "blur(5px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={
-              reduce
-                ? { duration: 0 }
-                : { ...SPLIT_SPRING, delay: delay + idx * 0.055 }
-            }
-          >
-            {word}
-            {idx < words.length - 1 ? "\u00A0" : ""}
-          </motion.span>
-        ))}
+      <span className={`rg-tx rg-tx--split ${className}`.trim()}>
+        <AnimatePresence>
+          {words.map((word, idx) => (
+            <motion.span
+              key={`${word}-${idx}`}
+              className="rg-tx__word"
+              initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(7px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={
+                reduce
+                  ? { duration: 0 }
+                  : { ...SPLIT_SPRING, delay: delay + idx * 0.08 }
+              }
+            >
+              {word}
+              {idx < words.length - 1 ? "\u00A0" : ""}
+            </motion.span>
+          ))}
+        </AnimatePresence>
       </span>
     )
   }
@@ -114,8 +116,8 @@ export function TextAnimations({
   if (variant === "shimmer") {
     return (
       <span
-        className={`rg-tx rg-tx--shimmer ${className}`}
-        style={{ ["--tx-dur" as string]: `${Math.max(1.2, duration * 2.2)}s` }}
+        className={`rg-tx rg-tx--shimmer ${className}`.trim()}
+        style={{ ["--tx-dur" as string]: `${Math.max(2.6, duration * 3.4).toFixed(2)}s` }}
       >
         {text}
       </span>
@@ -123,7 +125,7 @@ export function TextAnimations({
   }
 
   return (
-    <span className={`rg-tx rg-tx--${variant} ${className}`}>
+    <span className={`rg-tx rg-tx--${variant} ${className}`.trim()}>
       <span>{output}</span>
       {variant === "typewriter" && !reduce && (
         <span className="rg-tx__caret" aria-hidden="true" />

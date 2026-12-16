@@ -3,6 +3,7 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { DemoSlot } from "@/components/DemoSlot"
+import { CanvasFullscreenProvider } from "@/components/PreviewContext"
 import { Tooltip } from "@/components/ui/tooltip"
 import { highlightCode } from "@/lib/highlight"
 
@@ -22,6 +23,7 @@ export function PreviewCanvas({
   cssSource?: string
 }) {
   const [tab, setTab] = React.useState<TabMode>("preview")
+  const [tabSwitched, setTabSwitched] = React.useState(false)
   const [full, setFull] = React.useState(false)
   const [copied, setCopied] = React.useState(false)
   const [key, setKey] = React.useState(0)
@@ -87,7 +89,10 @@ export function PreviewCanvas({
                 role="tab"
                 aria-selected={on}
                 className="canvas__tab"
-                onClick={() => setTab(t.id)}
+                onClick={() => {
+                  setTabSwitched(true)
+                  setTab(t.id)
+                }}
               >
                 {on && (
                   <motion.span
@@ -227,12 +232,12 @@ export function PreviewCanvas({
         </Tooltip>
       </div>
 
-      <AnimatePresence mode="wait" initial={false}>
+      <AnimatePresence mode="wait">
         {tab === "preview" ? (
           <motion.div
             key="preview"
             className="canvas__stage"
-            initial={reduce ? false : { opacity: 0 }}
+            initial={reduce || !tabSwitched ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0 }}
             transition={reduce ? { duration: 0 } : { duration: 0.18 }}
@@ -244,7 +249,9 @@ export function PreviewCanvas({
               animate={{ opacity: 1, y: 0 }}
               transition={reduce ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
-              <DemoSlot slug={slug} />
+              <CanvasFullscreenProvider full={full}>
+                <DemoSlot slug={slug} />
+              </CanvasFullscreenProvider>
             </motion.div>
           </motion.div>
         ) : (

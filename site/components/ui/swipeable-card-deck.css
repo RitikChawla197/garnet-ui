@@ -1,0 +1,151 @@
+/* swipeable-card-deck — stacked drag-to-triage cards with undo. */
+.rg-scd {
+  --scd-shell: #141416;
+  --scd-recess: #0d0d10;
+  --scd-raise: #242429;
+  --scd-fg: #ededef;
+  --scd-muted: #868593;
+  --scd-ok: #34d399;
+  --scd-err: #f87171;
+  --scd-accent: var(--accent, #c01c3c);
+  --scd-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    0 14px 28px -12px rgba(0, 0, 0, 0.72);
+
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.rg-scd__stage {
+  position: relative;
+  width: 100%;
+  height: 132px;
+  display: grid;
+  place-items: center;
+}
+
+.rg-scd__card {
+  grid-area: 1 / 1;
+  width: 92%;
+  padding: 14px 16px;
+  border-radius: 18px;
+  corner-shape: squircle;
+  background: var(--scd-shell);
+  color: var(--scd-fg);
+  box-shadow: var(--scd-shadow);
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.rg-scd__card[data-top="on"] {
+  cursor: grab;
+}
+
+.rg-scd__card[data-top="on"]:active {
+  cursor: grabbing;
+}
+
+.rg-scd__card:focus-visible,
+.rg-scd__btn:focus-visible,
+.rg-scd__reset:focus-visible {
+  outline: 2px solid var(--scd-accent);
+  outline-offset: 2px;
+}
+
+.rg-scd__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.rg-scd__tag {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 640;
+  color: var(--scd-accent);
+  background: color-mix(in srgb, var(--scd-accent) 14%, var(--scd-recess));
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.rg-scd__count {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  color: var(--scd-muted);
+}
+
+.rg-scd__title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 620;
+  color: var(--scd-fg);
+}
+
+.rg-scd__detail {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--scd-muted);
+}
+
+.rg-scd__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px;
+  width: 92%;
+  border-radius: 18px;
+  background: var(--scd-recess);
+  color: var(--scd-muted);
+  font-size: 12px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.rg-scd__reset {
+  padding: 4px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--scd-raise);
+  color: var(--scd-fg);
+  font-size: 11.5px;
+  font-weight: 590;
+  cursor: pointer;
+}
+
+.rg-scd__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rg-scd__btn {
+  padding: 5px 13px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--scd-raise);
+  color: var(--scd-fg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  cursor: pointer;
+}
+
+.rg-scd__btn:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+
+.rg-scd__btn--keep {
+  color: var(--scd-ok);
+}
+
+.rg-scd__btn--skip {
+  color: var(--scd-err);
+}

@@ -869,13 +869,14 @@ export function ShellBar() {
     title: "Number Ticker",
     category: "Motion",
     drop: "07",
-    tagline: "Animated numeric counting with easing, Intl formatting, and scroll triggers.",
-    why: "Metrics and pricing KPIs pop cleanly when numbers count smoothly into place as they enter the viewport instead of appearing statically without visual weight.",
+    tagline: "Mechanical odometer digit wheel with vertical depth mask, Intl formatting, and scroll triggers.",
+    why: "Metrics and pricing KPIs feel tactile and alive when digits roll vertically on spring physics inside masked odometer columns instead of snapping statically.",
     interaction:
-      "Triggers once via useInView (or immediately when triggerOnView is false), eases smoothly via Motion's animate() with tabular-nums typography, formats via Intl.NumberFormat with custom decimals, prefix, and suffix, and honors reduced motion.",
+      "Triggers once via useInView (or immediately when triggerOnView is false), rolls each digit vertically along a masked 0–9 odometer strip with tabular-nums alignment, dynamically animates added/removed digit slots via AnimatePresence, formats via Intl.NumberFormat, and honors reduced motion.",
     dependencies: ["motion"],
     credits: [
-      {"label":"Magic UI","href":"https://magicui.design","note":"Viewport-triggered Number Ticker pattern popularized by"},
+      {"label":"Rare UI","href":"https://rareui.com","note":"Odometer digit wheel & vertical depth mask animation inspired by"},
+      {"label":"Magic UI","href":"https://magicui.design","note":"Viewport-triggered Number Ticker API pattern inspired by"},
     ],
     props: [
       { name: "value", type: "number", desc: "Target number to count toward." },
@@ -2531,6 +2532,992 @@ export function TraceLatency() {
         { id: "inf", label: "Inference", tone: "inference", startMs: 140, durationMs: 620, detail: "TTFT 180ms + 440ms stream" },
       ]}
     />
+  )
+}`,
+  },
+  {
+    slug: "sticky-card-stack",
+    title: "Sticky Card Stack",
+    category: "Motion",
+    drop: "21",
+    tagline: "Cards pin at the viewport and scale down smoothly as later cards slide over them.",
+    why: "Pinned layered card stacks are a signature product storytelling pattern, yet most free libraries gate them behind pro templates or rely on jittery scroll listeners.",
+    interaction:
+      "Scroll through the stack and each card pins at a staggered top offset while Motion's useScroll and useSpring smoothly scale down and dim deeper cards. Honors prefers-reduced-motion by keeping sticky positioning without transform scaling.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI scroll-linked card stack",
+      { label: "Rare UI", href: "https://rareui.com", note: "Obsidian shell layering & specular rim elevation inspired by" },
+    ],
+    props: [
+      { name: "items", type: "StickyStackItem[]", desc: "Ordered cards with id, title, description, and optional eyebrow, tag, or metric." },
+      { name: "height", type: "number", desc: "Optional scroll viewport height in pixels; omit to bind to page scroll." },
+      { name: "scaleStep", type: "number", def: "0.045", desc: "Scale reduction applied per deeper stacked layer." },
+      { name: "topOffset", type: "number", def: "10", desc: "Incremental sticky top offset in pixels per card." },
+      { name: "className", type: "string", desc: "Merged onto the root container." },
+    ],
+    usage: `import { StickyCardStack } from "@/components/ui/sticky-card-stack"
+
+export function RoadmapStack() {
+  return (
+    <StickyCardStack
+      height={240}
+      items={[
+        { id: "1", eyebrow: "Stage 01", title: "Ingest", description: "Stream and index workspace files." },
+        { id: "2", eyebrow: "Stage 02", title: "Verify", description: "Run deterministic policy checks." },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "pinned-horizontal-scroll",
+    title: "Pinned Horizontal Scroll",
+    category: "Motion",
+    drop: "21",
+    tagline: "Pins a stage while vertical scroll scrubs panels sideways, then releases back to vertical flow.",
+    why: "Showcasing a multi-step sequence horizontally without forcing users into tiny carousel arrows usually requires custom ResizeObserver math and scroll runway sizing.",
+    interaction:
+      "Vertical scroll drives an exact ResizeObserver-measured horizontal x-translation on a spring curve, paired with a live progress rail and clickable step dots for instant keyboard or pointer jumps.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI vertical-to-horizontal scroll scrubber",
+      { label: "Rare UI", href: "https://rareui.com", note: "Recessed rail track & tactile card contrast inspired by" },
+    ],
+    props: [
+      { name: "items", type: "HorizontalPanelItem[]", desc: "Panels with id, title, and optional step, subtitle, or badge." },
+      { name: "height", type: "number", desc: "Optional scroll viewport height in pixels; omit to pin across page scroll." },
+      { name: "showProgress", type: "boolean", def: "true", desc: "Display the top progress rail, counter, and jump dots." },
+      { name: "className", type: "string", desc: "Merged onto the root container." },
+    ],
+    usage: `import { PinnedHorizontalScroll } from "@/components/ui/pinned-horizontal-scroll"
+
+export function ShowcaseTrack() {
+  return (
+    <PinnedHorizontalScroll
+      height={224}
+      items={[
+        { id: "1", step: "01", title: "Plan", subtitle: "Break intent into typed steps." },
+        { id: "2", step: "02", title: "Execute", subtitle: "Invoke tools with guardrails." },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "shared-element-transition",
+    title: "Shared Element Transition",
+    category: "Motion",
+    drop: "21",
+    tagline: "Cards morph seamlessly into their detail view via shared layoutId instead of cutting between views.",
+    why: "Spatial continuity keeps users oriented when drilling into cards or records, yet almost no component library ships a self-contained layoutId morph with keyboard focus restoration.",
+    interaction:
+      "Click any summary card and its shell, title, tag, and metric morph continuously into the expanded detail panel using Motion LayoutGroup and layoutId, while body copy unblurs into focus. Press Escape or Close to morph back and restore focus.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI shared-element layoutId transition",
+      { label: "Rare UI", href: "https://rareui.com", note: "Blur-to-focus detail reveal & obsidian surface hierarchy inspired by" },
+    ],
+    props: [
+      { name: "items", type: "SharedCardItem[]", desc: "Cards with id, title, subtitle, details, and optional tag, metric, or specs." },
+      { name: "columns", type: "2 | 3", def: "2", desc: "Number of grid columns in the collapsed overview." },
+      { name: "defaultActiveId", type: "string | null", def: "null", desc: "Initial expanded card id." },
+      { name: "onSelect", type: "(id: string | null) => void", desc: "Callback fired when a card opens or closes." },
+      { name: "className", type: "string", desc: "Merged onto the root container." },
+    ],
+    usage: `import { SharedElementTransition } from "@/components/ui/shared-element-transition"
+
+export function ModelCards() {
+  return (
+    <SharedElementTransition
+      items={[
+        { id: "fast", title: "Flash 4", subtitle: "Low-latency routing", tag: "120ms", details: "Optimized for tool orchestration." },
+        { id: "pro", title: "Hydrogen", subtitle: "Deep reasoning", tag: "Reasoning", details: "Built for multi-file synthesis." },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "flip-list-reorder",
+    title: "FLIP List Reorder",
+    category: "Motion",
+    drop: "21",
+    tagline: "Rows glide smoothly to new positions on sort or filter with a pointer-tracked row highlight.",
+    why: "Instant DOM jumps when sorting or filtering lists force users to re-scan the table from scratch. FLIP layout motion preserves row identity across every reorder.",
+    interaction:
+      "Switch sort criteria or filter pills and rows glide into their new order via Motion layout springs while exiting items blur out cleanly. Hovering moves a continuous highlight layer behind the active row.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI FLIP list choreography",
+      { label: "Rare UI", href: "https://rareui.com", note: "Pointer-tracked TRACK highlight & recessed pill bar inspired by" },
+    ],
+    props: [
+      { name: "items", type: "FlipRowItem[]", desc: "Rows with id, label, group, score, latencyMs, and optional status." },
+      { name: "defaultSort", type: '"score" | "latency" | "name"', def: '"score"', desc: "Initial sort criterion." },
+      { name: "showControls", type: "boolean", def: "true", desc: "Show the built-in sort segmented bar and group filter chips." },
+      { name: "className", type: "string", desc: "Merged onto the root container." },
+    ],
+    usage: `import { FlipListReorder } from "@/components/ui/flip-list-reorder"
+
+export function BenchmarkRows() {
+  return (
+    <FlipListReorder
+      items={[
+        { id: "1", label: "Router v4", group: "Fast", score: 96.4, latencyMs: 112, status: "healthy" },
+        { id: "2", label: "Planner Pro", group: "Deep", score: 98.1, latencyMs: 420, status: "healthy" },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "live-value-pulse",
+    title: "Live Value Pulse",
+    category: "Motion",
+    drop: "21",
+    tagline: "Streaming numbers count smoothly to each arriving value with a brief pulse ring and delta chip.",
+    why: "Live websocket dashboards feel broken when numbers snap silently; a subtle pulse ring and directional delta chip tell the eye immediately what changed and by how much.",
+    interaction:
+      "When value updates, the readout eases to the new figure in tabular numerals, swaps a blur-to-focus delta badge, and emits a brief pulse ring and specular rim highlight.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI streaming telemetry readout",
+      { label: "Rare UI", href: "https://rareui.com", note: "Blurred badge swaps & live indicator pulse inspired by" },
+    ],
+    props: [
+      { name: "label", type: "string", desc: "Metric caption shown above the numeric readout." },
+      { name: "value", type: "number", desc: "Current numeric value; updates trigger count-up and pulse." },
+      { name: "prefix", type: "string", def: '""', desc: "Optional leading symbol such as '$'." },
+      { name: "suffix", type: "string", def: '""', desc: "Optional trailing unit such as '%'." },
+      { name: "unit", type: "string", desc: "Secondary unit label displayed next to the readout." },
+      { name: "decimals", type: "number", def: "0", desc: "Decimal precision formatted via Intl.NumberFormat." },
+      { name: "trendTone", type: '"delta" | "accent"', def: '"delta"', desc: "Color pulses by up/down direction or theme accent." },
+    ],
+    usage: `import { LiveValuePulse } from "@/components/ui/live-value-pulse"
+
+export function ThroughputTile({ tps }: { tps: number }) {
+  return <LiveValuePulse label="Tokens / sec" value={tps} unit="tok/s" />
+}`,
+  },
+  {
+    slug: "optimistic-update-flash",
+    title: "Optimistic Update Flash",
+    category: "Motion",
+    drop: "21",
+    tagline: "Rows confirm changes immediately on click, sweep a save highlight, or roll back visibly on failure.",
+    why: "Optimistic CRUD interactions are standard in fast web apps, yet rolling back failed writes cleanly without confusing the user is repeatedly hand-built.",
+    interaction:
+      "Toggling a switch updates UI state immediately with a Syncing pill; resolved writes sweep a subtle specular confirmation flash and settle to Saved, while rejected promises revert the toggle, shake the row once, and announce Rolled back.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI optimistic mutation row",
+      { label: "Rare UI", href: "https://rareui.com", note: "Specular confirmation sweep & blurred status pill transitions inspired by" },
+    ],
+    props: [
+      { name: "items", type: "OptimisticItem[]", desc: "Rows with id, title, enabled state, and optional detail." },
+      { name: "onCommit", type: "(id: string, nextEnabled: boolean) => Promise<void>", desc: "Async persistence handler; throwing or rejecting triggers automatic rollback." },
+      { name: "className", type: "string", desc: "Merged onto the root container." },
+    ],
+    usage: `import { OptimisticUpdateFlash } from "@/components/ui/optimistic-update-flash"
+
+export function FeatureFlags() {
+  return (
+    <OptimisticUpdateFlash
+      items={[{ id: "audit", title: "Strict PII guard", detail: "Mask before prompt dispatch", enabled: true }]}
+      onCommit={async (id, next) => {
+        await fetch(\`/api/flags/\${id}\`, { method: "PATCH", body: JSON.stringify({ enabled: next }) })
+      }}
+    />
+  )
+}`,
+  },
+  {
+    slug: "animated-chart-draw-in",
+    title: "Animated Chart Draw-In",
+    category: "Motion",
+    drop: "22",
+    tagline: "Pure SVG line path draw and baseline-growing bars with interactive hover readout.",
+    why: "Paid charting libraries gate smooth draw-in animations behind heavy wrappers; pure Motion + inline SVG keeps bundles tiny while preserving full theme and reduced-motion control.",
+    interaction:
+      "Line mode draws the stroke via pathLength followed by an area fade and staggered vertex dots; bar mode grows bars from the baseline on spring curves. Hovering or focusing any point swaps a blurred readout pill.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI zero-library animated chart",
+      { label: "Rare UI", href: "https://rareui.com", note: "Recessed plot wells & blurred metric readout pills inspired by" },
+    ],
+    props: [
+      { name: "data", type: "ChartPoint[]", desc: "Ordered points with label and numeric value." },
+      { name: "variant", type: '"line" | "bar"', def: '"line"', desc: "Switch between SVG path draw-in and baseline bar growth." },
+      { name: "title", type: "string", def: '"Throughput"', desc: "Header label above the plot." },
+      { name: "unit", type: "string", def: '""', desc: "Unit suffix appended to the readout value." },
+      { name: "height", type: "number", def: "116", desc: "SVG plot viewBox height in pixels." },
+    ],
+    usage: `import { AnimatedChartDrawIn } from "@/components/ui/animated-chart-draw-in"
+
+export function LatencyChart() {
+  return (
+    <AnimatedChartDrawIn
+      title="Token rate"
+      unit=" tok/s"
+      data={[
+        { label: "Mon", value: 92 },
+        { label: "Tue", value: 118 },
+        { label: "Wed", value: 146 },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "skeleton-to-content-morph",
+    title: "Skeleton to Content Morph",
+    category: "Motion",
+    drop: "22",
+    tagline: "Skeleton bones morph smoothly into live content bounds instead of snapping out.",
+    why: "Swapping a static skeleton abruptly for loaded UI makes fast apps feel jumpy; morphing shared layout bounds turns loading resolution into a fluid perceived-performance win.",
+    interaction:
+      "Toggle loading and each placeholder bone (icon, title, subtitle, tag, metric tiles) morphs into the real element via Motion layoutId and optical blur-to-focus reveal.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI layout-morphed loading state",
+      { label: "Rare UI", href: "https://rareui.com", note: "Blur-to-focus content settle & recessed tile geometry inspired by" },
+    ],
+    props: [
+      { name: "loading", type: "boolean", desc: "Controls whether skeleton bones or live content render." },
+      { name: "title", type: "string", desc: "Loaded card heading." },
+      { name: "subtitle", type: "string", desc: "Loaded card secondary line." },
+      { name: "tag", type: "string", desc: "Optional pill badge shown on the right." },
+      { name: "metrics", type: "MorphMetric[]", desc: "Optional array of { label, value } summary tiles." },
+    ],
+    usage: `import { SkeletonToContentMorph } from "@/components/ui/skeleton-to-content-morph"
+
+export function ProfileCard({ isLoading }: { isLoading: boolean }) {
+  return (
+    <SkeletonToContentMorph
+      loading={isLoading}
+      title="Hydrogen Router"
+      subtitle="99.94% healthy across 6 regions"
+      tag="Live"
+      metrics={[{ label: "Latency", value: "84ms" }]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "drag-to-reorder-list",
+    title: "Drag-to-Reorder List",
+    category: "Motion",
+    drop: "22",
+    tagline: "Pointer drag and full keyboard arrow reordering with spring settle and live announcements.",
+    why: "Most drag-to-reorder demos ignore keyboard users completely. Combining Motion Reorder with ArrowUp/ArrowDown controls and aria-live announcements makes priority lists genuinely shippable.",
+    interaction:
+      "Drag any row by pointer with subtle scale and specular shadow lift, or focus a row and press ArrowUp / ArrowDown (or use the move buttons) to reorder with spring settle.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI accessible reorderable list",
+      { label: "Rare UI", href: "https://rareui.com", note: "Recessed tray & raised row tactile controls inspired by" },
+    ],
+    props: [
+      { name: "items", type: "ReorderListItem[]", desc: "Rows with id, label, and optional meta badge." },
+      { name: "onReorder", type: "(items: ReorderListItem[]) => void", desc: "Callback invoked whenever row order changes." },
+      { name: "className", type: "string", desc: "Merged onto the root container." },
+    ],
+    usage: `import { DragToReorderList } from "@/components/ui/drag-to-reorder-list"
+
+export function FallbackOrder() {
+  return (
+    <DragToReorderList
+      items={[
+        { id: "1", label: "Primary cache", meta: "12ms" },
+        { id: "2", label: "Vector index", meta: "48ms" },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "interactive-grid-pattern",
+    title: "Interactive Grid Pattern",
+    category: "Motion",
+    drop: "22",
+    tagline: "Pure inline-SVG grid matrix where cells glow radially around the cursor and ripple on click.",
+    why: "Interactive grid backdrops are one of Magic UI Pro's signature hero effects, yet implementing radial falloff and click ripples cleanly in zero-dep SVG takes careful layout masking.",
+    interaction:
+      "Hover across the grid to illuminate surrounding cells with a radial accent falloff, and click any cell to emit a brief accent pulse. Motion fades cleanly and disables transitions under reduced motion.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Magic UI", href: "https://magicui.design/docs/components/interactive-grid-pattern", note: "Interactive SVG grid pattern popularized by" },
+    ],
+    props: [
+      { name: "columns", type: "number", def: "12", desc: "Number of SVG columns." },
+      { name: "rows", type: "number", def: "6", desc: "Number of SVG rows." },
+      { name: "children", type: "React.ReactNode", desc: "Optional foreground overlay content centered over the grid." },
+      { name: "className", type: "string", desc: "Merged onto the root container." },
+    ],
+    usage: `import { InteractiveGridPattern } from "@/components/ui/interactive-grid-pattern"
+
+export function HeroBackdrop() {
+  return (
+    <InteractiveGridPattern>
+      <span>Move cursor across the matrix</span>
+    </InteractiveGridPattern>
+  )
+}`,
+  },
+  {
+    slug: "magnifier-lens-card",
+    title: "Magnifier Lens Card",
+    category: "Motion",
+    drop: "22",
+    tagline: "Circular optical zoom lens tracking pointer movement with a pin-to-center keyboard toggle.",
+    why: "Product demos and dense UI snapshots often hide fine details; an optical zoom lens lets visitors inspect micro-typography without opening a separate lightbox.",
+    interaction:
+      "Move the pointer across the card to steer a circular spring-tracked magnifying glass over the inner content, or click the zoom pill button for keyboard-accessible center inspection.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Magic UI", href: "https://magicui.design/docs/components/lens", note: "Pointer-tracked optical lens effect popularized by" },
+    ],
+    props: [
+      { name: "children", type: "React.ReactNode", desc: "Content rendered inside both base and magnified lens layers." },
+      { name: "zoomFactor", type: "number", def: "1.65", desc: "Magnification scale inside the circular lens." },
+      { name: "lensSize", type: "number", def: "112", desc: "Lens diameter in pixels." },
+      { name: "className", type: "string", desc: "Merged onto the root container." },
+    ],
+    usage: `import { MagnifierLensCard } from "@/components/ui/magnifier-lens-card"
+
+export function SpecPreview() {
+  return (
+    <MagnifierLensCard zoomFactor={1.7}>
+      <div>Detailed UI or schema preview</div>
+    </MagnifierLensCard>
+  )
+}`,
+  },
+  {
+    slug: "code-comparison-slider",
+    title: "Code Comparison Slider",
+    category: "Interaction",
+    drop: "22",
+    tagline: "Draggable and keyboard-accessible before/after split comparator for code transformations.",
+    why: "Side-by-side diffs waste horizontal space on narrow cards; a unified split slider lets users scrub directly between old and refactored code without reflowing lines.",
+    interaction:
+      "Drag the divider handle across the card or focus the slider and press ArrowLeft / ArrowRight (Home / End) to compare Before and After implementations smoothly.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Magic UI", href: "https://magicui.design/docs/components/code-comparison", note: "Before/after code comparison pattern inspired by" },
+    ],
+    props: [
+      { name: "beforeTitle", type: "string", def: '"Before"', desc: "Badge label for the left/before snippet." },
+      { name: "afterTitle", type: "string", def: '"After"', desc: "Badge label for the right/after snippet." },
+      { name: "beforeCode", type: "string", desc: "Code string shown on the before side." },
+      { name: "afterCode", type: "string", desc: "Code string shown on the after side." },
+      { name: "defaultPosition", type: "number", def: "52", desc: "Initial divider percentage (10–90)." },
+    ],
+    usage: `import { CodeComparisonSlider } from "@/components/ui/code-comparison-slider"
+
+export function RefactorCompare() {
+  return (
+    <CodeComparisonSlider
+      beforeCode={"const res = await fetch(url)\\nreturn res.json()"}
+      afterCode={"const res = await safeFetch(url, { retries: 2 })\\nreturn schema.parse(await res.json())"}
+    />
+  )
+}`,
+  },
+  {
+    slug: "morphing-action-bar",
+    title: "Morphing Action Bar",
+    category: "Interaction",
+    drop: "23",
+    tagline: "Dynamic Island-style floating pill that morphs smoothly between status, progress, input, and confirmation.",
+    why: "Most action toolbars open detached modals or jump width abruptly; measuring bounds via ResizeObserver lets one pill morph smoothly in place.",
+    interaction:
+      "Switch between Idle, Progress, inline Note input, and Done states—the pill glides to the measured width on a spring while swapping inner controls with blur-to-focus motion.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Motion Primitives", href: "https://motion-primitives.com/docs/toolbar-dynamic", note: "Dynamic measured-width toolbar pattern inspired by" },
+      { label: "Rare UI", href: "https://rareui.com", note: "Dynamic pill geometry & blurred control swaps inspired by" },
+    ],
+    props: [
+      { name: "mode", type: '"idle" | "progress" | "input" | "done"', desc: "Controlled pill state." },
+      { name: "defaultMode", type: '"idle" | "progress" | "input" | "done"', def: '"idle"', desc: "Initial uncontrolled state." },
+      { name: "onModeChange", type: '(mode: ActionBarMode) => void', desc: "Fired when internal actions transition state." },
+      { name: "onSubmitNote", type: "(note: string) => void", desc: "Callback fired when inline note form submits." },
+      { name: "statusText", type: "string", def: '"Ready · 3 checks"', desc: "Idle state caption." },
+      { name: "progress", type: "number", def: "64", desc: "Progress percentage (0–100) shown in progress mode." },
+    ],
+    usage: `import { MorphingActionBar } from "@/components/ui/morphing-action-bar"
+
+export function DeployPill() {
+  return <MorphingActionBar statusText="Ready · 3 checks" progress={78} />
+}`,
+  },
+  {
+    slug: "scroll-driven-image-sequence",
+    title: "Scroll-Driven Image Sequence",
+    category: "Motion",
+    drop: "23",
+    tagline: "HiDPI canvas scrubber that plays preloaded image frames or procedural 3D geometry against scroll.",
+    why: "AirPods-style frame scrubbing is normally agency-only custom code; packaging canvas preloading, DPR scaling, and reduced-motion fallbacks makes it drop-in ready.",
+    interaction:
+      "Scroll vertically inside the viewport to scrub across 36 canvas frames smoothly while the top frame counter and progress rail update live. Under prefers-reduced-motion, renders a crisp static keyframe.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI canvas scroll-sequence scrubber",
+      { label: "Motion", href: "https://motion.dev/docs/react-use-scroll", note: "Scroll-linked progress choreography powered by" },
+    ],
+    props: [
+      { name: "frames", type: "string[]", desc: "Optional image URLs to preload and scrub across." },
+      { name: "frameCount", type: "number", def: "36", desc: "Procedural frame count when frames is omitted." },
+      { name: "height", type: "number", def: "196", desc: "Optional scroll container height; omit to bind to page scroll." },
+      { name: "title", type: "string", def: '"Hardware Explode"', desc: "HUD header title." },
+    ],
+    usage: `import { ScrollDrivenImageSequence } from "@/components/ui/scroll-driven-image-sequence"
+
+export function ProductExplode() {
+  return <ScrollDrivenImageSequence height={200} frameCount={36} title="Hardware Explode" />
+}`,
+  },
+  {
+    slug: "multi-step-onboarding-spotlight",
+    title: "Multi-Step Onboarding Spotlight",
+    category: "Interaction",
+    drop: "23",
+    tagline: "Guided product tour with an animated spotlight cutout gliding across workspace targets.",
+    why: "First-run product tours usually rely on brittle third-party overlay libs; a self-contained spotlight cutout with keyboard navigation keeps onboarding native to your design system.",
+    interaction:
+      "Step forward or backward via Next/Back, click any target tab directly, or use ArrowLeft/ArrowRight keys—the spotlight ring glides smoothly to the measured target bounds.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Cult UI", href: "https://cult-ui.com/docs/components/onboarding", note: "Composable onboarding step pattern inspired by" },
+    ],
+    props: [
+      { name: "steps", type: "OnboardingSpotlightStep[]", desc: "Tour steps with id, targetLabel, title, and description." },
+      { name: "defaultStep", type: "number", def: "0", desc: "Initial active step index." },
+      { name: "onComplete", type: "() => void", desc: "Callback invoked when Finish is clicked on the final step." },
+    ],
+    usage: `import { MultiStepOnboardingSpotlight } from "@/components/ui/multi-step-onboarding-spotlight"
+
+export function Tour() {
+  return (
+    <MultiStepOnboardingSpotlight
+      steps={[
+        { id: "1", targetLabel: "Search", title: "Command index", description: "Jump to any component with Ctrl+K." },
+        { id: "2", targetLabel: "Verify", title: "Live preview", description: "Test dark and light tokens inline." },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "multi-modal-ai-prompt-composer",
+    title: "Multi-Modal AI Prompt Composer",
+    category: "AI Kit",
+    drop: "23",
+    tagline: "Tactile obsidian AI prompt input with sliding model selector, attachment chips, and Send/Stop morph.",
+    why: "Every AI chat product rebuilds model switchers, removable file chips, token counters, and Send-to-Stop button morphs from scratch.",
+    interaction:
+      "Switch models along a TRACK sliding pill, attach or remove file chips with blur transitions, watch estimated tokens update live, and submit via click or Cmd/Ctrl+Enter to morph Send into Stop.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Cult UI", href: "https://cult-ui.com", note: "AI prompt composer layout & model selector pattern inspired by" },
+      { label: "Rare UI", href: "https://rareui.com", note: "Obsidian recessed input well & pill token hierarchy inspired by" },
+    ],
+    props: [
+      { name: "models", type: "string[]", def: '["Flash 4", "Hydrogen", "Audit"]', desc: "Selectable model pills." },
+      { name: "initialAttachments", type: "string[]", def: '["schema.ts"]', desc: "Initial attached file chips." },
+      { name: "placeholder", type: "string", desc: "Textarea placeholder string." },
+      { name: "onSend", type: "(payload: PromptSubmission) => void", desc: "Callback invoked on prompt submit." },
+    ],
+    usage: `import { MultiModalAiPromptComposer } from "@/components/ui/multi-modal-ai-prompt-composer"
+
+export function ChatBox() {
+  return <MultiModalAiPromptComposer onSend={(payload) => console.log(payload)} />
+}`,
+  },
+  {
+    slug: "isometric-layered-mockup",
+    title: "3D Isometric Layered Mockup",
+    category: "Marketing",
+    drop: "23",
+    tagline: "Stacked translucent architecture planes that fan apart in 3D isometric perspective on hover or toggle.",
+    why: "Explaining layered AI stacks or security architectures visually usually requires static PNGs; interactive CSS 3D planes stay sharp at any DPI and link directly to live specs.",
+    interaction:
+      "Hover or click Fan layers to separate the stacked isometric planes smoothly along the Z-axis, or click any individual plane to inspect its layer summary below.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Aceternity UI Pro", href: "https://pro.aceternity.com/blocks/bento-grids", note: "3D isometric layered product mockups inspired by" },
+    ],
+    props: [
+      { name: "layers", type: "IsometricLayer[]", desc: "Ordered planes with id, title, subtitle, and optional metric." },
+      { name: "defaultExpanded", type: "boolean", def: "false", desc: "Start with planes fanned apart." },
+      { name: "className", type: "string", desc: "Merged onto the root container." },
+    ],
+    usage: `import { IsometricLayeredMockup } from "@/components/ui/isometric-layered-mockup"
+
+export function StackDiagram() {
+  return (
+    <IsometricLayeredMockup
+      layers={[
+        { id: "data", title: "Vector Store", subtitle: "Hybrid cosine + BM25", metric: "14ms" },
+        { id: "policy", title: "Policy Guard", subtitle: "Deterministic PII filter", metric: "0.4ms" },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "bento-feature-showcase",
+    title: "Bento Feature Showcase",
+    category: "Marketing",
+    drop: "23",
+    tagline: "Marketing bento grid embedding live CLI terminal, radar pulse, and bezier node flow widgets.",
+    why: "Pro marketing sections look alive because every bento card contains a tailored micro-visualization instead of static icons; this ships three pure-SVG/Motion widgets out of the box.",
+    interaction:
+      "Hover or keyboard-focus any bento card to highlight its specular rim and animate its embedded mini-widget (CLI stagger, radar pulse ring, or SVG node path flow).",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Aceternity UI Pro", href: "https://pro.aceternity.com/blocks/feature-sections", note: "Interactive bento feature showcase blocks inspired by" },
+    ],
+    props: [
+      { name: "cards", type: "BentoShowcaseCard[]", desc: "Tiles with id, title, description, kind (terminal | radar | nodes), badge, and colSpan." },
+      { name: "className", type: "string", desc: "Merged onto the grid container." },
+    ],
+    usage: `import { BentoFeatureShowcase } from "@/components/ui/bento-feature-showcase"
+
+export function FeatureSection() {
+  return (
+    <BentoFeatureShowcase
+      cards={[
+        { id: "cli", title: "One-command install", description: "Zero runtime wrapper.", kind: "terminal", colSpan: 2 },
+        { id: "rad", title: "Edge guardrails", description: "Live policy checks.", kind: "radar" },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "parallax-layers",
+    title: "Parallax Layers",
+    category: "Motion",
+    drop: "24",
+    tagline: "Multi-depth GPU transform bands moving at distinct velocities against scroll progress.",
+    why: "Marketing sites routinely break scroll performance using background-attachment or layout properties; GPU-only transform bands stay locked at 60fps.",
+    interaction:
+      "Scroll vertically to watch background (0.2x), mid-card (0.6x), and foreground badge (1.0x) glide at distinct spring-damped depths. Flattens cleanly under prefers-reduced-motion.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Motion", href: "https://motion.dev/docs/react-use-scroll", note: "Scroll-linked GPU transform layering powered by" },
+    ],
+    props: [
+      { name: "height", type: "number", def: "196", desc: "Optional scroll viewport height; omit to bind to page scroll." },
+      { name: "title", type: "string", def: '"Multi-depth parallax"', desc: "Center card heading." },
+      { name: "subtitle", type: "string", def: '"GPU transforms across 3 velocity bands"', desc: "Center card subtitle." },
+    ],
+    usage: `import { ParallaxLayers } from "@/components/ui/parallax-layers"
+
+export function DepthStage() {
+  return <ParallaxLayers height={200} title="Layered Depth" />
+}`,
+  },
+  {
+    slug: "reveal-on-enter",
+    title: "Reveal on Enter",
+    category: "Motion",
+    drop: "24",
+    tagline: "Viewport-triggered blur-to-focus stagger with configurable direction, distance, and once-only control.",
+    why: "Most hand-rolled IntersectionObserver reveals jitter or ignore reduced-motion users; packaging direction, distance, and spring stagger keeps section reveals consistent.",
+    interaction:
+      "Enters view via useInView and cascades items in from blur to focus along the selected travel axis (up, down, left, right).",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Motion Primitives", href: "https://motion-primitives.com", note: "Viewport blur-rise reveal primitive inspired by" },
+    ],
+    props: [
+      { name: "items", type: "RevealItem[]", desc: "Items with id, title, and optional meta." },
+      { name: "direction", type: '"up" | "down" | "left" | "right"', def: '"up"', desc: "Entrance travel direction." },
+      { name: "distance", type: "number", def: "16", desc: "Initial travel offset in pixels." },
+      { name: "stagger", type: "number", def: "0.08", desc: "Per-item stagger delay in seconds." },
+      { name: "once", type: "boolean", def: "true", desc: "Animate only on first intersection." },
+    ],
+    usage: `import { RevealOnEnter } from "@/components/ui/reveal-on-enter"
+
+export function FeatureReveal() {
+  return (
+    <RevealOnEnter
+      direction="up"
+      items={[
+        { id: "1", title: "Zero primitives", meta: "14kb" },
+        { id: "2", title: "Dark & light", meta: "CSS tokens" },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "dotted-world-map",
+    title: "Dotted World Map",
+    category: "Marketing",
+    drop: "24",
+    tagline: "Zero-dependency inline SVG dot matrix world map with animated latency arcs and region hubs.",
+    why: "Global infrastructure sections often pull in massive GeoJSON bundles; a deterministic inline SVG dot matrix renders instantaneously with crisp theme tokens.",
+    interaction:
+      "Click or focus any region marker (San Francisco, Virginia, Frankfurt, Singapore, Tokyo) to animate SVG latency arcs outward and swap the live edge latency badge.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Magic UI", href: "https://magicui.design/docs/components/dotted-map", note: "SVG dotted world latency map inspired by" },
+    ],
+    props: [
+      { name: "hubs", type: "MapHub[]", desc: "Edge markers with id, label, x, y, and latencyMs." },
+      { name: "className", type: "string", desc: "Merged onto the root container." },
+    ],
+    usage: `import { DottedWorldMap } from "@/components/ui/dotted-world-map"
+
+export function EdgeMesh() {
+  return <DottedWorldMap />
+}`,
+  },
+  {
+    slug: "text-highlighter",
+    title: "Text Highlighter",
+    category: "Motion",
+    drop: "24",
+    tagline: "Animated accent marker sweep and hand-drawn SVG underline highlight behind emphasized phrases.",
+    why: "Static highlight spans miss editorial rhythm; sweeping a translucent marker band or stroke path draws the reader's eye naturally to key claims.",
+    interaction:
+      "Enters view and sweeps either a translucent accent marker band (scaleX) or a curved SVG underline stroke (pathLength) behind the highlighted phrase.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Magic UI", href: "https://magicui.design/docs/components/text-highlighter", note: "Animated marker & stroke text highlighter inspired by" },
+    ],
+    props: [
+      { name: "children", type: "React.ReactNode", desc: "Phrase wrapped inside the highlight." },
+      { name: "variant", type: '"marker" | "underline"', def: '"marker"', desc: "Marker background band or SVG underline stroke." },
+      { name: "delay", type: "number", def: "0.08", desc: "Initial sweep delay in seconds." },
+    ],
+    usage: `import { TextHighlighter } from "@/components/ui/text-highlighter"
+
+export function Claim() {
+  return (
+    <p>
+      Ship <TextHighlighter variant="marker">zero-dependency UI</TextHighlighter> you actually own.
+    </p>
+  )
+}`,
+  },
+  {
+    slug: "morphing-dialog",
+    title: "Morphing Dialog",
+    category: "Interaction",
+    drop: "24",
+    tagline: "Shared layoutId trigger card that morphs smoothly into a focused modal dialog with focus restoration.",
+    why: "Standard modals snap open from nowhere; morphing the trigger shell directly into the dialog preserves spatial context and feels effortless.",
+    interaction:
+      "Click the summary card to morph its shell, badge, and title into the dialog view while description and spec tiles unblur into focus. Press Escape, click Close, or click backdrop to morph back and restore focus.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Motion Primitives", href: "https://motion-primitives.com/docs/morphing-dialog", note: "Composable layoutId morphing dialog inspired by" },
+    ],
+    props: [
+      { name: "title", type: "string", desc: "Shared title shown on trigger and dialog." },
+      { name: "subtitle", type: "string", desc: "Short caption shown on the trigger card." },
+      { name: "badge", type: "string", desc: "Optional shared category/status pill." },
+      { name: "description", type: "string", desc: "Detailed copy revealed when expanded." },
+      { name: "specs", type: "{ label: string; value: string }[]", desc: "Optional key/value spec tiles inside the dialog." },
+    ],
+    usage: `import { MorphingDialog } from "@/components/ui/morphing-dialog"
+
+export function ArchitectureCard() {
+  return (
+    <MorphingDialog
+      badge="Runtime"
+      title="Isolated Sandbox"
+      subtitle="Click to inspect policy guarantees"
+      description="Executes untrusted tool calls inside deterministic capability bounds."
+      specs={[{ label: "Startup", value: "12ms" }]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "swipeable-card-deck",
+    title: "Swipeable Card Deck",
+    category: "Interaction",
+    drop: "24",
+    tagline: "Spring-stacked triage cards supporting horizontal drag fling, arrow keys, and single-click undo.",
+    why: "Prompt triage, inbox review, and mobile-first approval queues feel twice as fast with velocity-aware card flings and instant undo.",
+    interaction:
+      "Drag the top card left/right past threshold, press ArrowLeft/ArrowRight, or click Skip / Keep to fling cards cleanly with stack depth cascade and Undo recovery.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Cult UI", href: "https://cult-ui.com", note: "Spring-stacked triage deck pattern inspired by" },
+    ],
+    props: [
+      { name: "cards", type: "DeckCardItem[]", desc: "Cards with id, title, detail, and optional tag." },
+      { name: "onDecision", type: '(card: DeckCardItem, direction: "keep" | "skip") => void', desc: "Callback invoked when a card is kept or skipped." },
+    ],
+    usage: `import { SwipeableCardDeck } from "@/components/ui/swipeable-card-deck"
+
+export function PromptTriage() {
+  return (
+    <SwipeableCardDeck
+      cards={[
+        { id: "1", tag: "Prompt", title: "Strict JSON output", detail: "Enforce schema validation on every reply." },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "interactive-hero-showcase",
+    title: "Interactive Hero Showcase",
+    category: "Marketing",
+    drop: "24",
+    tagline: "Compact hero block with TRACK mode tabs, blurred preview stage, and peer-push CTAs.",
+    why: "Pro SaaS hero sections combine interactive mode tabs with tactile CTA choreography; this ships a self-contained drop-in hero showcase.",
+    interaction:
+      "Switch between Prompt, Preview, and Deploy tabs along a TRACK pill to blur-swap the headline and CLI snippet, and hover either CTA to nudge the adjacent button cleanly.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Aceternity UI Pro", href: "https://pro.aceternity.com/blocks/hero-sections", note: "Interactive hero showcase block inspired by" },
+      { label: "Rare UI", href: "https://rareui.com", note: "Peer-push CTA choreography & blur-swap transitions inspired by" },
+    ],
+    props: [
+      { name: "eyebrow", type: "string", def: '"Drop 24 · Registry Ready"', desc: "Top eyebrow badge text." },
+      { name: "tabs", type: "HeroModeTab[]", desc: "Mode tabs with id, label, headline, command, and metric." },
+    ],
+    usage: `import { InteractiveHeroShowcase } from "@/components/ui/interactive-hero-showcase"
+
+export function HeroBlock() {
+  return (
+    <InteractiveHeroShowcase
+      tabs={[
+        { id: "p", label: "Prompt", headline: "Ship AI interfaces faster", command: "npx shadcn add garnet-ui/tool-call", metric: "0 deps" },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "pro-pricing-matrix",
+    title: "Pro Pricing Matrix",
+    category: "Marketing",
+    drop: "24",
+    tagline: "Multi-tier pricing grid with TRACK billing toggle, blurred price swaps, and featured rim elevation.",
+    why: "Pricing grids are among the highest-converting marketing blocks; smooth billing toggles and focused specular rims elevate perceived product quality immediately.",
+    interaction:
+      "Switch between Monthly and Annual billing along a TRACK pill to blur-swap prices, and click any tier CTA to select it.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Aceternity UI Pro", href: "https://pro.aceternity.com/blocks", note: "Pro tiered pricing block pattern inspired by" },
+    ],
+    props: [
+      { name: "tiers", type: "PricingTierItem[]", desc: "Tiers with id, name, monthly, annual, features, and optional featured flag." },
+      { name: "annualDiscountLabel", type: "string", def: '"-20%"', desc: "Discount badge displayed beside the billing toggle." },
+    ],
+    usage: `import { ProPricingMatrix } from "@/components/ui/pro-pricing-matrix"
+
+export function Pricing() {
+  return (
+    <ProPricingMatrix
+      tiers={[
+        { id: "core", name: "Core", monthly: 19, annual: 15, features: ["96 components", "MIT license"] },
+        { id: "pro", name: "Team", monthly: 49, annual: 39, featured: true, features: ["Unlimited seats", "Priority support"] },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "route-transition-wrapper",
+    title: "Route Transition Wrapper",
+    category: "Motion",
+    drop: "25",
+    tagline: "Native View Transitions API wrapper with an automatic Motion blur-fade fallback.",
+    why: "Using document.startViewTransition cleanly in React App Router apps requires flushSync coordination and a safe fallback for unsupported browsers or reduced motion.",
+    interaction:
+      "Click between route tabs to switch views using native View Transitions (when supported) or Motion's blurred fade fallback, displaying the active transition engine badge live.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI dual-engine route transition wrapper",
+      { label: "Rare UI", href: "https://rareui.com", note: "Optical blur-to-focus transition choreography inspired by" },
+    ],
+    props: [
+      { name: "routeKey", type: "string", desc: "Controlled route key when wrapping App Router children." },
+      { name: "children", type: "React.ReactNode", desc: "Active route subtree rendered when routes prop is omitted." },
+      { name: "routes", type: "RouteViewItem[]", desc: "Optional built-in route views with integrated View Transitions switcher." },
+      { name: "preferViewTransitions", type: "boolean", def: "true", desc: "Use native document.startViewTransition when supported." },
+    ],
+    usage: `import { RouteTransitionWrapper } from "@/components/ui/route-transition-wrapper"
+
+export function AppShell({ pathname, children }: { pathname: string; children: React.ReactNode }) {
+  return <RouteTransitionWrapper routeKey={pathname}>{children}</RouteTransitionWrapper>
+}`,
+  },
+  {
+    slug: "scroll-velocity-skew",
+    title: "Scroll Velocity Skew",
+    category: "Motion",
+    drop: "25",
+    tagline: "Elements skew subtly with scroll speed and settle smoothly to rest when scrolling stops.",
+    why: "Physical momentum on scroll makes feeds and showcases feel tactile, yet unbounded skew distorts text—spring-damping velocity clamps tilt cleanly.",
+    interaction:
+      "Scroll inside the list to watch cards tilt proportionally to real-time scroll velocity (px/s) via useVelocity and settle smoothly back to 0deg at rest.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Motion", href: "https://motion.dev/docs/react-use-velocity", note: "Velocity-driven spring transform pattern powered by" },
+    ],
+    props: [
+      { name: "items", type: "VelocitySkewItem[]", desc: "Cards with id, title, detail, and optional tag." },
+      { name: "height", type: "number", def: "196", desc: "Optional scroll viewport height; omit to bind to page scroll." },
+      { name: "maxSkew", type: "number", def: "4.5", desc: "Maximum skewY angle in degrees during fast scrolls." },
+    ],
+    usage: `import { ScrollVelocitySkew } from "@/components/ui/scroll-velocity-skew"
+
+export function VelocityFeed() {
+  return (
+    <ScrollVelocitySkew
+      items={[
+        { id: "1", tag: "Motion", title: "Spring Damped", detail: "Clamped ±4.5deg skew." },
+        { id: "2", tag: "GPU", title: "Composite Only", detail: "Zero layout thrash on scroll." },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "magnetic-cursor",
+    title: "Magnetic Cursor",
+    category: "Motion",
+    drop: "25",
+    tagline: "Scoped spring pointer that locks onto interactive targets and morphs cleanly around them.",
+    why: "Custom cursors often break hit-testing or hijack the entire page; scoping the magnetic ring to a stage container keeps navigation effortless while highlighting targets.",
+    interaction:
+      "Move the cursor across the stage and hover any target button—the spring-tracked halo smoothly morphs from a pointer dot to wrap the target bounds.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI scoped magnetic pointer",
+      { label: "Rare UI", href: "https://rareui.com", note: "Magnetic spring attraction & accent halo aesthetic inspired by" },
+    ],
+    props: [
+      { name: "targets", type: "MagneticTargetItem[]", desc: "Interactive pill targets with id and label." },
+      { name: "hint", type: "string", def: '"Move cursor across targets"', desc: "Helper caption above the target buttons." },
+      { name: "className", type: "string", desc: "Merged onto the stage container." },
+    ],
+    usage: `import { MagneticCursor } from "@/components/ui/magnetic-cursor"
+
+export function CursorPlayground() {
+  return (
+    <MagneticCursor
+      targets={[
+        { id: "docs", label: "Explore docs" },
+        { id: "cli", label: "Copy CLI" },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "image-trail",
+    title: "Image Trail",
+    category: "Motion",
+    drop: "26",
+    tagline: "Pointer-following media cards that spawn on movement and blur-fade out behind the cursor.",
+    why: "Editorial showcases and studio portfolios love pointer trails, yet raw DOM listeners spawn too many nodes and lack reduced-motion fallbacks.",
+    interaction:
+      "Move the pointer across the stage (or click Spawn card) to stamp rotated squircle cards at distance intervals that smoothly scale and blur out. Degrades to a clean card cycler under prefers-reduced-motion.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI pointer-trail showcase",
+      { label: "Rare UI", href: "https://rareui.com", note: "Squircle card stamps & blur-fade exits inspired by" },
+    ],
+    props: [
+      { name: "items", type: "TrailMediaItem[]", desc: "Cards with id, label, and optional src image URL." },
+      { name: "spawnDistance", type: "number", def: "36", desc: "Minimum pointer travel in pixels before spawning the next card." },
+      { name: "maxVisible", type: "number", def: "6", desc: "Maximum concurrent stamps rendered in the trail." },
+      { name: "fadeAfterMs", type: "number", def: "850", desc: "Milliseconds before each stamp exits." },
+    ],
+    usage: `import { ImageTrail } from "@/components/ui/image-trail"
+
+export function StudioTrail() {
+  return (
+    <ImageTrail
+      items={[
+        { id: "1", label: "01 · Glass" },
+        { id: "2", label: "02 · Grid" },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "gooey-hover",
+    title: "Gooey Hover",
+    category: "Motion",
+    drop: "26",
+    tagline: "Liquid SVG metaball blend splitting action satellites cleanly out of a central orb.",
+    why: "Gooey metaball filters create unmistakable organic motion when splitting controls out of a single trigger, provided filter IDs are scoped and disabled under reduced motion.",
+    interaction:
+      "Hover or click the central orb to split three satellite action nodes outward through a scoped SVG feGaussianBlur + alpha color-matrix filter, or select a satellite to update the status line.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI SVG metaball filter interaction",
+      { label: "Rare UI", href: "https://rareui.com", note: "Liquid spring separation & tactile orb aesthetic inspired by" },
+    ],
+    props: [
+      { name: "items", type: "GooeyActionItem[]", desc: "Satellite actions with id, label, and short badge text." },
+      { name: "centerLabel", type: "string", def: '"Actions"', desc: "Label shown inside the central orb." },
+      { name: "onSelect", type: "(id: string) => void", desc: "Callback invoked when a satellite action is clicked." },
+    ],
+    usage: `import { GooeyHover } from "@/components/ui/gooey-hover"
+
+export function LiquidActions() {
+  return (
+    <GooeyHover
+      items={[
+        { id: "copy", label: "Copy source", short: "CP" },
+        { id: "theme", label: "Accent token", short: "AC" },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "animated-globe",
+    title: "Animated Globe",
+    category: "Motion",
+    drop: "27",
+    tagline: "Borderless 3D WebGL dotted world globe powered by Cobe with drag inertia, beacons, and latency arcs.",
+    why: "Landing heroes and global edge sections need a floating, high-density dotted world sphere without heavy Three.js wrappers or baked-in card chrome.",
+    interaction:
+      "Drag anywhere on the globe to spin it with momentum inertia, pass focusId to rotate smoothly toward any coordinate beacon while great-circle arcs animate between hubs, and adapt automatically to Light/Dark mode and accent color.",
+    dependencies: ["motion", "cobe"],
+    credits: [
+      { label: "Magic UI", href: "https://magicui.design/docs/components/globe", note: "Cobe WebGL dotted globe pattern inspired by" },
+      { label: "Cobe", href: "https://github.com/shuding/cobe", note: "5KB WebGL globe engine by Shu Ding" },
+    ],
+    props: [
+      { name: "markers", type: "GlobeMarker[]", desc: "Location markers with id, label, lat, and lng." },
+      { name: "focusId", type: "string", desc: "Optional marker id to rotate toward and connect arcs from." },
+      { name: "autoRotate", type: "boolean", def: "true", desc: "Continuously rotate when idle." },
+      { name: "autoRotateSpeed", type: "number", def: "0.004", desc: "Auto-spin angular speed in radians per frame." },
+      { name: "mapSamples", type: "number", def: "16000", desc: "Number of WebGL world map dot samples." },
+      { name: "showArcs", type: "boolean", def: "true", desc: "Draw animated great-circle arcs from the focused marker." },
+    ],
+    usage: `import { AnimatedGlobe } from "@/components/ui/animated-globe"
+
+export function EdgeGlobe() {
+  return (
+    <div style={{ width: 420 }}>
+      <AnimatedGlobe
+        markers={[
+          { id: "sfo", label: "San Francisco", lat: 37.77, lng: -122.41 },
+          { id: "fra", label: "Frankfurt", lat: 50.11, lng: 8.68 },
+          { id: "tyo", label: "Tokyo", lat: 35.68, lng: 139.69 },
+        ]}
+      />
+    </div>
   )
 }`,
   },

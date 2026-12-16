@@ -1,0 +1,180 @@
+/* pinned-horizontal-scroll — vertical scroll scrubs a sticky horizontal panel track. */
+.rg-phs {
+  --phs-shell: #141416;
+  --phs-recess: #0d0d10;
+  --phs-raise: #242429;
+  --phs-fg: #ededef;
+  --phs-muted: #868593;
+  --phs-accent: var(--accent, #c01c3c);
+  --phs-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 10px 26px -12px rgba(0, 0, 0, 0.65);
+
+  width: 100%;
+  border-radius: 20px;
+  corner-shape: squircle;
+  background: var(--phs-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.rg-phs__scroller {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.rg-phs__scroller:focus-visible {
+  outline: 2px solid var(--phs-accent);
+  outline-offset: -2px;
+}
+
+.rg-phs__runway {
+  position: relative;
+  width: 100%;
+}
+
+.rg-phs__sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 14px 14px;
+  gap: 10px;
+}
+
+.rg-phs__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rg-phs__counter {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--phs-muted);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.rg-phs__rail {
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.rg-phs__rail-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--phs-accent);
+  transform-origin: left center;
+}
+
+.rg-phs__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.rg-phs__dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+  transition: width 0.18s ease, background 0.18s ease;
+}
+
+.rg-phs__dot[data-active="on"] {
+  width: 16px;
+  background: var(--phs-accent);
+}
+
+.rg-phs__stage {
+  overflow: hidden;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.rg-phs__stage[data-reduced="on"] {
+  overflow-x: auto;
+}
+
+.rg-phs__track {
+  display: flex;
+  gap: 10px;
+  padding: 2px 2px;
+  will-change: transform;
+}
+
+.rg-phs__panel {
+  flex: none;
+  width: 218px;
+  padding: 14px 15px;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: var(--phs-shell);
+  color: var(--phs-fg);
+  box-shadow: var(--phs-shadow);
+  transition: box-shadow 0.2s ease;
+}
+
+.rg-phs__panel[data-active="on"] {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--phs-accent) 42%, rgba(255, 255, 255, 0.1)),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 12px 28px -12px rgba(0, 0, 0, 0.72);
+}
+
+.rg-phs__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rg-phs__step {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 650;
+  color: var(--phs-accent);
+}
+
+.rg-phs__badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--phs-fg);
+  background: var(--phs-raise);
+  padding: 2px 8px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.rg-phs__panel-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  color: var(--phs-fg);
+}
+
+.rg-phs__panel-sub {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--phs-muted);
+}

@@ -1,0 +1,149 @@
+/* sticky-card-stack — pinned cards that scale back as later layers slide over them. */
+.rg-scs {
+  --scs-shell: #141416;
+  --scs-recess: #0d0d10;
+  --scs-raise: #222226;
+  --scs-fg: #ededef;
+  --scs-muted: #868593;
+  --scs-accent: var(--accent, #c01c3c);
+  --scs-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.35),
+    0 12px 28px -10px rgba(0, 0, 0, 0.65);
+
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  corner-shape: squircle;
+  background: var(--scs-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.rg-scs__bar {
+  position: relative;
+  height: 2px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  z-index: 30;
+}
+
+.rg-scs__bar-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--scs-accent);
+  transform-origin: left center;
+}
+
+.rg-scs__viewport {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.rg-scs__viewport:focus-visible {
+  outline: 2px solid var(--scs-accent);
+  outline-offset: -2px;
+}
+
+.rg-scs__track {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.rg-scs__slot {
+  position: sticky;
+}
+
+.rg-scs__card {
+  position: relative;
+  padding: 15px 16px;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: var(--scs-shell);
+  color: var(--scs-fg);
+  box-shadow: var(--scs-shadow);
+  will-change: transform, opacity;
+}
+
+.rg-scs__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.rg-scs__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.rg-scs__idx {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 650;
+  color: var(--scs-accent);
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--scs-accent) 14%, transparent);
+}
+
+.rg-scs__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--scs-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-scs__tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--scs-fg);
+  background: var(--scs-raise);
+  padding: 3px 8px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  flex: none;
+}
+
+.rg-scs__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  color: var(--scs-fg);
+}
+
+.rg-scs__desc {
+  margin: 4px 0 0;
+  font-size: 12.2px;
+  line-height: 1.45;
+  color: var(--scs-muted);
+}
+
+.rg-scs__foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rg-scs__metric {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--scs-fg);
+  opacity: 0.88;
+}
