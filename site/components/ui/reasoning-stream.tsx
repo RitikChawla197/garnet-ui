@@ -28,15 +28,22 @@ export function ReasoningStream({
 }: ReasoningStreamProps) {
   const reduced = Boolean(useReducedMotion());
   const words = useMemo(() => text.trim().split(/\s+/).filter(Boolean), [text]);
-  const [count, setCount] = useState(() => (autoStart && !reduced ? 0 : words.length));
-  const [streaming, setStreaming] = useState(() => autoStart && !reduced && words.length > 0);
+  const [count, setCount] = useState(() => (autoStart ? 0 : words.length));
+  const [streaming, setStreaming] = useState(() => autoStart && words.length > 0);
   const [open, setOpen] = useState(true);
   const [elapsed, setElapsed] = useState(() => durationSec ?? Number(((words.length * speed) / 1000).toFixed(1)));
   const [runId, setRunId] = useState(0);
   const startRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (!streaming) return;
+    if (reduced && streaming) {
+      setCount(words.length);
+      setStreaming(false);
+    }
+  }, [reduced, streaming, words.length]);
+
+  useEffect(() => {
+    if (!streaming || reduced) return;
     startRef.current = performance.now();
     const intervalMs = Math.max(12, speed);
     const id = window.setInterval(() => {

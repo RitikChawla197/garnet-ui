@@ -1,30 +1,31 @@
-/* agent-run-replay — Garnet deterministic run scrubber & tool payload inspector. */
+/* agent-run-replay — Unified Rare UI StepPlayer scrubber + Radix Card split payload inspector. */
 .rg-arr {
-  --arr-shell: #141416;
-  --arr-recess: #0d0d10;
-  --arr-raise: #262629;
+  --arr-surface: #18181b;
+  --arr-subtle: #111113;
+  --arr-element: #222226;
+  --arr-btn-hover: rgba(255, 255, 255, 0.08);
+  --arr-hover: rgba(255, 255, 255, 0.06);
+  --arr-border: rgba(255, 255, 255, 0.09);
+  --arr-divider: rgba(255, 255, 255, 0.06);
   --arr-fg: #ededef;
-  --arr-muted: #868593;
-  --arr-ok: #34d399;
-  --arr-warn: #fbbf24;
-  --arr-accent: var(--accent, #c01c3c);
-  --arr-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
-    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+  --arr-muted: #9898a2;
+  --arr-ok: #3dd68c;
+  --arr-warn: #ffc53d;
+  --arr-cta-bg: #ededef;
+  --arr-cta-fg: #111113;
+  --arr-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 22px -12px rgba(0, 0, 0, 0.52);
 
   display: flex;
   flex-direction: column;
-  gap: 7px;
   width: 100%;
   max-width: 470px;
-  padding: 9px 10px;
-  border-radius: 18px;
-  corner-shape: squircle;
-  background: var(--arr-shell);
+  border-radius: 14px;
+  border: 1px solid var(--arr-border);
+  background: var(--arr-surface);
   color: var(--arr-fg);
   box-shadow: var(--arr-shadow);
   font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow: hidden;
 }
 
 .rg-arr__top {
@@ -32,17 +33,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--arr-divider);
 }
 
 .rg-arr__run {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 
 .rg-arr__dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 999px;
   background: var(--arr-ok);
 }
@@ -53,12 +56,12 @@
 
 .rg-arr__id {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10.5px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 560;
 }
 
 .rg-arr__count {
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--arr-muted);
 }
 
@@ -68,15 +71,18 @@
 }
 
 .rg-arr__cbtn {
-  border: 0;
-  padding: 3.5px 7px;
-  border-radius: 7px;
-  background: var(--arr-recess);
+  border: 1px solid var(--arr-border);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: transparent;
   color: var(--arr-fg);
-  font-size: 10px;
-  font-weight: 600;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  font-size: 11px;
+  font-weight: 560;
   cursor: pointer;
+}
+
+.rg-arr__cbtn:not(.rg-arr__cbtn--play):hover:not(:disabled) {
+  background: var(--arr-btn-hover);
 }
 
 .rg-arr__cbtn:disabled {
@@ -85,19 +91,24 @@
 }
 
 .rg-arr__cbtn--play {
-  background: var(--arr-accent);
-  color: #ffffff;
-  box-shadow: none;
+  border-color: transparent;
+  background: var(--arr-cta-bg);
+  color: var(--arr-cta-fg);
+}
+
+.rg-arr__cbtn--play:hover:not(:disabled) {
+  background: var(--arr-cta-bg);
+  color: var(--arr-cta-fg);
+  opacity: 0.88;
 }
 
 .rg-arr__scrubber {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 3px;
-  padding: 3px;
-  border-radius: 10px;
-  background: var(--arr-recess);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+  gap: 2px;
+  padding: 4px;
+  border-bottom: 1px solid var(--arr-divider);
+  background: var(--arr-subtle);
 }
 
 .rg-arr__step {
@@ -107,8 +118,8 @@
   align-items: flex-start;
   gap: 1px;
   border: 0;
-  padding: 4.5px 7px;
-  border-radius: 7px;
+  padding: 5px 8px;
+  border-radius: 6px;
   background: transparent;
   color: var(--arr-muted);
   text-align: left;
@@ -123,9 +134,9 @@
 .rg-arr__step-bg {
   position: absolute;
   inset: 0;
-  border-radius: 7px;
-  background: var(--arr-raise);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+  border-radius: 6px;
+  background: var(--arr-element);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .rg-arr__step-lbl,
@@ -135,19 +146,19 @@
 }
 
 .rg-arr__step-lbl {
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 560;
 }
 
 .rg-arr__step-ms {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9px;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
 }
 
 .rg-arr__inspect {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
-  gap: 7px;
 }
 
 @media (max-width: 540px) {
@@ -160,32 +171,60 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 7px 9px;
-  border-radius: 10px;
-  background: var(--arr-recess);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+  padding: 9px 12px;
+}
+
+.rg-arr__pane:first-child {
+  border-right: 1px solid var(--arr-divider);
+}
+
+@media (max-width: 540px) {
+  .rg-arr__pane:first-child {
+    border-right: 0;
+    border-bottom: 1px solid var(--arr-divider);
+  }
 }
 
 .rg-arr__plabel {
-  font-size: 9px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 10.5px;
+  font-weight: 560;
   color: var(--arr-muted);
 }
 
 .rg-arr__state {
   margin: 0;
-  font-size: 10.5px;
-  line-height: 1.4;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--arr-fg);
 }
 
 .rg-arr__code {
   margin: 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9.5px;
-  line-height: 1.4;
+  font-size: 10.5px;
+  line-height: 1.45;
   color: var(--arr-ok);
   white-space: pre-wrap;
   word-break: break-word;
+}
+
+.light .rg-arr:not(.dark *),
+[data-theme="light"] .rg-arr:not(.dark *) {
+  --arr-surface: #ffffff;
+  --arr-subtle: #f4f4f6;
+  --arr-element: #ffffff;
+  --arr-btn-hover: #f0f0f3;
+  --arr-border: rgba(0, 0, 0, 0.08);
+  --arr-divider: rgba(0, 0, 0, 0.06);
+  --arr-fg: #18181b;
+  --arr-muted: #60646c;
+  --arr-ok: #18794e;
+  --arr-warn: #ad5700;
+  --arr-cta-bg: #18181b;
+  --arr-cta-fg: #ffffff;
+  --arr-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 18px -8px rgba(0, 0, 0, 0.08);
+}
+.light .rg-arr:not(.dark *) .rg-arr__step-bg,
+[data-theme="light"] .rg-arr:not(.dark *) .rg-arr__step-bg {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }

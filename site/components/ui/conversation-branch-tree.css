@@ -1,29 +1,28 @@
-/* conversation-branch-tree — Garnet interactive turn fork tree & branch comparison. */
+/* conversation-branch-tree — Unified Radix split tree card + Rare UI neutral selection glide. */
 .rg-cbt {
-  --cbt-shell: #141416;
-  --cbt-recess: #0d0d10;
-  --cbt-raise: #262629;
+  --cbt-surface: #18181b;
+  --cbt-subtle: #111113;
+  --cbt-hover: rgba(255, 255, 255, 0.06);
+  --cbt-border: rgba(255, 255, 255, 0.09);
+  --cbt-divider: rgba(255, 255, 255, 0.06);
   --cbt-fg: #ededef;
-  --cbt-muted: #868593;
-  --cbt-ok: #34d399;
-  --cbt-accent: var(--accent, #c01c3c);
-  --cbt-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
-    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+  --cbt-muted: #9898a2;
+  --cbt-ok: #3dd68c;
+  --cbt-cta-bg: #ededef;
+  --cbt-cta-fg: #111113;
+  --cbt-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 22px -12px rgba(0, 0, 0, 0.52);
 
   display: flex;
   flex-direction: column;
-  gap: 8px;
   width: 100%;
-  max-width: 470px;
-  padding: 9px 10px;
-  border-radius: 18px;
-  corner-shape: squircle;
-  background: var(--cbt-shell);
+  max-width: 480px;
+  border-radius: 14px;
+  border: 1px solid var(--cbt-border);
+  background: var(--cbt-surface);
   color: var(--cbt-fg);
   box-shadow: var(--cbt-shadow);
   font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow: hidden;
 }
 
 .rg-cbt__bar {
@@ -31,30 +30,30 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--cbt-divider);
 }
 
 .rg-cbt__bar-left {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 
 .rg-cbt__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--cbt-accent);
+  display: none;
 }
 
 .rg-cbt__head-title {
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 580;
+  letter-spacing: -0.01em;
 }
 
 .rg-cbt__bar-actions {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 
 .rg-cbt__mode,
@@ -62,34 +61,39 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  border: 0;
-  padding: 4px 8px;
-  border-radius: 8px;
-  font-size: 10px;
-  font-weight: 600;
+  border: 1px solid transparent;
+  padding: 4.5px 9.5px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 560;
   cursor: pointer;
 }
 
 .rg-cbt__mode {
-  background: var(--cbt-recess);
+  border-color: var(--cbt-border);
+  background: transparent;
   color: var(--cbt-muted);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
+.rg-cbt__mode:hover,
 .rg-cbt__mode[data-on="on"] {
-  background: var(--cbt-raise);
+  background: var(--cbt-hover);
   color: var(--cbt-fg);
 }
 
 .rg-cbt__fork {
-  background: var(--cbt-accent);
-  color: #ffffff;
+  background: var(--cbt-cta-bg);
+  color: var(--cbt-cta-fg);
+}
+
+.rg-cbt__fork:hover {
+  opacity: 0.9;
 }
 
 .rg-cbt__body {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
-  gap: 8px;
 }
 
 @media (max-width: 540px) {
@@ -101,11 +105,16 @@
 .rg-cbt__tree {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 4px;
-  border-radius: 11px;
-  background: var(--cbt-recess);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+  gap: 2px;
+  padding: 8px;
+  border-right: 1px solid var(--cbt-divider);
+}
+
+@media (max-width: 540px) {
+  .rg-cbt__tree {
+    border-right: 0;
+    border-bottom: 1px solid var(--cbt-divider);
+  }
 }
 
 .rg-cbt__node {
@@ -116,8 +125,8 @@
   gap: 6px;
   width: 100%;
   border: 0;
-  padding: 5px 7px;
-  border-radius: 7px;
+  padding: 6px 7px;
+  border-radius: 8px;
   background: transparent;
   color: var(--cbt-fg);
   text-align: left;
@@ -126,26 +135,25 @@
 }
 
 .rg-cbt__node[data-depth="1"] {
-  padding-left: 18px;
+  padding-left: 19px;
 }
 
 .rg-cbt__node-bg {
   position: absolute;
   inset: 0;
-  border-radius: 7px;
-  background: var(--cbt-raise);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  background: var(--cbt-hover);
 }
 
 .rg-cbt__branch-line {
   position: absolute;
-  left: 8px;
+  left: 9px;
   top: 50%;
   width: 7px;
   height: 10px;
   margin-top: -8px;
-  border-left: 1.5px solid color-mix(in srgb, var(--cbt-muted) 55%, transparent);
-  border-bottom: 1.5px solid color-mix(in srgb, var(--cbt-muted) 55%, transparent);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.16);
   border-bottom-left-radius: 4px;
   z-index: 1;
 }
@@ -163,35 +171,34 @@
 }
 
 .rg-cbt__node-label {
-  font-size: 10.5px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 520;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .rg-cbt__node-strat {
-  font-size: 9px;
+  font-size: 10.5px;
   color: var(--cbt-muted);
 }
 
 .rg-cbt__turn {
   flex: none;
-  padding: 1px 5px;
-  border-radius: 999px;
+  padding: 1.5px 6px;
+  border-radius: 5px;
   background: rgba(255, 255, 255, 0.06);
   color: var(--cbt-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9px;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
 }
 
 .rg-cbt__detail {
   display: flex;
   min-width: 0;
-  padding: 8px 9px;
-  border-radius: 11px;
-  background: var(--cbt-recess);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+  padding: 10px 12px;
+  background: var(--cbt-subtle);
 }
 
 .rg-cbt__focus,
@@ -216,18 +223,20 @@
 }
 
 .rg-cbt__pill {
-  padding: 1.5px 6px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--cbt-accent) 16%, var(--cbt-shell));
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--cbt-divider);
+  background: var(--cbt-surface);
   color: var(--cbt-fg);
-  font-size: 9.5px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 540;
 }
 
 .rg-cbt__tok,
 .rg-cbt__delta {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9.5px;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
   color: var(--cbt-muted);
 }
 
@@ -237,13 +246,13 @@
 
 .rg-cbt__summary {
   margin: 0;
-  font-size: 11px;
-  line-height: 1.44;
-  color: color-mix(in srgb, var(--cbt-fg) 90%, transparent);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cbt-fg);
 }
 
 .rg-cbt__hint {
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--cbt-muted);
 }
 
@@ -260,26 +269,53 @@
   gap: 4px;
   padding: 7px 8px;
   border-radius: 8px;
-  background: var(--cbt-shell);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--cbt-divider);
+  background: var(--cbt-surface);
 }
 
 .rg-cbt__cmp-card[data-primary="on"] {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cbt-accent) 45%, rgba(255, 255, 255, 0.08));
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
 .rg-cbt__cmp-name {
-  font-size: 9.5px;
-  font-weight: 600;
+  font-size: 10.5px;
+  font-weight: 580;
 }
 
 .rg-cbt__cmp-text {
   margin: 0;
-  font-size: 9.5px;
-  line-height: 1.35;
+  font-size: 10.5px;
+  line-height: 1.4;
   color: var(--cbt-muted);
   display: -webkit-box;
-  -webkit-line-clamp: 5;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.light .rg-cbt:not(.dark *),
+[data-theme="light"] .rg-cbt:not(.dark *) {
+  --cbt-surface: #ffffff;
+  --cbt-subtle: #f9f9fb;
+  --cbt-hover: rgba(0, 0, 0, 0.05);
+  --cbt-border: rgba(0, 0, 0, 0.08);
+  --cbt-divider: rgba(0, 0, 0, 0.06);
+  --cbt-fg: #18181b;
+  --cbt-muted: #60646c;
+  --cbt-ok: #18794e;
+  --cbt-cta-bg: #18181b;
+  --cbt-cta-fg: #ffffff;
+  --cbt-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 18px -8px rgba(0, 0, 0, 0.08);
+}
+.light .rg-cbt:not(.dark *) .rg-cbt__branch-line,
+[data-theme="light"] .rg-cbt:not(.dark *) .rg-cbt__branch-line {
+  border-color: rgba(0, 0, 0, 0.16);
+}
+.light .rg-cbt:not(.dark *) .rg-cbt__turn,
+[data-theme="light"] .rg-cbt:not(.dark *) .rg-cbt__turn {
+  background: rgba(0, 0, 0, 0.06);
+}
+.light .rg-cbt:not(.dark *) .rg-cbt__cmp-card[data-primary="on"],
+[data-theme="light"] .rg-cbt:not(.dark *) .rg-cbt__cmp-card[data-primary="on"] {
+  border-color: rgba(0, 0, 0, 0.24);
 }

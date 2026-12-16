@@ -119,20 +119,37 @@ export function RetryBackoffBanner({
 
         <div className="rg-rbb__copy">
           <div className="rg-rbb__title-row">
-            <AnimatePresence mode="popLayout" initial={false}>
+            <AnimatePresence mode="wait" initial={false}>
               <motion.span
-                key={`${status}-${attempt}-${secsLeft}`}
+                key={status}
                 className="rg-rbb__title"
                 initial={reduce ? false : { y: 4, opacity: 0, filter: "blur(3px)" }}
                 animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
                 exit={reduce ? { opacity: 0 } : { y: -4, opacity: 0, filter: "blur(3px)" }}
                 transition={reduce ? INSTANT : SWAP}
               >
-                {status === "retrying"
-                  ? `Retrying in ${secsLeft}s`
-                  : status === "canceled"
-                    ? "Retry canceled"
-                    : "Connection restored"}
+                {status === "retrying" ? (
+                  <>
+                    Retrying in{" "}
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      <motion.span
+                        key={secsLeft}
+                        className="rg-rbb__sec"
+                        initial={reduce ? false : { y: 4, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        exit={reduce ? { opacity: 0 } : { y: -4, opacity: 0 }}
+                        transition={reduce ? INSTANT : SWAP}
+                      >
+                        {secsLeft}
+                      </motion.span>
+                    </AnimatePresence>
+                    s
+                  </>
+                ) : status === "canceled" ? (
+                  "Retry canceled"
+                ) : (
+                  "Connection restored"
+                )}
               </motion.span>
             </AnimatePresence>
             <span className="rg-rbb__attempt">

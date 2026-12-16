@@ -42,7 +42,7 @@ export function HomeBento() {
           className={`bento__card${e.slug === FEATURE_SLUG ? " bento__card--feature" : ""}`}
           onMouseEnter={() => replayCard(e.slug)}
         >
-          <div className="bento__stage">
+          <div className="bento__stage dark">
             <div className="bento__fit">
               {e.slug === "testimonial-wall" ? (
                 <TestimonialWallVerticalHomeDemo />

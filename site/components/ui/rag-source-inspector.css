@@ -1,30 +1,29 @@
-/* rag-source-inspector — Garnet retrieved chunk & relevance score inspector with source links. */
+/* rag-source-inspector — Unified Radix split inspector + Rare UI neutral sliding selection. */
 .rg-rsi {
-  --rsi-shell: #141416;
-  --rsi-recess: #0d0d10;
-  --rsi-raise: #262629;
+  --rsi-surface: #18181b;
+  --rsi-subtle: #111113;
+  --rsi-hover: rgba(255, 255, 255, 0.06);
+  --rsi-border: rgba(255, 255, 255, 0.09);
+  --rsi-divider: rgba(255, 255, 255, 0.06);
   --rsi-fg: #ededef;
-  --rsi-muted: #868593;
-  --rsi-ok: #34d399;
-  --rsi-warn: #fbbf24;
-  --rsi-accent: var(--accent, #c01c3c);
-  --rsi-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
-    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+  --rsi-muted: #9898a2;
+  --rsi-ok: #3dd68c;
+  --rsi-ok-bg: rgba(48, 164, 108, 0.14);
+  --rsi-warn: #ffc53d;
+  --rsi-warn-bg: rgba(245, 165, 36, 0.14);
+  --rsi-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 22px -12px rgba(0, 0, 0, 0.52);
 
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
-  gap: 8px;
   width: 100%;
-  max-width: 470px;
-  padding: 9px 10px;
-  border-radius: 18px;
-  corner-shape: squircle;
-  background: var(--rsi-shell);
+  max-width: 480px;
+  border-radius: 14px;
+  border: 1px solid var(--rsi-border);
+  background: var(--rsi-surface);
   color: var(--rsi-fg);
   box-shadow: var(--rsi-shadow);
   font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow: hidden;
 }
 
 @media (max-width: 540px) {
@@ -36,22 +35,25 @@
 .rg-rsi__rail {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 4px;
-  border-radius: 11px;
-  background: var(--rsi-recess);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+  gap: 2px;
+  padding: 8px;
+  border-right: 1px solid var(--rsi-divider);
+}
+
+@media (max-width: 540px) {
+  .rg-rsi__rail {
+    border-right: 0;
+    border-bottom: 1px solid var(--rsi-divider);
+  }
 }
 
 .rg-rsi__rail-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 2px 6px 4px;
-  font-size: 9.5px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  padding: 2px 6px 6px;
+  font-size: 11px;
+  font-weight: 500;
   color: var(--rsi-muted);
 }
 
@@ -60,11 +62,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
   width: 100%;
   border: 0;
-  padding: 5px 6px;
-  border-radius: 7px;
+  padding: 6px 7px;
+  border-radius: 8px;
   background: transparent;
   color: var(--rsi-fg);
   text-align: left;
@@ -75,9 +77,8 @@
 .rg-rsi__doc-bg {
   position: absolute;
   inset: 0;
-  border-radius: 7px;
-  background: var(--rsi-raise);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  background: var(--rsi-hover);
 }
 
 .rg-rsi__doc-info,
@@ -89,19 +90,21 @@
 .rg-rsi__doc-info {
   display: flex;
   flex-direction: column;
+  gap: 1px;
   min-width: 0;
 }
 
 .rg-rsi__doc-title {
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 520;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .rg-rsi__doc-src {
-  font-size: 9.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
   color: var(--rsi-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -110,34 +113,33 @@
 
 .rg-rsi__score {
   flex: none;
-  padding: 1.5px 5px;
-  border-radius: 999px;
-  background: rgba(251, 191, 36, 0.12);
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--rsi-warn-bg);
   color: var(--rsi-warn);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9.5px;
-  font-weight: 600;
+  font-size: 10.5px;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
 }
 
 .rg-rsi__score[data-high="on"] {
-  background: rgba(52, 211, 153, 0.12);
+  background: var(--rsi-ok-bg);
   color: var(--rsi-ok);
 }
 
 .rg-rsi__preview {
   display: flex;
   min-width: 0;
-  padding: 9px 10px;
-  border-radius: 11px;
-  background: var(--rsi-recess);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+  padding: 11px 13px;
+  background: var(--rsi-subtle);
 }
 
 .rg-rsi__pane {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
 }
 
@@ -149,36 +151,42 @@
 }
 
 .rg-rsi__chunk {
-  padding: 1.5px 6px;
-  border-radius: 6px;
-  background: var(--rsi-shell);
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--rsi-divider);
+  background: var(--rsi-surface);
   color: var(--rsi-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9.5px;
+  font-size: 10.5px;
 }
 
 .rg-rsi__match {
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 560;
   color: var(--rsi-ok);
 }
 
 .rg-rsi__excerpt {
   margin: 0;
-  font-size: 11px;
-  line-height: 1.46;
-  color: color-mix(in srgb, var(--rsi-fg) 88%, transparent);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--rsi-fg);
 }
 
 .rg-rsi__link {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  align-self: flex-start;
-  font-size: 10.5px;
-  font-weight: 600;
-  color: color-mix(in srgb, var(--rsi-accent) 80%, #ffffff);
+  width: fit-content;
+  font-size: 11.5px;
+  font-weight: 560;
+  color: var(--rsi-muted);
   text-decoration: none;
+  transition: color 140ms ease;
+}
+
+.rg-rsi__link:hover {
+  color: var(--rsi-fg);
 }
 
 .rg-rsi__arrow {
@@ -188,4 +196,20 @@
 
 .rg-rsi__link:hover .rg-rsi__arrow {
   transform: translate(2px, -2px);
+}
+
+.light .rg-rsi:not(.dark *),
+[data-theme="light"] .rg-rsi:not(.dark *) {
+  --rsi-surface: #ffffff;
+  --rsi-subtle: #f9f9fb;
+  --rsi-hover: rgba(0, 0, 0, 0.05);
+  --rsi-border: rgba(0, 0, 0, 0.08);
+  --rsi-divider: rgba(0, 0, 0, 0.06);
+  --rsi-fg: #18181b;
+  --rsi-muted: #60646c;
+  --rsi-ok: #18794e;
+  --rsi-ok-bg: rgba(48, 164, 108, 0.11);
+  --rsi-warn: #ad5700;
+  --rsi-warn-bg: rgba(245, 165, 36, 0.13);
+  --rsi-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 18px -8px rgba(0, 0, 0, 0.08);
 }

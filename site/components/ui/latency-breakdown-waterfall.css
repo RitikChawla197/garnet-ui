@@ -1,31 +1,30 @@
-/* latency-breakdown-waterfall — Garnet trace latency waterfall across pipeline stages. */
+/* latency-breakdown-waterfall — Radix Table + clean pipeline waterfall trace inspector. */
 .rg-lbw {
-  --lbw-shell: #141416;
-  --lbw-recess: #0d0d10;
-  --lbw-raise: #262629;
+  --lbw-surface: #18181b;
+  --lbw-subtle: #111113;
+  --lbw-hover: rgba(255, 255, 255, 0.06);
+  --lbw-border: rgba(255, 255, 255, 0.09);
+  --lbw-divider: rgba(255, 255, 255, 0.06);
   --lbw-fg: #ededef;
-  --lbw-muted: #868593;
-  --lbw-ok: #34d399;
-  --lbw-info: #60a5fa;
-  --lbw-warn: #fbbf24;
-  --lbw-accent: var(--accent, #c01c3c);
-  --lbw-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
-    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+  --lbw-muted: #9898a2;
+  --lbw-ok: #30a46c;
+  --lbw-info: #3e63dd;
+  --lbw-warn: #f5a524;
+  --lbw-accent: #e5484d;
+  --lbw-peak-fg: #ff8a88;
+  --lbw-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 22px -12px rgba(0, 0, 0, 0.52);
 
   display: flex;
   flex-direction: column;
-  gap: 8px;
   width: 100%;
   max-width: 470px;
-  padding: 9px 10px;
-  border-radius: 18px;
-  corner-shape: squircle;
-  background: var(--lbw-shell);
+  border-radius: 14px;
+  border: 1px solid var(--lbw-border);
+  background: var(--lbw-surface);
   color: var(--lbw-fg);
   box-shadow: var(--lbw-shadow);
   font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow: hidden;
 }
 
 .rg-lbw__head {
@@ -33,73 +32,70 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--lbw-divider);
 }
 
 .rg-lbw__title-wrap {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .rg-lbw__title {
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 580;
+  letter-spacing: -0.01em;
 }
 
 .rg-lbw__total {
-  padding: 1.5px 6px;
-  border-radius: 999px;
-  background: var(--lbw-recess);
-  color: var(--lbw-fg);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9.5px;
-  font-weight: 600;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--lbw-muted);
 }
 
 .rg-lbw__bottleneck {
-  padding: 1.5px 7px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--lbw-accent) 18%, var(--lbw-recess));
-  color: var(--lbw-fg);
-  font-size: 9.5px;
-  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(229, 72, 77, 0.14);
+  color: var(--lbw-peak-fg);
+  font-size: 11px;
+  font-weight: 560;
 }
 
 .rg-lbw__rows {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   padding: 6px;
-  border-radius: 11px;
-  background: var(--lbw-recess);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
 }
 
 .rg-lbw__row {
   display: grid;
-  grid-template-columns: 88px minmax(0, 1fr) 74px;
+  grid-template-columns: 92px minmax(0, 1fr) 76px;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   border: 0;
-  padding: 4.5px 6px;
+  padding: 5.5px 7px;
   border-radius: 7px;
   background: transparent;
   color: var(--lbw-fg);
   text-align: left;
   cursor: pointer;
   outline: none;
-  transition: background 0.14s ease;
+  transition: background-color 140ms ease;
 }
 
+.rg-lbw__row:hover,
 .rg-lbw__row[data-active="on"] {
-  background: var(--lbw-raise);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  background: var(--lbw-hover);
 }
 
 .rg-lbw__stage {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
 }
 
@@ -112,27 +108,19 @@
 }
 
 .rg-lbw__dot[data-tone="tools"],
-.rg-lbw__bar[data-tone="tools"] {
-  background: var(--lbw-warn);
-}
+.rg-lbw__bar[data-tone="tools"] { background: var(--lbw-warn); }
 
 .rg-lbw__dot[data-tone="inference"],
-.rg-lbw__bar[data-tone="inference"] {
-  background: var(--lbw-accent);
-}
+.rg-lbw__bar[data-tone="inference"] { background: var(--lbw-accent); }
 
 .rg-lbw__dot[data-tone="post"],
-.rg-lbw__bar[data-tone="post"] {
-  background: var(--lbw-ok);
-}
+.rg-lbw__bar[data-tone="post"] { background: var(--lbw-ok); }
 
 .rg-lbw__dot[data-tone="retrieval"],
-.rg-lbw__bar[data-tone="retrieval"] {
-  background: var(--lbw-info);
-}
+.rg-lbw__bar[data-tone="retrieval"] { background: var(--lbw-info); }
 
 .rg-lbw__name {
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
@@ -141,9 +129,9 @@
 
 .rg-lbw__lane {
   position: relative;
-  height: 10px;
+  height: 7px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.07);
   overflow: hidden;
 }
 
@@ -158,13 +146,14 @@
 .rg-lbw__dur {
   text-align: right;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9.5px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 540;
+  font-variant-numeric: tabular-nums;
 }
 
 .rg-lbw__pct {
   color: var(--lbw-muted);
-  font-weight: 500;
+  font-weight: 450;
 }
 
 .rg-lbw__foot {
@@ -172,15 +161,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 5px 8px;
-  border-radius: 9px;
-  background: var(--lbw-recess);
-  font-size: 10px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--lbw-divider);
+  background: var(--lbw-subtle);
+  font-size: 11.5px;
 }
 
 .rg-lbw__span {
   flex: none;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
   color: var(--lbw-muted);
 }
 
@@ -189,4 +179,29 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.light .rg-lbw:not(.dark *),
+[data-theme="light"] .rg-lbw:not(.dark *) {
+  --lbw-surface: #ffffff;
+  --lbw-subtle: #f9f9fb;
+  --lbw-hover: rgba(0, 0, 0, 0.045);
+  --lbw-border: rgba(0, 0, 0, 0.08);
+  --lbw-divider: rgba(0, 0, 0, 0.06);
+  --lbw-fg: #18181b;
+  --lbw-muted: #60646c;
+  --lbw-ok: #299764;
+  --lbw-info: #3e63dd;
+  --lbw-warn: #d97706;
+  --lbw-accent: #e5484d;
+  --lbw-peak-fg: #cd2b31;
+  --lbw-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 18px -8px rgba(0, 0, 0, 0.08);
+}
+.light .rg-lbw:not(.dark *) .rg-lbw__bottleneck,
+[data-theme="light"] .rg-lbw:not(.dark *) .rg-lbw__bottleneck {
+  background: rgba(229, 72, 77, 0.1);
+}
+.light .rg-lbw:not(.dark *) .rg-lbw__lane,
+[data-theme="light"] .rg-lbw:not(.dark *) .rg-lbw__lane {
+  background: rgba(0, 0, 0, 0.07);
 }

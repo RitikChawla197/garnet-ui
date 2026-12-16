@@ -1,26 +1,21 @@
+/* citation — Radix HoverCard + clean inline numbered reference pills. */
 .rg-cite {
-  --ct-card: #141416;
-  --ct-well: #0c0c0f;
-  --ct-pill: #242428;
-  --ct-pill-fg: #e4e4e7;
-  --ct-accent: var(--accent, #fb7185);
-  --ct-accent-soft: color-mix(in srgb, var(--ct-accent) 16%, transparent);
-  --ct-dim: #71717a;
-  --ct-muted: #a1a1aa;
-  --ct-fg: #f4f4f5;
-  --ct-text: #d4d4d8;
-  --ct-card-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
-    0 20px 44px -12px rgba(0, 0, 0, 0.72);
-  --ct-chip-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --ct-surface: #1c1c1f;
+  --ct-subtle: #141417;
+  --ct-pill: #26262a;
+  --ct-pill-fg: #d4d4d8;
+  --ct-border: rgba(255, 255, 255, 0.1);
+  --ct-divider: rgba(255, 255, 255, 0.07);
+  --ct-fg: #ededef;
+  --ct-muted: #9898a2;
+  --ct-dim: #6e6e78;
+  --ct-text: #d4d4dc;
+  --ct-card-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--ct-border);
 
   margin: 0;
   font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
   font-size: 13.5px;
-  line-height: 1.68;
+  line-height: 1.7;
   color: var(--ct-text);
 }
 
@@ -36,28 +31,25 @@
   min-width: 19px;
   height: 19px;
   padding: 0 5px;
-  border: 0;
-  border-radius: 999px;
+  border: 1px solid var(--ct-border);
+  border-radius: 5px;
   background: var(--ct-pill);
-  box-shadow: var(--ct-chip-shadow);
   color: var(--ct-pill-fg);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 10.5px;
-  font-weight: 600;
+  font-weight: 560;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   vertical-align: 1px;
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .rg-cite__chip:hover,
 .rg-cite__chip[data-open="true"] {
-  background: var(--ct-accent-soft);
-  color: var(--ct-accent);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
-    inset 0 0 0 1px color-mix(in srgb, var(--ct-accent) 30%, transparent);
+  background: var(--ct-fg);
+  border-color: var(--ct-fg);
+  color: #111113;
 }
 
 .rg-cite__portal {
@@ -68,23 +60,20 @@
 }
 
 .rg-cite__card {
-  --ct-card: #141416;
-  --ct-well: #0c0c0f;
-  --ct-accent: var(--accent, #fb7185);
-  --ct-dim: #71717a;
-  --ct-muted: #a1a1aa;
-  --ct-fg: #f4f4f5;
-  --ct-card-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
-    0 20px 44px -12px rgba(0, 0, 0, 0.72);
+  --ct-surface: #1c1c1f;
+  --ct-subtle: #141417;
+  --ct-border: rgba(255, 255, 255, 0.1);
+  --ct-divider: rgba(255, 255, 255, 0.07);
+  --ct-fg: #ededef;
+  --ct-muted: #9898a2;
+  --ct-dim: #6e6e78;
+  --ct-card-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--ct-border);
 
   display: grid;
   gap: 8px;
-  padding: 12px;
-  border-radius: 16px;
-  corner-shape: squircle;
-  background: var(--ct-card);
+  padding: 12px 13px;
+  border-radius: 12px;
+  background: var(--ct-surface);
   box-shadow: var(--ct-card-shadow);
   color: var(--ct-fg);
   text-decoration: none;
@@ -102,10 +91,9 @@
   place-items: center;
   width: 18px;
   height: 18px;
-  border-radius: 6px;
-  corner-shape: squircle;
-  background: var(--ct-accent);
-  color: #ffffff;
+  border-radius: 5px;
+  background: var(--ct-fg);
+  color: #111113;
   font-size: 10px;
   font-weight: 700;
   flex-shrink: 0;
@@ -135,19 +123,17 @@
 
 .rg-cite__title {
   font-size: 13px;
-  font-weight: 560;
+  font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.015em;
   color: var(--ct-fg);
 }
 
 .rg-cite__snip {
-  padding: 7px 9px;
-  border-radius: 10px;
-  corner-shape: squircle;
-  background: var(--ct-well);
-  font-size: 11.5px;
-  line-height: 1.48;
+  padding-top: 8px;
+  border-top: 1px solid var(--ct-divider);
+  font-size: 12px;
+  line-height: 1.5;
   color: var(--ct-muted);
 }
 
@@ -156,4 +142,36 @@
   .rg-cite__arrow {
     transition: none;
   }
+}
+
+.light .rg-cite:not(.dark *),
+[data-theme="light"] .rg-cite:not(.dark *) {
+  --ct-pill: #f0f0f3;
+  --ct-pill-fg: #27272a;
+  --ct-border: rgba(0, 0, 0, 0.1);
+  --ct-fg: #18181b;
+  --ct-text: #3f3f46;
+}
+.light .rg-cite:not(.dark *) .rg-cite__chip:hover,
+[data-theme="light"] .rg-cite:not(.dark *) .rg-cite__chip:hover,
+.light .rg-cite:not(.dark *) .rg-cite__chip[data-open="true"],
+[data-theme="light"] .rg-cite:not(.dark *) .rg-cite__chip[data-open="true"] {
+  background: #18181b;
+  border-color: #18181b;
+  color: #ffffff;
+}
+.light .rg-cite__card:not(.dark *),
+[data-theme="light"] .rg-cite__card:not(.dark *) {
+  --ct-surface: #ffffff;
+  --ct-border: rgba(0, 0, 0, 0.09);
+  --ct-divider: rgba(0, 0, 0, 0.06);
+  --ct-fg: #18181b;
+  --ct-muted: #60646c;
+  --ct-dim: #8c8d96;
+  --ct-card-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+.light .rg-cite__card:not(.dark *) .rg-cite__favicon,
+[data-theme="light"] .rg-cite__card:not(.dark *) .rg-cite__favicon {
+  background: #18181b;
+  color: #ffffff;
 }

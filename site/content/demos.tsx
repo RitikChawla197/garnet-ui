@@ -102,7 +102,7 @@ export function ToolCallDemo() {
   }, [])
 
   return (
-    <>
+    <div className="demo-center">
       <ToolCall
         key={key}
         name="search_web"
@@ -115,35 +115,37 @@ export function ToolCallDemo() {
       <ToolCall name="write_file" status="error" durationMs={340}
         args={{ path: "registry.json" }} result="EACCES: permission denied" />
       <div><button className="ctl" onClick={run}>Run it again</button></div>
-    </>
+    </div>
   )
 }
 
 export function ReasoningDemo() {
   const [key, setKey] = React.useState(0)
   return (
-    <>
+    <div className="demo-center">
       <ReasoningStream
         key={key}
         collapseOnFinish={false}
         text="The registry resolves from the repo root, so the CLI never needs a server. It pins to a commit before reading any file, which means an install is reproducible even if the branch moves underneath it."
       />
       <div><button className="ctl" onClick={() => setKey((k) => k + 1)}>Replay stream</button></div>
-    </>
+    </div>
   )
 }
 
 export function CitationDemo() {
   return (
-    <CitedText
-      text="A component library on shadcn is a registry manifest, not a package[1]. Any public GitHub repo becomes installable the moment a valid registry.json lands at its root[2]."
-      sources={[
-        { title: "Registry", url: "https://ui.shadcn.com/docs/registry",
-          snippet: "Run your own code registry to distribute components." },
-        { title: "GitHub Registries", url: "https://ui.shadcn.com/docs/registry/github",
-          snippet: "Add registry.json to the repo root. No server required." },
-      ]}
-    />
+    <div className="demo-center">
+      <CitedText
+        text="A component library on shadcn is a registry manifest, not a package[1]. Any public GitHub repo becomes installable the moment a valid registry.json lands at its root[2]."
+        sources={[
+          { title: "Registry", url: "https://ui.shadcn.com/docs/registry",
+            snippet: "Run your own code registry to distribute components." },
+          { title: "GitHub Registries", url: "https://ui.shadcn.com/docs/registry/github",
+            snippet: "Add registry.json to the repo root. No server required." },
+        ]}
+      />
+    </div>
   )
 }
 
@@ -188,40 +190,42 @@ export function TimelineDemo() {
   }, [run])
 
   return (
-    <>
+    <div className="demo-center">
       <AgentTimeline steps={steps} />
       <div><button className="ctl" onClick={run} disabled={running}>{running ? "Running…" : "Run it again"}</button></div>
-    </>
+    </div>
   )
 }
 
 export function DiffDemo() {
   return (
-    <DiffProposal
-      filename="registry.json"
-      startLine={2}
-      lines={[
-        { type: "context", text: '  "name": "garnet-ui",' },
-        { type: "remove", text: '  "homepage": "https://your-ui.com",' },
-        { type: "add", text: '  "homepage": "https://garnet-ui-lime.vercel.app",' },
-        { type: "add", text: '  "description": "AI interface components.",' },
-        { type: "context", text: '  "items": [' },
-      ]}
-    />
+    <div className="demo-center">
+      <DiffProposal
+        filename="registry.json"
+        startLine={2}
+        lines={[
+          { type: "context", text: '  "name": "garnet-ui",' },
+          { type: "remove", text: '  "homepage": "https://your-ui.com",' },
+          { type: "add", text: '  "homepage": "https://garnet-ui-lime.vercel.app",' },
+          { type: "add", text: '  "description": "AI interface components.",' },
+          { type: "context", text: '  "items": [' },
+        ]}
+      />
+    </div>
   )
 }
 
 export function MeterDemo() {
   const [used, setUsed] = React.useState(48200)
   return (
-    <>
+    <div className="demo-center">
       <TokenMeter used={used} limit={200000} label="Context" cost={used * 0.000009} />
-      <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+      <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
         <button className="ctl" onClick={() => setUsed(48200)}>48k</button>
         <button className="ctl" onClick={() => setUsed(154000)}>154k · warn</button>
         <button className="ctl" onClick={() => setUsed(189500)}>189k · danger</button>
       </div>
-    </>
+    </div>
   )
 }
 
@@ -582,7 +586,7 @@ export function TooltipDemo() {
 export function ApprovalGateDemo() {
   const [key, setKey] = React.useState(0)
   return (
-    <>
+    <div className="demo-center">
       <ApprovalGate
         key={key}
         title="Run production schema migration"
@@ -594,7 +598,7 @@ export function ApprovalGateDemo() {
       <div>
         <button className="ctl" onClick={() => setKey((k) => k + 1)}>Reset gate</button>
       </div>
-    </>
+    </div>
   )
 }
 
@@ -605,13 +609,17 @@ const AUDIT_SEED: AuditEvent[] = [
 ]
 
 export function AuditTrailDemo() {
-  return <AuditTrail events={AUDIT_SEED} />
+  return (
+    <div className="demo-center">
+      <AuditTrail events={AUDIT_SEED} />
+    </div>
+  )
 }
 
 export function PolicyViolationDemo() {
   const [key, setKey] = React.useState(0)
   return (
-    <>
+    <div className="demo-center">
       <PolicyViolation
         key={key}
         ruleId="POL-204"
@@ -622,14 +630,14 @@ export function PolicyViolationDemo() {
       <div>
         <button className="ctl" onClick={() => setKey((k) => k + 1)}>Reset banner</button>
       </div>
-    </>
+    </div>
   )
 }
 
 export function PiiRedactionDemo() {
   const [canReveal, setCanReveal] = React.useState(true)
   return (
-    <>
+    <div className="demo-center">
       <PiiRedaction
         text="Ticket from {{email}} authenticated with token {{token}}."
         canReveal={canReveal}
@@ -643,14 +651,14 @@ export function PiiRedactionDemo() {
           {canReveal ? "Simulate read-only" : "Grant reveal role"}
         </button>
       </div>
-    </>
+    </div>
   )
 }
 
 export function ToolPermissionDemo() {
   const [key, setKey] = React.useState(0)
   return (
-    <>
+    <div className="demo-center">
       <ToolPermission
         key={key}
         toolName="repo_ops_cli"
@@ -663,7 +671,7 @@ export function ToolPermissionDemo() {
       <div>
         <button className="ctl" onClick={() => setKey((k) => k + 1)}>Reset prompt</button>
       </div>
-    </>
+    </div>
   )
 }
 

@@ -12,7 +12,33 @@ type FilterCat = "All" | (typeof CATEGORIES)[number]
 
 export function ComponentsCatalog() {
   const [category, setCategory] = React.useState<FilterCat>("All")
+  const [stuck, setStuck] = React.useState(false)
+  const sentinelRef = React.useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
+
+  React.useEffect(() => {
+    const update = () => {
+      const el = sentinelRef.current
+      if (!el) return
+      setStuck(el.getBoundingClientRect().top <= 16)
+    }
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+    }
+  }, [])
+
+  const selectCategory = (cat: FilterCat) => {
+    setCategory(cat)
+    const el = sentinelRef.current
+    if (stuck && el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 16
+      window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" })
+    }
+  }
 
   const activeCategories = CATEGORIES.filter((cat) => category === "All" || category === cat)
 
@@ -31,7 +57,18 @@ export function ComponentsCatalog() {
 
   return (
     <>
-      <div className="catalog__toolbar">
+      <Tooltip content="Search components" shortcut="Ctrl+K" side="bottom">
+        <button
+          type="button"
+          className="catalog__cmd"
+          onClick={() => window.dispatchEvent(new CustomEvent(OPEN_COMMAND_EVENT))}
+          aria-label="Search components (Ctrl+K)"
+        >
+          ⌘K
+        </button>
+      </Tooltip>
+      <div ref={sentinelRef} className="catalog__sentinel" aria-hidden="true" />
+      <div className="catalog__toolbar" data-stuck={stuck ? "true" : undefined}>
         <div className="catalog__tabs" role="tablist" aria-label="Filter by category">
           {(["All", ...CATEGORIES] as const).map((cat) => {
             const on = category === cat
@@ -42,12 +79,13 @@ export function ComponentsCatalog() {
                 role="tab"
                 aria-selected={on}
                 className="catalog__tab"
-                onClick={() => setCategory(cat)}
+                onClick={() => selectCategory(cat)}
               >
                 {on && (
                   <motion.span
                     layoutId="catalog-pill"
                     className="tab__pill"
+                    style={{ borderRadius: stuck ? 999 : 8 }}
                     transition={
                       reduce ? { duration: 0 } : { type: "spring", stiffness: 440, damping: 34 }
                     }
@@ -59,17 +97,6 @@ export function ComponentsCatalog() {
             )
           })}
         </div>
-
-        <Tooltip content="Search components" shortcut="Ctrl+K" side="bottom">
-          <button
-            type="button"
-            className="catalog__cmd"
-            onClick={() => window.dispatchEvent(new CustomEvent(OPEN_COMMAND_EVENT))}
-            aria-label="Search components (Ctrl+K)"
-          >
-            ⌘K
-          </button>
-        </Tooltip>
       </div>
 
       {sections.map(({ cat, items }) => (
@@ -104,7 +131,7 @@ export function ComponentsCatalog() {
                   className="cards__cell"
                 >
                   <article className="card">
-                    <div className="card__stage">
+                    <div className="card__stage dark">
                       <div className="card__fit">
                         <DemoSlot slug={e.slug} />
                       </div>

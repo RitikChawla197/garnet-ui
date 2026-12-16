@@ -1,22 +1,22 @@
-/* model-comparison-split — Garnet side-by-side LLM output, latency & cost comparator. */
+/* model-comparison-split — Clean Radix split comparison cards + crisp high-contrast Winner selection. */
 .rg-mcs {
-  --mcs-shell: #141416;
-  --mcs-recess: #0d0d10;
-  --mcs-raise: #262629;
+  --mcs-surface: #18181b;
+  --mcs-subtle: #111113;
+  --mcs-element: #222226;
+  --mcs-border: rgba(255, 255, 255, 0.09);
+  --mcs-divider: rgba(255, 255, 255, 0.06);
   --mcs-fg: #ededef;
-  --mcs-muted: #868593;
-  --mcs-ok: #34d399;
-  --mcs-accent: var(--accent, #c01c3c);
-  --mcs-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
-    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+  --mcs-muted: #9898a2;
+  --mcs-ok: #3dd68c;
+  --mcs-cta-bg: #ededef;
+  --mcs-cta-fg: #111113;
+  --mcs-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 22px -12px rgba(0, 0, 0, 0.52);
 
   display: flex;
   flex-direction: column;
   gap: 8px;
   width: 100%;
-  max-width: 470px;
+  max-width: 480px;
   font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
@@ -25,10 +25,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 8px;
-  border-radius: 12px;
-  corner-shape: squircle;
-  background: var(--mcs-shell);
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--mcs-border);
+  background: var(--mcs-surface);
   color: var(--mcs-fg);
   box-shadow: var(--mcs-shadow);
 }
@@ -36,7 +36,7 @@
 .rg-mcs__prompt-left {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
   flex: 1;
 }
@@ -44,17 +44,16 @@
 .rg-mcs__tag {
   flex: none;
   padding: 2px 6px;
-  border-radius: 6px;
-  background: var(--mcs-recess);
+  border-radius: 5px;
+  border: 1px solid var(--mcs-divider);
+  background: var(--mcs-subtle);
   color: var(--mcs-muted);
-  font-size: 9.5px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 10.5px;
+  font-weight: 540;
 }
 
 .rg-mcs__prompt {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--mcs-fg);
   white-space: nowrap;
   overflow: hidden;
@@ -63,15 +62,19 @@
 
 .rg-mcs__rerun {
   flex: none;
-  border: 0;
-  padding: 4px 8px;
-  border-radius: 7px;
-  background: var(--mcs-raise);
+  border: 1px solid var(--mcs-border);
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: transparent;
   color: var(--mcs-fg);
-  font-size: 10.5px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 540;
   cursor: pointer;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: background-color 140ms ease;
+}
+
+.rg-mcs__rerun:hover {
+  background: var(--mcs-element);
 }
 
 .rg-mcs__grid {
@@ -93,21 +96,18 @@
 .rg-mcs__pane {
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  padding: 10px 11px;
-  border-radius: 15px;
-  corner-shape: squircle;
-  background: var(--mcs-shell);
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--mcs-border);
+  background: var(--mcs-surface);
   color: var(--mcs-fg);
   box-shadow: var(--mcs-shadow);
-  transition: box-shadow 0.16s ease;
+  transition: border-color 160ms ease;
 }
 
 .rg-mcs__pane[data-winner="on"] {
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--mcs-accent) 44%, rgba(255, 255, 255, 0.12)),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-    0 8px 22px -10px color-mix(in srgb, var(--mcs-accent) 45%, transparent);
+  border-color: rgba(255, 255, 255, 0.36);
 }
 
 .rg-mcs__phead {
@@ -125,15 +125,16 @@
 }
 
 .rg-mcs__model {
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 580;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .rg-mcs__prov {
-  font-size: 10px;
+  font-size: 10.5px;
   color: var(--mcs-muted);
 }
 
@@ -142,51 +143,78 @@
   align-items: center;
   gap: 4px;
   flex: none;
-  border: 0;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--mcs-recess);
+  border: 1px solid var(--mcs-border);
+  padding: 2.5px 8px;
+  border-radius: 6px;
+  background: transparent;
   color: var(--mcs-muted);
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 560;
   cursor: pointer;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.065);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.rg-mcs__pick:hover {
+  background: var(--mcs-element);
+  color: var(--mcs-fg);
 }
 
 .rg-mcs__pick[data-picked="on"] {
-  background: var(--mcs-accent);
-  color: #ffffff;
-  box-shadow: none;
+  border-color: transparent;
+  background: var(--mcs-cta-bg);
+  color: var(--mcs-cta-fg);
 }
 
 .rg-mcs__metrics {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   flex-wrap: wrap;
 }
 
 .rg-mcs__metric {
   padding: 1.5px 6px;
-  border-radius: 999px;
-  background: var(--mcs-recess);
+  border-radius: 5px;
+  background: var(--mcs-element);
   color: var(--mcs-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
 }
 
 .rg-mcs__metric[data-best="on"] {
-  background: rgba(52, 211, 153, 0.12);
+  background: rgba(48, 164, 108, 0.14);
   color: var(--mcs-ok);
 }
 
 .rg-mcs__out {
   margin: 0;
-  padding: 7px 8px;
-  border-radius: 9px;
-  background: var(--mcs-recess);
-  font-size: 11px;
-  line-height: 1.44;
-  color: color-mix(in srgb, var(--mcs-fg) 88%, transparent);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  padding-top: 8px;
+  border-top: 1px solid var(--mcs-divider);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--mcs-muted);
+}
+
+.light .rg-mcs:not(.dark *),
+[data-theme="light"] .rg-mcs:not(.dark *) {
+  --mcs-surface: #ffffff;
+  --mcs-subtle: #f4f4f6;
+  --mcs-element: #f0f0f3;
+  --mcs-border: rgba(0, 0, 0, 0.08);
+  --mcs-divider: rgba(0, 0, 0, 0.06);
+  --mcs-fg: #18181b;
+  --mcs-muted: #60646c;
+  --mcs-ok: #18794e;
+  --mcs-cta-bg: #18181b;
+  --mcs-cta-fg: #ffffff;
+  --mcs-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 18px -8px rgba(0, 0, 0, 0.08);
+}
+.light .rg-mcs:not(.dark *) .rg-mcs__pane[data-winner="on"],
+[data-theme="light"] .rg-mcs:not(.dark *) .rg-mcs__pane[data-winner="on"] {
+  border-color: rgba(0, 0, 0, 0.36);
+}
+.light .rg-mcs:not(.dark *) .rg-mcs__metric[data-best="on"],
+[data-theme="light"] .rg-mcs:not(.dark *) .rg-mcs__metric[data-best="on"] {
+  background: rgba(48, 164, 108, 0.11);
 }

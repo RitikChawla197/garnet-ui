@@ -1,68 +1,353 @@
-/* tool-permission — self-contained. Override any token on .rg-perm to restyle. */
-.rg-perm{
-  --prm-surface:#141416; --prm-recess:#0c0c0f; --prm-raise:#242428; --prm-hover:rgba(255,255,255,.06);
-  --prm-fg:#ededf0; --prm-muted:#868593; --prm-dim:#5c5c68;
-  --prm-accent:var(--accent,#e4466f); --prm-ok:#34c759; --prm-warn:#f5a524; --prm-err:#ff5e57;
-  --prm-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(0,0,0,.35),0 6px 20px -8px rgba(0,0,0,.55);
-  --prm-pill-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 .5px 0 rgba(255,255,255,.12),0 1px 3px rgba(0,0,0,.3);
-  --prm-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
-  border-radius:18px;corner-shape:squircle;padding:14px 16px;
-  background:var(--prm-surface);color:var(--prm-fg);box-shadow:var(--prm-shadow);
-  display:flex;flex-direction:column;gap:8px}
+/* tool-permission — Rare UI + Radix UI granular scope approval surface */
+.rg-perm {
+  --perm-bg: #18181b;
+  --perm-sub: #111113;
+  --perm-el: #222226;
+  --perm-hover: rgba(255, 255, 255, 0.055);
+  --perm-bd: rgba(255, 255, 255, 0.09);
+  --perm-div: rgba(255, 255, 255, 0.06);
+  --perm-fg: #ededef;
+  --perm-muted: #a1a1aa;
+  --perm-dim: #71717a;
+  --perm-cta-bg: #ededef;
+  --perm-cta-fg: #111113;
+  --perm-ok-bg: rgba(48, 164, 108, 0.14);
+  --perm-ok-fg: #3dd68c;
+  --perm-ok-bd: rgba(61, 214, 140, 0.22);
+  --perm-warn-bg: rgba(245, 165, 36, 0.14);
+  --perm-warn-fg: #ffc53d;
+  --perm-warn-bd: rgba(255, 197, 61, 0.22);
+  --perm-bad-bg: rgba(229, 72, 77, 0.14);
+  --perm-bad-fg: #ff8a88;
+  --perm-bad-bd: rgba(255, 138, 136, 0.22);
 
-.rg-perm__head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.rg-perm__tool{font-family:var(--prm-mono);font-size:12.5px;font-weight:620;color:var(--prm-fg)}
-.rg-perm__badge{font-size:11px;font-weight:600;color:var(--prm-muted);
-  background:var(--prm-recess);border-radius:999px;padding:3px 9px}
-.rg-perm--allowed .rg-perm__badge{color:var(--prm-ok)}
-.rg-perm--denied .rg-perm__badge{color:var(--prm-err)}
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 450px;
+  border-radius: 14px;
+  background: var(--perm-bg);
+  color: var(--perm-fg);
+  border: 1px solid var(--perm-bd);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 8px 20px -12px rgba(0, 0, 0, 0.45);
+  font-family: inherit;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
 
-.rg-perm__desc{margin:0;font-size:12px;line-height:1.45;color:var(--prm-muted)}
+.rg-perm--allowed {
+  border-color: var(--perm-ok-bd);
+}
 
-.rg-perm__scopes{position:relative;list-style:none;margin:0;padding:3px;border-radius:12px;
-  corner-shape:squircle;background:var(--prm-recess);display:flex;flex-direction:column;gap:2px}
-.rg-perm__hover{position:absolute;top:0;left:3px;right:3px;border-radius:9px;corner-shape:squircle;
-  background:var(--prm-hover);pointer-events:none;z-index:0}
-.rg-perm__row{position:relative;z-index:1}
-.rg-perm__scope{width:100%;display:flex;align-items:center;gap:8px;padding:6px 9px;
-  border-radius:9px;border:0;background:transparent;
-  font:inherit;font-size:12px;font-weight:520;color:var(--prm-fg);text-align:left;cursor:pointer;
-  transition:opacity .14s,color .14s}
-.rg-perm__scope:disabled{cursor:default;opacity:.88}
-.rg-perm__scope[data-on=false]{color:var(--prm-dim);opacity:.65}
-.rg-perm__check{width:16px;height:16px;border-radius:5px;background:var(--prm-raise);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);
-  display:grid;place-items:center;flex:none;color:#fff;transition:background-color .15s}
-.rg-perm__scope[data-on=true] .rg-perm__check{background:var(--prm-accent);box-shadow:none}
-.rg-perm__scope-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rg-perm--denied {
+  border-color: var(--perm-bad-bd);
+}
 
-.rg-perm__access{font-family:var(--prm-mono);font-size:9.5px;font-weight:650;letter-spacing:.05em;
-  text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--prm-surface)}
-.rg-perm__access--read{color:var(--prm-ok)}
-.rg-perm__access--write{color:var(--prm-warn)}
-.rg-perm__access--exec{color:var(--prm-err)}
+.rg-perm__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--perm-sub);
+  border-bottom: 1px solid var(--perm-div);
+}
 
-.rg-perm__foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:2px}
-.rg-perm__dur{display:inline-flex;padding:3px;border-radius:999px;background:var(--prm-recess)}
-.rg-perm__dur-btn{position:relative;isolation:isolate;font:inherit;font-size:11px;font-weight:580;
-  text-transform:capitalize;color:var(--prm-muted);padding:4px 10px;border-radius:999px;border:0;
-  background:none;cursor:pointer;transition:color .14s}
-.rg-perm__dur-btn:hover{color:var(--prm-fg)}
-.rg-perm__dur-btn[aria-checked=true]{color:var(--prm-fg)}
-.rg-perm__dur-pill{position:absolute;inset:0;border-radius:999px;background:var(--prm-raise);
-  box-shadow:var(--prm-pill-shadow);z-index:-1}
-.rg-perm__dur-label{position:relative}
+.rg-perm__tool {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--perm-fg);
+}
 
-.rg-perm__actions{display:inline-flex;align-items:center;gap:7px;margin-left:auto}
-.rg-perm__btn{font:inherit;font-size:12px;font-weight:600;color:var(--prm-fg);
-  background:var(--prm-raise);border:0;border-radius:999px;padding:6px 13px;cursor:pointer;
-  box-shadow:var(--prm-pill-shadow);transition:background-color .14s}
-.rg-perm__btn:hover:not(:disabled){background:#2d2d32}
-.rg-perm__btn--allow{background:var(--prm-accent);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-.rg-perm__btn--allow:hover:not(:disabled){background:color-mix(in srgb,var(--prm-accent) 88%,#000);color:#fff}
-.rg-perm__btn:disabled{opacity:.45;cursor:default}
+.rg-perm__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--perm-el);
+  border: 1px solid var(--perm-bd);
+  color: var(--perm-muted);
+  font-size: 10.5px;
+  font-weight: 500;
+}
 
-.rg-perm__result{font-size:12px;font-weight:550;color:var(--prm-muted);padding:7px 11px;
-  border-radius:11px;corner-shape:squircle;background:var(--prm-recess)}
-.rg-perm--allowed .rg-perm__result{color:var(--prm-ok)}
-.rg-perm--denied .rg-perm__result{color:var(--prm-err)}
+.rg-perm--allowed .rg-perm__badge {
+  background: var(--perm-ok-bg);
+  border-color: var(--perm-ok-bd);
+  color: var(--perm-ok-fg);
+}
+
+.rg-perm--denied .rg-perm__badge {
+  background: var(--perm-bad-bg);
+  border-color: var(--perm-bad-bd);
+  color: var(--perm-bad-fg);
+}
+
+.rg-perm__desc {
+  margin: 0;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--perm-div);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--perm-muted);
+}
+
+.rg-perm__scopes {
+  position: relative;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.rg-perm__hover {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  border-radius: 8px;
+  background: var(--perm-hover);
+  pointer-events: none;
+}
+
+.rg-perm__row {
+  position: relative;
+  z-index: 1;
+}
+
+.rg-perm__row:not(:last-child)::after {
+  content: "";
+  display: block;
+  margin: 0 8px;
+  height: 1px;
+  background: var(--perm-div);
+}
+
+.rg-perm__scope {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  border: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--perm-fg);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rg-perm__scope:disabled {
+  cursor: default;
+}
+
+.rg-perm__scope[data-on="false"] {
+  opacity: 0.45;
+}
+
+.rg-perm__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--perm-bd);
+  background: var(--perm-sub);
+  color: var(--perm-cta-fg);
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.rg-perm__scope[data-on="true"] .rg-perm__check {
+  background: var(--perm-cta-bg);
+  border-color: var(--perm-cta-bg);
+}
+
+.rg-perm__scope-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 500;
+  color: var(--perm-fg);
+}
+
+.rg-perm__access {
+  padding: 1.5px 6px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.rg-perm__access--read {
+  background: var(--perm-el);
+  border: 1px solid var(--perm-bd);
+  color: var(--perm-muted);
+}
+
+.rg-perm__access--write {
+  background: var(--perm-warn-bg);
+  border: 1px solid var(--perm-warn-bd);
+  color: var(--perm-warn-fg);
+}
+
+.rg-perm__access--exec {
+  background: var(--perm-bad-bg);
+  border: 1px solid var(--perm-bad-bd);
+  color: var(--perm-bad-fg);
+}
+
+.rg-perm__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 14px;
+  border-top: 1px solid var(--perm-div);
+  background: var(--perm-sub);
+}
+
+.rg-perm__dur {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--perm-bg);
+  border: 1px solid var(--perm-div);
+}
+
+.rg-perm__dur-btn {
+  position: relative;
+  border: 0;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--perm-dim);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.rg-perm__dur-btn[aria-checked="true"] {
+  color: var(--perm-fg);
+}
+
+.rg-perm__dur-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  background: var(--perm-el);
+  border: 1px solid var(--perm-bd);
+}
+
+.rg-perm__dur-label {
+  position: relative;
+  z-index: 1;
+}
+
+.rg-perm__actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.rg-perm__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--perm-bd);
+  background: var(--perm-el);
+  color: var(--perm-fg);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.rg-perm__btn:hover {
+  background: #2b2b30;
+}
+
+.rg-perm__btn--allow {
+  border-color: transparent;
+  background: var(--perm-cta-bg);
+  color: var(--perm-cta-fg);
+  font-weight: 600;
+}
+
+.rg-perm__btn--allow:hover {
+  background: #dcdce0;
+}
+
+.rg-perm__result {
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 1px solid var(--perm-div);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--perm-muted);
+}
+
+.rg-perm--allowed .rg-perm__result {
+  color: var(--perm-ok-fg);
+}
+
+.rg-perm--denied .rg-perm__result {
+  color: var(--perm-bad-fg);
+}
+
+/* Light theme surface */
+.light .rg-perm:not(.dark *),
+[data-theme="light"] .rg-perm:not(.dark *) {
+  --perm-bg: #ffffff;
+  --perm-sub: #f9f9fb;
+  --perm-el: #f4f4f6;
+  --perm-hover: rgba(0, 0, 0, 0.04);
+  --perm-bd: rgba(0, 0, 0, 0.08);
+  --perm-div: rgba(0, 0, 0, 0.06);
+  --perm-fg: #18181b;
+  --perm-muted: #60646c;
+  --perm-dim: #8c8d96;
+  --perm-cta-bg: #18181b;
+  --perm-cta-fg: #ffffff;
+  --perm-ok-bg: rgba(24, 121, 78, 0.1);
+  --perm-ok-fg: #18794e;
+  --perm-ok-bd: rgba(24, 121, 78, 0.2);
+  --perm-warn-bg: rgba(173, 87, 0, 0.1);
+  --perm-warn-fg: #ad5700;
+  --perm-warn-bd: rgba(173, 87, 0, 0.2);
+  --perm-bad-bg: rgba(205, 43, 49, 0.1);
+  --perm-bad-fg: #cd2b31;
+  --perm-bad-bd: rgba(205, 43, 49, 0.2);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 8px 20px -12px rgba(0, 0, 0, 0.09);
+}
+
+.light .rg-perm:not(.dark *) .rg-perm__dur,
+[data-theme="light"] .rg-perm:not(.dark *) .rg-perm__dur {
+  background: #f0f0f3;
+}
+
+.light .rg-perm:not(.dark *) .rg-perm__dur-pill,
+[data-theme="light"] .rg-perm:not(.dark *) .rg-perm__dur-pill {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.light .rg-perm:not(.dark *) .rg-perm__btn:hover,
+[data-theme="light"] .rg-perm:not(.dark *) .rg-perm__btn:hover {
+  background: #ebebef;
+}
+
+.light .rg-perm:not(.dark *) .rg-perm__btn--allow:hover,
+[data-theme="light"] .rg-perm:not(.dark *) .rg-perm__btn--allow:hover {
+  background: #27272a;
+}

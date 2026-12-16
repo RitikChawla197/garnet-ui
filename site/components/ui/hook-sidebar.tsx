@@ -112,6 +112,25 @@ export function HookSidebar({
   const routeIndex = items.findIndex((item) => hrefOf(item) === pathname);
   const activeIndex = value ?? (routed ? routeIndex : internalValue);
 
+  // Reveal the active row when landing on a page whose sidebar entry sits off-screen
+  useEffect(() => {
+    if (activeIndex < 0) return;
+    const item = itemRefs.current[activeIndex];
+    const scroller = item?.closest<HTMLElement>(
+      ".docs__side, .mdrawer__body, [data-sidebar-scroll]",
+    );
+    if (!item || !scroller) return;
+
+    const edgePad = 48;
+    const itemBox = item.getBoundingClientRect();
+    const scrollBox = scroller.getBoundingClientRect();
+    const above = itemBox.top - (scrollBox.top + edgePad);
+    const below = itemBox.bottom - (scrollBox.bottom - edgePad);
+
+    if (above < 0) scroller.scrollTop += above;
+    else if (below > 0) scroller.scrollTop += below;
+  }, [activeIndex]);
+
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;

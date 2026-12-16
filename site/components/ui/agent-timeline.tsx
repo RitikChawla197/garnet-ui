@@ -75,7 +75,7 @@ export function AgentTimeline({ steps, className = "" }: AgentTimelineProps) {
                       key="done"
                       className="rg-tl__glyph"
                       initial={reduce ? { opacity: 0 } : { scale: 0.4, opacity: 0 }}
-                      animate={reduce ? { opacity: 1 } : { scale: [0.85, 1.08, 1], opacity: 1 }}
+                      animate={{ scale: 1, opacity: 1 }}
                       transition={reduce ? { duration: 0 } : POP}
                     >
                       <Tick reduce={reduce} />
@@ -139,13 +139,7 @@ export function AgentTimeline({ steps, className = "" }: AgentTimelineProps) {
             <motion.div
               className="rg-tl__body"
               initial={reduce ? false : { opacity: 0, y: 5, filter: "blur(3px)" }}
-              animate={
-                reduce
-                  ? { opacity: 1 }
-                  : step.status === "done"
-                    ? { opacity: 1, y: 0, x: [0, 3, 0], filter: "blur(0px)" }
-                    : { opacity: 1, y: 0, x: 0, filter: "blur(0px)" }
-              }
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               transition={
                 reduce
                   ? { duration: 0 }

@@ -1,36 +1,32 @@
-/* confidence-indicator — Garnet epistemic certainty meter with collapsible basis disclosure. */
+/* confidence-indicator — Rare UI Meter signal bars + Radix Collapsible factor disclosure. */
 .rg-conf {
-  --conf-shell: #141416;
-  --conf-recess: #0d0d10;
+  --conf-surface: #18181b;
+  --conf-subtle: #111113;
+  --conf-element: #222226;
+  --conf-border: rgba(255, 255, 255, 0.09);
+  --conf-divider: rgba(255, 255, 255, 0.06);
   --conf-fg: #ededef;
-  --conf-muted: #868593;
-  --conf-high: #34d399;
-  --conf-med: #fbbf24;
-  --conf-low: #f87171;
+  --conf-muted: #9898a2;
+  --conf-high: #3dd68c;
+  --conf-med: #ffc53d;
+  --conf-low: #ff8a88;
+  --conf-pip-off: rgba(255, 255, 255, 0.14);
   --conf-tone: var(--conf-high);
-  --conf-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
-    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+  --conf-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 22px -12px rgba(0, 0, 0, 0.52);
 
   width: 100%;
   max-width: 430px;
-  border-radius: 15px;
-  corner-shape: squircle;
+  border-radius: 12px;
+  border: 1px solid var(--conf-border);
   overflow: hidden;
-  background: var(--conf-shell);
+  background: var(--conf-surface);
   color: var(--conf-fg);
   box-shadow: var(--conf-shadow);
   font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-.rg-conf[data-band="medium"] {
-  --conf-tone: var(--conf-med);
-}
-
-.rg-conf[data-band="low"] {
-  --conf-tone: var(--conf-low);
-}
+.rg-conf[data-band="medium"] { --conf-tone: var(--conf-med); }
+.rg-conf[data-band="low"] { --conf-tone: var(--conf-low); }
 
 .rg-conf__bar {
   display: flex;
@@ -39,7 +35,7 @@
   gap: 10px;
   width: 100%;
   border: 0;
-  padding: 9px 12px;
+  padding: 10px 13px;
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -50,21 +46,21 @@
 .rg-conf__left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   min-width: 0;
 }
 
 .rg-conf__bars {
   display: inline-flex;
   align-items: flex-end;
-  gap: 2px;
-  height: 16px;
+  gap: 2.5px;
+  height: 15px;
 }
 
 .rg-conf__pip {
   width: 3px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--conf-pip-off);
 }
 
 .rg-conf__pip[data-on="on"] {
@@ -72,16 +68,16 @@
 }
 
 .rg-conf__pct {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--conf-tone);
+  font-size: 13px;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+  color: var(--conf-fg);
 }
 
 .rg-conf__label {
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 500;
-  color: var(--conf-fg);
+  color: var(--conf-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -92,11 +88,12 @@
   align-items: center;
   gap: 4px;
   flex: none;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--conf-recess);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--conf-border);
+  background: var(--conf-element);
   color: var(--conf-muted);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
 }
 
@@ -106,24 +103,24 @@
 
 .rg-conf__panel {
   overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  background: var(--conf-recess);
+  border-top: 1px solid var(--conf-divider);
+  background: var(--conf-subtle);
 }
 
 .rg-conf__list {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
   margin: 0;
-  padding: 8px 12px;
+  padding: 9px 13px;
   list-style: none;
 }
 
 .rg-conf__item {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: 11px;
+  gap: 8px;
+  font-size: 12px;
   color: var(--conf-muted);
 }
 
@@ -135,10 +132,21 @@
   background: var(--conf-high);
 }
 
-.rg-conf__item[data-tone="warn"] .rg-conf__dot {
-  background: var(--conf-med);
-}
+.rg-conf__item[data-tone="warn"] .rg-conf__dot { background: var(--conf-med); }
+.rg-conf__item[data-tone="weak"] .rg-conf__dot { background: var(--conf-low); }
 
-.rg-conf__item[data-tone="weak"] .rg-conf__dot {
-  background: var(--conf-low);
+.light .rg-conf:not(.dark *),
+[data-theme="light"] .rg-conf:not(.dark *) {
+  --conf-surface: #ffffff;
+  --conf-subtle: #f9f9fb;
+  --conf-element: #f4f4f6;
+  --conf-border: rgba(0, 0, 0, 0.08);
+  --conf-divider: rgba(0, 0, 0, 0.06);
+  --conf-fg: #18181b;
+  --conf-muted: #60646c;
+  --conf-high: #18794e;
+  --conf-med: #ad5700;
+  --conf-low: #cd2b31;
+  --conf-pip-off: rgba(0, 0, 0, 0.14);
+  --conf-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 18px -8px rgba(0, 0, 0, 0.08);
 }

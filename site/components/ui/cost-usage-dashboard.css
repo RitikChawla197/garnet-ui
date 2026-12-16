@@ -1,28 +1,29 @@
-/* cost-usage-dashboard — Garnet FinOps spend breakdown by team/model/user with budget threshold alerts. */
+/* cost-usage-dashboard — Rare UI + Radix UI FinOps budget breakdown surface */
 .rg-cud {
-  --cud-shell: #141416;
-  --cud-recess: #0d0d10;
-  --cud-raise: #262629;
+  --cud-bg: #18181b;
+  --cud-sub: #111113;
+  --cud-el: #222226;
+  --cud-bd: rgba(255, 255, 255, 0.09);
+  --cud-div: rgba(255, 255, 255, 0.06);
   --cud-fg: #ededef;
-  --cud-muted: #868593;
-  --cud-ok: #34d399;
-  --cud-warn: #fbbf24;
-  --cud-bad: #f87171;
-  --cud-accent: var(--accent, #c01c3c);
-  --cud-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
-    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+  --cud-muted: #a1a1aa;
+  --cud-dim: #71717a;
+  --cud-bar-mono: #a1a1aa;
+  --cud-ok: #3dd68c;
+  --cud-warn: #ffc53d;
+  --cud-bad: #ff8a88;
 
   width: 100%;
   max-width: 450px;
-  padding: 10px 12px;
-  border-radius: 18px;
-  corner-shape: squircle;
-  background: var(--cud-shell);
+  border-radius: 14px;
+  background: var(--cud-bg);
   color: var(--cud-fg);
-  box-shadow: var(--cud-shadow);
-  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  border: 1px solid var(--cud-bd);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 8px 20px -12px rgba(0, 0, 0, 0.45);
+  font-family: inherit;
+  overflow: hidden;
 }
 
 .rg-cud__top {
@@ -30,6 +31,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  padding: 9px 12px;
+  background: var(--cud-sub);
+  border-bottom: 1px solid var(--cud-div);
 }
 
 .rg-cud__tabs {
@@ -38,26 +42,30 @@
   align-items: center;
   gap: 2px;
   padding: 2px;
-  border-radius: 9px;
-  background: var(--cud-recess);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+  border-radius: 8px;
+  background: var(--cud-bg);
+  border: 1px solid var(--cud-div);
 }
 
 .rg-cud__tab {
   position: relative;
   border: 0;
-  padding: 3.5px 8px;
+  padding: 3.5px 9px;
   border-radius: 6px;
   background: transparent;
-  color: var(--cud-muted);
-  font-size: 10.5px;
+  color: var(--cud-dim);
+  font-size: 11px;
   font-weight: 500;
   cursor: pointer;
   outline: none;
+  transition: color 0.15s ease;
 }
 
-.rg-cud__tab[data-active="on"],
 .rg-cud__tab:hover {
+  color: var(--cud-muted);
+}
+
+.rg-cud__tab[data-active="on"] {
   color: var(--cud-fg);
 }
 
@@ -65,8 +73,8 @@
   position: absolute;
   inset: 0;
   border-radius: 6px;
-  background: var(--cud-raise);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+  background: var(--cud-el);
+  border: 1px solid var(--cud-bd);
 }
 
 .rg-cud__tab-lbl {
@@ -75,11 +83,8 @@
 }
 
 .rg-cud__budget {
-  margin-top: 8px;
-  padding: 8px 9px;
-  border-radius: 11px;
-  background: var(--cud-recess);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--cud-div);
 }
 
 .rg-cud__budget-row {
@@ -96,54 +101,61 @@
 }
 
 .rg-cud__total {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cud-fg);
 }
 
 .rg-cud__cap {
-  font-size: 10.5px;
-  color: var(--cud-muted);
+  font-size: 11px;
+  color: var(--cud-dim);
+  font-variant-numeric: tabular-nums;
 }
 
 .rg-cud__alert {
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 999px;
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 10.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
 
 .rg-cud__alert[data-status="ok"] {
-  background: rgba(52, 211, 153, 0.12);
+  background: rgba(48, 164, 108, 0.14);
+  border: 1px solid rgba(61, 214, 140, 0.22);
   color: var(--cud-ok);
 }
 
 .rg-cud__alert[data-status="warn"] {
-  background: rgba(251, 191, 36, 0.12);
+  background: rgba(245, 165, 36, 0.14);
+  border: 1px solid rgba(255, 197, 61, 0.22);
   color: var(--cud-warn);
 }
 
 .rg-cud__alert[data-status="critical"] {
-  background: rgba(248, 113, 113, 0.14);
+  background: rgba(229, 72, 77, 0.14);
+  border: 1px solid rgba(255, 138, 136, 0.22);
   color: var(--cud-bad);
 }
 
 .rg-cud__track {
   position: relative;
   height: 5px;
-  margin-top: 7px;
+  margin-top: 8px;
   border-radius: 999px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--cud-el);
 }
 
 .rg-cud__marker {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 2px;
+  width: 1.5px;
   z-index: 2;
-  background: rgba(255, 255, 255, 0.35);
+  background: var(--cud-muted);
 }
 
 .rg-cud__bar {
@@ -164,18 +176,19 @@
 .rg-cud__list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-top: 8px;
+  padding: 4px 10px 8px;
 }
 
 .rg-cud__row {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(70px, 1fr) 54px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(68px, 1fr) 56px;
   align-items: center;
-  gap: 8px;
-  padding: 5px 6px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.02);
+  gap: 10px;
+  padding: 6.5px 4px;
+}
+
+.rg-cud__row:not(:last-child) {
+  border-bottom: 1px solid var(--cud-div);
 }
 
 .rg-cud__rleft {
@@ -186,24 +199,26 @@
 }
 
 .rg-cud__rname {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
+  color: var(--cud-fg);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .rg-cud__rcalls {
-  font-size: 10px;
-  color: var(--cud-muted);
+  font-size: 10.5px;
+  color: var(--cud-dim);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .rg-cud__rmid {
   height: 4px;
   border-radius: 999px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--cud-el);
 }
 
 .rg-cud__rbar {
@@ -212,12 +227,63 @@
   height: 100%;
   transform-origin: left;
   border-radius: 999px;
-  background: var(--cud-accent);
+  background: var(--cud-bar-mono);
 }
 
 .rg-cud__ramt {
   text-align: right;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--cud-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Light theme surface */
+.light .rg-cud:not(.dark *),
+[data-theme="light"] .rg-cud:not(.dark *) {
+  --cud-bg: #ffffff;
+  --cud-sub: #f9f9fb;
+  --cud-el: #ececef;
+  --cud-bd: rgba(0, 0, 0, 0.08);
+  --cud-div: rgba(0, 0, 0, 0.06);
+  --cud-fg: #18181b;
+  --cud-muted: #60646c;
+  --cud-dim: #8c8d96;
+  --cud-bar-mono: #52525b;
+  --cud-ok: #18794e;
+  --cud-warn: #ad5700;
+  --cud-bad: #cd2b31;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 8px 20px -12px rgba(0, 0, 0, 0.09);
+}
+
+.light .rg-cud:not(.dark *) .rg-cud__tabs,
+[data-theme="light"] .rg-cud:not(.dark *) .rg-cud__tabs {
+  background: #f0f0f3;
+}
+
+.light .rg-cud:not(.dark *) .rg-cud__tab-bg,
+[data-theme="light"] .rg-cud:not(.dark *) .rg-cud__tab-bg {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.light .rg-cud:not(.dark *) .rg-cud__alert[data-status="ok"],
+[data-theme="light"] .rg-cud:not(.dark *) .rg-cud__alert[data-status="ok"] {
+  background: rgba(24, 121, 78, 0.1);
+  border-color: rgba(24, 121, 78, 0.2);
+}
+
+.light .rg-cud:not(.dark *) .rg-cud__alert[data-status="warn"],
+[data-theme="light"] .rg-cud:not(.dark *) .rg-cud__alert[data-status="warn"] {
+  background: rgba(173, 87, 0, 0.1);
+  border-color: rgba(173, 87, 0, 0.2);
+}
+
+.light .rg-cud:not(.dark *) .rg-cud__alert[data-status="critical"],
+[data-theme="light"] .rg-cud:not(.dark *) .rg-cud__alert[data-status="critical"] {
+  background: rgba(205, 43, 49, 0.1);
+  border-color: rgba(205, 43, 49, 0.2);
 }

@@ -1,15 +1,15 @@
-/* slash-command — Garnet inline slash-command menu inside a chat composer. */
+/* slash-command — Rare UI ModelPicker neutral sliding list + PromptBox composer bar. */
 .rg-scmd {
-  --scmd-shell: #141416;
-  --scmd-recess: #0d0d10;
-  --scmd-raise: #262629;
+  --scmd-surface: #18181b;
+  --scmd-subtle: #111113;
+  --scmd-hover: rgba(255, 255, 255, 0.06);
+  --scmd-border: rgba(255, 255, 255, 0.09);
   --scmd-fg: #ededef;
-  --scmd-muted: #868593;
-  --scmd-accent: var(--accent, #c01c3c);
-  --scmd-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
-    0 6px 20px -8px rgba(0, 0, 0, 0.55);
+  --scmd-muted: #9898a2;
+  --scmd-ok: #3dd68c;
+  --scmd-cta-bg: #ededef;
+  --scmd-cta-fg: #111113;
+  --scmd-shadow: 0 10px 32px -10px rgba(0, 0, 0, 0.55);
 
   display: flex;
   flex-direction: column;
@@ -24,9 +24,9 @@
   flex-direction: column;
   gap: 2px;
   padding: 5px;
-  border-radius: 14px;
-  corner-shape: squircle;
-  background: var(--scmd-shell);
+  border-radius: 12px;
+  border: 1px solid var(--scmd-border);
+  background: var(--scmd-surface);
   box-shadow: var(--scmd-shadow);
 }
 
@@ -38,7 +38,7 @@
   gap: 10px;
   width: 100%;
   border: 0;
-  padding: 5px 8px;
+  padding: 6px 9px;
   border-radius: 8px;
   background: transparent;
   color: var(--scmd-fg);
@@ -51,8 +51,7 @@
   position: absolute;
   inset: 0;
   border-radius: 8px;
-  background: var(--scmd-raise);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  background: var(--scmd-hover);
 }
 
 .rg-scmd__opt-cmd,
@@ -63,14 +62,14 @@
 
 .rg-scmd__opt-cmd {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  color: color-mix(in srgb, var(--scmd-accent) 78%, #ffffff);
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--scmd-fg);
   white-space: nowrap;
 }
 
 .rg-scmd__opt-desc {
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--scmd-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -78,9 +77,9 @@
 }
 
 .rg-scmd__empty {
-  padding: 8px;
+  padding: 10px;
   text-align: center;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--scmd-muted);
 }
 
@@ -88,11 +87,16 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 6px 5px 11px;
-  border-radius: 13px;
-  corner-shape: squircle;
-  background: var(--scmd-shell);
-  box-shadow: var(--scmd-shadow);
+  padding: 6px 6px 6px 13px;
+  border-radius: 14px;
+  border: 1px solid var(--scmd-border);
+  background: var(--scmd-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: border-color 150ms ease;
+}
+
+.rg-scmd__bar:focus-within {
+  border-color: rgba(255, 255, 255, 0.24);
 }
 
 .rg-scmd__input {
@@ -102,7 +106,7 @@
   padding: 4px 0;
   background: transparent;
   color: var(--scmd-fg);
-  font-size: 12px;
+  font-size: 13px;
   outline: none;
 }
 
@@ -112,21 +116,53 @@
 
 .rg-scmd__send {
   border: 0;
-  padding: 5px 11px;
+  padding: 5.5px 12px;
   border-radius: 8px;
-  background: var(--scmd-accent);
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 600;
+  background: var(--scmd-cta-bg);
+  color: var(--scmd-cta-fg);
+  font-size: 12px;
+  font-weight: 580;
   cursor: pointer;
+  transition: opacity 140ms ease;
+}
+
+.rg-scmd__send:hover {
+  opacity: 0.9;
 }
 
 .rg-scmd__note {
-  padding: 4px 8px;
-  border-radius: 999px;
-  background: rgba(52, 211, 153, 0.14);
-  color: #34d399;
-  font-size: 10.5px;
-  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(48, 164, 108, 0.14);
+  color: var(--scmd-ok);
+  font-size: 11.5px;
+  font-weight: 560;
   white-space: nowrap;
+}
+
+.light .rg-scmd:not(.dark *),
+[data-theme="light"] .rg-scmd:not(.dark *) {
+  --scmd-surface: #ffffff;
+  --scmd-subtle: #f4f4f6;
+  --scmd-hover: rgba(0, 0, 0, 0.05);
+  --scmd-border: rgba(0, 0, 0, 0.09);
+  --scmd-fg: #18181b;
+  --scmd-muted: #60646c;
+  --scmd-ok: #18794e;
+  --scmd-cta-bg: #18181b;
+  --scmd-cta-fg: #ffffff;
+  --scmd-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.14);
+}
+.light .rg-scmd:not(.dark *) .rg-scmd__bar,
+[data-theme="light"] .rg-scmd:not(.dark *) .rg-scmd__bar {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.light .rg-scmd:not(.dark *) .rg-scmd__bar:focus-within,
+[data-theme="light"] .rg-scmd:not(.dark *) .rg-scmd__bar:focus-within {
+  border-color: rgba(0, 0, 0, 0.24);
+}
+.light .rg-scmd:not(.dark *) .rg-scmd__note,
+[data-theme="light"] .rg-scmd:not(.dark *) .rg-scmd__note {
+  background: rgba(48, 164, 108, 0.11);
+  color: #18794e;
 }

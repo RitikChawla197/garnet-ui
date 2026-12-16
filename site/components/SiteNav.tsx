@@ -44,6 +44,7 @@ export function SiteNav() {
   const linkRefs = React.useRef<Record<string, HTMLAnchorElement | null>>({})
   const [pill, setPill] = React.useState<{ x: number; y: number; w: number; h: number } | null>(null)
   const hasMeasuredRef = React.useRef(false)
+  const isCatalog = path === "/components"
   const isActive = (href: string) => (href === "/" ? path === "/" : path.startsWith(href))
   const activeHref = LINKS.find((l) => isActive(l.href))?.href ?? null
 
@@ -125,6 +126,7 @@ export function SiteNav() {
     <motion.header
       className="snav"
       data-scrolled={scrolled ? "true" : undefined}
+      data-unpin={isCatalog ? "true" : undefined}
       initial={{ y: -22, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={reduce ? { duration: 0 } : { duration: 0.55, ease: [0.22, 1, 0.36, 1] }}

@@ -123,8 +123,8 @@ function Chip({ num, source }: ChipProps) {
           clearTimer();
           setOpen((v) => !v);
         }}
-        whileHover={reduced ? undefined : { scale: 1.08, y: -1 }}
-        whileTap={reduced ? undefined : { scale: 0.94 }}
+        whileHover={{ scale: reduced ? 1 : 1.06, y: reduced ? 0 : -1 }}
+        whileTap={{ scale: reduced ? 1 : 0.94 }}
         transition={POP}
       >
         {num}
@@ -151,16 +151,12 @@ function Chip({ num, source }: ChipProps) {
                   rel="noopener noreferrer"
                   role="tooltip"
                   className="rg-cite__card"
-                  initial={
-                    reduced
-                      ? { opacity: 0 }
-                      : {
-                          opacity: 0,
-                          y: coords.place === "top" ? 6 : -6,
-                          scale: 0.96,
-                          filter: "blur(4px)",
-                        }
-                  }
+                  initial={{
+                    opacity: 0,
+                    y: coords.place === "top" ? 6 : -6,
+                    scale: 0.96,
+                    filter: "blur(4px)",
+                  }}
                   animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
                   exit={
                     reduced
