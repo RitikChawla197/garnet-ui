@@ -2665,6 +2665,531 @@
           "target": "components/ui/sonar-radar-sweep.css"
         }
       ]
+    },
+    {
+      "name": "dynamic-island-pill",
+      "type": "registry:ui",
+      "title": "Dynamic Island Pill",
+      "description": "Hairline layout-morphing status capsule expanding seamlessly across system states.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/dynamic-island-pill.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dynamic-island-pill.tsx"
+        },
+        {
+          "path": "site/components/ui/dynamic-island-pill.css",
+          "type": "registry:ui",
+          "target": "components/ui/dynamic-island-pill.css"
+        }
+      ]
+    },
+    {
+      "name": "morph-view-drawer",
+      "type": "registry:ui",
+      "title": "Multi-View Morph Drawer",
+      "description": "Zero-dependency height-morphing nested stack drawer with optical blur navigation.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/morph-view-drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/morph-view-drawer.tsx"
+        },
+        {
+          "path": "site/components/ui/morph-view-drawer.css",
+          "type": "registry:ui",
+          "target": "components/ui/morph-view-drawer.css"
+        }
+      ]
+    },
+    {
+      "name": "folder-drawer",
+      "type": "registry:ui",
+      "title": "Interactive 3D File Folder",
+      "description": "Hairline folder silhouette whose sheets fan upward on hover and pop open on click.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/folder-drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/folder-drawer.tsx"
+        },
+        {
+          "path": "site/components/ui/folder-drawer.css",
+          "type": "registry:ui",
+          "target": "components/ui/folder-drawer.css"
+        }
+      ]
+    },
+    {
+      "name": "orbit-dial-list",
+      "type": "registry:ui",
+      "title": "Radial Orbit Dial List",
+      "description": "Concentric tuning arc rotating items onto an --accent diamond pointer one detent at a time.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/orbit-dial-list.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/orbit-dial-list.tsx"
+        },
+        {
+          "path": "site/components/ui/orbit-dial-list.css",
+          "type": "registry:ui",
+          "target": "components/ui/orbit-dial-list.css"
+        }
+      ]
+    },
+    {
+      "name": "rotary-scrubber",
+      "type": "registry:ui",
+      "title": "Tactile Rotary Scrubber",
+      "description": "Angular hairline jog-wheel with degree ticks, --accent arc sweep, and drag + keyboard scrub.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/rotary-scrubber.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/rotary-scrubber.tsx"
+        },
+        {
+          "path": "site/components/ui/rotary-scrubber.css",
+          "type": "registry:ui",
+          "target": "components/ui/rotary-scrubber.css"
+        }
+      ]
+    },
+    {
+      "name": "proximity-index-rail",
+      "type": "registry:ui",
+      "title": "Proximity Index Rail",
+      "description": "Borderless vertical section rail whose ticks and labels swell along a Gaussian pointer curve.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/proximity-index-rail.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/proximity-index-rail.tsx"
+        },
+        {
+          "path": "site/components/ui/proximity-index-rail.css",
+          "type": "registry:ui",
+          "target": "components/ui/proximity-index-rail.css"
+        }
+      ]
+    },
+    {
+      "name": "pixel-diffusion-reveal",
+      "type": "registry:ui",
+      "title": "Pixel Diffusion Reveal",
+      "description": "Ordered pixel noise diffusion curtain dissolving tile-by-tile into resolved AI artwork.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/pixel-diffusion-reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pixel-diffusion-reveal.tsx"
+        },
+        {
+          "path": "site/components/ui/pixel-diffusion-reveal.css",
+          "type": "registry:ui",
+          "target": "components/ui/pixel-diffusion-reveal.css"
+        }
+      ]
+    },
+    {
+      "name": "gravity-tag-pile",
+      "type": "registry:ui",
+      "title": "Kinetic Gravity Tag Pile",
+      "description": "Lightweight 2D gravity physics sandbox where hairline tag pills drop and scatter on tap.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/gravity-tag-pile.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gravity-tag-pile.tsx"
+        },
+        {
+          "path": "site/components/ui/gravity-tag-pile.css",
+          "type": "registry:ui",
+          "target": "components/ui/gravity-tag-pile.css"
+        }
+      ]
+    },
+    {
+      "name": "renewal-ledger-calendar",
+      "type": "registry:ui",
+      "title": "Renewal Ledger Calendar",
+      "description": "Compact hairline month grid marking scheduled renewals and audits with inline ledger inspection.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/renewal-ledger-calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/renewal-ledger-calendar.tsx"
+        },
+        {
+          "path": "site/components/ui/renewal-ledger-calendar.css",
+          "type": "registry:ui",
+          "target": "components/ui/renewal-ledger-calendar.css"
+        }
+      ]
+    },
+    {
+      "name": "waitlist-envelope",
+      "type": "registry:ui",
+      "title": "Sealable Waitlist Envelope",
+      "description": "Inline email input tucked inside a hairline envelope that folds shut with an --accent diamond seal.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/waitlist-envelope.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/waitlist-envelope.tsx"
+        },
+        {
+          "path": "site/components/ui/waitlist-envelope.css",
+          "type": "registry:ui",
+          "target": "components/ui/waitlist-envelope.css"
+        }
+      ]
+    },
+    {
+      "name": "step-story-player",
+      "type": "registry:ui",
+      "title": "Adaptive Step Story Player",
+      "description": "Segmented hairline progress track whose active step stretches into a self-filling play/pause capsule.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/step-story-player.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/step-story-player.tsx"
+        },
+        {
+          "path": "site/components/ui/step-story-player.css",
+          "type": "registry:ui",
+          "target": "components/ui/step-story-player.css"
+        }
+      ]
+    },
+    {
+      "name": "reaction-tapback",
+      "type": "registry:ui",
+      "title": "Buoyant Reaction Tapback",
+      "description": "Hairline reaction trigger opening a glyph tray that launches buoyant fading particles upward.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/reaction-tapback.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/reaction-tapback.tsx"
+        },
+        {
+          "path": "site/components/ui/reaction-tapback.css",
+          "type": "registry:ui",
+          "target": "components/ui/reaction-tapback.css"
+        }
+      ]
+    },
+    {
+      "name": "presence-cursors",
+      "type": "registry:ui",
+      "title": "Multiplayer Presence Cursors",
+      "description": "Smoothly interpolated 60fps collaborative cursors with name badges and idle fade.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/presence-cursors.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/presence-cursors.tsx"
+        },
+        {
+          "path": "site/components/ui/presence-cursors.css",
+          "type": "registry:ui",
+          "target": "components/ui/presence-cursors.css"
+        }
+      ]
+    },
+    {
+      "name": "spring-bottom-sheet",
+      "type": "registry:ui",
+      "title": "Spring Bottom Sheet",
+      "description": "Velocity-aware draggable sheet with snap detents and scaled backdrop chrome.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/spring-bottom-sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/spring-bottom-sheet.tsx"
+        },
+        {
+          "path": "site/components/ui/spring-bottom-sheet.css",
+          "type": "registry:ui",
+          "target": "components/ui/spring-bottom-sheet.css"
+        }
+      ]
+    },
+    {
+      "name": "route-loading-bar",
+      "type": "registry:ui",
+      "title": "Route Loading Bar",
+      "description": "Minimalist 2px top progress bar easing toward 90% and snapping out on hydration.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/route-loading-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/route-loading-bar.tsx"
+        },
+        {
+          "path": "site/components/ui/route-loading-bar.css",
+          "type": "registry:ui",
+          "target": "components/ui/route-loading-bar.css"
+        }
+      ]
+    },
+    {
+      "name": "zoom-pan-canvas",
+      "type": "registry:ui",
+      "title": "Pinch-Zoom Pan Canvas",
+      "description": "Gesture viewport with wheel zoom, pointer drag pan, double-click reset, and bounds clamping.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/zoom-pan-canvas.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/zoom-pan-canvas.tsx"
+        },
+        {
+          "path": "site/components/ui/zoom-pan-canvas.css",
+          "type": "registry:ui",
+          "target": "components/ui/zoom-pan-canvas.css"
+        }
+      ]
+    },
+    {
+      "name": "drag-select-box",
+      "type": "registry:ui",
+      "title": "Drag-to-Select Box",
+      "description": "Rubber-band selection marquee over a grid of items with Shift additive support.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/drag-select-box.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/drag-select-box.tsx"
+        },
+        {
+          "path": "site/components/ui/drag-select-box.css",
+          "type": "registry:ui",
+          "target": "components/ui/drag-select-box.css"
+        }
+      ]
+    },
+    {
+      "name": "pull-to-refresh",
+      "type": "registry:ui",
+      "title": "Pull to Refresh",
+      "description": "Elastic top overscroll threshold ring that arms and settles smoothly into sync.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/pull-to-refresh.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pull-to-refresh.tsx"
+        },
+        {
+          "path": "site/components/ui/pull-to-refresh.css",
+          "type": "registry:ui",
+          "target": "components/ui/pull-to-refresh.css"
+        }
+      ]
+    },
+    {
+      "name": "activity-heatmap",
+      "type": "registry:ui",
+      "title": "Activity Heatmap Fill",
+      "description": "Contribution matrix whose cells wave-fill diagonally on mount with live hover telemetry.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/activity-heatmap.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/activity-heatmap.tsx"
+        },
+        {
+          "path": "site/components/ui/activity-heatmap.css",
+          "type": "registry:ui",
+          "target": "components/ui/activity-heatmap.css"
+        }
+      ]
+    },
+    {
+      "name": "animated-sparkline",
+      "type": "registry:ui",
+      "title": "Animated Sparkline",
+      "description": "Continuous live-appending SVG sparkline with dynamic Y-axis rescaling and tip halo.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/animated-sparkline.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/animated-sparkline.tsx"
+        },
+        {
+          "path": "site/components/ui/animated-sparkline.css",
+          "type": "registry:ui",
+          "target": "components/ui/animated-sparkline.css"
+        }
+      ]
+    },
+    {
+      "name": "segmented-progress-ring",
+      "type": "registry:ui",
+      "title": "Segmented Progress Ring",
+      "description": "Circular progress split into distinct labelled arc stages filling sequentially by status.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/segmented-progress-ring.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/segmented-progress-ring.tsx"
+        },
+        {
+          "path": "site/components/ui/segmented-progress-ring.css",
+          "type": "registry:ui",
+          "target": "components/ui/segmented-progress-ring.css"
+        }
+      ]
+    },
+    {
+      "name": "split-flap-board",
+      "type": "registry:ui",
+      "title": "Split-Flap Board",
+      "description": "Mechanical departure-board character flipping rolling glyphs cleanly into place.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/split-flap-board.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/split-flap-board.tsx"
+        },
+        {
+          "path": "site/components/ui/split-flap-board.css",
+          "type": "registry:ui",
+          "target": "components/ui/split-flap-board.css"
+        }
+      ]
+    },
+    {
+      "name": "variable-weight-text",
+      "type": "registry:ui",
+      "title": "Variable Font Weight Animation",
+      "description": "Smooth pointer-proximity font-variation-settings weight wave across bare headlines.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/variable-weight-text.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/variable-weight-text.tsx"
+        },
+        {
+          "path": "site/components/ui/variable-weight-text.css",
+          "type": "registry:ui",
+          "target": "components/ui/variable-weight-text.css"
+        }
+      ]
+    },
+    {
+      "name": "masonry-reflow",
+      "type": "registry:ui",
+      "title": "Masonry Reflow",
+      "description": "Multi-column hairline tiles that smoothly animate layout positions on category filter.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/masonry-reflow.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/masonry-reflow.tsx"
+        },
+        {
+          "path": "site/components/ui/masonry-reflow.css",
+          "type": "registry:ui",
+          "target": "components/ui/masonry-reflow.css"
+        }
+      ]
+    },
+    {
+      "name": "scrollytelling-figure",
+      "type": "registry:ui",
+      "title": "Scrollytelling Pinned Figure",
+      "description": "Scrollable narrative chapters paired beside a pinned morphing architectural SVG figure.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/scrollytelling-figure.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scrollytelling-figure.tsx"
+        },
+        {
+          "path": "site/components/ui/scrollytelling-figure.css",
+          "type": "registry:ui",
+          "target": "components/ui/scrollytelling-figure.css"
+        }
+      ]
     }
   ]
 }

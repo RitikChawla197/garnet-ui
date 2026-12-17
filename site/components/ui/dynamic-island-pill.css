@@ -1,0 +1,216 @@
+/* dynamic-island-pill — minimal layout-morphing status capsule. */
+.rg-dip {
+  --dip-bg: #141418;
+  --dip-fg: #ededef;
+  --dip-muted: rgba(237, 237, 239, 0.48);
+  --dip-line: rgba(255, 255, 255, 0.1);
+  --dip-accent: var(--accent, #c01c3c);
+  --dip-warn: #f59e0b;
+  --dip-ok: #3fb98a;
+
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-dip__pill {
+  background: var(--dip-bg);
+  color: var(--dip-fg);
+  box-shadow:
+    inset 0 0 0 1px var(--dip-line),
+    0 12px 26px -14px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+  min-width: 214px;
+  max-width: 310px;
+}
+
+.rg-dip__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 8px 13px;
+  cursor: pointer;
+  outline: none;
+}
+
+.rg-dip__bar:focus-visible {
+  outline: 2px solid var(--dip-accent);
+  outline-offset: -2px;
+  border-radius: inherit;
+}
+
+.rg-dip__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.rg-dip__gem {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border-radius: 1px;
+  background: var(--dip-ok);
+  flex: none;
+}
+
+.rg-dip__spinner {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--dip-accent) 26%, transparent);
+  border-top-color: var(--dip-accent);
+  flex: none;
+}
+
+.rg-dip__spinner[data-spin="on"] {
+  animation: rg-dip-rot 0.8s linear infinite;
+}
+
+@keyframes rg-dip-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rg-dip__eq {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 12px;
+  flex: none;
+}
+
+.rg-dip__eq span {
+  width: 2px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--dip-accent);
+}
+
+.rg-dip__eq[data-live="on"] span:nth-child(1) {
+  animation: rg-dip-eq 0.7s ease-in-out infinite alternate;
+}
+
+.rg-dip__eq[data-live="on"] span:nth-child(2) {
+  animation: rg-dip-eq 0.55s ease-in-out 0.2s infinite alternate;
+}
+
+.rg-dip__eq[data-live="on"] span:nth-child(3) {
+  animation: rg-dip-eq 0.75s ease-in-out 0.35s infinite alternate;
+}
+
+@keyframes rg-dip-eq {
+  from {
+    height: 4px;
+  }
+  to {
+    height: 12px;
+  }
+}
+
+.rg-dip__dot-warn {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--dip-warn);
+  box-shadow: 0 0 8px var(--dip-warn);
+  flex: none;
+}
+
+.rg-dip__title {
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--dip-fg);
+  white-space: nowrap;
+}
+
+.rg-dip__mono {
+  margin-left: auto;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--dip-muted);
+  white-space: nowrap;
+}
+
+.rg-dip__mono--accent {
+  color: var(--dip-accent);
+}
+
+.rg-dip__mono--warn {
+  color: var(--dip-warn);
+}
+
+.rg-dip__cycle {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--dip-muted);
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.rg-dip__cycle:hover {
+  color: var(--dip-fg);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.rg-dip__detail {
+  overflow: hidden;
+}
+
+.rg-dip__detail-inner {
+  margin: 0 12px 11px;
+  padding-top: 9px;
+  border-top: 1px solid var(--dip-line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rg-dip__desc {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.44;
+  color: var(--dip-muted);
+}
+
+.rg-dip__meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--dip-muted);
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-dip,
+[data-theme="light"] .rg-dip:not(.card__stage *):not(.bento__stage *) {
+  --dip-bg: #ffffff;
+  --dip-fg: #18181b;
+  --dip-muted: rgba(24, 24, 27, 0.48);
+  --dip-line: rgba(0, 0, 0, 0.1);
+  --dip-ok: #059669;
+  --dip-warn: #d97706;
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-dip__pill,
+[data-theme="light"] .rg-dip:not(.card__stage *):not(.bento__stage *) .rg-dip__pill {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 8px 20px -10px rgba(0, 0, 0, 0.14);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-dip__cycle,
+[data-theme="light"] .rg-dip:not(.card__stage *):not(.bento__stage *) .rg-dip__cycle {
+  background: rgba(0, 0, 0, 0.05);
+}

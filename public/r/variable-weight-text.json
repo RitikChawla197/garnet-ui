@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "variable-weight-text",
+  "title": "Variable Font Weight Animation",
+  "description": "Smooth pointer-proximity font-variation-settings weight wave across bare headlines.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "site/components/ui/variable-weight-text.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport \"./variable-weight-text.css\"\nimport { motion, useReducedMotion } from \"motion/react\"\n\nexport interface VariableWeightTextProps {\n  text?: string\n  minWeight?: number\n  maxWeight?: number\n  className?: string\n}\n\nconst FONT_SPRING = { type: \"spring\", stiffness: 420, damping: 28, mass: 0.5 } as const\nconst INSTANT = { duration: 0 } as const\n\n/**\n * Variable Font Weight Animation \u2014 Morphs font-variation-settings weight and\n * micro-spacing per character smoothly along a pointer proximity wave.\n */\nexport function VariableWeightText({\n  text = \"Garnet Tactile Motion\",\n  minWeight = 320,\n  maxWeight = 780,\n  className = \"\",\n}: VariableWeightTextProps) {\n  const reduced = Boolean(useReducedMotion())\n  const [hoverIdx, setHoverIdx] = React.useState<number | null>(null)\n  const chars = React.useMemo(() => text.split(\"\"), [text])\n\n  return (\n    <div className={`rg-vwt ${className}`.trim()}>\n      <div\n        className=\"rg-vwt__line\"\n        onMouseLeave={() => setHoverIdx(null)}\n        aria-label={text}\n      >\n        {chars.map((ch, i) => {\n          const dist = hoverIdx === null ? 99 : Math.abs(hoverIdx - i)\n          const inf = reduced || hoverIdx === null ? 0 : Math.exp(-(dist * dist) / 4.2)\n          const w = Math.round(minWeight + inf * (maxWeight - minWeight))\n          const lit = inf > 0.45\n\n          return (\n            <motion.span\n              key={i}\n              className=\"rg-vwt__char\"\n              data-lit={lit ? \"on\" : undefined}\n              onMouseEnter={() => setHoverIdx(i)}\n              animate={\n                reduced\n                  ? undefined\n                  : {\n                      fontWeight: w,\n                      scale: 1 + inf * 0.12,\n                      y: -inf * 2,\n                    }\n              }\n              transition={reduced ? INSTANT : FONT_SPRING}\n              style={{ fontVariationSettings: `\"wght\" ${w}` }}\n            >\n              {ch === \" \" ? \"\\u00A0\" : ch}\n            </motion.span>\n          )\n        })}\n      </div>\n      <span className=\"rg-vwt__hint\">Hover letters to morph weight axis</span>\n    </div>\n  )\n}\n\nexport default VariableWeightText\n",
+      "type": "registry:ui",
+      "target": "components/ui/variable-weight-text.tsx"
+    },
+    {
+      "path": "site/components/ui/variable-weight-text.css",
+      "content": "/* variable-weight-text \u2014 smooth pointer-proximity weight axis typography. */\n.rg-vwt {\n  --vwt-fg: #ededef;\n  --vwt-muted: rgba(237, 237, 239, 0.46);\n  --vwt-accent: var(--accent, #c01c3c);\n\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 8px;\n  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;\n  user-select: none;\n}\n\n.rg-vwt__line {\n  display: inline-flex;\n  align-items: baseline;\n  font-size: 22px;\n  letter-spacing: -0.025em;\n  color: var(--vwt-fg);\n  cursor: default;\n}\n\n.rg-vwt__char {\n  display: inline-block;\n  transition: color 0.16s ease;\n  will-change: transform, font-weight;\n}\n\n.rg-vwt__char[data-lit=\"on\"] {\n  color: var(--vwt-accent);\n}\n\n.rg-vwt__hint {\n  font-family: var(--mono, ui-monospace, monospace);\n  font-size: 9.5px;\n  color: var(--vwt-muted);\n}\n\n/* Light Mode Overrides */\nhtml.light :is(.hstage, .canvas__stage, .comp__demo) .rg-vwt,\n[data-theme=\"light\"] .rg-vwt:not(.card__stage *):not(.bento__stage *) {\n  --vwt-fg: #18181b;\n  --vwt-muted: rgba(24, 24, 27, 0.48);\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/variable-weight-text.css"
+    }
+  ]
+}

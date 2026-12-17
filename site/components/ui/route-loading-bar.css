@@ -1,0 +1,84 @@
+/* route-loading-bar — glowing 2px navigation bar easing toward 90% and snapping out. */
+.rg-rlb {
+  --rlb-fg: #ededef;
+  --rlb-muted: rgba(237, 237, 239, 0.48);
+  --rlb-line: rgba(255, 255, 255, 0.09);
+  --rlb-accent: var(--accent, #c01c3c);
+
+  width: 100%;
+  max-width: 344px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-rlb__frame {
+  position: relative;
+  border-radius: 14px;
+  corner-shape: squircle;
+  box-shadow: inset 0 0 0 1px var(--rlb-line);
+  overflow: hidden;
+  padding: 20px 14px 14px;
+}
+
+.rg-rlb__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.rg-rlb__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rlb-accent), color-mix(in srgb, var(--rlb-accent) 45%, #ffffff));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--rlb-accent) 75%, transparent);
+}
+
+.rg-rlb__body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-rlb__state {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11px;
+  color: var(--rlb-fg);
+}
+
+.rg-rlb__state[data-status="complete"] {
+  color: #3fb98a;
+}
+
+.rg-rlb__actions {
+  display: inline-flex;
+  gap: 10px;
+}
+
+.rg-rlb__actions button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--rlb-muted);
+  cursor: pointer;
+}
+
+.rg-rlb__actions button:hover {
+  color: var(--rlb-fg);
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-rlb,
+[data-theme="light"] .rg-rlb:not(.card__stage *):not(.bento__stage *) {
+  --rlb-fg: #18181b;
+  --rlb-muted: rgba(24, 24, 27, 0.48);
+  --rlb-line: rgba(0, 0, 0, 0.1);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-rlb__state[data-status="complete"],
+[data-theme="light"] .rg-rlb:not(.card__stage *):not(.bento__stage *) .rg-rlb__state[data-status="complete"] {
+  color: #059669;
+}

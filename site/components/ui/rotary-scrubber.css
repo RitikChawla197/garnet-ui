@@ -1,0 +1,114 @@
+/* rotary-scrubber — minimal angular jog-wheel parameter dial. */
+.rg-rsc {
+  --rsc-fg: #ededef;
+  --rsc-muted: rgba(237, 237, 239, 0.48);
+  --rsc-line: rgba(255, 255, 255, 0.11);
+  --rsc-cap: rgba(255, 255, 255, 0.025);
+  --rsc-accent: var(--accent, #c01c3c);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  user-select: none;
+}
+
+.rg-rsc__dial {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  cursor: ns-resize;
+  touch-action: none;
+  border-radius: 999px;
+}
+
+.rg-rsc__dial:focus-visible {
+  outline: 2px solid var(--rsc-accent);
+  outline-offset: 4px;
+}
+
+.rg-rsc__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rg-rsc__tick {
+  stroke: var(--rsc-line);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  transition: stroke 0.15s ease;
+}
+
+.rg-rsc__tick[data-lit="on"] {
+  stroke: var(--rsc-accent);
+}
+
+.rg-rsc__track {
+  stroke: var(--rsc-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.rg-rsc__arc {
+  stroke: var(--rsc-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--rsc-accent) 60%, transparent));
+}
+
+.rg-rsc__cap {
+  fill: var(--rsc-cap);
+  stroke: var(--rsc-line);
+  stroke-width: 1;
+}
+
+.rg-rsc__needle {
+  stroke: var(--rsc-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.rg-rsc__readout {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.rg-rsc__val {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 14px;
+  font-weight: 620;
+  color: var(--rsc-fg);
+}
+
+.rg-rsc__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.rg-rsc__label {
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--rsc-fg);
+}
+
+.rg-rsc__hint {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--rsc-muted);
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-rsc,
+[data-theme="light"] .rg-rsc:not(.card__stage *):not(.bento__stage *) {
+  --rsc-fg: #18181b;
+  --rsc-muted: rgba(24, 24, 27, 0.48);
+  --rsc-line: rgba(0, 0, 0, 0.12);
+  --rsc-cap: rgba(255, 255, 255, 0.72);
+}

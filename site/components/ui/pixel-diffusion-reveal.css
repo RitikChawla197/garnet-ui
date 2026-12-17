@@ -1,0 +1,137 @@
+/* pixel-diffusion-reveal — AI pixel-grid diffusion noise curtain into crisp artwork. */
+.rg-pdr {
+  --pdr-fg: #ededef;
+  --pdr-muted: rgba(237, 237, 239, 0.48);
+  --pdr-line: rgba(255, 255, 255, 0.1);
+  --pdr-mask: #131317;
+  --pdr-accent: var(--accent, #c01c3c);
+
+  width: 100%;
+  max-width: 332px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-pdr__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.rg-pdr__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--pdr-muted);
+}
+
+.rg-pdr__gem {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border-radius: 1px;
+  background: var(--pdr-accent);
+}
+
+.rg-pdr__gem[data-done="on"] {
+  background: #3fb98a;
+}
+
+.rg-pdr__replay {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--pdr-muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.rg-pdr__replay:hover {
+  color: var(--pdr-fg);
+}
+
+.rg-pdr__frame {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  border-radius: 14px;
+  corner-shape: squircle;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--pdr-line);
+  background: var(--pdr-mask);
+}
+
+.rg-pdr__art {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rg-pdr__overlay-copy {
+  position: absolute;
+  left: 13px;
+  bottom: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  pointer-events: none;
+}
+
+.rg-pdr__title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--pdr-fg);
+}
+
+.rg-pdr__caption {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--pdr-muted);
+}
+
+.rg-pdr__grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  pointer-events: none;
+}
+
+.rg-pdr__cell {
+  background: var(--pdr-mask);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.04);
+  transition: opacity 0.14s ease, background 0.12s ease;
+}
+
+.rg-pdr__cell[data-edge="on"] {
+  background: color-mix(in srgb, var(--pdr-accent) 45%, var(--pdr-mask));
+}
+
+.rg-pdr__cell[data-revealed="on"] {
+  opacity: 0;
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-pdr,
+[data-theme="light"] .rg-pdr:not(.card__stage *):not(.bento__stage *) {
+  --pdr-fg: #18181b;
+  --pdr-muted: rgba(24, 24, 27, 0.48);
+  --pdr-line: rgba(0, 0, 0, 0.11);
+  --pdr-mask: #f5f5fa;
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-pdr__gem[data-done="on"],
+[data-theme="light"] .rg-pdr:not(.card__stage *):not(.bento__stage *) .rg-pdr__gem[data-done="on"] {
+  background: #059669;
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-pdr__cell,
+[data-theme="light"] .rg-pdr:not(.card__stage *):not(.bento__stage *) .rg-pdr__cell {
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.04);
+}

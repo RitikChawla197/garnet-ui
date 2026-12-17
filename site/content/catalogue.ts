@@ -4018,6 +4018,592 @@ export function EdgeScope() {
   return <SonarRadarSweep />
 }`,
   },
+  {
+    slug: "dynamic-island-pill",
+    title: "Dynamic Island Pill",
+    category: "Motion",
+    drop: "36",
+    tagline: "Hairline layout-morphing status capsule expanding seamlessly across system states.",
+    why: "Status pills shouldn't spawn disconnected modals. Morphing a single pill across idle, syncing, playback, and alert inside its own footprint preserves spatial continuity.",
+    interaction:
+      "Click the pill to expand or collapse inline telemetry. Click the cycle button (or pass the controlled mode prop) to morph dimensions and swap optical status via motion layout springs.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Skiper UI", href: "https://skiper-ui.com", note: "Dynamic Island state morphing inspired by" },
+      "Apple Dynamic Island spatial capsule choreography",
+    ],
+    props: [
+      { name: "mode", type: '"idle" | "syncing" | "playback" | "alert"', desc: "Controlled capsule state." },
+      { name: "defaultExpanded", type: "boolean", def: "false", desc: "Start with inline telemetry expanded." },
+      { name: "onModeChange", type: "(mode: IslandMode) => void", desc: "Callback when state cycles." },
+    ],
+    usage: `import { DynamicIslandPill } from "@/components/ui/dynamic-island-pill"
+
+export function StatusIsland() {
+  return <DynamicIslandPill />
+}`,
+  },
+  {
+    slug: "morph-view-drawer",
+    title: "Multi-View Morph Drawer",
+    category: "Interaction",
+    drop: "36",
+    tagline: "Zero-dependency height-morphing nested stack drawer with optical blur navigation.",
+    why: "Nested settings and confirmation flows feel disjointed when routing full pages. Measuring child height with ResizeObserver while sliding views horizontally keeps transitions tactile without Vaul.",
+    interaction:
+      "Navigate between Workspace Controls, Signing Keys, and Recovery Seed. Container height springs smoothly to each view's natural height while content slides and unblurs.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Rare UI", href: "https://rareui.com", note: "Family-app multi-view morphing stack inspired by" },
+    ],
+    props: [
+      { name: "defaultView", type: '"root" | "security" | "recovery"', def: '"root"', desc: "Initial stack view." },
+      { name: "onViewChange", type: "(view: MorphViewId) => void", desc: "Called when navigating between views." },
+    ],
+    usage: `import { MorphViewDrawer } from "@/components/ui/morph-view-drawer"
+
+export function AccountSheet() {
+  return <MorphViewDrawer />
+}`,
+  },
+  {
+    slug: "folder-drawer",
+    title: "Interactive 3D File Folder",
+    category: "Interaction",
+    drop: "36",
+    tagline: "Hairline folder silhouette whose sheets fan upward on hover and pop open on click.",
+    why: "File bundles and asset kits read better as physical folders that reveal their contents on hover rather than static rows.",
+    interaction:
+      "Hover the folder to tilt its front flap and fan three stacked sheets upward; click to open the interactive file index below.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Rare UI", href: "https://rareui.com", note: "3D peeking folder interaction inspired by" },
+    ],
+    props: [
+      { name: "label", type: "string", def: '"design-system"', desc: "Label printed on the folder cover." },
+      { name: "files", type: "FolderFile[]", desc: "File entries with id, name, and size." },
+      { name: "defaultOpen", type: "boolean", def: "false", desc: "Start with folder file index expanded." },
+      { name: "onSelectFile", type: "(file: FolderFile) => void", desc: "Callback when a file row is clicked." },
+    ],
+    usage: `import { FolderDrawer } from "@/components/ui/folder-drawer"
+
+export function ProjectFolder() {
+  return <FolderDrawer label="tokens" />
+}`,
+  },
+  {
+    slug: "orbit-dial-list",
+    title: "Radial Orbit Dial List",
+    category: "Motion",
+    drop: "36",
+    tagline: "Concentric tuning arc rotating items onto an --accent diamond pointer one detent at a time.",
+    why: "Small ordered option lists gain tactile focus when arranged along a shallow radial arc that brings the active choice directly onto the reading axis.",
+    interaction:
+      "Click any item, scroll the mouse wheel, or press ArrowUp/ArrowDown to orbit choices along the concentric arc with spring detents.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Rare UI", href: "https://rareui.com", note: "Orbit tuning list interaction inspired by" },
+    ],
+    props: [
+      { name: "items", type: "OrbitItem[]", desc: "Ordered options with id, label, and optional mono meta." },
+      { name: "defaultIndex", type: "number", def: "2", desc: "Initially centered item index." },
+      { name: "onSelect", type: "(item: OrbitItem, index: number) => void", desc: "Called when the active item changes." },
+    ],
+    usage: `import { OrbitDialList } from "@/components/ui/orbit-dial-list"
+
+export function DialMenu() {
+  return <OrbitDialList />
+}`,
+  },
+  {
+    slug: "rotary-scrubber",
+    title: "Tactile Rotary Scrubber",
+    category: "Interaction",
+    drop: "37",
+    tagline: "Angular hairline jog-wheel with degree ticks, --accent arc sweep, and drag + keyboard scrub.",
+    why: "LLM temperature, playback gain, and frame multipliers feel clunky on thin horizontal sliders. A compact angular jog-wheel packs precision scrubbing into a single focal footprint.",
+    interaction:
+      "Drag vertically over the dial, scroll the mouse wheel, or use Arrow keys (Shift for 4x step, Home/End for bounds) to adjust the value across calibrated SVG ticks.",
+    dependencies: ["motion"],
+    credits: [
+      "Precision rotary hardware aesthetic inspired by Teenage Engineering and Motion+",
+    ],
+    props: [
+      { name: "label", type: "string", def: '"Temperature"', desc: "Parameter title below the dial." },
+      { name: "min", type: "number", def: "0", desc: "Minimum numeric bound." },
+      { name: "max", type: "number", def: "2", desc: "Maximum numeric bound." },
+      { name: "step", type: "number", def: "0.05", desc: "Increment snap resolution." },
+      { name: "defaultValue", type: "number", def: "0.7", desc: "Initial parameter value." },
+      { name: "unit", type: "string", def: '""', desc: "Optional suffix printed beside the value." },
+      { name: "onValueChange", type: "(value: number) => void", desc: "Called whenever value updates." },
+    ],
+    usage: `import { RotaryScrubber } from "@/components/ui/rotary-scrubber"
+
+export function TempControl() {
+  return <RotaryScrubber label="Temperature" min={0} max={2} step={0.05} />
+}`,
+  },
+  {
+    slug: "proximity-index-rail",
+    title: "Proximity Index Rail",
+    category: "Motion",
+    drop: "37",
+    tagline: "Borderless vertical section rail whose ticks and labels swell along a Gaussian pointer curve.",
+    why: "Long specification pages and index rails become effortlessly scannable when pointer proximity physically magnifies the hovered region on a smooth spring curve.",
+    interaction:
+      "Glide the pointer vertically over the rail to bend adjacent tick bars and labels smoothly outward; click any section to pin active focus.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Rare UI", href: "https://rareui.com", note: "Gaussian proximity rail motion inspired by" },
+    ],
+    props: [
+      { name: "sections", type: "ProximitySection[]", desc: "Index rows with id, label, and short code." },
+      { name: "defaultActiveId", type: "string", def: '"s3"', desc: "Initially pinned active row ID." },
+      { name: "onSelect", type: "(section: ProximitySection) => void", desc: "Called when a section row is clicked." },
+    ],
+    usage: `import { ProximityIndexRail } from "@/components/ui/proximity-index-rail"
+
+export function IndexNav() {
+  return <ProximityIndexRail />
+}`,
+  },
+  {
+    slug: "pixel-diffusion-reveal",
+    title: "Pixel Diffusion Reveal",
+    category: "AI Kit",
+    drop: "37",
+    tagline: "Ordered pixel noise diffusion curtain dissolving tile-by-tile into resolved AI artwork.",
+    why: "AI image placeholders shouldn't jump starkly from grey rectangles to finished renders. Simulating ordered cell denoising gives users clear visual progress.",
+    interaction:
+      "Watch ordered noise cells shimmer along the active diffusion edge in --accent before dissolving cleanly into crisp layered media; click Diffuse to replay anytime.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Rare UI", href: "https://rareui.com", note: "Ordered grid reveal transition inspired by" },
+    ],
+    props: [
+      { name: "title", type: "string", def: '"Edge Horizon"', desc: "Headline displayed inside the resolved composition." },
+      { name: "caption", type: "string", def: '"1024 × 640 · Diffusion step 24/24"', desc: "Monospace generation metadata." },
+      { name: "durationMs", type: "number", def: "1500", desc: "Total diffusion reveal duration in milliseconds." },
+    ],
+    usage: `import { PixelDiffusionReveal } from "@/components/ui/pixel-diffusion-reveal"
+
+export function RenderSlot() {
+  return <PixelDiffusionReveal title="Generated Frame" />
+}`,
+  },
+  {
+    slug: "gravity-tag-pile",
+    title: "Kinetic Gravity Tag Pile",
+    category: "Motion",
+    drop: "37",
+    tagline: "Lightweight 2D gravity physics sandbox where hairline tag pills drop and scatter on tap.",
+    why: "Hero feature tags and technology stacks stand out immediately when physics lets badges settle naturally and scatter playfully on pointer interaction — without heavy Matter.js bundles.",
+    interaction:
+      "Tags drop into a settled pile at the bottom boundary. Click anywhere inside the field to impart an upward radial impulse, or click Drop to re-run.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Rare UI", href: "https://rareui.com", note: "Kinetic falling physics pill sandbox inspired by" },
+    ],
+    props: [
+      { name: "tags", type: "string[]", desc: "Array of short keyword tags simulated inside the collision bounds." },
+    ],
+    usage: `import { GravityTagPile } from "@/components/ui/gravity-tag-pile"
+
+export function StackSandbox() {
+  return <GravityTagPile tags={["Motion", "Tokens", "WebGL", "Edge"]} />
+}`,
+  },
+  {
+    slug: "renewal-ledger-calendar",
+    title: "Renewal Ledger Calendar",
+    category: "Governance",
+    drop: "38",
+    tagline: "Compact hairline month grid marking scheduled renewals and audits with inline ledger inspection.",
+    why: "SaaS governance and billing consoles need at-a-glance date markers tied cleanly to per-day line items without sprawling full-page calendar tables.",
+    interaction:
+      "Click any marked date dot to swap the inline ledger row below smoothly with blur-to-focus motion showing vendor, audit window, and cost.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Rare UI", href: "https://rareui.com", note: "Minimal subscription dot calendar inspired by" },
+    ],
+    props: [
+      { name: "monthLabel", type: "string", def: '"December 2026"', desc: "Calendar header month/year label." },
+      { name: "events", type: "RenewalEvent[]", desc: "Scheduled events mapped to day numbers with title, amount, and tone." },
+      { name: "startOffset", type: "number", def: "2", desc: "Leading weekday padding cells (0-6)." },
+      { name: "daysInMonth", type: "number", def: "31", desc: "Total days rendered in the month grid." },
+    ],
+    usage: `import { RenewalLedgerCalendar } from "@/components/ui/renewal-ledger-calendar"
+
+export function BillingGrid() {
+  return <RenewalLedgerCalendar />
+}`,
+  },
+  {
+    slug: "waitlist-envelope",
+    title: "Sealable Waitlist Envelope",
+    category: "Marketing",
+    drop: "38",
+    tagline: "Inline email input tucked inside a hairline envelope that folds shut with an --accent diamond seal.",
+    why: "Waitlist forms feel routine when they only swap text on submit. Folding a literal hairline envelope flap and stamping a diamond wax seal creates an unforgettable conversion moment.",
+    interaction:
+      "Enter any email and press Join to fold the SVG envelope flap shut with an --accent seal and display queue confirmation; click Edit to reopen cleanly.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Rare UI", href: "https://rareui.com", note: "Waitlist envelope sealing micro-interaction inspired by" },
+    ],
+    props: [
+      { name: "placeholder", type: "string", def: '"you@domain.com"', desc: "Email input placeholder." },
+      { name: "queueNumber", type: "string", def: '"#412"', desc: "Confirmation ticket identifier printed after seal." },
+      { name: "onSubmitEmail", type: "(email: string) => void", desc: "Called when the waitlist form submits." },
+    ],
+    usage: `import { WaitlistEnvelope } from "@/components/ui/waitlist-envelope"
+
+export function WaitlistSignup() {
+  return <WaitlistEnvelope queueNumber="#108" />
+}`,
+  },
+  {
+    slug: "step-story-player",
+    title: "Adaptive Step Story Player",
+    category: "Marketing",
+    drop: "38",
+    tagline: "Segmented hairline progress track whose active step stretches into a self-filling play/pause capsule.",
+    why: "Product tours and feature walkthroughs feel natural when the active progress indicator physically expands to host playback progress while idle steps collapse into slender dashes.",
+    interaction:
+      "Let steps auto-advance along the expanding accent bar, pause/resume anytime, or click any segment capsule to jump immediately with blur-to-focus caption swaps.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Rare UI", href: "https://rareui.com", note: "Apple-style expanding step player inspired by" },
+    ],
+    props: [
+      { name: "steps", type: "StoryStep[]", desc: "Ordered walkthrough steps with id, tag, title, and detail." },
+      { name: "stepDurationMs", type: "number", def: "3200", desc: "Duration per step in milliseconds when playing." },
+    ],
+    usage: `import { StepStoryPlayer } from "@/components/ui/step-story-player"
+
+export function FeatureTour() {
+  return <StepStoryPlayer />
+}`,
+  },
+  {
+    slug: "reaction-tapback",
+    title: "Buoyant Reaction Tapback",
+    category: "Interaction",
+    drop: "38",
+    tagline: "Hairline reaction trigger opening a glyph tray that launches buoyant fading particles upward.",
+    why: "Inline feedback in docs, changelogs, and agent outputs feels alive when each click sends a tactile floating symbol drifting upward without cluttering the bar.",
+    interaction:
+      "Click any symbol in the hairline tray to increment its live counter and emit a buoyant curved particle fading upward.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Rare UI", href: "https://rareui.com", note: "Floating tapback reaction emission inspired by" },
+    ],
+    props: [
+      { name: "options", type: "TapbackOption[]", desc: "Reaction choices with id, glyph, and accessible label." },
+    ],
+    usage: `import { ReactionTapback } from "@/components/ui/reaction-tapback"
+
+export function FeedbackPill() {
+  return <ReactionTapback />
+}`,
+  },
+  {
+    slug: "presence-cursors",
+    title: "Multiplayer Presence Cursors",
+    category: "Motion",
+    drop: "39",
+    tagline: "Smoothly interpolated 60fps collaborative cursors with name badges and idle fade.",
+    why: "Every collaborative canvas or editor needs multi-user pointer presence, and smoothing sparse network coordinates without spring jitter is subtle to build cleanly.",
+    interaction:
+      "Simulates sparse collaborative updates across multiple teammates, interpolating coordinates on tuned spring physics while fading idle cursors gently.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — collaborative canvas cursor presence indicator",
+    ],
+    props: [
+      { name: "users", type: "PresenceUser[]", desc: "Teammates with id, name, color, and active status label." },
+    ],
+    usage: `import { PresenceCursors } from "@/components/ui/presence-cursors"
+
+export function CollabSurface() {
+  return <PresenceCursors />
+}`,
+  },
+  {
+    slug: "spring-bottom-sheet",
+    title: "Spring Bottom Sheet",
+    category: "Interaction",
+    drop: "39",
+    tagline: "Velocity-aware draggable sheet with snap detents and scaled backdrop chrome.",
+    why: "Mobile-native bottom sheets rely on velocity threshold flicks and receding underlying surfaces — distinct from centered modals and nested stack drawers.",
+    interaction:
+      "Drag vertically along the hairline grab handle, tap Peek / Full / Close detents, or flick downward to dismiss while watching the underlying screen scale cleanly back to 100%.",
+    dependencies: ["motion"],
+    credits: [
+      "iOS velocity-detent mobile sheet interaction",
+    ],
+    props: [
+      { name: "defaultDetent", type: '"closed" | "peek" | "full"', def: '"peek"', desc: "Initial snap detent state." },
+      { name: "title", type: "string", def: '"Deployment Options"', desc: "Sheet header title." },
+    ],
+    usage: `import { SpringBottomSheet } from "@/components/ui/spring-bottom-sheet"
+
+export function MobileActions() {
+  return <SpringBottomSheet />
+}`,
+  },
+  {
+    slug: "route-loading-bar",
+    title: "Route Loading Bar",
+    category: "Motion",
+    drop: "39",
+    tagline: "Minimalist 2px top progress bar easing toward 90% and snapping out on hydration.",
+    why: "Page transition animations handle exits/enters but leave dead air during slow data fetches. An asymptotic top progress bar provides instant navigation feedback.",
+    interaction:
+      "Trigger Navigate to watch the hairline --accent beam trickle smoothly toward 90%, then snap to 100% and dissolve as the route settles.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — navigation progress indicator pairing with Route Transition Wrapper",
+    ],
+    props: [
+      { name: "status", type: '"idle" | "loading" | "complete"', desc: "Controlled route loading state." },
+    ],
+    usage: `import { RouteLoadingBar } from "@/components/ui/route-loading-bar"
+
+export function TopProgress() {
+  return <RouteLoadingBar status="loading" />
+}`,
+  },
+  {
+    slug: "zoom-pan-canvas",
+    title: "Pinch-Zoom Pan Canvas",
+    category: "Interaction",
+    drop: "39",
+    tagline: "Gesture viewport with wheel zoom, pointer drag pan, double-click reset, and bounds clamping.",
+    why: "Org charts, architecture diagrams, and node topologies become impractical without native zoom/pan controls that fit inside tight component cards.",
+    interaction:
+      "Drag anywhere to pan across the dotted workspace, scroll to zoom smoothly between 65% and 220%, or use +, −, Reset, and double-click controls.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — lightweight gesture pan/zoom stage",
+    ],
+    props: [
+      { name: "minZoom", type: "number", def: "0.65", desc: "Minimum zoom multiplier." },
+      { name: "maxZoom", type: "number", def: "2.2", desc: "Maximum zoom multiplier." },
+      { name: "children", type: "React.ReactNode", desc: "Custom diagram or canvas content." },
+    ],
+    usage: `import { ZoomPanCanvas } from "@/components/ui/zoom-pan-canvas"
+
+export function DiagramViewport() {
+  return <ZoomPanCanvas />
+}`,
+  },
+  {
+    slug: "drag-select-box",
+    title: "Drag-to-Select Box",
+    category: "Interaction",
+    drop: "40",
+    tagline: "Rubber-band selection marquee over a grid of items with Shift additive support.",
+    why: "Desktop-class grids and asset browsers rely on marquee lasso drag selection that almost no headless React UI kit includes cleanly.",
+    interaction:
+      "Drag across the file tiles to draw a live dashed selection marquee and highlight intersecting cells; hold Shift to append cleanly.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — desktop-grade marquee rubber-band grid selection",
+    ],
+    props: [
+      { name: "items", type: "SelectItem[]", desc: "Selectable tiles rendered in the grid." },
+    ],
+    usage: `import { DragSelectBox } from "@/components/ui/drag-select-box"
+
+export function AssetGrid() {
+  return <DragSelectBox />
+}`,
+  },
+  {
+    slug: "pull-to-refresh",
+    title: "Pull to Refresh",
+    category: "Interaction",
+    drop: "40",
+    tagline: "Elastic top overscroll threshold ring that arms and settles smoothly into sync.",
+    why: "Mobile web feeds feel flat when reload requires hunting a header button. A damped drag-down ring brings native overscroll ergonomics directly to React lists.",
+    interaction:
+      "Drag the list downward past the 46px threshold to fill and arm the circular --accent ring (or click Simulate pull), then release to sync and spring back.",
+    dependencies: ["motion"],
+    credits: [
+      "Native iOS pull-to-refresh overscroll physics",
+    ],
+    props: [
+      { name: "threshold", type: "number", def: "46", desc: "Pull distance in pixels required to arm refresh." },
+      { name: "onRefresh", type: "() => Promise<void> | void", desc: "Async or sync refresh handler." },
+    ],
+    usage: `import { PullToRefresh } from "@/components/ui/pull-to-refresh"
+
+export function Feed() {
+  return <PullToRefresh />
+}`,
+  },
+  {
+    slug: "activity-heatmap",
+    title: "Activity Heatmap Fill",
+    category: "Motion",
+    drop: "40",
+    tagline: "Contribution matrix whose cells wave-fill diagonally on mount with live hover telemetry.",
+    why: "Developer streaks, quota burn, and engagement logs communicate density immediately through staggered tonal grid matrices.",
+    interaction:
+      "Cells fill progressively along a diagonal wave on mount or Replay click; hover or focus any square to inspect its exact day index and event count.",
+    dependencies: ["motion"],
+    credits: [
+      "GitHub contribution graph wave reveal pattern",
+    ],
+    props: [
+      { name: "cols", type: "number", def: "14", desc: "Number of week columns." },
+      { name: "rows", type: "number", def: "5", desc: "Number of day rows per column." },
+      { name: "title", type: "string", def: '"Activity"', desc: "Header label beside readout." },
+    ],
+    usage: `import { ActivityHeatmap } from "@/components/ui/activity-heatmap"
+
+export function StreakCard() {
+  return <ActivityHeatmap cols={14} rows={5} />
+}`,
+  },
+  {
+    slug: "animated-sparkline",
+    title: "Animated Sparkline",
+    category: "Motion",
+    drop: "40",
+    tagline: "Continuous live-appending SVG sparkline with dynamic Y-axis rescaling and tip halo.",
+    why: "Unlike static mount-only line charts, real telemetry requires appending live metrics while re-normalizing the scale cleanly.",
+    interaction:
+      "Streams simulated requests/sec continuously into a smoothed gradient-filled SVG curve with a glowing live tip dot; click +Spike to test dynamic scale bounds.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — live streaming telemetry sparkline",
+    ],
+    props: [
+      { name: "label", type: "string", def: '"Requests / sec"', desc: "Metric header label." },
+      { name: "unit", type: "string", def: '"k"', desc: "Value suffix unit." },
+      { name: "intervalMs", type: "number", def: "950", desc: "Milliseconds between live point updates." },
+    ],
+    usage: `import { AnimatedSparkline } from "@/components/ui/animated-sparkline"
+
+export function ThroughputLine() {
+  return <AnimatedSparkline label="RPS" unit="k" />
+}`,
+  },
+  {
+    slug: "segmented-progress-ring",
+    title: "Segmented Progress Ring",
+    category: "AI Kit",
+    drop: "41",
+    tagline: "Circular progress split into distinct labelled arc stages filling sequentially by status.",
+    why: "Compact pipeline telemetry fits better inside a circular multi-arc ring than sprawling horizontal steppers when dashboard real estate is tight.",
+    interaction:
+      "Tracks multi-step validation, bundling, signing, and publish arcs simultaneously around a numeric counter; click Advance stage to step through completion.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — multi-stage segmented pipeline ring",
+    ],
+    props: [
+      { name: "stages", type: "RingStage[]", desc: "Ordered pipeline segments with id, label, and status." },
+    ],
+    usage: `import { SegmentedProgressRing } from "@/components/ui/segmented-progress-ring"
+
+export function BuildRing() {
+  return <SegmentedProgressRing />
+}`,
+  },
+  {
+    slug: "split-flap-board",
+    title: "Split-Flap Board",
+    category: "Motion",
+    drop: "41",
+    tagline: "Mechanical departure-board character flipping rolling glyphs cleanly into place.",
+    why: "Numeric odometers count numbers, while typographic split-flap boards give status gates and headlines iconic physical clockwork energy.",
+    interaction:
+      "Click Flip message to roll every character cell sequentially through intermediate glyphs before locking crisp onto the next target phrase.",
+    dependencies: ["motion"],
+    credits: [
+      "Mechanical airport split-flap board choreography",
+    ],
+    props: [
+      { name: "phrases", type: "string[]", desc: "Array of uppercase phrases cycled on click." },
+      { name: "length", type: "number", def: "9", desc: "Fixed character cell count across the board." },
+    ],
+    usage: `import { SplitFlapBoard } from "@/components/ui/split-flap-board"
+
+export function GateDisplay() {
+  return <SplitFlapBoard phrases={["GARNET 02", "READY 200"]} />
+}`,
+  },
+  {
+    slug: "variable-weight-text",
+    title: "Variable Font Weight Animation",
+    category: "Motion",
+    drop: "41",
+    tagline: "Smooth pointer-proximity font-variation-settings weight wave across bare headlines.",
+    why: "Interpolating typography weight axes directly on pointer hover creates subtle tactile feedback without boxing words in buttons or backgrounds.",
+    interaction:
+      "Hover across individual letters to bend fontWeight cleanly from 320 to 780 along a Gaussian spring wave while lighting focal glyphs in --accent.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — variable font axis proximity typography",
+    ],
+    props: [
+      { name: "text", type: "string", def: '"Garnet Tactile Motion"', desc: "Headline string split cleanly across characters." },
+      { name: "minWeight", type: "number", def: "320", desc: "Resting character weight." },
+      { name: "maxWeight", type: "number", def: "780", desc: "Peak hovered character weight." },
+    ],
+    usage: `import { VariableWeightText } from "@/components/ui/variable-weight-text"
+
+export function Headline() {
+  return <VariableWeightText text="Garnet UI" />
+}`,
+  },
+  {
+    slug: "masonry-reflow",
+    title: "Masonry Reflow",
+    category: "Motion",
+    drop: "41",
+    tagline: "Multi-column hairline tiles that smoothly animate layout positions on category filter.",
+    why: "Filtered galleries snap jarring hole gaps unless layout animations glide surviving tiles cleanly across column heights.",
+    interaction:
+      "Switch between All, Motion, and AI tabs to watch remaining tiles rearrange smoothly with spring layout transforms and optical unblur.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — spring layout masonry filter grid",
+    ],
+    props: [
+      { name: "items", type: "MasonryTile[]", desc: "Tiles with id, title, category, and height." },
+    ],
+    usage: `import { MasonryReflow } from "@/components/ui/masonry-reflow"
+
+export function Gallery() {
+  return <MasonryReflow />
+}`,
+  },
+  {
+    slug: "scrollytelling-figure",
+    title: "Scrollytelling Pinned Figure",
+    category: "Marketing",
+    drop: "41",
+    tagline: "Scrollable narrative chapters paired beside a pinned morphing architectural SVG figure.",
+    why: "Product explainers and technical deep dives communicate far clearer when a sticky focal diagram mutates cleanly in sync with adjacent story steps.",
+    interaction:
+      "Scroll through the left chapter list (or click any step directly) to morph the pinned vector figure smoothly across Intake, Guard, and Dispatch states.",
+    dependencies: ["motion"],
+    credits: [
+      "Editorial scrollytelling split-step diagram pattern",
+    ],
+    props: [
+      { name: "steps", type: "ScrollyStep[]", desc: "Narrative steps with id, index, title, and concise copy." },
+    ],
+    usage: `import { ScrollytellingFigure } from "@/components/ui/scrollytelling-figure"
+
+export function ArchitectureWalkthrough() {
+  return <ScrollytellingFigure />
+}`,
+  },
 ]
 
 export const bySlug = (slug: string) => ENTRIES.find((e) => e.slug === slug)

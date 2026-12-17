@@ -129,6 +129,31 @@ import { ScrollTextReveal } from "@/components/ui/scroll-text-reveal"
 import { MilestoneBeamTimeline } from "@/components/ui/milestone-beam-timeline"
 import { AuroraBeams } from "@/components/ui/aurora-beams"
 import { SonarRadarSweep } from "@/components/ui/sonar-radar-sweep"
+import { DynamicIslandPill } from "@/components/ui/dynamic-island-pill"
+import { MorphViewDrawer } from "@/components/ui/morph-view-drawer"
+import { FolderDrawer } from "@/components/ui/folder-drawer"
+import { OrbitDialList } from "@/components/ui/orbit-dial-list"
+import { RotaryScrubber } from "@/components/ui/rotary-scrubber"
+import { ProximityIndexRail } from "@/components/ui/proximity-index-rail"
+import { PixelDiffusionReveal } from "@/components/ui/pixel-diffusion-reveal"
+import { GravityTagPile } from "@/components/ui/gravity-tag-pile"
+import { RenewalLedgerCalendar } from "@/components/ui/renewal-ledger-calendar"
+import { WaitlistEnvelope } from "@/components/ui/waitlist-envelope"
+import { StepStoryPlayer } from "@/components/ui/step-story-player"
+import { ReactionTapback } from "@/components/ui/reaction-tapback"
+import { PresenceCursors } from "@/components/ui/presence-cursors"
+import { SpringBottomSheet } from "@/components/ui/spring-bottom-sheet"
+import { RouteLoadingBar } from "@/components/ui/route-loading-bar"
+import { ZoomPanCanvas } from "@/components/ui/zoom-pan-canvas"
+import { DragSelectBox } from "@/components/ui/drag-select-box"
+import { PullToRefresh } from "@/components/ui/pull-to-refresh"
+import { ActivityHeatmap } from "@/components/ui/activity-heatmap"
+import { AnimatedSparkline } from "@/components/ui/animated-sparkline"
+import { SegmentedProgressRing } from "@/components/ui/segmented-progress-ring"
+import { SplitFlapBoard } from "@/components/ui/split-flap-board"
+import { VariableWeightText } from "@/components/ui/variable-weight-text"
+import { MasonryReflow } from "@/components/ui/masonry-reflow"
+import { ScrollytellingFigure } from "@/components/ui/scrollytelling-figure"
 
 
 
@@ -3511,6 +3536,206 @@ export function SonarRadarSweepDemo() {
   )
 }
 
+export function DynamicIslandPillDemo() {
+  return (
+    <div className="demo-center">
+      <DynamicIslandPill />
+    </div>
+  )
+}
+
+export function MorphViewDrawerDemo() {
+  return (
+    <div className="demo-center">
+      <MorphViewDrawer />
+    </div>
+  )
+}
+
+export function FolderDrawerDemo() {
+  return (
+    <div className="demo-center">
+      <FolderDrawer />
+    </div>
+  )
+}
+
+export function OrbitDialListDemo() {
+  return (
+    <div className="demo-center">
+      <OrbitDialList />
+    </div>
+  )
+}
+
+export function RotaryScrubberDemo() {
+  return (
+    <div className="demo-center">
+      <RotaryScrubber />
+    </div>
+  )
+}
+
+export function ProximityIndexRailDemo() {
+  return (
+    <div className="demo-center">
+      <ProximityIndexRail />
+    </div>
+  )
+}
+
+export function PixelDiffusionRevealDemo() {
+  return (
+    <div className="demo-center">
+      <PixelDiffusionReveal />
+    </div>
+  )
+}
+
+export function GravityTagPileDemo() {
+  return (
+    <div className="demo-center">
+      <GravityTagPile />
+    </div>
+  )
+}
+
+export function RenewalLedgerCalendarDemo() {
+  return (
+    <div className="demo-center">
+      <RenewalLedgerCalendar />
+    </div>
+  )
+}
+
+export function WaitlistEnvelopeDemo() {
+  return (
+    <div className="demo-center">
+      <WaitlistEnvelope />
+    </div>
+  )
+}
+
+export function StepStoryPlayerDemo() {
+  return (
+    <div className="demo-center">
+      <StepStoryPlayer />
+    </div>
+  )
+}
+
+export function ReactionTapbackDemo() {
+  return (
+    <div className="demo-center">
+      <ReactionTapback />
+    </div>
+  )
+}
+
+export function PresenceCursorsDemo() {
+  return (
+    <div className="demo-center">
+      <PresenceCursors />
+    </div>
+  )
+}
+
+export function SpringBottomSheetDemo() {
+  return (
+    <div className="demo-center">
+      <SpringBottomSheet />
+    </div>
+  )
+}
+
+export function RouteLoadingBarDemo() {
+  return (
+    <div className="demo-center">
+      <RouteLoadingBar />
+    </div>
+  )
+}
+
+export function ZoomPanCanvasDemo() {
+  return (
+    <div className="demo-center">
+      <ZoomPanCanvas />
+    </div>
+  )
+}
+
+export function DragSelectBoxDemo() {
+  return (
+    <div className="demo-center">
+      <DragSelectBox />
+    </div>
+  )
+}
+
+export function PullToRefreshDemo() {
+  return (
+    <div className="demo-center">
+      <PullToRefresh />
+    </div>
+  )
+}
+
+export function ActivityHeatmapDemo() {
+  return (
+    <div className="demo-center">
+      <ActivityHeatmap />
+    </div>
+  )
+}
+
+export function AnimatedSparklineDemo() {
+  return (
+    <div className="demo-center">
+      <AnimatedSparkline />
+    </div>
+  )
+}
+
+export function SegmentedProgressRingDemo() {
+  return (
+    <div className="demo-center">
+      <SegmentedProgressRing />
+    </div>
+  )
+}
+
+export function SplitFlapBoardDemo() {
+  return (
+    <div className="demo-center">
+      <SplitFlapBoard />
+    </div>
+  )
+}
+
+export function VariableWeightTextDemo() {
+  return (
+    <div className="demo-center">
+      <VariableWeightText />
+    </div>
+  )
+}
+
+export function MasonryReflowDemo() {
+  return (
+    <div className="demo-center">
+      <MasonryReflow />
+    </div>
+  )
+}
+
+export function ScrollytellingFigureDemo() {
+  return (
+    <div className="demo-center">
+      <ScrollytellingFigure />
+    </div>
+  )
+}
+
 /** slug → demo. One entry per catalogue entry. */
 export const DEMOS: Record<string, React.ComponentType> = {
   "tool-call": ToolCallDemo,
@@ -3640,4 +3865,29 @@ export const DEMOS: Record<string, React.ComponentType> = {
   "milestone-beam-timeline": MilestoneBeamTimelineDemo,
   "aurora-beams": AuroraBeamsDemo,
   "sonar-radar-sweep": SonarRadarSweepDemo,
+  "dynamic-island-pill": DynamicIslandPillDemo,
+  "morph-view-drawer": MorphViewDrawerDemo,
+  "folder-drawer": FolderDrawerDemo,
+  "orbit-dial-list": OrbitDialListDemo,
+  "rotary-scrubber": RotaryScrubberDemo,
+  "proximity-index-rail": ProximityIndexRailDemo,
+  "pixel-diffusion-reveal": PixelDiffusionRevealDemo,
+  "gravity-tag-pile": GravityTagPileDemo,
+  "renewal-ledger-calendar": RenewalLedgerCalendarDemo,
+  "waitlist-envelope": WaitlistEnvelopeDemo,
+  "step-story-player": StepStoryPlayerDemo,
+  "reaction-tapback": ReactionTapbackDemo,
+  "presence-cursors": PresenceCursorsDemo,
+  "spring-bottom-sheet": SpringBottomSheetDemo,
+  "route-loading-bar": RouteLoadingBarDemo,
+  "zoom-pan-canvas": ZoomPanCanvasDemo,
+  "drag-select-box": DragSelectBoxDemo,
+  "pull-to-refresh": PullToRefreshDemo,
+  "activity-heatmap": ActivityHeatmapDemo,
+  "animated-sparkline": AnimatedSparklineDemo,
+  "segmented-progress-ring": SegmentedProgressRingDemo,
+  "split-flap-board": SplitFlapBoardDemo,
+  "variable-weight-text": VariableWeightTextDemo,
+  "masonry-reflow": MasonryReflowDemo,
+  "scrollytelling-figure": ScrollytellingFigureDemo,
 }

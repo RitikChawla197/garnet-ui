@@ -1,0 +1,182 @@
+/* folder-drawer — minimal 3D hairline file folder with fanning sheet leaves. */
+.rg-fld {
+  --fld-fg: #ededef;
+  --fld-muted: rgba(237, 237, 239, 0.48);
+  --fld-line: rgba(255, 255, 255, 0.12);
+  --fld-flap: rgba(24, 24, 29, 0.84);
+  --fld-sheet: rgba(255, 255, 255, 0.06);
+  --fld-accent: var(--accent, #c01c3c);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 240px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-fld__stage {
+  position: relative;
+  width: 156px;
+  height: 104px;
+  margin-top: 14px;
+  perspective: 800px;
+}
+
+.rg-fld__back {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 0 0 1px var(--fld-line);
+}
+
+.rg-fld__tab {
+  position: absolute;
+  left: 0;
+  top: -10px;
+  width: 58px;
+  height: 14px;
+  border-radius: 7px 7px 0 0;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 1px 1px 0 var(--fld-line), inset -1px 0 0 var(--fld-line);
+}
+
+.rg-fld__sheets {
+  position: absolute;
+  inset: 6px 12px 10px;
+  pointer-events: none;
+}
+
+.rg-fld__sheet {
+  position: absolute;
+  inset: 0;
+  padding: 10px;
+  border-radius: 9px;
+  background: #1b1b21;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rg-fld__sheet-line {
+  height: 2px;
+  width: 70%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.rg-fld__sheet-line--short {
+  width: 42%;
+}
+
+.rg-fld__front {
+  position: absolute;
+  inset: 14px 0 0 0;
+  padding: 11px 13px;
+  border: 0;
+  border-radius: 12px;
+  corner-shape: squircle;
+  background: var(--fld-flap);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 0 0 1px var(--fld-line),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transform-origin: bottom center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  color: var(--fld-fg);
+  cursor: pointer;
+}
+
+.rg-fld__front:focus-visible {
+  outline: 2px solid var(--fld-accent);
+  outline-offset: 2px;
+}
+
+.rg-fld__front-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rg-fld__gem {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border-radius: 1px;
+  background: var(--fld-accent);
+}
+
+.rg-fld__count {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--fld-muted);
+}
+
+.rg-fld__label {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 11.5px;
+  font-weight: 580;
+  color: var(--fld-fg);
+}
+
+.rg-fld__list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 4px;
+  border-top: 1px solid var(--fld-line);
+}
+
+.rg-fld__item {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 4px;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  color: var(--fld-muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.rg-fld__item:hover,
+.rg-fld__item[data-active="on"] {
+  color: var(--fld-fg);
+}
+
+.rg-fld__item[data-active="on"] span:first-child {
+  color: var(--fld-accent);
+}
+
+.rg-fld__size {
+  font-size: 9.5px;
+  opacity: 0.7;
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-fld,
+[data-theme="light"] .rg-fld:not(.card__stage *):not(.bento__stage *) {
+  --fld-fg: #18181b;
+  --fld-muted: rgba(24, 24, 27, 0.48);
+  --fld-line: rgba(0, 0, 0, 0.11);
+  --fld-flap: rgba(255, 255, 255, 0.86);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-fld__sheet,
+[data-theme="light"] .rg-fld:not(.card__stage *):not(.bento__stage *) .rg-fld__sheet {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.11);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-fld__sheet-line,
+[data-theme="light"] .rg-fld:not(.card__stage *):not(.bento__stage *) .rg-fld__sheet-line {
+  background: rgba(0, 0, 0, 0.14);
+}
