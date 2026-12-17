@@ -1,0 +1,177 @@
+/* workflow-builder — Interactive connected workflow canvas with palette and run simulation. */
+.rg-wfb {
+  --wfb-fg: #ededef;
+  --wfb-muted: rgba(237, 237, 239, 0.5);
+  --wfb-line: rgba(255, 255, 255, 0.11);
+  --wfb-recess: rgba(255, 255, 255, 0.035);
+  --wfb-ok: #3fb98a;
+  --wfb-accent: var(--accent, #c01c3c);
+
+  width: 100%;
+  max-width: 344px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: var(--wfb-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-wfb__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rg-wfb__valid {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--wfb-muted);
+}
+
+.rg-wfb__valid[data-ok="on"] {
+  color: var(--wfb-ok);
+}
+
+.rg-wfb__palette {
+  display: inline-flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.rg-wfb__palette button,
+.rg-wfb__run {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--wfb-muted);
+  cursor: pointer;
+}
+
+.rg-wfb__palette button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.rg-wfb__run {
+  color: var(--wfb-accent);
+  font-weight: 650;
+}
+
+.rg-wfb__canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px 10px;
+  border-radius: 14px;
+  corner-shape: squircle;
+  background: var(--wfb-recess);
+  box-shadow: inset 0 0 0 1px var(--wfb-line);
+  overflow-x: auto;
+}
+
+.rg-wfb__node {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 0 0 1px var(--wfb-line);
+  color: var(--wfb-fg);
+  cursor: pointer;
+  flex: none;
+  text-align: left;
+  transition: box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.rg-wfb__node[data-selected="on"] {
+  box-shadow: inset 0 0 0 1px var(--wfb-accent);
+}
+
+.rg-wfb__node[data-status="running"] {
+  box-shadow: inset 0 0 0 1.5px var(--wfb-accent);
+}
+
+.rg-wfb__node[data-status="done"] {
+  box-shadow: inset 0 0 0 1px var(--wfb-ok);
+}
+
+.rg-wfb__kind {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--wfb-muted);
+}
+
+.rg-wfb__node[data-status="done"] .rg-wfb__kind {
+  color: var(--wfb-ok);
+}
+
+.rg-wfb__node[data-status="running"] .rg-wfb__kind {
+  color: var(--wfb-accent);
+}
+
+.rg-wfb__label {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rg-wfb__edge {
+  position: relative;
+  width: 16px;
+  height: 1.5px;
+  background: var(--wfb-line);
+  flex: none;
+  overflow: hidden;
+}
+
+.rg-wfb__edge-pulse {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--wfb-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.rg-wfb__edge[data-active="on"] .rg-wfb__edge-pulse {
+  transform: scaleX(1);
+}
+
+.rg-wfb__detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--wfb-muted);
+}
+
+.rg-wfb__detail-tag {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9px;
+  text-transform: uppercase;
+  color: var(--wfb-accent);
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-wfb,
+[data-theme="light"] .rg-wfb:not(.card__stage *):not(.bento__stage *) {
+  --wfb-fg: #18181b;
+  --wfb-muted: rgba(24, 24, 27, 0.54);
+  --wfb-line: rgba(0, 0, 0, 0.11);
+  --wfb-recess: rgba(0, 0, 0, 0.03);
+  --wfb-ok: #059669;
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-wfb__node,
+[data-theme="light"] .rg-wfb:not(.card__stage *):not(.bento__stage *) .rg-wfb__node {
+  background: #ffffff;
+}

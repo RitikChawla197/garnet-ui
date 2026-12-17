@@ -154,6 +154,31 @@ import { SplitFlapBoard } from "@/components/ui/split-flap-board"
 import { VariableWeightText } from "@/components/ui/variable-weight-text"
 import { MasonryReflow } from "@/components/ui/masonry-reflow"
 import { ScrollytellingFigure } from "@/components/ui/scrollytelling-figure"
+import { InertiaScrollContainer } from "@/components/ui/inertia-scroll-container"
+import { ProgressiveImageBlurUp } from "@/components/ui/progressive-image-blur-up"
+import { RubberBandOverscroll } from "@/components/ui/rubber-band-overscroll"
+import { ScrollProgressRail } from "@/components/ui/scroll-progress-rail"
+import { ScrollSnapChapter } from "@/components/ui/scroll-snap-chapter"
+import { AnimatedGauge } from "@/components/ui/animated-gauge"
+import { FilmGrainOverlay } from "@/components/ui/film-grain-overlay"
+import { ParticleConstellation } from "@/components/ui/particle-constellation"
+import { TextDistortionStudio } from "@/components/ui/text-distortion-studio"
+import { RealityReveal } from "@/components/ui/reality-reveal"
+import { InfiniteTunnel } from "@/components/ui/infinite-tunnel"
+import { LiquidMagnet } from "@/components/ui/liquid-magnet"
+import { JsonPlayground } from "@/components/ui/json-playground"
+import { ApiResponseExplorer } from "@/components/ui/api-response-explorer"
+import { CodeReviewLens } from "@/components/ui/code-review-lens"
+import { ActionHistory } from "@/components/ui/action-history"
+import { WorkflowBuilder } from "@/components/ui/workflow-builder"
+import { MemoryGraph } from "@/components/ui/memory-graph"
+import { OrbitCards } from "@/components/ui/orbit-cards"
+import { CommandCenter } from "@/components/ui/command-center"
+import { RelationshipMapper } from "@/components/ui/relationship-mapper"
+import { TimeMachine } from "@/components/ui/time-machine"
+import { UploadCommandCenter } from "@/components/ui/upload-command-center"
+import { LivePresenceCanvas } from "@/components/ui/live-presence-canvas"
+import { AgentExecutionTimeline } from "@/components/ui/agent-execution-timeline"
 
 
 
@@ -3101,8 +3126,8 @@ export function AnimatedGlobeDemo() {
   const [autoRotate, setAutoRotate] = React.useState(true)
 
   return (
-    <div className="demo-center" style={{ gap: 10 }}>
-      <div style={{ width: full ? "min(560px, 68dvh)" : 210 }}>
+    <div className="demo-center" style={{ gap: 8 }}>
+      <div style={{ width: full ? "min(560px, 68dvh)" : 186 }}>
         <AnimatedGlobe focusId={focusId} autoRotate={autoRotate} />
       </div>
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
@@ -3736,6 +3761,206 @@ export function ScrollytellingFigureDemo() {
   )
 }
 
+export function InertiaScrollContainerDemo() {
+  return (
+    <div className="demo-center">
+      <InertiaScrollContainer />
+    </div>
+  )
+}
+
+export function ProgressiveImageBlurUpDemo() {
+  return (
+    <div className="demo-center">
+      <ProgressiveImageBlurUp />
+    </div>
+  )
+}
+
+export function RubberBandOverscrollDemo() {
+  return (
+    <div className="demo-center">
+      <RubberBandOverscroll />
+    </div>
+  )
+}
+
+export function ScrollProgressRailDemo() {
+  return (
+    <div className="demo-center">
+      <ScrollProgressRail />
+    </div>
+  )
+}
+
+export function ScrollSnapChapterDemo() {
+  return (
+    <div className="demo-center">
+      <ScrollSnapChapter />
+    </div>
+  )
+}
+
+export function AnimatedGaugeDemo() {
+  return (
+    <div className="demo-center">
+      <AnimatedGauge />
+    </div>
+  )
+}
+
+export function FilmGrainOverlayDemo() {
+  return (
+    <div className="demo-center">
+      <FilmGrainOverlay />
+    </div>
+  )
+}
+
+export function ParticleConstellationDemo() {
+  return (
+    <div className="demo-center">
+      <ParticleConstellation />
+    </div>
+  )
+}
+
+export function TextDistortionStudioDemo() {
+  return (
+    <div className="demo-center">
+      <TextDistortionStudio />
+    </div>
+  )
+}
+
+export function RealityRevealDemo() {
+  return (
+    <div className="demo-center">
+      <RealityReveal />
+    </div>
+  )
+}
+
+export function InfiniteTunnelDemo() {
+  return (
+    <div className="demo-center">
+      <InfiniteTunnel />
+    </div>
+  )
+}
+
+export function LiquidMagnetDemo() {
+  return (
+    <div className="demo-center">
+      <LiquidMagnet />
+    </div>
+  )
+}
+
+export function JsonPlaygroundDemo() {
+  return (
+    <div className="demo-center">
+      <JsonPlayground />
+    </div>
+  )
+}
+
+export function ApiResponseExplorerDemo() {
+  return (
+    <div className="demo-center">
+      <ApiResponseExplorer />
+    </div>
+  )
+}
+
+export function CodeReviewLensDemo() {
+  return (
+    <div className="demo-center">
+      <CodeReviewLens />
+    </div>
+  )
+}
+
+export function ActionHistoryDemo() {
+  return (
+    <div className="demo-center">
+      <ActionHistory />
+    </div>
+  )
+}
+
+export function WorkflowBuilderDemo() {
+  return (
+    <div className="demo-center">
+      <WorkflowBuilder />
+    </div>
+  )
+}
+
+export function MemoryGraphDemo() {
+  return (
+    <div className="demo-center">
+      <MemoryGraph />
+    </div>
+  )
+}
+
+export function OrbitCardsDemo() {
+  return (
+    <div className="demo-center">
+      <OrbitCards />
+    </div>
+  )
+}
+
+export function CommandCenterDemo() {
+  return (
+    <div className="demo-center">
+      <CommandCenter />
+    </div>
+  )
+}
+
+export function RelationshipMapperDemo() {
+  return (
+    <div className="demo-center">
+      <RelationshipMapper />
+    </div>
+  )
+}
+
+export function TimeMachineDemo() {
+  return (
+    <div className="demo-center">
+      <TimeMachine />
+    </div>
+  )
+}
+
+export function UploadCommandCenterDemo() {
+  return (
+    <div className="demo-center">
+      <UploadCommandCenter />
+    </div>
+  )
+}
+
+export function LivePresenceCanvasDemo() {
+  return (
+    <div className="demo-center">
+      <LivePresenceCanvas />
+    </div>
+  )
+}
+
+export function AgentExecutionTimelineDemo() {
+  return (
+    <div className="demo-center">
+      <AgentExecutionTimeline />
+    </div>
+  )
+}
+
 /** slug → demo. One entry per catalogue entry. */
 export const DEMOS: Record<string, React.ComponentType> = {
   "tool-call": ToolCallDemo,
@@ -3890,4 +4115,29 @@ export const DEMOS: Record<string, React.ComponentType> = {
   "variable-weight-text": VariableWeightTextDemo,
   "masonry-reflow": MasonryReflowDemo,
   "scrollytelling-figure": ScrollytellingFigureDemo,
+  "inertia-scroll-container": InertiaScrollContainerDemo,
+  "progressive-image-blur-up": ProgressiveImageBlurUpDemo,
+  "rubber-band-overscroll": RubberBandOverscrollDemo,
+  "scroll-progress-rail": ScrollProgressRailDemo,
+  "scroll-snap-chapter": ScrollSnapChapterDemo,
+  "animated-gauge": AnimatedGaugeDemo,
+  "film-grain-overlay": FilmGrainOverlayDemo,
+  "particle-constellation": ParticleConstellationDemo,
+  "text-distortion-studio": TextDistortionStudioDemo,
+  "reality-reveal": RealityRevealDemo,
+  "infinite-tunnel": InfiniteTunnelDemo,
+  "liquid-magnet": LiquidMagnetDemo,
+  "json-playground": JsonPlaygroundDemo,
+  "api-response-explorer": ApiResponseExplorerDemo,
+  "code-review-lens": CodeReviewLensDemo,
+  "action-history": ActionHistoryDemo,
+  "workflow-builder": WorkflowBuilderDemo,
+  "memory-graph": MemoryGraphDemo,
+  "orbit-cards": OrbitCardsDemo,
+  "command-center": CommandCenterDemo,
+  "relationship-mapper": RelationshipMapperDemo,
+  "time-machine": TimeMachineDemo,
+  "upload-command-center": UploadCommandCenterDemo,
+  "live-presence-canvas": LivePresenceCanvasDemo,
+  "agent-execution-timeline": AgentExecutionTimelineDemo,
 }

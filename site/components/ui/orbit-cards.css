@@ -1,0 +1,131 @@
+/* orbit-cards — Spatial orbital card deck around a central focal ring. */
+.rg-obc {
+  --obc-fg: #ededef;
+  --obc-muted: rgba(237, 237, 239, 0.5);
+  --obc-line: rgba(255, 255, 255, 0.11);
+  --obc-surface: #17171d;
+  --obc-accent: var(--accent, #c01c3c);
+
+  width: 100%;
+  max-width: 344px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--obc-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  outline: none;
+}
+
+.rg-obc__stage {
+  position: relative;
+  height: 152px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: radial-gradient(75% 75% at 50% 50%, color-mix(in srgb, var(--obc-accent) 12%, transparent), transparent 72%);
+  box-shadow: inset 0 0 0 1px var(--obc-line);
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+}
+
+.rg-obc__stage:active {
+  cursor: grabbing;
+}
+
+.rg-obc__orbit-ring {
+  position: absolute;
+  width: 224px;
+  height: 54px;
+  border-radius: 999px;
+  border: 1px dashed var(--obc-line);
+  pointer-events: none;
+}
+
+.rg-obc__hub {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--obc-accent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--obc-accent) 65%, transparent);
+  pointer-events: none;
+}
+
+.rg-obc__card {
+  position: absolute;
+  width: 96px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 12px;
+  corner-shape: squircle;
+  background: var(--obc-surface);
+  box-shadow: inset 0 0 0 1px var(--obc-line), 0 8px 18px -6px rgba(0, 0, 0, 0.55);
+  color: var(--obc-fg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.rg-obc__card[data-active="on"] {
+  box-shadow: inset 0 0 0 1.4px var(--obc-accent), 0 10px 22px -8px rgba(0, 0, 0, 0.65);
+}
+
+.rg-obc__tag {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 8.5px;
+  text-transform: uppercase;
+  color: var(--obc-accent);
+}
+
+.rg-obc__title {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rg-obc__metric {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--obc-muted);
+}
+
+.rg-obc__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--obc-muted);
+}
+
+.rg-obc__controls button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--obc-accent);
+  cursor: pointer;
+}
+
+.rg-obc__focus {
+  color: var(--obc-fg);
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-obc,
+[data-theme="light"] .rg-obc:not(.card__stage *):not(.bento__stage *) {
+  --obc-fg: #18181b;
+  --obc-muted: rgba(24, 24, 27, 0.54);
+  --obc-line: rgba(0, 0, 0, 0.11);
+  --obc-surface: #ffffff;
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-obc__card,
+[data-theme="light"] .rg-obc:not(.card__stage *):not(.bento__stage *) .rg-obc__card {
+  box-shadow: inset 0 0 0 1px var(--obc-line), 0 6px 14px -6px rgba(0, 0, 0, 0.12);
+}

@@ -3190,6 +3190,531 @@
           "target": "components/ui/scrollytelling-figure.css"
         }
       ]
+    },
+    {
+      "name": "inertia-scroll-container",
+      "type": "registry:ui",
+      "title": "Inertia Scroll Container",
+      "description": "Smoothly damped momentum scroll substrate comparing raw vs lerped scroll progress.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/inertia-scroll-container.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/inertia-scroll-container.tsx"
+        },
+        {
+          "path": "site/components/ui/inertia-scroll-container.css",
+          "type": "registry:ui",
+          "target": "components/ui/inertia-scroll-container.css"
+        }
+      ]
+    },
+    {
+      "name": "progressive-image-blur-up",
+      "type": "registry:ui",
+      "title": "Progressive Image Blur-Up",
+      "description": "Ultra-light blurred LQIP preview sharpening cleanly as high-resolution media decodes.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/progressive-image-blur-up.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/progressive-image-blur-up.tsx"
+        },
+        {
+          "path": "site/components/ui/progressive-image-blur-up.css",
+          "type": "registry:ui",
+          "target": "components/ui/progressive-image-blur-up.css"
+        }
+      ]
+    },
+    {
+      "name": "rubber-band-overscroll",
+      "type": "registry:ui",
+      "title": "Rubber-Band Overscroll",
+      "description": "Elastic edge resistance on both top and bottom bounds with native spring settle.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/rubber-band-overscroll.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/rubber-band-overscroll.tsx"
+        },
+        {
+          "path": "site/components/ui/rubber-band-overscroll.css",
+          "type": "registry:ui",
+          "target": "components/ui/rubber-band-overscroll.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-progress-rail",
+      "type": "registry:ui",
+      "title": "Scroll Progress Rail",
+      "description": "Minimal reading-progress line with active section jump markers and percentage readout.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/scroll-progress-rail.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-progress-rail.tsx"
+        },
+        {
+          "path": "site/components/ui/scroll-progress-rail.css",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-progress-rail.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-snap-chapter",
+      "type": "registry:ui",
+      "title": "Scroll-Snap Chapter Scroller",
+      "description": "Mandatory snap chapters with vertical dot paging, keyboard arrows, and enter motion.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/scroll-snap-chapter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-snap-chapter.tsx"
+        },
+        {
+          "path": "site/components/ui/scroll-snap-chapter.css",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-snap-chapter.css"
+        }
+      ]
+    },
+    {
+      "name": "animated-gauge",
+      "type": "registry:ui",
+      "title": "Animated Gauge",
+      "description": "Semicircle SLO/capacity radial gauge whose needle springs with overshoot settle.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/animated-gauge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/animated-gauge.tsx"
+        },
+        {
+          "path": "site/components/ui/animated-gauge.css",
+          "type": "registry:ui",
+          "target": "components/ui/animated-gauge.css"
+        }
+      ]
+    },
+    {
+      "name": "film-grain-overlay",
+      "type": "registry:ui",
+      "title": "Film Grain Overlay",
+      "description": "GPU-cheap SVG fractalNoise texture layer with opacity controls and reduced-motion opt-out.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/film-grain-overlay.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/film-grain-overlay.tsx"
+        },
+        {
+          "path": "site/components/ui/film-grain-overlay.css",
+          "type": "registry:ui",
+          "target": "components/ui/film-grain-overlay.css"
+        }
+      ]
+    },
+    {
+      "name": "particle-constellation",
+      "type": "registry:ui",
+      "title": "Particle Constellation",
+      "description": "HiDPI canvas node constellation linking on proximity and reacting to pointer repulsion.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/particle-constellation.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/particle-constellation.tsx"
+        },
+        {
+          "path": "site/components/ui/particle-constellation.css",
+          "type": "registry:ui",
+          "target": "components/ui/particle-constellation.css"
+        }
+      ]
+    },
+    {
+      "name": "text-distortion-studio",
+      "type": "registry:ui",
+      "title": "Text Distortion Studio",
+      "description": "Pointer-reactive per-character wave, squish, pixel, and SVG displacement type studio.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/text-distortion-studio.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/text-distortion-studio.tsx"
+        },
+        {
+          "path": "site/components/ui/text-distortion-studio.css",
+          "type": "registry:ui",
+          "target": "components/ui/text-distortion-studio.css"
+        }
+      ]
+    },
+    {
+      "name": "reality-reveal",
+      "type": "registry:ui",
+      "title": "Reality Reveal",
+      "description": "Fluid cursor spotlight and displaced wipe revealing blueprint wireframe beneath UI surface.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/reality-reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/reality-reveal.tsx"
+        },
+        {
+          "path": "site/components/ui/reality-reveal.css",
+          "type": "registry:ui",
+          "target": "components/ui/reality-reveal.css"
+        }
+      ]
+    },
+    {
+      "name": "infinite-tunnel",
+      "type": "registry:ui",
+      "title": "Infinite Tunnel",
+      "description": "Perspective depth tunnel reacting to pointer steering, wheel speed boosts, and geometry.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/infinite-tunnel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/infinite-tunnel.tsx"
+        },
+        {
+          "path": "site/components/ui/infinite-tunnel.css",
+          "type": "registry:ui",
+          "target": "components/ui/infinite-tunnel.css"
+        }
+      ]
+    },
+    {
+      "name": "liquid-magnet",
+      "type": "registry:ui",
+      "title": "Liquid Magnet",
+      "description": "Viscous multi-blob metaball playground that attracts, merges, and separates around pointer.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/liquid-magnet.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/liquid-magnet.tsx"
+        },
+        {
+          "path": "site/components/ui/liquid-magnet.css",
+          "type": "registry:ui",
+          "target": "components/ui/liquid-magnet.css"
+        }
+      ]
+    },
+    {
+      "name": "json-playground",
+      "type": "registry:ui",
+      "title": "JSON Playground",
+      "description": "Dual tree/raw JSON playground with collapsible nodes, search highlight, validation, and path copy.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/json-playground.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/json-playground.tsx"
+        },
+        {
+          "path": "site/components/ui/json-playground.css",
+          "type": "registry:ui",
+          "target": "components/ui/json-playground.css"
+        }
+      ]
+    },
+    {
+      "name": "api-response-explorer",
+      "type": "registry:ui",
+      "title": "API Response Explorer",
+      "description": "HTTP response inspector pairing status pills, headers, JSON body copy, and timing waterfall.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/api-response-explorer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/api-response-explorer.tsx"
+        },
+        {
+          "path": "site/components/ui/api-response-explorer.css",
+          "type": "registry:ui",
+          "target": "components/ui/api-response-explorer.css"
+        }
+      ]
+    },
+    {
+      "name": "code-review-lens",
+      "type": "registry:ui",
+      "title": "Code Review Lens",
+      "description": "Annotated diff lens with line-level review pins, severity filters, threads, and resolve state.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/code-review-lens.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/code-review-lens.tsx"
+        },
+        {
+          "path": "site/components/ui/code-review-lens.css",
+          "type": "registry:ui",
+          "target": "components/ui/code-review-lens.css"
+        }
+      ]
+    },
+    {
+      "name": "action-history",
+      "type": "registry:ui",
+      "title": "Action History",
+      "description": "Branching undo/redo snapshot timeline with preview-before-restore and explicit rollback.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/action-history.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/action-history.tsx"
+        },
+        {
+          "path": "site/components/ui/action-history.css",
+          "type": "registry:ui",
+          "target": "components/ui/action-history.css"
+        }
+      ]
+    },
+    {
+      "name": "workflow-builder",
+      "type": "registry:ui",
+      "title": "Workflow Builder",
+      "description": "Connected agent workflow canvas with step palette additions, validation, and run simulation.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/workflow-builder.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/workflow-builder.tsx"
+        },
+        {
+          "path": "site/components/ui/workflow-builder.css",
+          "type": "registry:ui",
+          "target": "components/ui/workflow-builder.css"
+        }
+      ]
+    },
+    {
+      "name": "memory-graph",
+      "type": "registry:ui",
+      "title": "Memory Graph",
+      "description": "Searchable AI knowledge & memory graph spotlighting 1-hop neighbors and relation labels.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/memory-graph.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/memory-graph.tsx"
+        },
+        {
+          "path": "site/components/ui/memory-graph.css",
+          "type": "registry:ui",
+          "target": "components/ui/memory-graph.css"
+        }
+      ]
+    },
+    {
+      "name": "orbit-cards",
+      "type": "registry:ui",
+      "title": "Orbit Cards",
+      "description": "Spatial card orbit revolving around a central focal hub with drag rotation and focus zoom.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/orbit-cards.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/orbit-cards.tsx"
+        },
+        {
+          "path": "site/components/ui/orbit-cards.css",
+          "type": "registry:ui",
+          "target": "components/ui/orbit-cards.css"
+        }
+      ]
+    },
+    {
+      "name": "command-center",
+      "type": "registry:ui",
+      "title": "Command Center",
+      "description": "Fuzzy-searchable command router with recent action pills, shortcuts, and nested drilldown menus.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/command-center.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/command-center.tsx"
+        },
+        {
+          "path": "site/components/ui/command-center.css",
+          "type": "registry:ui",
+          "target": "components/ui/command-center.css"
+        }
+      ]
+    },
+    {
+      "name": "relationship-mapper",
+      "type": "registry:ui",
+      "title": "Relationship Mapper",
+      "description": "Draggable entity canvas supporting interactive node linking, typed edges, and unlink toggles.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/relationship-mapper.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/relationship-mapper.tsx"
+        },
+        {
+          "path": "site/components/ui/relationship-mapper.css",
+          "type": "registry:ui",
+          "target": "components/ui/relationship-mapper.css"
+        }
+      ]
+    },
+    {
+      "name": "time-machine",
+      "type": "registry:ui",
+      "title": "Time Machine",
+      "description": "Application snapshot scrubber with side-by-side baseline comparison and explicit restore.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/time-machine.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/time-machine.tsx"
+        },
+        {
+          "path": "site/components/ui/time-machine.css",
+          "type": "registry:ui",
+          "target": "components/ui/time-machine.css"
+        }
+      ]
+    },
+    {
+      "name": "upload-command-center",
+      "type": "registry:ui",
+      "title": "Upload Command Center",
+      "description": "Batch upload queue manager with aggregate progress, Pause/Resume/Retry, and priority promotion.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/upload-command-center.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/upload-command-center.tsx"
+        },
+        {
+          "path": "site/components/ui/upload-command-center.css",
+          "type": "registry:ui",
+          "target": "components/ui/upload-command-center.css"
+        }
+      ]
+    },
+    {
+      "name": "live-presence-canvas",
+      "type": "registry:ui",
+      "title": "Live Presence Canvas",
+      "description": "Multiplayer canvas showing remote peer cursors, active selection frames, and idle presence states.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/live-presence-canvas.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/live-presence-canvas.tsx"
+        },
+        {
+          "path": "site/components/ui/live-presence-canvas.css",
+          "type": "registry:ui",
+          "target": "components/ui/live-presence-canvas.css"
+        }
+      ]
+    },
+    {
+      "name": "agent-execution-timeline",
+      "type": "registry:ui",
+      "title": "Agent Execution Timeline",
+      "description": "Connected observability span stream with live append, tool duration metrics, and step retry.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/agent-execution-timeline.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/agent-execution-timeline.tsx"
+        },
+        {
+          "path": "site/components/ui/agent-execution-timeline.css",
+          "type": "registry:ui",
+          "target": "components/ui/agent-execution-timeline.css"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,149 @@
+/* memory-graph — Searchable AI knowledge & memory graph with 1-hop relationship labels. */
+.rg-mgr {
+  --mgr-fg: #ededef;
+  --mgr-muted: rgba(237, 237, 239, 0.52);
+  --mgr-line: rgba(255, 255, 255, 0.12);
+  --mgr-recess: rgba(255, 255, 255, 0.035);
+  --mgr-accent: var(--accent, #c01c3c);
+
+  width: 100%;
+  max-width: 344px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--mgr-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-mgr__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rg-mgr__search {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--mgr-recess);
+  box-shadow: inset 0 0 0 1px var(--mgr-line);
+  color: var(--mgr-fg);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  outline: none;
+}
+
+.rg-mgr__search::placeholder {
+  color: var(--mgr-muted);
+}
+
+.rg-mgr__count {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--mgr-muted);
+}
+
+.rg-mgr__canvas {
+  width: 100%;
+  height: 132px;
+  border-radius: 14px;
+  corner-shape: squircle;
+  background: var(--mgr-recess);
+  box-shadow: inset 0 0 0 1px var(--mgr-line);
+  display: block;
+}
+
+.rg-mgr__edge {
+  stroke: var(--mgr-line);
+  stroke-width: 1.2;
+}
+
+.rg-mgr__edge[data-active="on"] {
+  stroke: var(--mgr-accent);
+  stroke-width: 1.6;
+}
+
+.rg-mgr__rel {
+  fill: var(--mgr-accent);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 8.5px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #141418;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.rg-mgr__node-group {
+  outline: none;
+}
+
+.rg-mgr__node-group:focus-visible .rg-mgr__node {
+  stroke: var(--mgr-accent);
+  stroke-width: 2;
+}
+
+.rg-mgr__node-group[data-dim="on"] {
+  opacity: 0.42;
+}
+
+.rg-mgr__node {
+  fill: #18181d;
+  stroke: var(--mgr-line);
+  stroke-width: 1.2;
+}
+
+.rg-mgr__node[data-selected="on"] {
+  stroke: var(--mgr-accent);
+  stroke-width: 1.8;
+}
+
+.rg-mgr__node-text {
+  fill: var(--mgr-fg);
+  font-size: 8px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.rg-mgr__detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--mgr-muted);
+}
+
+.rg-mgr__kind {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9px;
+  text-transform: uppercase;
+  color: var(--mgr-accent);
+}
+
+.rg-mgr__fact {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-mgr,
+[data-theme="light"] .rg-mgr:not(.card__stage *):not(.bento__stage *) {
+  --mgr-fg: #18181b;
+  --mgr-muted: rgba(24, 24, 27, 0.54);
+  --mgr-line: rgba(0, 0, 0, 0.12);
+  --mgr-recess: rgba(0, 0, 0, 0.03);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-mgr__node,
+[data-theme="light"] .rg-mgr:not(.card__stage *):not(.bento__stage *) .rg-mgr__node {
+  fill: #ffffff;
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-mgr__rel,
+[data-theme="light"] .rg-mgr:not(.card__stage *):not(.bento__stage *) .rg-mgr__rel {
+  stroke: #f3f4f6;
+}

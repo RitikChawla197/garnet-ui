@@ -1,0 +1,117 @@
+.gt-docs,
+.gt-docs.comp__demo {
+  --bg: #0e0e12;
+  --fg: #ededf0;
+  --muted: #8a8a96;
+  --line: rgba(255, 255, 255, 0.09);
+  --accent: #c01c3c;
+
+  display: block;
+  padding: 0;
+  gap: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+html.light .gt-docs.comp__demo,
+.gt-docs.comp__demo[data-theme="light"] {
+  --bg: #ffffff;
+  --fg: #18181b;
+  --muted: #52525b;
+  --line: rgba(0, 0, 0, 0.1);
+}
+
+.gt-docs__top {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.gt-docs__brand {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gt-docs__cli {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+}
+
+.gt-docs__btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.gt-docs__grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.gt-docs__side,
+.gt-docs__toc {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gt-docs__article {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.gt-docs__title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.gt-docs__lead {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.gt-docs__lbl {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+@media (max-width: 1020px) {
+  .gt-docs__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gt-docs__cli {
+    display: none;
+  }
+}

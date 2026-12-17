@@ -10,6 +10,7 @@
   position: relative;
   width: 100%;
   max-width: 440px;
+  container-type: inline-size;
   padding: 12px 6px;
   color: var(--anb-fg);
   font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;

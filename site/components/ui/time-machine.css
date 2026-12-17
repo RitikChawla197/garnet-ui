@@ -1,0 +1,123 @@
+/* time-machine — Application snapshot scrubber with side-by-side baseline comparison. */
+.rg-tmc {
+  --tmc-fg: #ededef;
+  --tmc-muted: rgba(237, 237, 239, 0.5);
+  --tmc-line: rgba(255, 255, 255, 0.1);
+  --tmc-recess: rgba(255, 255, 255, 0.035);
+  --tmc-accent: var(--accent, #c01c3c);
+
+  width: 100%;
+  max-width: 344px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--tmc-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-tmc__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rg-tmc__ver {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.rg-tmc__restore {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 650;
+  color: var(--tmc-accent);
+  cursor: pointer;
+}
+
+.rg-tmc__compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.rg-tmc__col {
+  padding: 9px 10px;
+  border-radius: 12px;
+  corner-shape: squircle;
+  background: var(--tmc-recess);
+  box-shadow: inset 0 0 0 1px var(--tmc-line);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rg-tmc__col--cur {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tmc-accent) 45%, var(--tmc-line));
+}
+
+.rg-tmc__col-tag {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 8.5px;
+  color: var(--tmc-muted);
+}
+
+.rg-tmc__col--cur .rg-tmc__col-tag {
+  color: var(--tmc-accent);
+}
+
+.rg-tmc__val {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.rg-tmc__sub {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--tmc-muted);
+}
+
+.rg-tmc__scrubber {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rg-tmc__scrubber input[type="range"] {
+  width: 100%;
+  accent-color: var(--tmc-accent);
+  cursor: pointer;
+  margin: 0;
+}
+
+.rg-tmc__ticks {
+  display: flex;
+  justify-content: space-between;
+}
+
+.rg-tmc__ticks button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--tmc-muted);
+  cursor: pointer;
+}
+
+.rg-tmc__ticks button[data-active="on"] {
+  color: var(--tmc-accent);
+  font-weight: 650;
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-tmc,
+[data-theme="light"] .rg-tmc:not(.card__stage *):not(.bento__stage *) {
+  --tmc-fg: #18181b;
+  --tmc-muted: rgba(24, 24, 27, 0.54);
+  --tmc-line: rgba(0, 0, 0, 0.11);
+  --tmc-recess: rgba(0, 0, 0, 0.03);
+}

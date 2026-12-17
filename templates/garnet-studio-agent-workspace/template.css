@@ -1,0 +1,97 @@
+.gt-studio,
+.gt-studio.comp__demo {
+  --bg: #0e0e12;
+  --fg: #ededf0;
+  --muted: #8a8a96;
+  --line: rgba(255, 255, 255, 0.09);
+  --accent: #c01c3c;
+
+  display: block;
+  padding: 0;
+  gap: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+html.light .gt-studio.comp__demo,
+.gt-studio.comp__demo[data-theme="light"] {
+  --bg: #ffffff;
+  --fg: #18181b;
+  --muted: #52525b;
+  --line: rgba(0, 0, 0, 0.1);
+}
+
+.gt-studio__top {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.gt-studio__brand {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gt-studio__btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.gt-studio__grid {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.gt-studio__col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gt-studio__center {
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  padding: 0 20px;
+}
+
+.gt-studio__heading {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.gt-studio__card {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+@media (max-width: 1060px) {
+  .gt-studio__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gt-studio__center {
+    border-left: 0;
+    border-right: 0;
+    padding: 0;
+  }
+}

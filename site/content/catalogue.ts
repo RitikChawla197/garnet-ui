@@ -4604,6 +4604,577 @@ export function ArchitectureWalkthrough() {
   return <ScrollytellingFigure />
 }`,
   },
+  {
+    slug: "inertia-scroll-container",
+    title: "Inertia Scroll Container",
+    category: "Motion",
+    drop: "42",
+    tagline: "Smoothly damped momentum scroll substrate comparing raw vs lerped scroll progress.",
+    why: "Scroll-linked indicators and figures jump nervously on mouse wheels unless fed a softly damped progress value.",
+    interaction:
+      "Scroll inside the viewport or click Scroll ↓ to watch the --accent damped progress bar trail and settle organically behind raw scroll progress.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — lightweight native rAF inertia scroll substrate",
+    ],
+    props: [
+      { name: "damping", type: "number", def: "0.1", desc: "Linear interpolation damping rate (0.04–0.35)." },
+      { name: "onProgress", type: "(damped: number, raw: number) => void", desc: "Fires whenever damped progress settles toward raw progress." },
+    ],
+    usage: `import { InertiaScrollContainer } from "@/components/ui/inertia-scroll-container"
+
+export function SmoothScroller() {
+  return <InertiaScrollContainer damping={0.1} />
+}`,
+  },
+  {
+    slug: "progressive-image-blur-up",
+    title: "Progressive Image Blur-Up",
+    category: "Motion",
+    drop: "42",
+    tagline: "Ultra-light blurred LQIP preview sharpening cleanly as high-resolution media decodes.",
+    why: "Sharp content flashes look jarring over slow links; cross-fading from a soft blurred placeholder preserves composition while full artwork loads.",
+    interaction:
+      "Click Reload to trigger a simulated 2.1KB blurred preview sharpening from blur(18px) into crisp vector media.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — optical LQIP blur-to-sharp media decode",
+    ],
+    props: [
+      { name: "title", type: "string", def: '"Vector Horizon · 1.8x"', desc: "Caption overlay rendered once media resolves." },
+      { name: "decodeDelayMs", type: "number", def: "850", desc: "Simulated decode interval in milliseconds." },
+    ],
+    usage: `import { ProgressiveImageBlurUp } from "@/components/ui/progressive-image-blur-up"
+
+export function HeroMedia() {
+  return <ProgressiveImageBlurUp />
+}`,
+  },
+  {
+    slug: "rubber-band-overscroll",
+    title: "Rubber-Band Overscroll",
+    category: "Interaction",
+    drop: "42",
+    tagline: "Elastic edge resistance on both top and bottom bounds with native spring settle.",
+    why: "Web scroll boxes stop stiffly at bounds; applying non-linear iOS rubber-band damping makes compact lists feel physical.",
+    interaction:
+      "Drag upward or downward past the bounds to stretch rows with progressive resistance and watch the spring snap back cleanly on release.",
+    dependencies: ["motion"],
+    credits: [
+      "iOS UIScrollView bidirectional rubber-band resistance curve",
+    ],
+    props: [
+      { name: "items", type: "string[]", desc: "Ordered rows inside the elastic container." },
+    ],
+    usage: `import { RubberBandOverscroll } from "@/components/ui/rubber-band-overscroll"
+
+export function ElasticList() {
+  return <RubberBandOverscroll />
+}`,
+  },
+  {
+    slug: "scroll-progress-rail",
+    title: "Scroll Progress Rail",
+    category: "Motion",
+    drop: "42",
+    tagline: "Minimal reading-progress line with active section jump markers and percentage readout.",
+    why: "Long technical guides benefit from a unified reading progress bar combined with direct section jump anchors.",
+    interaction:
+      "Scroll the document viewport or click any section title along the rail to jump smoothly while syncing reading percentage.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — unified reading progress track & jump markers",
+    ],
+    props: [
+      { name: "sections", type: "RailDocSection[]", desc: "Document sections with id, title, and excerpt." },
+    ],
+    usage: `import { ScrollProgressRail } from "@/components/ui/scroll-progress-rail"
+
+export function ReaderRail() {
+  return <ScrollProgressRail />
+}`,
+  },
+  {
+    slug: "scroll-snap-chapter",
+    title: "Scroll-Snap Chapter Scroller",
+    category: "Marketing",
+    drop: "43",
+    tagline: "Mandatory snap chapters with vertical dot paging, keyboard arrows, and enter motion.",
+    why: "Interactive feature tours read best when each chapter snaps cleanly into frame with tactile dot indicators and arrow-key navigation.",
+    interaction:
+      "Scroll between full-pane chapters, use ArrowUp/ArrowDown keys, or click any vertical dot indicator to snap cleanly into view.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — CSS scroll-snap chapter tour",
+    ],
+    props: [
+      { name: "chapters", type: "SnapChapter[]", desc: "Ordered story chapters with id, tag, title, and copy." },
+    ],
+    usage: `import { ScrollSnapChapter } from "@/components/ui/scroll-snap-chapter"
+
+export function ProductTour() {
+  return <ScrollSnapChapter />
+}`,
+  },
+  {
+    slug: "animated-gauge",
+    title: "Animated Gauge",
+    category: "AI Kit",
+    drop: "43",
+    tagline: "Semicircle SLO/capacity radial gauge whose needle springs with overshoot settle.",
+    why: "Capacity utilization, SLO compliance, and load thresholds scan immediately on a multi-band radial dial with semantic emerald/amber/--accent zones.",
+    interaction:
+      "Click threshold presets (32%, 74%, 94%) or pass a live value prop to swing the dial needle across semantic arcs with spring overshoot.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — SLO & capacity threshold radial gauge",
+    ],
+    props: [
+      { name: "value", type: "number", desc: "Controlled numeric metric between 0 and 100." },
+      { name: "label", type: "string", def: '"Capacity Load"', desc: "Metric label displayed below readout." },
+      { name: "unit", type: "string", def: '"%"', desc: "Unit suffix printed next to numeric value." },
+    ],
+    usage: `import { AnimatedGauge } from "@/components/ui/animated-gauge"
+
+export function LoadDial() {
+  return <AnimatedGauge value={74} label="Capacity Load" />
+}`,
+  },
+  {
+    slug: "film-grain-overlay",
+    title: "Film Grain Overlay",
+    category: "Motion",
+    drop: "43",
+    tagline: "GPU-cheap SVG fractalNoise texture layer with opacity controls and reduced-motion opt-out.",
+    why: "Minimal dark surfaces gain subtle physical warmth with an ultra-light animated analog noise texture that respects reduced motion.",
+    interaction:
+      "Adjust grain opacity (5%, 12%, 22%) or toggle animated shift vs static mode over the surface composition.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — SVG fractalNoise surface texture overlay",
+    ],
+    props: [
+      { name: "opacity", type: "number", def: "0.12", desc: "Texture layer opacity (0.04–0.22)." },
+      { name: "animated", type: "boolean", def: "true", desc: "Enable subtle step grain animation (disabled under reduced motion)." },
+      { name: "title", type: "string", def: '"Analog Surface"', desc: "Foreground sample label." },
+    ],
+    usage: `import { FilmGrainOverlay } from "@/components/ui/film-grain-overlay"
+
+export function TextureFrame() {
+  return <FilmGrainOverlay opacity={0.12} />
+}`,
+  },
+  {
+    slug: "particle-constellation",
+    title: "Particle Constellation",
+    category: "Motion",
+    drop: "44",
+    tagline: "HiDPI canvas node constellation linking on proximity and reacting to pointer repulsion.",
+    why: "Interactive hero backdrops look alive when drifting nodes connect dynamically and react cleanly to cursor physics while honoring reduced motion.",
+    interaction:
+      "Hover over the stage to connect and repel or attract nearby nodes, or toggle node density between Low, Med, and High.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — interactive HiDPI canvas constellation",
+    ],
+    props: [
+      { name: "density", type: '"low" | "med" | "high"', def: '"med"', desc: "Number of rendered constellation particles (24 / 40 / 60)." },
+      { name: "connectionDistance", type: "number", def: "76", desc: "Maximum pixel distance to link nodes with proximity edges." },
+      { name: "force", type: '"repel" | "attract"', def: '"repel"', desc: "Cursor force direction around the pointer." },
+    ],
+    usage: `import { ParticleConstellation } from "@/components/ui/particle-constellation"
+
+export function HeroBackdrop() {
+  return <ParticleConstellation density="med" force="repel" />
+}`,
+  },
+  {
+    slug: "text-distortion-studio",
+    title: "Text Distortion Studio",
+    category: "Motion",
+    drop: "44",
+    tagline: "Pointer-reactive per-character wave, squish, pixel, and SVG displacement type studio.",
+    why: "Campaign headlines and creative hero typography stand out when letters bend and displace physically under cursor movement.",
+    interaction:
+      "Sweep your pointer across the headline and switch between Wave, Warp, Squish, and Pixel distortion modes or Soft/Strong intensity.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — per-character & SVG displacement typography studio",
+    ],
+    props: [
+      { name: "text", type: "string", def: '"GARNET MOTION"', desc: "Headline rendered across reactive glyphs." },
+      { name: "preset", type: '"wave" | "warp" | "squish" | "pixel"', def: '"wave"', desc: "Active character or filter distortion preset." },
+      { name: "intensity", type: "number", def: "0.9", desc: "Multiplier for displacement amplitude." },
+    ],
+    usage: `import { TextDistortionStudio } from "@/components/ui/text-distortion-studio"
+
+export function KineticTitle() {
+  return <TextDistortionStudio text="GARNET MOTION" preset="wave" />
+}`,
+  },
+  {
+    slug: "reality-reveal",
+    title: "Reality Reveal",
+    category: "Motion",
+    drop: "44",
+    tagline: "Fluid cursor spotlight and displaced wipe revealing blueprint wireframe beneath UI surface.",
+    why: "Product storytelling and before/after comparisons feel far more tactile with a soft fluid mask pass instead of rigid static splitters.",
+    interaction:
+      "Move across the stage to spotlight the underlying mesh wireframe, toggle between Fluid Brush and Split Wipe, or nudge with Left/Right arrow keys.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — spotlight mask & wireframe reveal",
+    ],
+    props: [
+      { name: "mode", type: '"brush" | "wipe"', def: '"brush"', desc: "Localized radial spotlight brush or horizontal wipe." },
+      { name: "softness", type: "number", def: "26", desc: "Mask feathering radius in pixels." },
+    ],
+    usage: `import { RealityReveal } from "@/components/ui/reality-reveal"
+
+export function SurfaceInspector() {
+  return <RealityReveal mode="brush" />
+}`,
+  },
+  {
+    slug: "infinite-tunnel",
+    title: "Infinite Tunnel",
+    category: "Motion",
+    drop: "44",
+    tagline: "Perspective depth tunnel reacting to pointer steering, wheel speed boosts, and geometry.",
+    why: "Hero stages gain immediate spatial depth with an accent-anchored wireframe tunnel that accelerates on wheel scroll and freezes cleanly on reduced motion.",
+    interaction:
+      "Move pointer to steer vanishing depth, scroll wheel inside the stage to boost velocity, or switch between Diamond, Square, and Ring geometry.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — HiDPI perspective depth tunnel",
+    ],
+    props: [
+      { name: "shape", type: '"diamond" | "square" | "ring"', def: '"diamond"', desc: "Perspective frame geometry." },
+      { name: "speed", type: "number", def: "1", desc: "Travel velocity multiplier (0 pauses travel)." },
+    ],
+    usage: `import { InfiniteTunnel } from "@/components/ui/infinite-tunnel"
+
+export function DepthStage() {
+  return <InfiniteTunnel shape="diamond" speed={1} />
+}`,
+  },
+  {
+    slug: "liquid-magnet",
+    title: "Liquid Magnet",
+    category: "Interaction",
+    drop: "44",
+    tagline: "Viscous multi-blob metaball playground that attracts, merges, and separates around pointer.",
+    why: "Interactive portfolios need tactile magnetic blobs with tunable viscosity and palette beyond static hover highlights.",
+    interaction:
+      "Move pointer inside the field to pull droplets together through an SVG metaball threshold filter, or toggle Viscosity and Palette.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — SVG alpha-threshold metaball physics field",
+    ],
+    props: [
+      { name: "blobs", type: "number", def: "6", desc: "Count of viscous physics droplets (4–9)." },
+      { name: "attraction", type: "number", def: "0.9", desc: "Force multiplier pulling droplets toward pointer." },
+      { name: "palette", type: '"accent" | "mono"', def: '"accent"', desc: "Color mode for primary blobs." },
+    ],
+    usage: `import { LiquidMagnet } from "@/components/ui/liquid-magnet"
+
+export function MetaballHero() {
+  return <LiquidMagnet blobs={6} palette="accent" />
+}`,
+  },
+  {
+    slug: "json-playground",
+    title: "JSON Playground",
+    category: "Interaction",
+    drop: "45",
+    tagline: "Dual tree/raw JSON playground with collapsible nodes, search highlight, validation, and path copy.",
+    why: "Developer tools and schema settings need instant JSON validation, formatting, and pointer path copying in one compact inspector.",
+    interaction:
+      "Expand or collapse branches, search keys to highlight matches, click Path to copy JSON pointer, or switch to Raw to edit, Format, or Minify.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — dual tree/raw JSON playground compound",
+    ],
+    props: [
+      { name: "value", type: "string | Record<string, unknown>", desc: "Initial JSON string or object." },
+      { name: "onChange", type: "(next: string) => void", desc: "Callback triggered whenever valid JSON updates." },
+    ],
+    usage: `import { JsonPlayground } from "@/components/ui/json-playground"
+
+export function ConfigEditor() {
+  return <JsonPlayground />
+}`,
+  },
+  {
+    slug: "api-response-explorer",
+    title: "API Response Explorer",
+    category: "Interaction",
+    drop: "45",
+    tagline: "HTTP response inspector pairing status pills, headers, JSON body copy, and timing waterfall.",
+    why: "Developer portals and API playgrounds need clear inspection across payload body, headers, and DNS/TLS/TTFB timing phases.",
+    interaction:
+      "Switch between Body, Headers, and Timing tabs or test 200 / 429 / 500 preset payloads and copy response values.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — HTTP response & timing explorer compound",
+    ],
+    props: [
+      { name: "response", type: "ApiResponsePayload", desc: "Controlled HTTP response object with status, headers, body, and timing." },
+    ],
+    usage: `import { ApiResponseExplorer } from "@/components/ui/api-response-explorer"
+
+export function EndpointDebug() {
+  return <ApiResponseExplorer />
+}`,
+  },
+  {
+    slug: "code-review-lens",
+    title: "Code Review Lens",
+    category: "AI Kit",
+    drop: "45",
+    tagline: "Annotated diff lens with line-level review pins, severity filters, threads, and resolve state.",
+    why: "AI coding assistants and PR reviewers need threaded, resolvable feedback pinned directly to specific code lines.",
+    interaction:
+      "Click severity pins on annotated lines to inspect threaded feedback, filter by All / Warn / Note, and toggle Resolve or Reopen.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — line-level code annotation compound",
+    ],
+    props: [
+      { name: "filename", type: "string", def: '"src/edge-client.ts"', desc: "File path shown in the header." },
+      { name: "lines", type: "CodeReviewThread[]", desc: "Code lines and optional threaded review comments." },
+    ],
+    usage: `import { CodeReviewLens } from "@/components/ui/code-review-lens"
+
+export function ReviewPanel() {
+  return <CodeReviewLens filename="src/edge-client.ts" />
+}`,
+  },
+  {
+    slug: "action-history",
+    title: "Action History",
+    category: "Interaction",
+    drop: "45",
+    tagline: "Branching undo/redo snapshot timeline with preview-before-restore and explicit rollback.",
+    why: "Complex builders and canvas editors need non-linear branching history where operators can preview earlier states before restoring.",
+    interaction:
+      "Select any snapshot row along Main or Alt branches to preview its diff summary, step with Undo/Redo, or click Restore.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — branching undo/redo timeline",
+    ],
+    props: [
+      { name: "nodes", type: "HistoryNodeItem[]", desc: "Ordered main and branched state snapshots." },
+      { name: "onRestore", type: "(node: HistoryNodeItem) => void", desc: "Callback invoked when restoring or stepping state." },
+    ],
+    usage: `import { ActionHistory } from "@/components/ui/action-history"
+
+export function HistoryDrawer() {
+  return <ActionHistory />
+}`,
+  },
+  {
+    slug: "workflow-builder",
+    title: "Workflow Builder",
+    category: "Agent",
+    drop: "45",
+    tagline: "Connected agent workflow canvas with step palette additions, validation, and run simulation.",
+    why: "Automation builders need composable node, edge, and palette primitives paired with live deterministic step execution.",
+    interaction:
+      "Add steps from the palette (+ Filter, + Webhook), click any node to inspect its configuration, and run Simulate to trace active edges.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — composable agent workflow builder compound",
+    ],
+    props: [
+      { name: "initialNodes", type: "WorkflowStepNode[]", desc: "Initial ordered automation pipeline nodes." },
+    ],
+    usage: `import { WorkflowBuilder } from "@/components/ui/workflow-builder"
+
+export function AutomationCanvas() {
+  return <WorkflowBuilder />
+}`,
+  },
+  {
+    slug: "memory-graph",
+    title: "Memory Graph",
+    category: "Agent",
+    drop: "45",
+    tagline: "Searchable AI knowledge & memory graph spotlighting 1-hop neighbors and relation labels.",
+    why: "Persistent AI assistants need transparent memory inspection showing how preferences, entities, and facts link together.",
+    interaction:
+      "Type in Focus memory node or click any node pill to spotlight connected 1-hop neighbors, relationship labels, and stored detail.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — AI knowledge & memory relationship graph",
+    ],
+    props: [
+      { name: "nodes", type: "MemoryNode[]", desc: "Graph entities, preferences, and facts with coordinates." },
+      { name: "edges", type: "MemoryEdge[]", desc: "Directed semantic relationships connecting nodes." },
+    ],
+    usage: `import { MemoryGraph } from "@/components/ui/memory-graph"
+
+export function AssistantMemory() {
+  return <MemoryGraph />
+}`,
+  },
+  {
+    slug: "orbit-cards",
+    title: "Orbit Cards",
+    category: "Motion",
+    drop: "46",
+    tagline: "Spatial card orbit revolving around a central focal hub with drag rotation and focus zoom.",
+    why: "Product galleries and architectural showcases feel more tangible when cards orbit in depth rather than cycling behind flat pagination arrows.",
+    interaction:
+      "Drag horizontally across the ring, click any card to orbit it forward or zoom it in focus, or step with Left/Right arrow keys.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — spatial orbital card carousel",
+    ],
+    props: [
+      { name: "cards", type: "OrbitCardItem[]", desc: "Cards distributed evenly along the 3D orbital ellipse." },
+    ],
+    usage: `import { OrbitCards } from "@/components/ui/orbit-cards"
+
+export function FeatureOrbit() {
+  return <OrbitCards />
+}`,
+  },
+  {
+    slug: "command-center",
+    title: "Command Center",
+    category: "Interaction",
+    drop: "46",
+    tagline: "Fuzzy-searchable command router with recent action pills, shortcuts, and nested drilldown menus.",
+    why: "Power-user tools move faster when nested workspace controls and recent history live inside one keyboard-first launcher.",
+    interaction:
+      "Type to filter grouped actions, drill into Switch Theme or Route Subagent Pool sub-menus, or press Backspace / Escape to step back up.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — nested keyboard command center",
+    ],
+    props: [
+      { name: "commands", type: "CommandEntry[]", desc: "Grouped actions with optional shortcuts and nested children." },
+      { name: "onExecute", type: "(entry: CommandEntry) => void", desc: "Fires when a leaf command is executed." },
+    ],
+    usage: `import { CommandCenter } from "@/components/ui/command-center"
+
+export function AppLauncher() {
+  return <CommandCenter />
+}`,
+  },
+  {
+    slug: "relationship-mapper",
+    title: "Relationship Mapper",
+    category: "Interaction",
+    drop: "46",
+    tagline: "Draggable entity canvas supporting interactive node linking, typed edges, and unlink toggles.",
+    why: "Service dependency maps and CRM records become clear when teams can reposition entities and wire typed connections directly in place.",
+    interaction:
+      "Drag node pills around the surface, choose Owns / Depends / Syncs, and click two nodes sequentially to create or remove links.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — interactive entity relationship mapper",
+    ],
+    props: [
+      { name: "initialNodes", type: "MapperNode[]", desc: "Initial canvas nodes with labels and coordinates." },
+      { name: "initialLinks", type: "MapperLink[]", desc: "Initial typed relationships between nodes." },
+    ],
+    usage: `import { RelationshipMapper } from "@/components/ui/relationship-mapper"
+
+export function ServiceGraph() {
+  return <RelationshipMapper />
+}`,
+  },
+  {
+    slug: "time-machine",
+    title: "Time Machine",
+    category: "Interaction",
+    drop: "46",
+    tagline: "Application snapshot scrubber with side-by-side baseline comparison and explicit restore.",
+    why: "Builders and audit logs need clear temporal previewing comparing baseline metrics against historical states before rolling back.",
+    interaction:
+      "Drag the version range slider or click v1.0–v1.5 ticks to preview state deltas against baseline and trigger Restore state.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — temporal snapshot scrubber & diff comparator",
+    ],
+    props: [
+      { name: "snapshots", type: "SnapshotState[]", desc: "Ordered application state snapshots with version, latency, and diff count." },
+      { name: "onRestore", type: "(snap: SnapshotState) => void", desc: "Fires when restoring the previewed snapshot." },
+    ],
+    usage: `import { TimeMachine } from "@/components/ui/time-machine"
+
+export function SnapshotViewer() {
+  return <TimeMachine />
+}`,
+  },
+  {
+    slug: "upload-command-center",
+    title: "Upload Command Center",
+    category: "Interaction",
+    drop: "46",
+    tagline: "Batch upload queue manager with aggregate progress, Pause/Resume/Retry, and priority promotion.",
+    why: "Multi-file media and training-data workflows require per-item error recovery, pause toggles, and priority bumping.",
+    interaction:
+      "Enqueue synthetic files, promote queued files with ↑, pause active transfers, or click Retry on failed uploads.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — stateful batch upload queue controller",
+    ],
+    props: [
+      { name: "initialQueue", type: "QueuedUploadItem[]", desc: "Initial file transfer queue items." },
+    ],
+    usage: `import { UploadCommandCenter } from "@/components/ui/upload-command-center"
+
+export function TransferManager() {
+  return <UploadCommandCenter />
+}`,
+  },
+  {
+    slug: "live-presence-canvas",
+    title: "Live Presence Canvas",
+    category: "Interaction",
+    drop: "46",
+    tagline: "Multiplayer canvas showing remote peer cursors, active selection frames, and idle presence states.",
+    why: "Collaborative editors reduce accidental overwrites when every peer's cursor, idle status, and selected block stays visible.",
+    interaction:
+      "Move pointer across the canvas to track your live cursor, click blocks to claim selection, or toggle Simulate idle on a remote collaborator.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — shared collaborative selection canvas",
+    ],
+    props: [
+      { name: "collaborators", type: "PresenceCollaborator[]", desc: "Connected peers with state, color, and active selection." },
+    ],
+    usage: `import { LivePresenceCanvas } from "@/components/ui/live-presence-canvas"
+
+export function SharedBoard() {
+  return <LivePresenceCanvas />
+}`,
+  },
+  {
+    slug: "agent-execution-timeline",
+    title: "Agent Execution Timeline",
+    category: "Agent",
+    drop: "46",
+    tagline: "Connected observability span stream with live append, tool duration metrics, and step retry.",
+    why: "Long-running agent loops require transparent span timing, inline tool output inspection, and one-click retry on failed tool steps.",
+    interaction:
+      "Click + Append step to stream new spans live, expand any tool row to read its output, or click Retry on errored steps.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — live agent observability span stream",
+    ],
+    props: [
+      { name: "initialEvents", type: "ExecutionEvent[]", desc: "Ordered agent execution events and statuses." },
+    ],
+    usage: `import { AgentExecutionTimeline } from "@/components/ui/agent-execution-timeline"
+
+export function TraceStream() {
+  return <AgentExecutionTimeline />
+}`,
+  },
 ]
 
 export const bySlug = (slug: string) => ENTRIES.find((e) => e.slug === slug)

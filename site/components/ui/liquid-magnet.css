@@ -1,0 +1,94 @@
+/* liquid-magnet — Viscous multi-blob metaball attraction field with SVG gooey filter. */
+.rg-lmg {
+  --lmg-fg: #ededef;
+  --lmg-muted: rgba(237, 237, 239, 0.5);
+  --lmg-line: rgba(255, 255, 255, 0.1);
+  --lmg-blob: #e4e4ec;
+  --lmg-accent: var(--accent, #c01c3c);
+
+  width: 100%;
+  max-width: 344px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--lmg-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-lmg__stage {
+  position: relative;
+  height: 148px;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: radial-gradient(80% 70% at 50% 50%, color-mix(in srgb, var(--lmg-accent) 11%, transparent), transparent 72%), #111115;
+  box-shadow: inset 0 0 0 1px var(--lmg-line);
+  overflow: hidden;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.rg-lmg__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.rg-lmg__blob {
+  fill: var(--lmg-blob);
+  opacity: 0.9;
+}
+
+.rg-lmg__blob--hi {
+  fill: var(--lmg-accent);
+}
+
+.rg-lmg[data-palette="mono"] .rg-lmg__blob--hi {
+  fill: var(--lmg-blob);
+}
+
+.rg-lmg__caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  text-align: center;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--lmg-muted);
+  pointer-events: none;
+}
+
+.rg-lmg__controls {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.rg-lmg__controls button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--lmg-muted);
+  cursor: pointer;
+}
+
+.rg-lmg__controls button[data-active="on"] {
+  color: var(--lmg-accent);
+  font-weight: 650;
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-lmg,
+[data-theme="light"] .rg-lmg:not(.card__stage *):not(.bento__stage *) {
+  --lmg-fg: #18181b;
+  --lmg-muted: rgba(24, 24, 27, 0.5);
+  --lmg-line: rgba(0, 0, 0, 0.11);
+  --lmg-blob: #27272f;
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-lmg__stage,
+[data-theme="light"] .rg-lmg:not(.card__stage *):not(.bento__stage *) .rg-lmg__stage {
+  background: radial-gradient(80% 70% at 50% 50%, color-mix(in srgb, var(--lmg-accent) 9%, transparent), transparent 72%), #f7f7fb;
+}

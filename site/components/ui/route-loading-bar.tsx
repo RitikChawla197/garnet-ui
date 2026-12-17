@@ -80,7 +80,7 @@ export function RouteLoadingBar({
         </AnimatePresence>
 
         <div className="rg-rlb__body">
-          <AnimatePresence mode="wait" initial={false}>
+          <AnimatePresence mode="popLayout" initial={false}>
             <motion.span
               key={status}
               className="rg-rlb__state"
@@ -88,7 +88,7 @@ export function RouteLoadingBar({
               initial={reduced ? undefined : { opacity: 0, y: 3, filter: "blur(3px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               exit={reduced ? undefined : { opacity: 0, y: -3, filter: "blur(3px)" }}
-              transition={reduced ? INSTANT : SWAP}
+              transition={reduced ? INSTANT : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             >
               {status === "loading" && `Loading route… ${Math.round(pct)}%`}
               {status === "complete" && "Route hydrated"}

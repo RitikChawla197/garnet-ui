@@ -1,0 +1,165 @@
+/* live-presence-canvas — Shared collaborative canvas with peer cursors and block selections. */
+.rg-lpc {
+  --lpc-fg: #ededef;
+  --lpc-muted: rgba(237, 237, 239, 0.5);
+  --lpc-line: rgba(255, 255, 255, 0.11);
+  --lpc-recess: rgba(255, 255, 255, 0.035);
+  --lpc-accent: var(--accent, #c01c3c);
+
+  width: 100%;
+  max-width: 344px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--lpc-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-lpc__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-lpc__peers {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rg-lpc__peer {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9px;
+  color: var(--lpc-muted);
+}
+
+.rg-lpc__peer[data-state="idle"] {
+  opacity: 0.5;
+}
+
+.rg-lpc__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+}
+
+.rg-lpc__dot--you {
+  background: var(--lpc-accent);
+}
+
+.rg-lpc__idle-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--lpc-accent);
+  cursor: pointer;
+  flex: none;
+}
+
+.rg-lpc__surface {
+  position: relative;
+  height: 132px;
+  padding: 12px;
+  border-radius: 14px;
+  corner-shape: squircle;
+  background: var(--lpc-recess);
+  box-shadow: inset 0 0 0 1px var(--lpc-line);
+  overflow: hidden;
+}
+
+.rg-lpc__blocks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  height: 100%;
+}
+
+.rg-lpc__block {
+  border: 0;
+  border-radius: 10px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px var(--lpc-line);
+  color: var(--lpc-fg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rg-lpc__block[data-you="on"] {
+  box-shadow: inset 0 0 0 1.4px var(--lpc-accent);
+}
+
+.rg-lpc__blk-owner {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 8px;
+  color: var(--lpc-muted);
+}
+
+.rg-lpc__blk-title {
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.rg-lpc__blk-sub {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 8.5px;
+  color: var(--lpc-muted);
+}
+
+.rg-lpc__cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 3px;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.rg-lpc__cursor[data-idle="on"] {
+  opacity: 0.4;
+}
+
+.rg-lpc__cursor--you {
+  color: var(--lpc-accent);
+}
+
+.rg-lpc__tag {
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-size: 8.5px;
+  font-weight: 650;
+  color: #0e0e12;
+  margin-top: 6px;
+}
+
+.rg-lpc__tag--you {
+  background: var(--lpc-accent);
+  color: #ffffff;
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-lpc,
+[data-theme="light"] .rg-lpc:not(.card__stage *):not(.bento__stage *) {
+  --lpc-fg: #18181b;
+  --lpc-muted: rgba(24, 24, 27, 0.54);
+  --lpc-line: rgba(0, 0, 0, 0.11);
+  --lpc-recess: rgba(0, 0, 0, 0.03);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-lpc__block,
+[data-theme="light"] .rg-lpc:not(.card__stage *):not(.bento__stage *) .rg-lpc__block {
+  background: #ffffff;
+}

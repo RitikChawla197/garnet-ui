@@ -1,0 +1,95 @@
+/* text-distortion-studio — Pointer-reactive per-character warp & displacement type studio. */
+.rg-tds {
+  --tds-fg: #ededef;
+  --tds-muted: rgba(237, 237, 239, 0.48);
+  --tds-line: rgba(255, 255, 255, 0.1);
+  --tds-accent: var(--accent, #c01c3c);
+
+  width: 100%;
+  max-width: 344px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--tds-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-tds__stage {
+  position: relative;
+  height: 146px;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: radial-gradient(80% 70% at 50% 100%, color-mix(in srgb, var(--tds-accent) 10%, transparent), transparent 72%), #121216;
+  box-shadow: inset 0 0 0 1px var(--tds-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.rg-tds__svg-defs {
+  position: absolute;
+}
+
+.rg-tds__word {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  user-select: none;
+}
+
+.rg-tds__char {
+  display: inline-block;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), color 0.15s ease;
+  will-change: transform;
+}
+
+.rg-tds__hint {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--tds-muted);
+}
+
+.rg-tds__controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.rg-tds__controls button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--tds-muted);
+  cursor: pointer;
+}
+
+.rg-tds__controls button[data-active="on"] {
+  color: var(--tds-accent);
+  font-weight: 650;
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-tds,
+[data-theme="light"] .rg-tds:not(.card__stage *):not(.bento__stage *) {
+  --tds-fg: #18181b;
+  --tds-muted: rgba(24, 24, 27, 0.5);
+  --tds-line: rgba(0, 0, 0, 0.1);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-tds__stage,
+[data-theme="light"] .rg-tds:not(.card__stage *):not(.bento__stage *) .rg-tds__stage {
+  background: radial-gradient(80% 70% at 50% 100%, color-mix(in srgb, var(--tds-accent) 8%, transparent), transparent 72%), #f7f7fb;
+}

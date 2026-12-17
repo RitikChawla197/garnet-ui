@@ -1,0 +1,139 @@
+/* agent-execution-timeline — Connected agent observability stream with append and retry. */
+.rg-aet {
+  --aet-fg: #ededef;
+  --aet-muted: rgba(237, 237, 239, 0.5);
+  --aet-line: rgba(255, 255, 255, 0.1);
+  --aet-recess: rgba(255, 255, 255, 0.035);
+  --aet-ok: #3fb98a;
+  --aet-err: #e5484d;
+  --aet-accent: var(--accent, #c01c3c);
+
+  width: 100%;
+  max-width: 344px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--aet-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-aet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rg-aet__total {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--aet-muted);
+}
+
+.rg-aet__append {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 650;
+  color: var(--aet-accent);
+  cursor: pointer;
+}
+
+.rg-aet__list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rg-aet__item {
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: var(--aet-recess);
+  box-shadow: inset 0 0 0 1px var(--aet-line);
+}
+
+.rg-aet__item[data-status="error"] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--aet-err) 55%, transparent);
+}
+
+.rg-aet__row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rg-aet__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--aet-ok);
+  flex: none;
+}
+
+.rg-aet__item[data-status="error"] .rg-aet__dot {
+  background: var(--aet-err);
+}
+
+.rg-aet__grp {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 8.5px;
+  text-transform: uppercase;
+  color: var(--aet-muted);
+  width: 34px;
+  flex: none;
+}
+
+.rg-aet__tool {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--aet-fg);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rg-aet__ms {
+  margin-left: auto;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9px;
+  color: var(--aet-muted);
+  flex: none;
+}
+
+.rg-aet__retry {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 650;
+  color: var(--aet-accent);
+  cursor: pointer;
+  flex: none;
+}
+
+.rg-aet__out {
+  margin-left: 13px;
+  margin-top: 4px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--aet-muted);
+  overflow: hidden;
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-aet,
+[data-theme="light"] .rg-aet:not(.card__stage *):not(.bento__stage *) {
+  --aet-fg: #18181b;
+  --aet-muted: rgba(24, 24, 27, 0.54);
+  --aet-line: rgba(0, 0, 0, 0.11);
+  --aet-recess: rgba(0, 0, 0, 0.03);
+  --aet-ok: #059669;
+  --aet-err: #dc2626;
+}

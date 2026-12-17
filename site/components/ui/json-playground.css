@@ -1,0 +1,243 @@
+/* json-playground — Dual tree & raw editable JSON inspector with validation and path copy. */
+.rg-jpl {
+  --jpl-fg: #ededef;
+  --jpl-muted: rgba(237, 237, 239, 0.5);
+  --jpl-line: rgba(255, 255, 255, 0.1);
+  --jpl-recess: rgba(255, 255, 255, 0.035);
+  --jpl-ok: #3fb98a;
+  --jpl-err: #e5484d;
+  --jpl-accent: var(--accent, #c01c3c);
+
+  width: 100%;
+  max-width: 344px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--jpl-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-jpl__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rg-jpl__tabs {
+  display: inline-flex;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.rg-jpl__tabs button,
+.rg-jpl__actions button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--jpl-muted);
+  cursor: pointer;
+}
+
+.rg-jpl__tabs button[data-active="on"] {
+  color: var(--jpl-accent);
+  font-weight: 650;
+}
+
+.rg-jpl__actions {
+  display: inline-flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.rg-jpl__actions button:hover:not(:disabled) {
+  color: var(--jpl-fg);
+}
+
+.rg-jpl__actions button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.rg-jpl__search {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--jpl-recess);
+  box-shadow: inset 0 0 0 1px var(--jpl-line);
+  color: var(--jpl-fg);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  outline: none;
+}
+
+.rg-jpl__search::placeholder {
+  color: var(--jpl-muted);
+}
+
+.rg-jpl__body,
+.rg-jpl__raw-wrap {
+  height: 132px;
+  overflow-y: auto;
+  border-radius: 12px;
+  corner-shape: squircle;
+  padding: 8px 10px;
+  background: var(--jpl-recess);
+  box-shadow: inset 0 0 0 1px var(--jpl-line);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.rg-jpl__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 1px;
+  padding-bottom: 1px;
+  border-radius: 4px;
+}
+
+.rg-jpl__row[data-match="on"] {
+  background: color-mix(in srgb, var(--jpl-accent) 16%, transparent);
+}
+
+.rg-jpl__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rg-jpl__chev {
+  display: inline-block;
+  width: 9px;
+  color: var(--jpl-muted);
+  transition: transform 0.14s ease;
+}
+
+.rg-jpl__chev[data-open="on"] {
+  transform: rotate(90deg);
+}
+
+.rg-jpl__key {
+  color: var(--jpl-fg);
+  font-weight: 600;
+}
+
+.rg-jpl__count {
+  color: var(--jpl-muted);
+  font-size: 9.5px;
+}
+
+.rg-jpl__val--str {
+  color: #8fe3c0;
+}
+
+.rg-jpl__val--num {
+  color: color-mix(in srgb, var(--jpl-accent) 80%, #fff);
+}
+
+.rg-jpl__val--bool {
+  color: #93c5fd;
+}
+
+.rg-jpl__val--null {
+  color: var(--jpl-muted);
+}
+
+.rg-jpl__copy {
+  margin-left: auto;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--jpl-muted);
+  font-family: inherit;
+  font-size: 9px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.rg-jpl__row:hover .rg-jpl__copy,
+.rg-jpl__copy:focus-visible {
+  opacity: 1;
+  color: var(--jpl-accent);
+}
+
+.rg-jpl__textarea {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--jpl-fg);
+  font: inherit;
+  resize: none;
+  outline: none;
+}
+
+.rg-jpl__error {
+  color: var(--jpl-err);
+  font-size: 10px;
+}
+
+.rg-jpl__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--jpl-muted);
+}
+
+.rg-jpl__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--jpl-err);
+}
+
+.rg-jpl__status[data-ok="on"] {
+  color: var(--jpl-ok);
+}
+
+.rg-jpl__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-jpl,
+[data-theme="light"] .rg-jpl:not(.card__stage *):not(.bento__stage *) {
+  --jpl-fg: #18181b;
+  --jpl-muted: rgba(24, 24, 27, 0.52);
+  --jpl-line: rgba(0, 0, 0, 0.11);
+  --jpl-recess: rgba(0, 0, 0, 0.03);
+  --jpl-ok: #059669;
+  --jpl-err: #dc2626;
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-jpl__val--str,
+[data-theme="light"] .rg-jpl:not(.card__stage *):not(.bento__stage *) .rg-jpl__val--str {
+  color: #047857;
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-jpl__val--num,
+[data-theme="light"] .rg-jpl:not(.card__stage *):not(.bento__stage *) .rg-jpl__val--num {
+  color: var(--jpl-accent);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-jpl__val--bool,
+[data-theme="light"] .rg-jpl:not(.card__stage *):not(.bento__stage *) .rg-jpl__val--bool {
+  color: #2563eb;
+}
