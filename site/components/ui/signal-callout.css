@@ -1,0 +1,291 @@
+/* signal-callout — inline diegetic branch/anomaly callout with hex waveform & trace drawer. */
+.rg-sig {
+  --sig-shell: #141416;
+  --sig-recess: #0d0d10;
+  --sig-raise: #242429;
+  --sig-fg: #ededef;
+  --sig-muted: #868593;
+  --sig-accent: var(--accent, #c01c3c);
+  --sig-tone: var(--sig-accent);
+  --sig-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    0 8px 22px -12px rgba(0, 0, 0, 0.68);
+
+  width: 100%;
+  max-width: 390px;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: var(--sig-shell);
+  color: var(--sig-fg);
+  box-shadow: var(--sig-shadow);
+  overflow: hidden;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  transition: box-shadow 0.2s ease;
+}
+
+.rg-sig[data-tone="trace"] {
+  --sig-tone: #3fb98a;
+}
+
+.rg-sig[data-tone="amber"] {
+  --sig-tone: #f59e0b;
+}
+
+.rg-sig[data-open="on"] {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--sig-tone) 38%, rgba(255, 255, 255, 0.08)),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 12px 28px -12px color-mix(in srgb, var(--sig-tone) 32%, #000000);
+}
+
+.rg-sig__trigger {
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  background:
+    radial-gradient(
+      70% 140% at 8% 50%,
+      color-mix(in srgb, var(--sig-tone) 13%, transparent),
+      transparent 70%
+    );
+  color: inherit;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+}
+
+.rg-sig__trigger:hover .rg-sig__arrow svg {
+  transform: translate(1.5px, -1.5px);
+}
+
+.rg-sig[data-open="on"] .rg-sig__trigger:hover .rg-sig__arrow svg {
+  transform: rotate(180deg);
+}
+
+/* Hex Emblem & Oscilloscope Pulse */
+.rg-sig__hex {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: var(--sig-tone);
+  flex: none;
+}
+
+.rg-sig__hex-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.rg-sig__hex-stroke {
+  fill: color-mix(in srgb, var(--sig-tone) 14%, var(--sig-recess));
+  stroke: color-mix(in srgb, var(--sig-tone) 46%, transparent);
+}
+
+.rg-sig__wave {
+  position: relative;
+  z-index: 1;
+  width: 17px;
+  height: 12px;
+}
+
+.rg-sig__wave-base {
+  opacity: 0.34;
+}
+
+.rg-sig__wave-pulse {
+  stroke-dasharray: 9 22;
+  animation: rg-sig-wave 2.4s linear infinite;
+}
+
+@keyframes rg-sig-wave {
+  to {
+    stroke-dashoffset: -31;
+  }
+}
+
+.rg-sig__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+  min-width: 0;
+  flex: 1;
+}
+
+.rg-sig__eyebrow {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sig-tone);
+}
+
+.rg-sig__label {
+  font-size: 12.5px;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  color: var(--sig-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-sig__arrow {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sig-muted);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  flex: none;
+  transition: color 0.16s ease, background 0.16s ease;
+}
+
+.rg-sig__arrow svg {
+  transition: transform 0.2s ease;
+}
+
+.rg-sig[data-open="on"] .rg-sig__arrow svg {
+  transform: rotate(180deg);
+}
+
+.rg-sig__trigger:hover .rg-sig__arrow {
+  color: var(--sig-fg);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Expandable Trace Body */
+.rg-sig__body {
+  overflow: hidden;
+}
+
+.rg-sig__inner {
+  margin: 0 10px 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: var(--sig-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.rg-sig__detail {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.48;
+  color: var(--sig-muted);
+}
+
+.rg-sig__foot {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rg-sig__metrics {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rg-sig__metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.rg-sig__metric dt {
+  font-size: 10px;
+  color: var(--sig-muted);
+}
+
+.rg-sig__metric dd {
+  margin: 0;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-weight: 630;
+  color: var(--sig-fg);
+}
+
+.rg-sig__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 620;
+  text-decoration: none;
+  color: #ffffff;
+  background: var(--sig-tone);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+}
+
+.rg-sig__trigger:focus-visible,
+.rg-sig__action:focus-visible {
+  outline: 2px solid var(--sig-tone);
+  outline-offset: 2px;
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-sig,
+[data-theme="light"] .rg-sig:not(.card__stage *):not(.bento__stage *) {
+  --sig-shell: #ffffff;
+  --sig-recess: #f4f4f9;
+  --sig-raise: #ededf3;
+  --sig-fg: #18181b;
+  --sig-muted: #6c6b78;
+  --sig-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.055),
+    0 2px 6px rgba(0, 0, 0, 0.05),
+    0 8px 20px -8px rgba(0, 0, 0, 0.09),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-sig[data-tone="trace"],
+[data-theme="light"] .rg-sig[data-tone="trace"]:not(.card__stage *):not(.bento__stage *) {
+  --sig-tone: #059669;
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-sig[data-tone="amber"],
+[data-theme="light"] .rg-sig[data-tone="amber"]:not(.card__stage *):not(.bento__stage *) {
+  --sig-tone: #d97706;
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-sig__arrow,
+[data-theme="light"] .rg-sig:not(.card__stage *):not(.bento__stage *) .rg-sig__arrow {
+  background: rgba(0, 0, 0, 0.045);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-sig__inner,
+[data-theme="light"] .rg-sig:not(.card__stage *):not(.bento__stage *) .rg-sig__inner {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.065);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-sig__foot,
+[data-theme="light"] .rg-sig:not(.card__stage *):not(.bento__stage *) .rg-sig__foot {
+  border-top-color: rgba(0, 0, 0, 0.065);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-sig__wave-pulse {
+    animation: none;
+  }
+}

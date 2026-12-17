@@ -138,23 +138,26 @@
 }
 
 .rg-reason__word {
-  display: inline;
+  display: inline-block;
+  will-change: opacity, filter;
 }
 
 .rg-reason__caret {
   display: inline-block;
-  width: 2px;
-  height: 13px;
-  margin-left: 3px;
-  border-radius: 1px;
-  vertical-align: -2px;
+  width: 6px;
+  height: 6px;
+  margin-left: 5px;
+  border-radius: 999px;
+  vertical-align: 0.08em;
   background: var(--rs-fg);
-  animation: rg-reason-pulse 0.9s steps(2, start) infinite;
+  opacity: 0.65;
+  will-change: translate, opacity;
+  animation: rg-reason-pulse 1.4s ease-in-out infinite;
 }
 
 @keyframes rg-reason-pulse {
-  0%, 100% { opacity: 0.25; }
-  50% { opacity: 1; }
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.78; }
 }
 
 @media (prefers-reduced-motion: reduce) {

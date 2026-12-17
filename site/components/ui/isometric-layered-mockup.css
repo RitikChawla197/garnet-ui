@@ -1,86 +1,83 @@
-/* isometric-layered-mockup — 3D isometric stacked UI planes with fan toggle. */
+/* isometric-layered-mockup — Accessible 3D isometric architecture stack with synced layer tabs. */
 .rg-ilm {
-  --ilm-shell: #141416;
-  --ilm-recess: #0d0d10;
+  --ilm-shell: #16161a;
+  --ilm-recess: #0e0e11;
   --ilm-raise: #242429;
-  --ilm-fg: #ededef;
-  --ilm-muted: #868593;
+  --ilm-border: rgba(255, 255, 255, 0.09);
+  --ilm-fg: #f4f4f5;
+  --ilm-muted: #8f9099;
   --ilm-accent: var(--accent, #c01c3c);
-  --ilm-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
-    0 12px 28px -12px rgba(0, 0, 0, 0.65);
+  --ilm-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -12px rgba(0, 0, 0, 0.65);
 
   width: 100%;
   padding: 10px 12px;
-  border-radius: 20px;
-  corner-shape: squircle;
+  border-radius: 16px;
+  border: 1px solid var(--ilm-border);
   background: var(--ilm-shell);
   color: var(--ilm-fg);
   box-shadow: var(--ilm-shadow);
   display: flex;
   flex-direction: column;
   gap: 8px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 .rg-ilm__stage {
-  height: 144px;
-  border-radius: 14px;
-  corner-shape: squircle;
+  height: 168px;
+  border-radius: 12px;
   background: var(--ilm-recess);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
   display: grid;
   place-items: center;
-  perspective: 720px;
   overflow: hidden;
 }
 
 .rg-ilm__stack {
   position: relative;
-  width: 196px;
-  height: 64px;
-  display: grid;
-  place-items: center;
-  transform: rotateX(48deg) rotateZ(-26deg);
-  transform-style: preserve-3d;
+  width: 224px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 10px;
+  transform: perspective(760px) rotateX(24deg) rotateZ(-9deg);
 }
 
 .rg-ilm[data-reduced="on"] .rg-ilm__stack {
   transform: none;
-  display: flex;
-  flex-direction: column;
   width: 90%;
-  height: auto;
   gap: 4px;
 }
 
 .rg-ilm__plane {
-  grid-area: 1 / 1;
   width: 100%;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 10px 12px;
-  border: 0;
-  border-radius: 12px;
-  background: rgba(26, 26, 32, 0.92);
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(24, 24, 29, 0.94);
   color: var(--ilm-fg);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 12px 20px -8px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.7);
   cursor: pointer;
-  transition: box-shadow 0.18s ease, background 0.18s ease;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.rg-ilm__plane:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(32, 32, 39, 0.98);
 }
 
 .rg-ilm__plane[data-active="on"] {
-  background: color-mix(in srgb, var(--ilm-accent) 18%, rgba(26, 26, 32, 0.96));
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--ilm-accent) 62%, rgba(255, 255, 255, 0.18)),
-    0 14px 24px -8px rgba(0, 0, 0, 0.78);
+  background: color-mix(in srgb, var(--ilm-accent) 18%, rgba(24, 24, 29, 0.98));
+  border-color: color-mix(in srgb, var(--ilm-accent) 70%, rgba(255, 255, 255, 0.2));
+  box-shadow: 0 14px 26px -8px rgba(0, 0, 0, 0.78);
 }
 
 .rg-ilm__plane:focus-visible,
+.rg-ilm__tab:focus-visible,
 .rg-ilm__toggle:focus-visible {
   outline: 2px solid var(--ilm-accent);
   outline-offset: 2px;
@@ -106,12 +103,60 @@
   color: var(--ilm-muted);
 }
 
+.rg-ilm__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.rg-ilm__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 7px;
+  border: 1px solid var(--ilm-border);
+  background: var(--ilm-recess);
+  color: var(--ilm-muted);
+  font-size: 10.5px;
+  font-weight: 550;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.rg-ilm__tab:hover {
+  color: var(--ilm-fg);
+  background: var(--ilm-raise);
+}
+
+.rg-ilm__tab[data-active="on"] {
+  background: var(--ilm-raise);
+  color: var(--ilm-fg);
+  border-color: color-mix(in srgb, var(--ilm-accent) 55%, var(--ilm-border));
+}
+
+.rg-ilm__tab-num {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--ilm-accent);
+}
+
+.rg-ilm__tab-lbl {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .rg-ilm__inspector {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 4px 2px 0;
+  min-height: 30px;
+  padding-top: 2px;
 }
 
 .rg-ilm__info {
@@ -122,13 +167,13 @@
 }
 
 .rg-ilm__info-title {
-  font-size: 12px;
-  font-weight: 610;
+  font-size: 11.5px;
+  font-weight: 600;
   color: var(--ilm-fg);
 }
 
 .rg-ilm__info-sub {
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--ilm-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -137,18 +182,55 @@
 
 .rg-ilm__toggle {
   flex: none;
-  padding: 4px 10px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--ilm-raise);
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--ilm-border);
+  background: var(--ilm-recess);
   color: var(--ilm-fg);
-  font-size: 11px;
-  font-weight: 580;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  font-size: 10.5px;
+  font-weight: 560;
   cursor: pointer;
+  transition: background-color 140ms ease;
 }
 
-.rg-ilm__toggle[aria-pressed="true"] {
-  background: color-mix(in srgb, var(--ilm-accent) 22%, var(--ilm-raise));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ilm-accent) 50%, transparent);
+.rg-ilm__toggle:hover {
+  background: var(--ilm-raise);
+}
+
+/* Light mode support */
+.light .rg-ilm:not(.dark *),
+[data-theme="light"] .rg-ilm:not(.dark *) {
+  --ilm-shell: #ffffff;
+  --ilm-recess: #f4f4f5;
+  --ilm-raise: #e4e4e7;
+  --ilm-border: rgba(0, 0, 0, 0.09);
+  --ilm-fg: #18181b;
+  --ilm-muted: #71717a;
+  --ilm-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 22px -10px rgba(0, 0, 0, 0.08);
+}
+
+.light .rg-ilm:not(.dark *) .rg-ilm__stage,
+[data-theme="light"] .rg-ilm:not(.dark *) .rg-ilm__stage {
+  border-color: rgba(0, 0, 0, 0.07);
+}
+
+.light .rg-ilm:not(.dark *) .rg-ilm__plane,
+[data-theme="light"] .rg-ilm:not(.dark *) .rg-ilm__plane {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #18181b;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.15);
+}
+
+.light .rg-ilm:not(.dark *) .rg-ilm__plane:hover,
+[data-theme="light"] .rg-ilm:not(.dark *) .rg-ilm__plane:hover {
+  background: #fafafa;
+  border-color: rgba(0, 0, 0, 0.22);
+}
+
+.light .rg-ilm:not(.dark *) .rg-ilm__plane[data-active="on"],
+[data-theme="light"] .rg-ilm:not(.dark *) .rg-ilm__plane[data-active="on"] {
+  background: color-mix(in srgb, var(--ilm-accent) 10%, #ffffff);
+  border-color: var(--ilm-accent);
 }

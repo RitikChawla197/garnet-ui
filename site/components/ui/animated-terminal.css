@@ -1,0 +1,159 @@
+/* animated-terminal — bare-typographic hairline CLI terminal without heavy chrome. */
+.rg-trm {
+  --trm-fg: #ededef;
+  --trm-muted: rgba(237, 237, 239, 0.45);
+  --trm-line: rgba(255, 255, 255, 0.08);
+  --trm-ok: #3fb98a;
+  --trm-info: #60a5fa;
+  --trm-accent: var(--accent, #c01c3c);
+
+  width: 100%;
+  max-width: 400px;
+  color: var(--trm-fg);
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+}
+
+.rg-trm:focus-visible {
+  outline: 2px solid var(--trm-accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.rg-trm__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px 8px;
+  border-bottom: 1px solid var(--trm-line);
+}
+
+.rg-trm__dots {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border-radius: 1.5px;
+  background: var(--trm-accent);
+  flex: none;
+}
+
+.rg-trm__dots span {
+  display: none;
+}
+
+.rg-trm__title {
+  flex: 1;
+  font-size: 11px;
+  font-weight: 540;
+  color: var(--trm-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-trm__actions {
+  display: inline-flex;
+  gap: 10px;
+  flex: none;
+}
+
+.rg-trm__btn {
+  padding: 1px 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 540;
+  color: var(--trm-muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.rg-trm__btn:hover {
+  color: var(--trm-fg);
+}
+
+.rg-trm__btn:focus-visible {
+  outline: 2px solid var(--trm-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.rg-trm__body {
+  padding: 11px 2px 4px;
+  min-height: 114px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11.5px;
+  line-height: 1.58;
+}
+
+.rg-trm__cmd-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  word-break: break-all;
+}
+
+.rg-trm__prompt {
+  color: var(--trm-accent);
+  font-weight: 700;
+  flex: none;
+}
+
+.rg-trm__cmd {
+  color: var(--trm-fg);
+  font-family: inherit;
+}
+
+.rg-trm__cursor {
+  display: inline-block;
+  width: 2px;
+  height: 12px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  border-radius: 1px;
+  background: var(--trm-accent);
+  animation: rg-trm-blink 0.9s steps(2, start) infinite;
+}
+
+@keyframes rg-trm-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.rg-trm__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 16px;
+  border-left: 1px solid var(--trm-line);
+}
+
+.rg-trm__line {
+  color: var(--trm-muted);
+}
+
+.rg-trm__line[data-tone="success"] {
+  color: var(--trm-ok);
+  font-weight: 600;
+}
+
+.rg-trm__line[data-tone="info"] {
+  color: var(--trm-info);
+}
+
+.rg-trm__line[data-tone="accent"] {
+  color: var(--trm-accent);
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-trm,
+[data-theme="light"] .rg-trm:not(.card__stage *):not(.bento__stage *) {
+  --trm-fg: #18181b;
+  --trm-muted: rgba(24, 24, 27, 0.48);
+  --trm-line: rgba(0, 0, 0, 0.09);
+  --trm-ok: #059669;
+  --trm-info: #2563eb;
+}

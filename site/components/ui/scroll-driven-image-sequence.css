@@ -1,34 +1,36 @@
-/* scroll-driven-image-sequence — HiDPI canvas frame scrubber driven by scroll. */
+/* scroll-driven-image-sequence — smooth spring-interpolated 60fps sequence scrubber. */
 .rg-sdi {
   --sdi-shell: #141416;
   --sdi-recess: #0d0d10;
+  --sdi-raise: #242429;
   --sdi-fg: #ededef;
   --sdi-muted: #868593;
   --sdi-accent: var(--accent, #c01c3c);
   --sdi-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
     0 12px 28px -12px rgba(0, 0, 0, 0.65);
 
   width: 100%;
-  border-radius: 20px;
-  corner-shape: squircle;
+  border-radius: 16px;
   background: var(--sdi-shell);
   color: var(--sdi-fg);
   box-shadow: var(--sdi-shadow);
-  overflow: hidden;
+  padding: 8px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 .rg-sdi__scroller {
+  position: relative;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow-x: hidden;
+  border-radius: 12px;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
 }
 
 .rg-sdi__scroller:focus-visible {
   outline: 2px solid var(--sdi-accent);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
 .rg-sdi__runway {
@@ -42,7 +44,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 11px 14px 12px;
+  padding: 8px 10px;
   gap: 6px;
 }
 
@@ -53,10 +55,34 @@
   gap: 8px;
 }
 
+.rg-sdi__hud-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .rg-sdi__title {
   font-size: 12px;
-  font-weight: 610;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.rg-sdi__play {
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  background: var(--sdi-raise);
   color: var(--sdi-fg);
+  font-size: 10.5px;
+  font-weight: 560;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.rg-sdi__play[data-on="on"] {
+  border-color: var(--sdi-accent);
+  color: var(--sdi-accent);
 }
 
 .rg-sdi__counter {
@@ -65,45 +91,56 @@
   font-weight: 600;
   color: var(--sdi-accent);
   font-variant-numeric: tabular-nums;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--sdi-accent) 14%, var(--sdi-recess));
 }
 
 .rg-sdi__canvas {
+  --sdi-accent: var(--accent, #c01c3c);
   width: 100%;
-  flex: 1;
-  min-height: 112px;
-  display: block;
-  border-radius: 12px;
+  flex: 1 1 0;
+  min-height: 92px;
+  border-radius: 10px;
   background: var(--sdi-recess);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
 }
 
 .rg-sdi__foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 10px;
 }
 
 .rg-sdi__hint {
   font-size: 10.5px;
   color: var(--sdi-muted);
+  white-space: nowrap;
 }
 
-.rg-sdi__rail {
-  width: 72px;
-  height: 3px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  overflow: hidden;
-  flex: none;
+.rg-sdi__scrubber {
+  flex: 1;
+  min-width: 72px;
+  height: 4px;
+  accent-color: var(--sdi-accent);
+  cursor: pointer;
 }
 
-.rg-sdi__fill {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: var(--sdi-accent);
+/* Light theme override */
+.light .rg-sdi:not(.dark *),
+[data-theme="light"] .rg-sdi:not(.dark *) {
+  --sdi-shell: #ffffff;
+  --sdi-recess: #f4f4f5;
+  --sdi-raise: #e4e4e7;
+  --sdi-fg: #18181b;
+  --sdi-muted: #71717a;
+  --sdi-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 8px 22px -10px rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), var(--sdi-shadow);
+}
+
+.light .rg-sdi:not(.dark *) .rg-sdi__play,
+[data-theme="light"] .rg-sdi:not(.dark *) .rg-sdi__play {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.light .rg-sdi:not(.dark *) .rg-sdi__canvas,
+[data-theme="light"] .rg-sdi:not(.dark *) .rg-sdi__canvas {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07);
 }

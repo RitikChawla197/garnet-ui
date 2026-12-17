@@ -1,35 +1,37 @@
-/* parallax-layers — multi-depth GPU transform bands on scroll. */
+/* parallax-layers — 5-depth GPU parallax bands combining scroll progress & pointer response. */
 .rg-plx {
   --plx-shell: #141416;
   --plx-recess: #0d0d10;
   --plx-raise: #242429;
   --plx-fg: #ededef;
-  --plx-muted: #868593;
+  --plx-muted: #8f9099;
+  --plx-grid: rgba(255, 255, 255, 0.08);
   --plx-accent: var(--accent, #c01c3c);
   --plx-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
-    0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 12px 28px -12px rgba(0, 0, 0, 0.68);
 
   width: 100%;
-  border-radius: 20px;
-  corner-shape: squircle;
-  background: var(--plx-recess);
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--plx-shell);
   color: var(--plx-fg);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  overflow: hidden;
+  box-shadow: var(--plx-shadow);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 .rg-plx__scroller {
   overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow-x: hidden;
+  border-radius: 11px;
+  background: var(--plx-recess);
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
 }
 
 .rg-plx__scroller:focus-visible {
   outline: 2px solid var(--plx-accent);
-  outline-offset: -2px;
+  outline-offset: 2px;
 }
 
 .rg-plx__runway {
@@ -40,84 +42,146 @@
 .rg-plx__sticky {
   position: sticky;
   top: 0;
+  overflow: hidden;
   display: grid;
   place-items: center;
-  padding: 14px;
-  overflow: hidden;
+  padding: 16px;
 }
 
-.rg-plx__back {
+.rg-plx__grid {
   position: absolute;
-  inset: 14px;
-  border-radius: 14px;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  inset: -24px;
+  background-image: radial-gradient(var(--plx-grid) 1px, transparent 1px);
   background-size: 16px 16px;
-  border: 1px dashed rgba(255, 255, 255, 0.09);
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
-  padding: 8px 10px;
   pointer-events: none;
 }
 
-.rg-plx__depth {
+.rg-plx__far {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  height: calc(100% - 28px);
+  border-radius: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.11);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--plx-accent) 10%, transparent),
+    transparent 60%
+  );
+  padding: 9px 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.rg-plx__ruler-tag {
   font-family: var(--mono, ui-monospace, monospace);
-  font-size: 10px;
+  font-size: 9.5px;
   color: var(--plx-muted);
+}
+
+.rg-plx__ruler-bars {
+  display: flex;
+  gap: 3px;
+}
+
+.rg-plx__ruler-bars i {
+  display: block;
+  width: 2px;
+  height: 8px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .rg-plx__mid {
   position: relative;
   z-index: 2;
-  width: 82%;
-  padding: 14px 16px;
-  border-radius: 16px;
-  corner-shape: squircle;
-  background: var(--plx-shell);
-  box-shadow: var(--plx-shadow);
+  width: 78%;
+  max-width: 300px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(22, 22, 26, 0.88);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
 .rg-plx__eyebrow {
   font-family: var(--mono, ui-monospace, monospace);
-  font-size: 10px;
-  font-weight: 640;
+  font-size: 9.5px;
+  font-weight: 600;
   color: var(--plx-accent);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
 }
 
 .rg-plx__title {
-  margin: 4px 0 0;
-  font-size: 13.5px;
+  margin: 0;
+  font-size: 14px;
   font-weight: 620;
+  letter-spacing: -0.02em;
   color: var(--plx-fg);
 }
 
 .rg-plx__sub {
-  margin: 3px 0 0;
-  font-size: 11.5px;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.35;
   color: var(--plx-muted);
 }
 
-.rg-plx__front {
-  position: relative;
+.rg-plx__near {
+  position: absolute;
+  top: 22px;
+  right: 18px;
   z-index: 3;
-  justify-self: end;
-  margin-right: 12px;
-  margin-top: -12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(26, 26, 31, 0.92);
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.65);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  pointer-events: none;
+}
+
+.rg-plx__near-lbl {
+  color: var(--plx-muted);
+}
+
+.rg-plx__near-val {
+  color: #34d399;
+  font-weight: 600;
+}
+
+.rg-plx__front {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
+  z-index: 4;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 5px 10px;
+  border: 0;
   border-radius: 999px;
   background: var(--plx-raise);
   color: var(--plx-fg);
   font-family: var(--mono, ui-monospace, monospace);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
   box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--plx-accent) 42%, rgba(255, 255, 255, 0.14)),
+    inset 0 0 0 1px color-mix(in srgb, var(--plx-accent) 44%, rgba(255, 255, 255, 0.14)),
     0 10px 22px -6px rgba(0, 0, 0, 0.72);
+  cursor: pointer;
 }
 
 .rg-plx__dot {
@@ -125,4 +189,51 @@
   height: 6px;
   border-radius: 999px;
   background: var(--plx-accent);
+}
+
+/* Light theme override */
+.light .rg-plx:not(.dark *),
+[data-theme="light"] .rg-plx:not(.dark *) {
+  --plx-shell: #ffffff;
+  --plx-recess: #f4f4f5;
+  --plx-raise: #18181b;
+  --plx-fg: #18181b;
+  --plx-muted: #71717a;
+  --plx-grid: rgba(0, 0, 0, 0.1);
+  --plx-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), 0 8px 22px -10px rgba(0, 0, 0, 0.08);
+}
+
+.light .rg-plx:not(.dark *) .rg-plx__far,
+[data-theme="light"] .rg-plx:not(.dark *) .rg-plx__far {
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.light .rg-plx:not(.dark *) .rg-plx__ruler-bars i,
+[data-theme="light"] .rg-plx:not(.dark *) .rg-plx__ruler-bars i {
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.light .rg-plx:not(.dark *) .rg-plx__mid,
+[data-theme="light"] .rg-plx:not(.dark *) .rg-plx__mid {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(0, 0, 0, 0.09);
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.14);
+}
+
+.light .rg-plx:not(.dark *) .rg-plx__near,
+[data-theme="light"] .rg-plx:not(.dark *) .rg-plx__near {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.12);
+}
+
+.light .rg-plx:not(.dark *) .rg-plx__near-val,
+[data-theme="light"] .rg-plx:not(.dark *) .rg-plx__near-val {
+  color: #15803d;
+}
+
+.light .rg-plx:not(.dark *) .rg-plx__front,
+[data-theme="light"] .rg-plx:not(.dark *) .rg-plx__front {
+  background: #18181b;
+  color: #ffffff;
 }

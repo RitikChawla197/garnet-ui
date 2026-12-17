@@ -1,0 +1,253 @@
+/* serpentine-branch-timeline — solid S-curve spine, bifurcating twigs & faceted diamond gems. */
+.rg-srp {
+  --srp-fg: #ededef;
+  --srp-muted: rgba(237, 237, 239, 0.46);
+  --srp-hover: rgba(237, 237, 239, 0.85);
+  --srp-line: rgba(255, 255, 255, 0.12);
+  --srp-twig-dim: rgba(255, 255, 255, 0.14);
+  --srp-gem-fill: #141416;
+  --srp-accent: var(--accent, #c01c3c);
+
+  width: 100%;
+  max-width: 344px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--srp-fg);
+}
+
+.rg-srp__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.rg-srp__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 560;
+  color: rgba(237, 237, 239, 0.72);
+  letter-spacing: -0.01em;
+}
+
+.rg-srp__title-ico {
+  width: 14px;
+  height: 14px;
+  color: var(--srp-accent);
+  flex: none;
+}
+
+.rg-srp__meta-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 38px;
+  height: 18px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--srp-accent) 13%, rgba(255, 255, 255, 0.04));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--srp-accent) 30%, transparent);
+  overflow: hidden;
+}
+
+.rg-srp__meta-pill {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 650;
+  color: var(--srp-accent);
+  line-height: 1;
+}
+
+/* S-Curve List + Centered Bifurcating SVG Spine */
+.rg-srp__list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rg-srp__rail-box {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 64px;
+  margin-left: -32px;
+  pointer-events: none;
+}
+
+.rg-srp__svg {
+  display: block;
+  overflow: visible;
+}
+
+.rg-srp__spine-base {
+  stroke: var(--srp-line);
+}
+
+.rg-srp__spine-fill {
+  stroke: var(--srp-accent);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--srp-accent) 40%, transparent));
+}
+
+.rg-srp__twig-base {
+  stroke: var(--srp-twig-dim);
+}
+
+.rg-srp__twig-active {
+  stroke: var(--srp-accent);
+}
+
+.rg-srp__gem-halo {
+  fill: color-mix(in srgb, var(--srp-accent) 22%, transparent);
+}
+
+.rg-srp__gem {
+  fill: var(--srp-gem-fill);
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1.2;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.rg-srp__gem[data-lit="on"] {
+  fill: var(--srp-accent);
+  stroke: var(--srp-accent);
+}
+
+.rg-srp__gem[data-current="on"] {
+  fill: #ffffff;
+  stroke: var(--srp-accent);
+  stroke-width: 1.5;
+}
+
+.rg-srp__bead {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  margin-top: -2.5px;
+  border-radius: 999px;
+  background: var(--srp-accent);
+  box-shadow: 0 0 8px 1px color-mix(in srgb, var(--srp-accent) 65%, transparent);
+  pointer-events: none;
+}
+
+.rg-srp__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.rg-srp__cell {
+  min-width: 0;
+  display: flex;
+}
+
+.rg-srp__cell--left {
+  justify-content: flex-end;
+}
+
+.rg-srp__cell--right {
+  justify-content: flex-start;
+}
+
+.rg-srp__btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 430;
+  color: var(--srp-muted);
+  cursor: pointer;
+  transition: color 0.18s ease, transform 0.2s ease;
+}
+
+.rg-srp__btn[data-side="left"] {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.rg-srp__btn[data-side="right"] {
+  text-align: left;
+}
+
+.rg-srp__btn:hover {
+  color: var(--srp-hover);
+}
+
+.rg-srp__btn[data-active="on"] {
+  font-weight: 570;
+  color: var(--srp-fg);
+}
+
+.rg-srp__btn[data-side="left"][data-active="on"] {
+  transform: translateX(-2px);
+}
+
+.rg-srp__btn[data-side="right"][data-active="on"] {
+  transform: translateX(2px);
+}
+
+.rg-srp__btn-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-srp__btn-meta {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.28);
+  flex: none;
+  transition: color 0.18s ease;
+}
+
+.rg-srp__btn[data-active="on"] .rg-srp__btn-meta {
+  color: var(--srp-accent);
+}
+
+.rg-srp__btn:focus-visible {
+  outline: 2px solid var(--srp-accent);
+  outline-offset: 1px;
+}
+
+/* Light Mode Overrides (detail / canvas / hero stage) */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-srp,
+[data-theme="light"] .rg-srp:not(.card__stage *):not(.bento__stage *) {
+  --srp-fg: #18181b;
+  --srp-muted: rgba(24, 24, 27, 0.48);
+  --srp-hover: rgba(24, 24, 27, 0.85);
+  --srp-line: rgba(0, 0, 0, 0.12);
+  --srp-twig-dim: rgba(0, 0, 0, 0.14);
+  --srp-gem-fill: #ffffff;
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-srp__title,
+[data-theme="light"] .rg-srp:not(.card__stage *):not(.bento__stage *) .rg-srp__title {
+  color: rgba(24, 24, 27, 0.72);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-srp__gem:not([data-lit="on"]):not([data-current="on"]),
+[data-theme="light"] .rg-srp:not(.card__stage *):not(.bento__stage *) .rg-srp__gem:not([data-lit="on"]):not([data-current="on"]) {
+  stroke: rgba(0, 0, 0, 0.28);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-srp__btn-meta,
+[data-theme="light"] .rg-srp:not(.card__stage *):not(.bento__stage *) .rg-srp__btn-meta {
+  color: rgba(0, 0, 0, 0.34);
+}

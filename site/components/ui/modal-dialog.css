@@ -1,15 +1,15 @@
-/* modal-dialog — Garnet accessible dialog with focus trap, scroll lock & POP spring. */
+/* modal-dialog — Radix / Rare UI accessible viewport dialog with Portal, focus trap & scroll lock. */
 .rg-mdl {
   --mdl-shell: #141416;
   --mdl-recess: #0d0d10;
-  --mdl-raise: #262629;
+  --mdl-raise: #242429;
+  --mdl-border: rgba(255, 255, 255, 0.11);
   --mdl-fg: #ededef;
-  --mdl-muted: #868593;
+  --mdl-muted: #9898a2;
   --mdl-accent: var(--accent, #c01c3c);
   --mdl-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.085),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
-    0 20px 44px -16px rgba(0, 0, 0, 0.72);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 24px 56px -16px rgba(0, 0, 0, 0.78);
 
   position: relative;
   display: inline-flex;
@@ -24,29 +24,53 @@
 }
 
 .rg-mdl__trigger {
-  border: 0;
-  padding: 8px 14px;
+  border: 1px solid var(--mdl-border);
+  padding: 9px 16px;
   border-radius: 10px;
-  corner-shape: squircle;
   background: var(--mdl-raise);
   color: var(--mdl-fg);
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 560;
+  letter-spacing: -0.01em;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.28);
   cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
+.rg-mdl__trigger:hover {
+  background: #2c2c32;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.rg-mdl__trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--mdl-accent);
+}
+
+/* Backdrop & panel tokens defined cleanly here too for document.body Portals */
 .rg-mdl__backdrop {
+  --mdl-shell: #16161a;
+  --mdl-recess: #0f0f12;
+  --mdl-raise: #242429;
+  --mdl-border: rgba(255, 255, 255, 0.11);
+  --mdl-fg: #f4f4f5;
+  --mdl-muted: #a1a1aa;
+  --mdl-accent: var(--accent, #c01c3c);
+  --mdl-shadow:
+    0 24px 64px -16px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+
   position: fixed;
   inset: 0;
-  z-index: 90;
+  z-index: 220;
   display: grid;
   place-items: center;
-  padding: 16px;
-  background: rgba(6, 6, 9, 0.64);
+  padding: 24px;
+  background: rgba(6, 6, 9, 0.72);
   backdrop-filter: blur(8px);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 .rg-mdl__backdrop[data-contained="on"] {
@@ -60,81 +84,144 @@
 .rg-mdl__panel {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 14px;
   width: 100%;
-  max-width: 340px;
-  padding: 12px 13px;
-  border-radius: 18px;
-  corner-shape: squircle;
+  max-width: 460px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  border: 1px solid var(--mdl-border);
   background: var(--mdl-shell);
   color: var(--mdl-fg);
   box-shadow: var(--mdl-shadow);
+}
+
+.rg-mdl__panel[data-contained="on"] {
+  max-width: 340px;
+  padding: 14px 15px;
+  gap: 8px;
 }
 
 .rg-mdl__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
 }
 
 .rg-mdl__title {
   margin: 0;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  color: var(--mdl-fg);
 }
 
 .rg-mdl__close {
-  border: 0;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--mdl-border);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   background: var(--mdl-recess);
   color: var(--mdl-muted);
-  font-size: 13px;
-  line-height: 1;
   cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.rg-mdl__close:hover {
+  background: var(--mdl-raise);
+  color: var(--mdl-fg);
 }
 
 .rg-mdl__desc {
   margin: 0;
-  font-size: 11px;
-  line-height: 1.45;
+  font-size: 13.5px;
+  line-height: 1.55;
   color: var(--mdl-muted);
 }
 
 .rg-mdl__body {
-  padding: 8px 10px;
+  padding: 12px 14px;
   border-radius: 10px;
   background: var(--mdl-recess);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
-  font-size: 10.5px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 12.5px;
+  line-height: 1.5;
   color: var(--mdl-fg);
 }
 
 .rg-mdl__foot {
   display: flex;
   justify-content: flex-end;
-  gap: 6px;
-  padding-top: 2px;
+  gap: 8px;
+  padding-top: 4px;
 }
 
 .rg-mdl__btn {
   border: 0;
-  padding: 5.5px 11px;
-  border-radius: 8px;
-  font-size: 10.5px;
-  font-weight: 600;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 560;
   cursor: pointer;
+  transition: opacity 140ms ease, background-color 140ms ease;
 }
 
 .rg-mdl__btn--ghost {
   background: var(--mdl-recess);
   color: var(--mdl-fg);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--mdl-border);
+}
+
+.rg-mdl__btn--ghost:hover {
+  background: var(--mdl-raise);
 }
 
 .rg-mdl__btn--primary {
   background: var(--mdl-accent);
   color: #ffffff;
+}
+
+.rg-mdl__btn--primary:hover {
+  opacity: 0.92;
+}
+
+/* Light mode support */
+.light .rg-mdl:not(.dark *),
+[data-theme="light"] .rg-mdl:not(.dark *) {
+  --mdl-shell: #ffffff;
+  --mdl-recess: #f4f4f5;
+  --mdl-raise: #ffffff;
+  --mdl-border: rgba(0, 0, 0, 0.11);
+  --mdl-fg: #18181b;
+  --mdl-muted: #71717a;
+}
+
+.light .rg-mdl:not(.dark *) .rg-mdl__trigger,
+[data-theme="light"] .rg-mdl:not(.dark *) .rg-mdl__trigger {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.light .rg-mdl:not(.dark *) .rg-mdl__trigger:hover,
+[data-theme="light"] .rg-mdl:not(.dark *) .rg-mdl__trigger:hover {
+  background: #f4f4f5;
+}
+
+html.light .rg-mdl__backdrop:not(.dark *),
+[data-theme="light"] .rg-mdl__backdrop:not(.dark *) {
+  --mdl-shell: #ffffff;
+  --mdl-recess: #f4f4f5;
+  --mdl-raise: #e4e4e7;
+  --mdl-border: rgba(0, 0, 0, 0.1);
+  --mdl-fg: #18181b;
+  --mdl-muted: #52525b;
+  --mdl-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  background: rgba(9, 9, 11, 0.34);
+}
+
+html.light .rg-mdl__backdrop:not(.dark *) .rg-mdl__body,
+[data-theme="light"] .rg-mdl__backdrop:not(.dark *) .rg-mdl__body {
+  border-color: rgba(0, 0, 0, 0.07);
 }

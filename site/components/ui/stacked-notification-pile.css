@@ -1,0 +1,201 @@
+/* stacked-notification-pile — whisper-clean hairline stack fanning open on click. */
+.rg-snp {
+  --snp-card: rgba(20, 20, 24, 0.78);
+  --snp-fg: #ededef;
+  --snp-muted: rgba(237, 237, 239, 0.48);
+  --snp-line: rgba(255, 255, 255, 0.09);
+  --snp-accent: var(--accent, #c01c3c);
+
+  width: 100%;
+  max-width: 336px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-snp__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.rg-snp__title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.rg-snp__heading {
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--snp-fg);
+}
+
+.rg-snp__count {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--snp-accent);
+}
+
+.rg-snp__controls {
+  display: inline-flex;
+  gap: 10px;
+}
+
+.rg-snp__ctl {
+  padding: 1px 0;
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--snp-muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.rg-snp__ctl:hover {
+  color: var(--snp-fg);
+}
+
+.rg-snp__pile {
+  position: relative;
+  height: 102px;
+  cursor: pointer;
+  outline: none;
+}
+
+.rg-snp__pile:focus-visible {
+  outline: 2px solid var(--snp-accent);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.rg-snp__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 158px;
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: none;
+}
+
+.rg-snp__list::-webkit-scrollbar {
+  display: none;
+}
+
+.rg-snp__card {
+  padding: 9px 11px;
+  border-radius: 12px;
+  corner-shape: squircle;
+  background: var(--snp-card);
+  backdrop-filter: blur(10px);
+  color: var(--snp-fg);
+  box-shadow: inset 0 0 0 1px var(--snp-line);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rg-snp__card--stacked {
+  position: absolute;
+  inset: 0 0 auto 0;
+  transform-origin: top center;
+}
+
+.rg-snp__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-snp__item-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--snp-fg);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-snp__dot {
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  border-radius: 1px;
+  background: var(--snp-accent);
+  flex: none;
+}
+
+.rg-snp__item-body {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--snp-muted);
+}
+
+.rg-snp__item-body--clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rg-snp__card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2px;
+}
+
+.rg-snp__tag {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--snp-muted);
+}
+
+.rg-snp__time {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--snp-muted);
+  flex: none;
+}
+
+.rg-snp__dismiss {
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--snp-muted);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rg-snp__dismiss:hover {
+  color: var(--snp-fg);
+}
+
+.rg-snp__empty {
+  padding: 16px 0;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--snp-muted);
+  border-top: 1px solid var(--snp-line);
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-snp,
+[data-theme="light"] .rg-snp:not(.card__stage *):not(.bento__stage *) {
+  --snp-card: rgba(255, 255, 255, 0.88);
+  --snp-fg: #18181b;
+  --snp-muted: rgba(24, 24, 27, 0.48);
+  --snp-line: rgba(0, 0, 0, 0.09);
+}

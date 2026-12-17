@@ -24,8 +24,26 @@ export interface InputFieldProps {
 }
 
 const INSTANT = { duration: 0 } as const
-const SWAP = { type: "spring" as const, duration: 0.28, bounce: 0.12 }
+const SWAP = { type: "spring" as const, duration: 0.24, bounce: 0.08 }
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
+
+function EyeIcon({ open }: { open: boolean }) {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M1.5 8s2.4-4 6.5-4 6.5 4 6.5 4-2.4 4-6.5 4-6.5-4-6.5-4Z" />
+      <circle cx="8" cy="8" r="1.8" />
+      {!open && <path d="M2.5 13.5 13.5 2.5" />}
+    </svg>
+  )
+}
+
+function ClearIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+      <path d="M4.5 4.5 11.5 11.5 M11.5 4.5 4.5 11.5" />
+    </svg>
+  )
+}
 
 export function InputField({
   label,
@@ -45,12 +63,13 @@ export function InputField({
 }: InputFieldProps) {
   const reduce = useReducedMotion()
   const inputId = React.useId()
+  const msgId = React.useId()
+  const inputRef = React.useRef<HTMLInputElement | null>(null)
   const [internalVal, setInternalVal] = React.useState(defaultValue)
   const [focused, setFocused] = React.useState(false)
   const [showPass, setShowPass] = React.useState(false)
 
   const val = controlledValue !== undefined ? controlledValue : internalVal
-  const floated = focused || val.length > 0 || Boolean(prefix)
   const resolvedType = type === "password" && showPass ? "text" : type
   const statusMsg = state === "error" ? errorText : helperText
 
@@ -61,11 +80,34 @@ export function InputField({
 
   return (
     <div
-      className={`rg-inp ${className}`}
+      className={`rg-inp ${className}`.trim()}
       data-state={state}
       data-focused={focused ? "on" : undefined}
       data-disabled={disabled ? "on" : undefined}
     >
+      <div className="rg-inp__label-row">
+        <label htmlFor={inputId} className="rg-inp__label">
+          {label}
+        </label>
+        {state === "valid" && (
+          <span className="rg-inp__badge rg-inp__badge--valid">
+            <svg viewBox="0 0 16 16" width="11" height="11" fill="none" aria-hidden="true">
+              <motion.path
+                d="M3.2 8.4 6.5 11.5 12.8 4.8"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={reduce ? false : { pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={reduce ? INSTANT : { duration: 0.22, ease: EASE_OUT }}
+              />
+            </svg>
+            Available
+          </span>
+        )}
+      </div>
+
       <motion.div
         className="rg-inp__box"
         animate={
@@ -75,78 +117,66 @@ export function InputField({
         }
         transition={{ duration: 0.28 }}
       >
-        {prefix && <span className="rg-inp__affix rg-inp__affix--pre">{prefix}</span>}
+        {prefix && <span className="rg-inp__addon rg-inp__addon--pre">{prefix}</span>}
 
-        <div className="rg-inp__mid">
-          <label
-            htmlFor={inputId}
-            className="rg-inp__label"
-            data-floated={floated ? "on" : undefined}
-          >
-            {label}
-          </label>
+        <div className="rg-inp__field-wrap">
           <input
+            ref={inputRef}
             id={inputId}
             type={resolvedType}
             className="rg-inp__control"
             value={val}
             disabled={disabled}
-            placeholder={floated ? placeholder : ""}
+            placeholder={placeholder ?? "Enter value..."}
             aria-invalid={state === "error"}
+            aria-describedby={statusMsg ? msgId : undefined}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
             onChange={(e) => setVal(e.target.value)}
           />
+
+          {(type === "password" || (clearable && val.length > 0 && !disabled)) && (
+            <div className="rg-inp__actions">
+              {clearable && val.length > 0 && !disabled && (
+                <button
+                  type="button"
+                  className="rg-inp__icon-btn"
+                  onClick={() => {
+                    setVal("")
+                    inputRef.current?.focus()
+                  }}
+                  aria-label="Clear input"
+                >
+                  <ClearIcon />
+                </button>
+              )}
+              {type === "password" && (
+                <button
+                  type="button"
+                  className="rg-inp__icon-btn"
+                  onClick={() => setShowPass((v) => !v)}
+                  aria-label={showPass ? "Hide password" : "Show password"}
+                >
+                  <EyeIcon open={showPass} />
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
-        <div className="rg-inp__trail">
-          {type === "password" && (
-            <button
-              type="button"
-              className="rg-inp__icon-btn"
-              onClick={() => setShowPass((v) => !v)}
-              aria-label={showPass ? "Hide password" : "Show password"}
-            >
-              {showPass ? "Hide" : "Show"}
-            </button>
-          )}
-          {clearable && val.length > 0 && !disabled && (
-            <button
-              type="button"
-              className="rg-inp__clear"
-              onClick={() => setVal("")}
-              aria-label="Clear input"
-            >
-              ×
-            </button>
-          )}
-          {state === "valid" && (
-            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" className="rg-inp__ok" aria-hidden="true">
-              <motion.path
-                d="M3.5 8.2 L6.6 11.2 L12.5 4.8"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={reduce ? false : { pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={reduce ? INSTANT : { duration: 0.22, ease: EASE_OUT }}
-              />
-            </svg>
-          )}
-          {suffix && <span className="rg-inp__affix rg-inp__affix--suf">{suffix}</span>}
-        </div>
+        {suffix && <span className="rg-inp__addon rg-inp__addon--suf">{suffix}</span>}
       </motion.div>
 
-      <AnimatePresence mode="popLayout" initial={false}>
+      <AnimatePresence mode="wait" initial={false}>
         {statusMsg && (
           <motion.p
+            id={msgId}
             key={`${state}-${statusMsg}`}
             className="rg-inp__msg"
             data-state={state}
-            initial={reduce ? false : { opacity: 0, y: 4, filter: "blur(3px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4, filter: "blur(3px)" }}
+            initial={reduce ? false : { opacity: 0, y: 2 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -2 }}
             transition={reduce ? INSTANT : SWAP}
           >
             {statusMsg}
@@ -156,3 +186,5 @@ export function InputField({
     </div>
   )
 }
+
+export default InputField

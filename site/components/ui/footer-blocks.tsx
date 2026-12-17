@@ -43,7 +43,7 @@ export interface FooterBlocksProps {
 type SubState = "idle" | "submitting" | "done" | "error"
 
 const INSTANT = { duration: 0 } as const
-const SWAP = { type: "spring" as const, duration: 0.4, bounce: 0.14 }
+const SWAP = { type: "spring" as const, duration: 0.36, bounce: 0.12 }
 const PRESS = { type: "spring" as const, stiffness: 520, damping: 20, mass: 0.5 }
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
@@ -79,22 +79,22 @@ function SocialIcon({ platform }: { platform: FooterSocialPlatform }) {
 
 function BrandMark() {
   return (
-    <svg className="rg-fb__mark" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+    <svg className="rg-fb__mark" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
       <polygon points="10,2 17,6.2 14.5,7.8 10,5.2 5.5,7.8 5.5,12.4 10,14.8 14.5,12.4 14.5,10 10,10 10,8.2 16.8,8.2 16.8,13.8 10,18 3.2,13.8 3.2,6.2" fill="currentColor" />
     </svg>
   )
 }
 
 export function FooterBlocks({
-  brandName = "Acme Cloud",
-  tagline = "Composable infrastructure with predictable pricing.",
+  brandName = "Garnet Cloud",
+  tagline = "Composable UI & agent primitives shipped as clean React source.",
   statusText = "All systems operational",
   columns,
   socials = [],
   newsletter = true,
   newsletterPlaceholder = "you@company.com",
   onSubscribe,
-  copyright = "© 2026 Acme Inc.",
+  copyright = "© 2026 Garnet UI",
   legalLinks = [],
   compact = false,
   className = "",
@@ -121,7 +121,7 @@ export function FooterBlocks({
   }
 
   return (
-    <footer className={`rg-fb ${compact ? "rg-fb--compact" : ""} ${className}`}>
+    <footer className={`rg-fb ${compact ? "rg-fb--compact" : ""} ${className}`.trim()}>
       <div className="rg-fb__main">
         <div className="rg-fb__brand-col">
           <div className="rg-fb__brand-row">
@@ -140,79 +140,86 @@ export function FooterBlocks({
           {tagline && <p className="rg-fb__tagline">{tagline}</p>}
 
           {newsletter && (
-            <motion.form
-              className="rg-fb__form"
-              data-status={status}
-              onSubmit={handleSubmit}
-              animate={
-                status === "error" && !reduce
-                  ? { x: [0, -5, 4, -2, 0] }
-                  : { x: 0 }
-              }
-              transition={status === "error" ? { duration: 0.3 } : INSTANT}
-            >
-              <input
-                type="email"
-                className="rg-fb__input"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value)
-                  if (status === "error" || status === "done") setStatus("idle")
-                }}
-                placeholder={newsletterPlaceholder}
-                aria-label="Email address"
-                disabled={status === "submitting"}
-              />
-              <motion.button
-                type="submit"
-                className="rg-fb__sub-btn"
-                disabled={status === "submitting"}
-                whileTap={reduce || status === "submitting" ? undefined : { scale: 0.96 }}
-                transition={PRESS}
+            <div className="rg-fb__news-wrap">
+              <span className="rg-fb__news-label">Release notes</span>
+              <motion.form
+                className="rg-fb__form"
+                data-status={status}
+                onSubmit={handleSubmit}
+                animate={
+                  status === "error" && !reduce
+                    ? { x: [0, -5, 4, -2, 0] }
+                    : { x: 0 }
+                }
+                transition={status === "error" ? { duration: 0.3 } : INSTANT}
               >
-                <AnimatePresence mode="popLayout" initial={false}>
-                  {status === "done" ? (
-                    <motion.span
-                      key="done"
-                      className="rg-fb__sub-in"
-                      initial={reduce ? false : { y: 6, opacity: 0, filter: "blur(4px)" }}
-                      animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-                      exit={reduce ? { opacity: 0 } : { y: -6, opacity: 0, filter: "blur(4px)" }}
-                      transition={reduce ? INSTANT : SWAP}
-                    >
-                      <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
-                        <motion.path
-                          d="M3.5 8.5 L6.6 11.4 L12.5 4.8"
-                          stroke="currentColor"
-                          strokeWidth="1.9"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          initial={reduce ? false : { pathLength: 0 }}
-                          animate={{ pathLength: 1 }}
-                          transition={reduce ? INSTANT : { duration: 0.25, ease: EASE_OUT }}
-                        />
-                      </svg>
-                      Subscribed
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key={status}
-                      className="rg-fb__sub-in"
-                      initial={reduce ? false : { y: 6, opacity: 0, filter: "blur(4px)" }}
-                      animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-                      exit={reduce ? { opacity: 0 } : { y: -6, opacity: 0, filter: "blur(4px)" }}
-                      transition={reduce ? INSTANT : SWAP}
-                    >
-                      {status === "submitting" ? "Joining…" : "Subscribe"}
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </motion.button>
-            </motion.form>
+                <input
+                  type="email"
+                  className="rg-fb__input"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value)
+                    if (status === "error" || status === "done") setStatus("idle")
+                  }}
+                  placeholder={newsletterPlaceholder}
+                  aria-label="Email address"
+                  disabled={status === "submitting"}
+                />
+                <motion.button
+                  type="submit"
+                  className="rg-fb__sub-btn"
+                  disabled={status === "submitting"}
+                  whileTap={reduce || status === "submitting" ? undefined : { scale: 0.96 }}
+                  transition={PRESS}
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    {status === "done" ? (
+                      <motion.span
+                        key="done"
+                        className="rg-fb__sub-in"
+                        initial={reduce ? false : { y: 4, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={reduce ? INSTANT : SWAP}
+                      >
+                        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+                          <motion.path
+                            d="M3.5 8.5 L6.6 11.4 L12.5 4.8"
+                            stroke="currentColor"
+                            strokeWidth="1.9"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            initial={reduce ? false : { pathLength: 0 }}
+                            animate={{ pathLength: 1 }}
+                            transition={reduce ? INSTANT : { duration: 0.24, ease: EASE_OUT }}
+                          />
+                        </svg>
+                        Subscribed
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key={status}
+                        className="rg-fb__sub-in"
+                        initial={reduce ? false : { y: 4, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={reduce ? INSTANT : SWAP}
+                      >
+                        {status === "submitting" ? "Joining…" : "Subscribe"}
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </motion.button>
+              </motion.form>
+            </div>
           )}
         </div>
 
-        <nav className="rg-fb__cols" aria-label="Footer navigation">
+        <nav
+          className="rg-fb__cols"
+          aria-label="Footer navigation"
+          style={{ gridTemplateColumns: `repeat(${Math.min(columns.length, 4)}, minmax(0, 1fr))` }}
+        >
           {columns.map((col) => (
             <div key={col.heading} className="rg-fb__col">
               <div className="rg-fb__col-head">{col.heading}</div>

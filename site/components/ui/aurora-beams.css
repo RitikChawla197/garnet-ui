@@ -1,0 +1,160 @@
+/* aurora-beams — borderless edge-feathered aurora ribbons & fine SVG beam streaks. */
+.rg-abm {
+  --abm-fg: #f4f4f6;
+  --abm-muted: rgba(237, 237, 239, 0.56);
+  --abm-accent: var(--accent, #c01c3c);
+
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  min-height: 172px;
+  padding: 20px 18px;
+  color: var(--abm-fg);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 58%, transparent 100%);
+}
+
+.rg-abm__grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 100%);
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+.rg-abm__aurora {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(36px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.rg-abm__aurora--a {
+  width: 210px;
+  height: 120px;
+  top: -18px;
+  left: -10px;
+  background: color-mix(in srgb, var(--abm-accent) 34%, transparent);
+  animation: rg-abm-drift-a 9s ease-in-out infinite alternate;
+}
+
+.rg-abm__aurora--b {
+  width: 200px;
+  height: 120px;
+  bottom: -24px;
+  right: -10px;
+  background: color-mix(in srgb, var(--abm-accent) 20%, rgba(56, 189, 248, 0.22));
+  animation: rg-abm-drift-b 11s ease-in-out infinite alternate;
+}
+
+.rg-abm[data-intensity="calm"] .rg-abm__aurora {
+  opacity: 0.42;
+}
+
+.rg-abm[data-reduced="on"] .rg-abm__aurora {
+  animation: none;
+}
+
+@keyframes rg-abm-drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(48px, 18px, 0) scale(1.12);
+  }
+}
+
+@keyframes rg-abm-drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  to {
+    transform: translate3d(-44px, -16px, 0) scale(0.95);
+  }
+}
+
+.rg-abm__beams {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.rg-abm__beam-track {
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 0.85;
+}
+
+.rg-abm__beam-streak {
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-dasharray: 44 280;
+  stroke-dashoffset: 324;
+  animation: rg-abm-streak linear infinite;
+}
+
+@keyframes rg-abm-streak {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+.rg-abm__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 280px;
+}
+
+.rg-abm__eyebrow {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--abm-accent);
+}
+
+.rg-abm__title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  color: var(--abm-fg);
+}
+
+.rg-abm__sub {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.46;
+  color: var(--abm-muted);
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-abm,
+[data-theme="light"] .rg-abm:not(.card__stage *):not(.bento__stage *) {
+  --abm-fg: #18181b;
+  --abm-muted: rgba(24, 24, 27, 0.56);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-abm__grid,
+[data-theme="light"] .rg-abm:not(.card__stage *):not(.bento__stage *) .rg-abm__grid {
+  background-image: radial-gradient(rgba(24, 24, 27, 0.2) 1px, transparent 1px);
+  opacity: 0.22;
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-abm__beam-track,
+[data-theme="light"] .rg-abm:not(.card__stage *):not(.bento__stage *) .rg-abm__beam-track {
+  stroke: rgba(0, 0, 0, 0.06);
+}

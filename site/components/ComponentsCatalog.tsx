@@ -12,6 +12,7 @@ type FilterCat = "All" | (typeof CATEGORIES)[number]
 
 export function ComponentsCatalog() {
   const [category, setCategory] = React.useState<FilterCat>("All")
+  const [hovered, setHovered] = React.useState<FilterCat | null>(null)
   const [stuck, setStuck] = React.useState(false)
   const sentinelRef = React.useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
@@ -69,9 +70,15 @@ export function ComponentsCatalog() {
       </Tooltip>
       <div ref={sentinelRef} className="catalog__sentinel" aria-hidden="true" />
       <div className="catalog__toolbar" data-stuck={stuck ? "true" : undefined}>
-        <div className="catalog__tabs" role="tablist" aria-label="Filter by category">
+        <div
+          className="catalog__tabs"
+          role="tablist"
+          aria-label="Filter by category"
+          onMouseLeave={() => setHovered(null)}
+        >
           {(["All", ...CATEGORIES] as const).map((cat) => {
             const on = category === cat
+            const isHovered = hovered === cat && !on
             return (
               <button
                 key={cat}
@@ -79,15 +86,26 @@ export function ComponentsCatalog() {
                 role="tab"
                 aria-selected={on}
                 className="catalog__tab"
+                onMouseEnter={() => setHovered(cat)}
+                onFocus={() => setHovered(cat)}
+                onBlur={() => setHovered(null)}
                 onClick={() => selectCategory(cat)}
               >
+                {isHovered && (
+                  <motion.span
+                    layoutId="catalog-hover"
+                    className="tab__hover"
+                    style={{ borderRadius: 999 }}
+                    transition={reduce ? { duration: 0 } : { type: "spring", duration: 0.16, bounce: 0 }}
+                  />
+                )}
                 {on && (
                   <motion.span
                     layoutId="catalog-pill"
                     className="tab__pill"
-                    style={{ borderRadius: stuck ? 999 : 8 }}
+                    style={{ borderRadius: 999 }}
                     transition={
-                      reduce ? { duration: 0 } : { type: "spring", stiffness: 440, damping: 34 }
+                      reduce ? { duration: 0 } : { type: "spring", stiffness: 580, damping: 38, mass: 0.7 }
                     }
                   />
                 )}
@@ -116,16 +134,15 @@ export function ComponentsCatalog() {
               {items.map((e, i) => (
                 <motion.div
                   key={e.slug}
-                  initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(4px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  initial={reduce ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={
                     reduce
                       ? { duration: 0 }
                       : {
-                          type: "spring",
-                          stiffness: 320,
-                          damping: 26,
-                          delay: Math.min(i * 0.03, 0.14),
+                          duration: 0.2,
+                          ease: [0.22, 1, 0.36, 1],
+                          delay: Math.min(i * 0.015, 0.075),
                         }
                   }
                   className="cards__cell"

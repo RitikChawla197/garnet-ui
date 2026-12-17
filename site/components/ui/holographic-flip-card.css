@@ -1,0 +1,242 @@
+/* holographic-flip-card — razor-thin minimalist 3D specimen pass with hairline foil. */
+.rg-hfc {
+  --hfc-fg: #ededef;
+  --hfc-muted: rgba(237, 237, 239, 0.45);
+  --hfc-line: rgba(255, 255, 255, 0.11);
+  --hfc-surface: rgba(255, 255, 255, 0.025);
+  --hfc-accent: var(--accent, #c01c3c);
+  --hfc-mx: 50%;
+  --hfc-my: 35%;
+
+  width: 100%;
+  max-width: 288px;
+  aspect-ratio: 1.62 / 1;
+  perspective: 1100px;
+  user-select: none;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-hfc__tilt {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.rg-hfc__flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  display: block;
+  text-align: left;
+}
+
+.rg-hfc__flipper:focus-visible {
+  outline: 2px solid var(--hfc-accent);
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+.rg-hfc__face {
+  position: absolute;
+  inset: 0;
+  padding: 15px 17px;
+  border-radius: 16px;
+  corner-shape: squircle;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--hfc-fg);
+  background: var(--hfc-surface);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px var(--hfc-line);
+}
+
+.rg-hfc__face--back {
+  transform: rotateY(180deg);
+}
+
+/* Whisper-soft pointer-steered holographic foil sheen */
+.rg-hfc__foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.3;
+  background:
+    radial-gradient(
+      200px circle at var(--hfc-mx) var(--hfc-my),
+      rgba(255, 255, 255, 0.14),
+      color-mix(in srgb, var(--hfc-accent) 18%, rgba(56, 189, 248, 0.1)) 40%,
+      transparent 76%
+    );
+  mix-blend-mode: screen;
+  transition: opacity 0.2s ease;
+}
+
+.rg-hfc__foil[data-active="on"] {
+  opacity: 0.78;
+}
+
+.rg-hfc__top,
+.rg-hfc__mid,
+.rg-hfc__bot {
+  position: relative;
+  z-index: 1;
+}
+
+.rg-hfc__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-hfc__eyebrow {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hfc-accent);
+}
+
+.rg-hfc__hint {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex: none;
+  color: var(--hfc-muted);
+}
+
+.rg-hfc__mid {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* Minimal hairline diamond emblem replacing bulky chip */
+.rg-hfc__chip {
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  border-radius: 1.5px;
+  background: var(--hfc-accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--hfc-accent) 55%, transparent);
+  flex: none;
+}
+
+.rg-hfc__chip span {
+  display: none;
+}
+
+.rg-hfc__title {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--hfc-fg);
+}
+
+.rg-hfc__bot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hfc-line);
+}
+
+.rg-hfc__meta-label {
+  display: block;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: var(--hfc-muted);
+}
+
+.rg-hfc__meta-val {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 540;
+  color: var(--hfc-fg);
+}
+
+.rg-hfc__serial {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  color: var(--hfc-muted);
+}
+
+/* Back face minimal */
+.rg-hfc__magstripe {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 1px;
+  background: var(--hfc-line);
+  margin-top: 10px;
+}
+
+.rg-hfc__sig-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-hfc__sig-strip {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--hfc-muted);
+}
+
+.rg-hfc__cvc {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 650;
+  color: var(--hfc-accent);
+  background: color-mix(in srgb, var(--hfc-accent) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hfc-accent) 32%, transparent);
+}
+
+.rg-hfc__back-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rg-hfc__back-note {
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--hfc-muted);
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-hfc,
+[data-theme="light"] .rg-hfc:not(.card__stage *):not(.bento__stage *) {
+  --hfc-fg: #18181b;
+  --hfc-muted: rgba(24, 24, 27, 0.48);
+  --hfc-line: rgba(0, 0, 0, 0.1);
+  --hfc-surface: rgba(255, 255, 255, 0.72);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-hfc__foil,
+[data-theme="light"] .rg-hfc:not(.card__stage *):not(.bento__stage *) .rg-hfc__foil {
+  mix-blend-mode: multiply;
+  opacity: 0.38;
+}

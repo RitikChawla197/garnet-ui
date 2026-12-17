@@ -538,25 +538,25 @@ export function Inbox({ items }: { items: Item[] }) {
     title: "Spinner",
     category: "Interaction",
     drop: "04",
-    tagline: "A faceted garnet orbital loader used across actions and AI streams.",
-    why: "Generic rotating border circles clash with precision interfaces. This self-contained prism loader pairs a breathing garnet core with a sweeping orbital arc across buttons, tool runs, and thinking states.",
+    tagline: "Signature faceted Garnet crystal, optical aperture, lattice, pendulum, orbital, and prism loaders.",
+    why: "Generic rotating border circles clash with precision interfaces. Garnet's custom SVG geometry pairs faceted crystal crowns, interlocking iris blades, coupled orbital beads, and prism refraction sparks cleanly from 16px buttons to hero stages.",
     interaction:
-      "Orbit mode drives a smooth dash-morphing arc around a gently pulsing diamond core for buttons and active tool calls. Prism mode swirls a faceted four-point crystal for AI reasoning streams and freezes into an aligned spark when paused.",
+      "Choose from six custom geometric loaders—Facet (counter-rotating emerald-cut crystal), Aperture (breathing 4-blade iris), Lattice (harmonic diamond shards), Pendulum (intersecting orbital jewels), Orbit (tapered arc + diamond core), and Prism (refraction star)—with instant pause alignment.",
     dependencies: [],
     credits: [
-      "Faceted orbital & prism SVG loader custom-crafted for Garnet UI",
+      "Signature faceted Garnet crystal SVG loaders custom-crafted for Garnet UI",
     ],
     props: [
       { name: "size", type: "number", def: "18", desc: "Pixel diameter of the spinner glyph." },
-      { name: "variant", type: '"orbit" | "prism"', def: '"orbit"', desc: "Orbit for compact button/action loaders; prism for thinking indicators." },
-      { name: "paused", type: "boolean", def: "false", desc: "Halts rotation cleanly when work finishes." },
+      { name: "variant", type: '"facet" | "aperture" | "lattice" | "pendulum" | "orbit" | "prism"', def: '"facet"', desc: "Bespoke geometric loader design." },
+      { name: "paused", type: "boolean", def: "false", desc: "Halts animation cleanly in aligned state when work finishes." },
       { name: "label", type: "string", desc: "Accessible screen-reader status label; omit inside buttons that already announce state." },
       { name: "className", type: "string", desc: "Merged onto the root span." },
     ],
     usage: `import { Spinner } from "@/components/ui/spinner"
 
 export function Loading() {
-  return <Spinner size={20} variant="orbit" label="Loading" />
+  return <Spinner size={24} variant="facet" label="Loading" />
 }`,
   },
   {
@@ -2054,26 +2054,31 @@ export function RubricEval() {
     title: "Input Field",
     category: "Interaction",
     drop: "18",
-    tagline: "Text input with floating label, prefix/suffix chips, validation path-draw, and error shake.",
-    why: "Every form needs clear floating-label geometry, affix slots, and unmistakable validation feedback without pulling in heavy form primitives.",
+    tagline: "Accessible text input supporting standard fields, joined prefix/suffix addons, password toggle, and validation feedback.",
+    why: "Forms need both a clean everyday text input for names or emails and optional joined addons with validation feedback—without pulling in heavy form primitives.",
     interaction:
-      "Floats the label upward cleanly on focus or text entry, draws an SVG checkmark for valid states, shakes horizontally on errors, and blur-swaps status messages.",
+      "Crisp external label above a 38px bordered input with subtle focus ring, clear and password-visibility toggles, SVG valid badge, and error shake feedback.",
     dependencies: ["motion"],
     credits: [
       "Original Garnet UI form input primitive",
       {"label":"Rare UI","href":"https://rareui.com","note":"Recessed obsidian input well & ring halo inspired by"},
     ],
     props: [
-      { name: "label", type: "string", desc: "Floating input label text." },
-      { name: "prefix", type: "string", desc: "Optional leading monospace affix chip." },
-      { name: "suffix", type: "string", desc: "Optional trailing monospace affix chip." },
-      { name: "state", type: '"default" | "valid" | "error"', def: '"default"', desc: "Validation state driving border ring, check icon, and error shake." },
+      { name: "label", type: "string", desc: "Input label rendered above the field." },
+      { name: "prefix", type: "string", desc: "Optional leading monospace addon." },
+      { name: "suffix", type: "string", desc: "Optional trailing monospace addon." },
+      { name: "state", type: '"default" | "valid" | "error"', def: '"default"', desc: "Validation state driving border ring, check indicator, and error shake." },
       { name: "errorText", type: "string", desc: "Displayed when state is error." },
     ],
     usage: `import { InputField } from "@/components/ui/input-field"
 
-export function SlugField() {
-  return <InputField label="Workspace slug" prefix="https://" suffix=".garnet.dev" state="valid" defaultValue="acme" />
+export function AccountFields() {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      <InputField label="Email address" type="email" placeholder="you@company.com" />
+      <InputField label="Workspace slug" prefix="https://" suffix=".garnet.dev" state="valid" defaultValue="acme" />
+    </div>
+  )
 }`,
   },
   {
@@ -3519,6 +3524,498 @@ export function EdgeGlobe() {
       />
     </div>
   )
+}`,
+  },
+  {
+    slug: "branch-tracker",
+    title: "Branch Tracker",
+    category: "Interaction",
+    drop: "28",
+    tagline: "Optical vernier tick ruler with spring-gliding capsule cursor and scroll-activated Standby-to-Live odometer HUD.",
+    why: "Section trackers shouldn't feel like boxed cards or a generic table of contents. A calibrated vernier tick ruler whose capsule cursor glides across weighted depth ticks—paired with a HUD pill that morphs from quiet Standby to a live odometer—keeps navigation crisp, tactile, and unmistakable.",
+    interaction:
+      "At scroll top, the header pill sits in Standby showing the total stop count. Scroll down or select any branch row to morph the capsule into Live prev/next controls and light up the glowing accent vernier cursor as it springs smoothly to the active row while per-row micro-ticks extend to meet it.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Path to Doomsday", href: "https://pathtodoomsday.com", note: "Scroll-activated branch counter and prev/next stepping concept inspired by" },
+      { label: "Rare UI", href: "https://rareui.com", note: "Minimal typographic density and sticky container ergonomics inspired by" },
+    ],
+    props: [
+      { name: "items", type: "BranchTrackerItem[]", desc: "Ordered branch items with id, label, and optional depth (0, 1, 2) indentation." },
+      { name: "containerRef", type: "RefObject<HTMLElement | null>", desc: "Scroll container ref to observe. Omit to bind to window scroll." },
+      { name: "offset", type: "number", def: "64", desc: "Focal scroll offset from container or window top in pixels." },
+      { name: "indent", type: "number", def: "12", desc: "Horizontal pixel indent per depth level." },
+      { name: "title", type: "string", def: '"Branch Tracker"', desc: "Compact rail header label." },
+      { name: "activateOnScroll", type: "boolean", def: "true", desc: "Keep the HUD pill in quiet Standby at scroll top until scrolled or clicked." },
+    ],
+    usage: `import { BranchTracker } from "@/components/ui/branch-tracker"
+
+export function PageTracker() {
+  return (
+    <BranchTracker
+      items={[
+        { id: "origin", label: "Origin", depth: 0 },
+        { id: "tokens", label: "Tokens", depth: 1 },
+        { id: "runtime", label: "Runtime", depth: 0 },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "serpentine-branch-timeline",
+    title: "Scroll-Driven Serpentine Branch Timeline",
+    category: "Motion",
+    drop: "29",
+    tagline: "Alternating milestones connected by bifurcating Bezier twigs, rotating faceted diamond gems, and a comet bead.",
+    why: "Rather than placing dots directly on a single vertical line, splitting curved twigs off a swaying cubic-Bezier spine into faceted diamond nodes turns a compact timeline into a true branching graph without boxed clutter.",
+    interaction:
+      "Scroll the tracked container or click any left/right milestone to trace the solid glowing S-curve spine with a luminous comet bead via getPointAtLength. As each fork passes, curved offshoot twigs draw outward, faceted diamond gems rotate 90 degrees into focus with an active halo, and the header pill swaps era tags with blur-to-focus motion.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Path to Doomsday", href: "https://pathtodoomsday.com", note: "Alternating serpentine branch offshoots inspired by" },
+      { label: "Rare UI", href: "https://rareui.com", note: "Compact typographic scale and arc-length spine tracking inspired by" },
+    ],
+    props: [
+      { name: "items", type: "SerpentineBranchItem[]", desc: "Ordered milestones with id, label, and optional concise meta tag (e.g. year)." },
+      { name: "containerRef", type: "RefObject<HTMLElement | null>", desc: "Scroll container ref to observe. Omit to bind to window scroll." },
+      { name: "offset", type: "number", def: "64", desc: "Focal scroll offset from container or window top in pixels." },
+      { name: "title", type: "string", def: '"Branch timeline"', desc: "Compact header label." },
+    ],
+    usage: `import { SerpentineBranchTimeline } from "@/components/ui/serpentine-branch-timeline"
+
+export function ReleasePath() {
+  return (
+    <SerpentineBranchTimeline
+      items={[
+        { id: "tokens", label: "Token Grid", meta: "2024" },
+        { id: "motion", label: "Motion Rail", meta: "Q1" },
+        { id: "sync", label: "Edge Sync", meta: "2026" },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "scroll-docking-header",
+    title: "Scroll-Docking Header",
+    category: "Motion",
+    drop: "30",
+    tagline: "Minimal sticky hero masthead that blooms a live status and active-section capsule once scrolled past the fold.",
+    why: "Crowding every launch countdown, status pill, and section label into the top navbar ruins above-the-fold typography. Keeping the masthead sparse over the hero and docking a frosted capsule only after scroll gives pages clean breathing room and persistent orientation.",
+    interaction:
+      "Above the scroll threshold, the header displays only the brand mark and primary CTA. Scroll past the threshold (or click Scroll past fold) to dock the frosted masthead, spring-reveal the live center capsule, swap tracked section names via blur-to-focus motion, and fill the bottom hairline progress meter.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Path to Doomsday", href: "https://pathtodoomsday.com", note: "Hero-to-header compact docking pattern inspired by" },
+    ],
+    props: [
+      { name: "brand", type: "string", def: '"Garnet Cloud"', desc: "Brand label shown on the left side of the masthead." },
+      { name: "dockBadge", type: "string", def: '"v3.2 Live"', desc: "Compact metric or release badge inside the docked capsule." },
+      { name: "ctaLabel", type: "string", def: '"Deploy"', desc: "Right-side CTA button label." },
+      { name: "threshold", type: "number", def: "64", desc: "Scroll offset in pixels required before docking activates." },
+      { name: "height", type: "number", desc: "Optional scrollable stage height in pixels. Omit to bind to containerRef or window." },
+      { name: "sections", type: "DockingSection[]", desc: "Tracked sections whose active title swaps inside the docked pill." },
+      { name: "containerRef", type: "RefObject<HTMLElement | null>", desc: "External scroll container ref when height is omitted." },
+    ],
+    usage: `import { ScrollDockingHeader } from "@/components/ui/scroll-docking-header"
+
+export function LaunchBar() {
+  return (
+    <ScrollDockingHeader
+      height={320}
+      brand="Garnet Cloud"
+      dockBadge="v3.2"
+      sections={[
+        { id: "edge", title: "Edge Routing", metric: "11ms", subtitle: "Low-latency dispatch" },
+        { id: "policy", title: "Policy Checks", metric: "0.4ms", subtitle: "Schema verification" },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "angled-media-wall",
+    title: "Angled Media Wall",
+    category: "Marketing",
+    drop: "31",
+    tagline: "Diagonal multi-row continuous poster wall masked behind a radial vignette with pause-backdrop control.",
+    why: "Flat horizontal marquees look routine on marketing pages. Tilting counter-scrolling tracks behind a sculpted radial vignette creates depth and showcase energy out of the box—complete with a built-in Pause backdrop control for accessibility.",
+    interaction:
+      "Multi-row tiles drift diagonally in alternating directions and pause gently when hovered or when Pause backdrop is pressed. Clicking any tile promotes its title and tag into the centerpiece frosted vignette badge with blur-to-focus swap motion.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Path to Doomsday", href: "https://pathtodoomsday.com", note: "Tilted radial-vignette poster wall and pause-backdrop toggle inspired by" },
+    ],
+    props: [
+      { name: "tiles", type: "MediaWallTile[]", desc: "Showcase tiles with id, title, optional tag, accent color, and optional image URL." },
+      { name: "angle", type: "number", def: "-11", desc: "Diagonal tilt rotation in degrees." },
+      { name: "rows", type: "2 | 3", def: "3", desc: "Number of counter-scrolling marquee tracks." },
+      { name: "durationSec", type: "number", def: "28", desc: "Base animation loop duration in seconds." },
+      { name: "eyebrow", type: "string", def: '"Showcase Wall"', desc: "Small uppercase label in the centerpiece badge." },
+      { name: "title", type: "string", def: '"112+ Motion Primitives"', desc: "Default centerpiece headline." },
+      { name: "onSelectTile", type: "(tile: MediaWallTile) => void", desc: "Called when a wall tile is clicked." },
+    ],
+    usage: `import { AngledMediaWall } from "@/components/ui/angled-media-wall"
+
+export function ShowcaseWall() {
+  return (
+    <AngledMediaWall
+      tiles={[
+        { id: "1", title: "Dock", tag: "Motion", accent: "#38bdf8" },
+        { id: "2", title: "Globe", tag: "WebGL", accent: "#e11d48" },
+        { id: "3", title: "Tool Call", tag: "AI Kit", accent: "#3fb98a" },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "signal-callout",
+    title: "Signal Callout",
+    category: "AI Kit",
+    drop: "32",
+    tagline: "Inline diegetic anomaly and branch link with faceted hex waveform emblem and morph-in-place trace drawer.",
+    why: "Inline prerequisite hints and agent anomalies don't belong in loud full-width alert banners. A quiet pill with a living hex oscilloscope wave keeps secondary branches discoverable while unfolding trace metrics right inside its footprint.",
+    interaction:
+      "Displays a faceted hex bezel housing a flowing SVG oscilloscope pulse. Click the callout to morph open its recessed trace summary and structured metrics on a smooth height + blur-to-focus reveal, or trigger a deep link with onInspect / href.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Path to Doomsday", href: "https://pathtodoomsday.com", note: "Diegetic hex-waveform branch signal link inspired by" },
+    ],
+    props: [
+      { name: "eyebrow", type: "string", def: '"Signal detected"', desc: "Small uppercase status label above the prompt." },
+      { name: "label", type: "string", desc: "Primary inline callout headline." },
+      { name: "detail", type: "string", desc: "Optional expandable description revealed inside the recessed trace well." },
+      { name: "metrics", type: "SignalMetric[]", desc: "Key-value telemetry pairs rendered beside the action link." },
+      { name: "href", type: "string", desc: "Optional external destination URL." },
+      { name: "actionLabel", type: "string", def: '"Open trace"', desc: "CTA button label inside the expanded trace drawer." },
+      { name: "tone", type: '"signal" | "trace" | "amber"', def: '"signal"', desc: "Color preset for the hex emblem, pulse wave, and action button." },
+      { name: "defaultOpen", type: "boolean", def: "false", desc: "Expand the trace well initially." },
+      { name: "onInspect", type: "() => void", desc: "Callback invoked when inspecting or opening the trace." },
+    ],
+    usage: `import { SignalCallout } from "@/components/ui/signal-callout"
+
+export function BranchHint() {
+  return (
+    <SignalCallout
+      eyebrow="Branch Signal"
+      label="Inspect upstream context fork"
+      detail="An upstream schema check forked before step 03."
+      metrics={[{ label: "Hop", value: "02" }, { label: "Delta", value: "14ms" }]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "animated-node-beam",
+    title: "Animated Node Beam",
+    category: "Agent",
+    drop: "33",
+    tagline: "SVG bezier architecture diagram with traveling --accent gradient pulses.",
+    why: "AI pipeline and agent topology diagrams look lifeless as static boxes. Measuring node boxes into responsive bezier curves with traveling accent pulses makes Prompt -> Policy -> Model -> Tools routing legible immediately.",
+    interaction:
+      "Click any source, hub, or target node to highlight all connected edges and filter traveling beam pulses. Toggle flow direction or pause via useReducedMotion() with clean static guides.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Magic UI", href: "https://magicui.design", note: "AnimatedBeam node architecture diagram inspired by" },
+    ],
+    props: [
+      { name: "nodes", type: "BeamNode[]", desc: "Nodes positioned across left, hub, and right diagram columns." },
+      { name: "edges", type: "BeamEdge[]", desc: "Directed bezier connections with delay and curvature tuning." },
+      { name: "reverse", type: "boolean", def: "false", desc: "Reverse beam pulse travel direction." },
+      { name: "activeNodeId", type: "string", desc: "Controlled highlighted node ID." },
+      { name: "onSelectNode", type: "(id: string) => void", desc: "Callback fired when a node is selected." },
+    ],
+    usage: `import { AnimatedNodeBeam } from "@/components/ui/animated-node-beam"
+
+export function Topology() {
+  return <AnimatedNodeBeam />
+}`,
+  },
+  {
+    slug: "animated-terminal",
+    title: "Animated Terminal",
+    category: "Marketing",
+    drop: "33",
+    tagline: "Obsidian CLI window that types commands and streams stepped output lines.",
+    why: "Developer hero sections and install docs rely on animated terminals to show SDK and registry ergonomics before users touch a shell.",
+    interaction:
+      "Types the CLI command character-by-character with a blinking accent cursor, then streams output lines sequentially with blur-to-focus motion. Includes Copy and Replay buttons plus an R keyboard shortcut when focused.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Magic UI", href: "https://magicui.design", note: "Developer CLI hero terminal sequence inspired by" },
+    ],
+    props: [
+      { name: "command", type: "string", desc: "CLI command typed out character by character." },
+      { name: "prompt", type: "string", def: '"~"', desc: "Prompt prefix rendered before the command." },
+      { name: "title", type: "string", def: '"garnet-cli — zsh"', desc: "Window titlebar text." },
+      { name: "lines", type: "TerminalLine[]", desc: "Stepped output lines with optional tone (muted, info, success, accent)." },
+      { name: "typeSpeedMs", type: "number", def: "30", desc: "Milliseconds per typed character." },
+      { name: "lineDelayMs", type: "number", def: "240", desc: "Delay between sequential output lines." },
+      { name: "showControls", type: "boolean", def: "true", desc: "Show Copy and Replay actions in the titlebar." },
+    ],
+    usage: `import { AnimatedTerminal } from "@/components/ui/animated-terminal"
+
+export function CliPreview() {
+  return <AnimatedTerminal command="npx shadcn@latest add @garnet/button" />
+}`,
+  },
+  {
+    slug: "holographic-flip-card",
+    title: "3D Flip & Holographic Card",
+    category: "Motion",
+    drop: "33",
+    tagline: "Click-to-flip 3D pass with pointer-steered holographic foil sheen and hairline rim.",
+    why: "Access passes, membership credentials, and issuing cards feel far more physical when pointer tilt drives prismatic foil reflections and clicking flips smoothly across 180deg Y-axis spring physics.",
+    interaction:
+      "Hover or drag pointer across the card to steer 3D tilt and prismatic foil gradients. Click or press Enter/Space to flip between the front pass face and back verification signature strip.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Aceternity UI", href: "https://ui.aceternity.com", note: "Pointer-steered 3D card perspective & foil sheen inspired by" },
+    ],
+    props: [
+      { name: "title", type: "string", def: '"GARNET PASS"', desc: "Primary pass headline on front face." },
+      { name: "eyebrow", type: "string", def: '"Edge Tier · 2026"', desc: "Small uppercase tier badge." },
+      { name: "holder", type: "string", def: '"Ritik Chawla"', desc: "Pass holder name." },
+      { name: "serial", type: "string", def: '"GRN •••• 4092"', desc: "Masked serial identifier." },
+      { name: "secretCode", type: "string", def: '"KEY-9F4A"', desc: "Back-face verification token badge." },
+      { name: "flipped", type: "boolean", desc: "Controlled 3D flipped state." },
+      { name: "onFlipChange", type: "(flipped: boolean) => void", desc: "Called when flipped state toggles." },
+    ],
+    usage: `import { HolographicFlipCard } from "@/components/ui/holographic-flip-card"
+
+export function PassCard() {
+  return <HolographicFlipCard title="GARNET PASS" holder="Garnet Labs" />
+}`,
+  },
+  {
+    slug: "glyph-matrix-card",
+    title: "Canvas Pixel / Glyph Matrix",
+    category: "Motion",
+    drop: "33",
+    tagline: "HiDPI canvas glyph and pixel matrix rippling outward in --accent with floating callout.",
+    why: "Security badges, key vaults, and AI compute cards come alive with a lightweight 60fps HTML5 canvas matrix that highlights cells radially around the pointer.",
+    interaction:
+      "Move the pointer across the matrix to illuminate nearby glyphs or pixels in --accent; click anywhere inside to launch an expanding radial shockwave ripple. Switch between glyphs, pixels, and binary modes cleanly.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Aceternity UI", href: "https://ui.aceternity.com", note: "Evervault-style canvas glyph reveal inspired by" },
+    ],
+    props: [
+      { name: "label", type: "string", def: '"GARNET_SEED"', desc: "Primary callout label inside the frosted center pill." },
+      { name: "sublabel", type: "string", def: '"Hover or tap to ripple"', desc: "Secondary helper text beside the badge." },
+      { name: "mode", type: '"glyphs" | "pixels" | "binary"', def: '"glyphs"', desc: "Cell rendering style on the HiDPI canvas." },
+    ],
+    usage: `import { GlyphMatrixCard } from "@/components/ui/glyph-matrix-card"
+
+export function KeyVault() {
+  return <GlyphMatrixCard label="SHA-256 VAULT" mode="glyphs" />
+}`,
+  },
+  {
+    slug: "voice-waveform",
+    title: "Voice & Audio Waveform Visualizer",
+    category: "AI Kit",
+    drop: "34",
+    tagline: "Concentric vocal iris paired with fluid harmonic ribbons and hairline spectrum filaments.",
+    why: "Voice agents need fluid, organic acoustic feedback across idle, listening, thinking, and speaking turns — without blocky equalizer bars or heavy external audio libraries.",
+    interaction:
+      "Switch between listening, thinking, speaking, and standby states to watch the concentric vocal iris and HiDPI canvas smoothly cross-fade envelopes. Toggle between Wave (layered harmonic splines) and Needles (36 hairline filaments with drifting phosphor peak caps) directly in the header, or pass a live Web Audio AnalyserNode.",
+    dependencies: ["motion"],
+    credits: [
+      "Concentric vocal iris & harmonic ribbons inspired by OpenAI Realtime and ElevenLabs voice interfaces",
+    ],
+    props: [
+      { name: "state", type: '"idle" | "listening" | "thinking" | "speaking"', def: '"speaking"', desc: "Controls simulated acoustic cadence, speech envelope, and iris tone." },
+      { name: "variant", type: '"wave" | "spectrum"', def: '"wave"', desc: "Renders layered harmonic spline ribbons or 36 hairline spectrum filaments." },
+      { name: "analyser", type: "AnalyserNode | null", def: "null", desc: "Optional Web Audio AnalyserNode for live FFT audio input." },
+      { name: "barCount", type: "number", def: "36", desc: "Number of hairline filaments rendered in spectrum mode." },
+      { name: "caption", type: "string", desc: "Custom status subtitle overriding the default state caption." },
+      { name: "onVariantChange", type: '(variant: "wave" | "spectrum") => void', desc: "Called when switching visualization mode." },
+    ],
+    usage: `import { VoiceWaveform } from "@/components/ui/voice-waveform"
+
+export function VoiceAgent() {
+  return <VoiceWaveform state="speaking" />
+}`,
+  },
+  {
+    slug: "stacked-notification-pile",
+    title: "Stacked Notification / Card Pile",
+    category: "Interaction",
+    drop: "34",
+    tagline: "Depth-stacked 3-card inbox pile that fans open into a scrollable feed with spring physics.",
+    why: "Notification centers overwhelm compact surfaces when rendered permanently expanded. Stacking up to three depth-scaled cards keeps noise minimal while still inviting a smooth tactile fan-out.",
+    interaction:
+      "Click the stacked card deck or Fan out button to expand notifications into a scrollable feed with individual dismiss actions and Reset recovery; click Collapse to fold back into the 3-card depth stack.",
+    dependencies: ["motion"],
+    credits: [
+      "Depth-stacked notification pile interaction inspired by Apple iOS stacks and Linear inbox updates",
+    ],
+    props: [
+      { name: "items", type: "PileNotification[]", desc: "Notifications with id, title, body, time, tag, and unread status." },
+      { name: "heading", type: "string", def: '"Inbox"', desc: "Header label beside the notification count pill." },
+      { name: "defaultExpanded", type: "boolean", def: "false", desc: "Start fanned out in list view." },
+      { name: "onDismiss", type: "(id: string) => void", desc: "Called when a notification is dismissed." },
+    ],
+    usage: `import { StackedNotificationPile } from "@/components/ui/stacked-notification-pile"
+
+export function Alerts() {
+  return <StackedNotificationPile heading="Deploy Alerts" />
+}`,
+  },
+  {
+    slug: "resizable-split-panes",
+    title: "Resizable Split Panes",
+    category: "Interaction",
+    drop: "34",
+    tagline: "Pointer + keyboard draggable split divider with snap presets and zero external package.",
+    why: "IDE previews, artifact viewers, and side-by-side diffs need responsive split panes without pulling heavy allotment dependencies into user bundles.",
+    interaction:
+      "Drag the center handle smoothly with pointer capture, use ArrowLeft/ArrowRight (or Shift+Arrows, Home, End) for accessible keyboard sizing, double-click the handle to center at 50/50, or pick 30/70, 50/50, and 70/30 quick presets.",
+    dependencies: ["motion"],
+    credits: [
+      "IDE artifact split-pane ergonomics inspired by Cursor and Claude Artifacts",
+    ],
+    props: [
+      { name: "defaultSplit", type: "number", def: "44", desc: "Initial left pane width percentage." },
+      { name: "minSplit", type: "number", def: "20", desc: "Minimum left pane percentage." },
+      { name: "maxSplit", type: "number", def: "80", desc: "Maximum left pane percentage." },
+      { name: "leftTitle", type: "string", def: '"Explorer"', desc: "Header label for left pane." },
+      { name: "rightTitle", type: "string", def: '"Preview"', desc: "Header label for right pane." },
+      { name: "showPresets", type: "boolean", def: "true", desc: "Show live percentage readout and quick snap preset buttons." },
+      { name: "onSplitChange", type: "(percent: number) => void", desc: "Called whenever split width changes." },
+    ],
+    usage: `import { ResizableSplitPanes } from "@/components/ui/resizable-split-panes"
+
+export function Workspace() {
+  return <ResizableSplitPanes defaultSplit={40} />
+}`,
+  },
+  {
+    slug: "confetti-burst",
+    title: "Confetti / Particle Burst",
+    category: "Interaction",
+    drop: "34",
+    tagline: "Lightweight HiDPI canvas particle burst triggered on action confirmation or state changes.",
+    why: "Onboarding milestones, payments, and successful deployments deserve crisp tactile celebration without pulling multi-kilobyte global confetti libraries.",
+    interaction:
+      "Click the primary action button or increment the trigger prop to emit gravity-driven confetti ribbons in --accent and status hues. Under prefers-reduced-motion, particles are omitted cleanly while preserving the tactile state transition.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — lightweight canvas celebration burst for deploy and payment completion",
+    ],
+    props: [
+      { name: "label", type: "string", def: '"Complete Deploy"', desc: "Default CTA button label." },
+      { name: "successLabel", type: "string", def: '"Deployed!"', desc: "Temporary confirmation label shown after burst." },
+      { name: "trigger", type: "number", def: "0", desc: "Incrementing counter to fire bursts programmatically." },
+      { name: "particleCount", type: "number", def: "44", desc: "Number of particles emitted per burst." },
+      { name: "onBurst", type: "() => void", desc: "Callback invoked on every triggered burst." },
+    ],
+    usage: `import { ConfettiBurst } from "@/components/ui/confetti-burst"
+
+export function ReleaseGate() {
+  return <ConfettiBurst label="Ship Release" successLabel="Shipped!" />
+}`,
+  },
+  {
+    slug: "scroll-text-reveal",
+    title: "Scroll Text Reveal",
+    category: "Motion",
+    drop: "35",
+    tagline: "Paragraph words scrub sequentially from muted 20% opacity to crisp 100% --fg.",
+    why: "Product manifestos and narrative sections read far better when typography illuminates progressively with the reader's scroll position instead of dumping a flat block of text.",
+    interaction:
+      "Scroll inside the viewport (or bind to page scroll with useWindowScroll) to scrub each word smoothly from 20% opacity to 100%. Use the top-right Scrub/Top button for one-click previewing. Renders fully legible at 100% opacity under prefers-reduced-motion.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Magic UI", href: "https://magicui.design", note: "Word-by-word scroll opacity scrub inspired by" },
+    ],
+    props: [
+      { name: "text", type: "string", desc: "Narrative paragraph to scrub word-by-word." },
+      { name: "eyebrow", type: "string", def: '"Scroll to reveal"', desc: "Small header label above progress track." },
+      { name: "height", type: "number", def: "190", desc: "Inner scrollable viewport height in pixels." },
+      { name: "useWindowScroll", type: "boolean", def: "false", desc: "Bind scrub progress to window scroll instead of internal container." },
+    ],
+    usage: `import { ScrollTextReveal } from "@/components/ui/scroll-text-reveal"
+
+export function Manifesto() {
+  return <ScrollTextReveal text="Interface motion should feel tactile, restrained, and intentional." />
+}`,
+  },
+  {
+    slug: "milestone-beam-timeline",
+    title: "Scroll Milestone Beam Timeline",
+    category: "Motion",
+    drop: "35",
+    tagline: "Vertical changelog timeline where a glowing --accent beam fills down the rail as milestones enter.",
+    why: "Product changelogs and multi-quarter roadmaps benefit from a living vertical spine that tracks reader progress instead of static bullet lists.",
+    interaction:
+      "Scroll through milestones or click any changelog card to glide the glowing --accent beam smoothly down the vertical rail and activate milestone nodes along the way.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Aceternity UI", href: "https://ui.aceternity.com", note: "Scroll-filled vertical beam roadmap inspired by" },
+    ],
+    props: [
+      { name: "milestones", type: "MilestoneEntry[]", desc: "Ordered milestones with id, version badge, title, and summary." },
+      { name: "height", type: "number", def: "204", desc: "Viewport scroll container height in pixels." },
+    ],
+    usage: `import { MilestoneBeamTimeline } from "@/components/ui/milestone-beam-timeline"
+
+export function Roadmap() {
+  return <MilestoneBeamTimeline />
+}`,
+  },
+  {
+    slug: "aurora-beams",
+    title: "Aurora & Background Beams",
+    category: "Marketing",
+    drop: "35",
+    tagline: "Organic --accent aurora ribbons layered with diagonal SVG beam streaks for hero backdrops.",
+    why: "SaaS hero banners need atmospheric depth without heavy WebGL shaders. Pure CSS blurred aurora gradients plus angled SVG beam streaks deliver crisp landing backdrops at minimal cost.",
+    interaction:
+      "Renders slowly drifting radial aurora clouds over a masked dot grid while angled SVG beam streaks travel across the frame. Toggle calm vs vivid intensity and automatically freeze ambient drift under prefers-reduced-motion.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Aceternity UI", href: "https://ui.aceternity.com", note: "Aurora & diagonal SVG background beam backdrop inspired by" },
+    ],
+    props: [
+      { name: "eyebrow", type: "string", def: '"Atmospheric Hero"', desc: "Small pill badge above hero headline." },
+      { name: "title", type: "string", def: '"Motion baked into light"', desc: "Centered headline over the aurora backdrop." },
+      { name: "subtitle", type: "string", desc: "Supporting copy below the headline." },
+      { name: "intensity", type: '"calm" | "vivid"', def: '"vivid"', desc: "Controls aurora opacity and visual contrast." },
+      { name: "children", type: "React.ReactNode", desc: "Optional custom overlay content." },
+    ],
+    usage: `import { AuroraBeams } from "@/components/ui/aurora-beams"
+
+export function HeroBackdrop() {
+  return <AuroraBeams title="Build with tactile depth" />
+}`,
+  },
+  {
+    slug: "sonar-radar-sweep",
+    title: "Sonar Radar Sweep",
+    category: "Governance",
+    drop: "35",
+    tagline: "Rotating concentric governance and edge radar with interactive telemetry blips.",
+    why: "Security monitors and regional edge routers benefit from an intuitive spatial sweep where operators can inspect active alerts and node latencies directly in place.",
+    interaction:
+      "A smooth 360deg conic sweep scans across concentric rings while edge blips indicate nominal, alert, or mitigated status. Click any radar blip to inspect its region, latency, and status with blur-to-focus swap motion.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — governance & edge observability radar HUD",
+    ],
+    props: [
+      { name: "blips", type: "RadarBlip[]", desc: "Radar markers with id, label, region, latency, status, and x/y percent coordinates." },
+      { name: "defaultSelectedId", type: "string", desc: "Initially selected node ID in the telemetry readout." },
+      { name: "title", type: "string", def: '"Edge Telemetry"', desc: "Top-left scope title." },
+      { name: "onSelectBlip", type: "(blip: RadarBlip) => void", desc: "Called when a radar blip is clicked." },
+    ],
+    usage: `import { SonarRadarSweep } from "@/components/ui/sonar-radar-sweep"
+
+export function EdgeScope() {
+  return <SonarRadarSweep />
 }`,
   },
 ]

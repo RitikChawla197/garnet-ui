@@ -1,0 +1,368 @@
+/* scroll-docking-header — bare-typographic masthead docking cleanly past hero fold. */
+.rg-sdh {
+  --sdh-fg: #ededef;
+  --sdh-muted: rgba(237, 237, 239, 0.48);
+  --sdh-line: rgba(255, 255, 255, 0.07);
+  --sdh-pill-bg: #141417;
+  --sdh-ok: #3fb98a;
+  --sdh-accent: var(--accent, #c01c3c);
+
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  container-type: inline-size;
+  color: var(--sdh-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-sdh__viewport {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.rg-sdh__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.rg-sdh__viewport:focus-visible {
+  outline: 2px solid var(--sdh-accent);
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+/* Sticky Masthead Bar (constant padding avoids scroll height jumps) */
+.rg-sdh__bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: transparent;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.rg-sdh__bar[data-docked="on"] {
+  background: var(--sdh-pill-bg);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 10px 24px -12px rgba(0, 0, 0, 0.65);
+}
+
+.rg-sdh__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sdh-fg);
+  cursor: pointer;
+}
+
+.rg-sdh__gem {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border-radius: 1.5px;
+  background: var(--sdh-accent);
+  flex: none;
+}
+
+.rg-sdh__brand-name {
+  font-size: 12.5px;
+  font-weight: 590;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.rg-sdh__center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.rg-sdh__dock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: var(--sdh-fg);
+  cursor: pointer;
+}
+
+.rg-sdh__live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--sdh-ok);
+  flex: none;
+}
+
+.rg-sdh__dock-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 15px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.rg-sdh__dock-label {
+  font-size: 11px;
+  font-weight: 560;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-sdh__dock-badge {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 640;
+  color: var(--sdh-accent);
+  flex: none;
+}
+
+.rg-sdh__cta {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 580;
+  color: var(--sdh-muted);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.rg-sdh__cta:hover {
+  color: var(--sdh-fg);
+}
+
+.rg-sdh__bar[data-docked="on"] .rg-sdh__cta {
+  color: #ffffff;
+  background: var(--sdh-accent);
+}
+
+.rg-sdh__cta[data-done="on"] {
+  background: var(--sdh-ok) !important;
+  color: #ffffff !important;
+}
+
+.rg-sdh__progress {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 1.5px;
+  border-radius: 999px;
+  transform-origin: left center;
+  background: var(--sdh-accent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.rg-sdh__progress[data-docked="on"] {
+  opacity: 0.85;
+}
+
+/* Bare-Typographic Hero Fold */
+.rg-sdh__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(24px, 7cqw, 64px) 14px clamp(26px, 8cqw, 68px);
+}
+
+.rg-sdh__eyebrow {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 640;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sdh-accent);
+}
+
+.rg-sdh__hero-title {
+  margin: 6px 0 0;
+  font-size: clamp(17px, 3cqw, 24px);
+  font-weight: 640;
+  letter-spacing: -0.025em;
+  color: var(--sdh-fg);
+}
+
+.rg-sdh__cue {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 0;
+  background: transparent;
+  font-size: 11.5px;
+  color: var(--sdh-muted);
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+
+.rg-sdh__cue:hover {
+  color: var(--sdh-fg);
+}
+
+/* Bare Typographic Sections (zero card chrome, generous scroll travel at any size) */
+.rg-sdh__sections {
+  padding: 4px 10px clamp(52px, 34cqw, 260px);
+  display: flex;
+  flex-direction: column;
+}
+
+.rg-sdh__row {
+  width: 100%;
+  padding: clamp(14px, 3.2cqw, 24px) 6px;
+  border: 0;
+  border-top: 1px solid var(--sdh-line);
+  background: transparent;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  color: var(--sdh-muted);
+  transition: color 0.18s ease;
+}
+
+.rg-sdh__row:hover {
+  color: rgba(237, 237, 239, 0.84);
+}
+
+.rg-sdh__row[data-active="on"] {
+  color: var(--sdh-fg);
+}
+
+.rg-sdh__row-top {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.rg-sdh__row-idx {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--sdh-muted);
+  transition: color 0.18s ease;
+}
+
+.rg-sdh__row[data-active="on"] .rg-sdh__row-idx {
+  color: var(--sdh-accent);
+}
+
+.rg-sdh__row-title {
+  font-size: 13.5px;
+  font-weight: 560;
+  flex: 1;
+}
+
+.rg-sdh__row-metric {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  color: var(--sdh-muted);
+}
+
+.rg-sdh__row[data-active="on"] .rg-sdh__row-metric {
+  color: var(--sdh-accent);
+}
+
+.rg-sdh__row-sub {
+  padding-left: 21px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--sdh-muted);
+}
+
+.rg-sdh__brand:focus-visible,
+.rg-sdh__dock-pill:focus-visible,
+.rg-sdh__cta:focus-visible,
+.rg-sdh__cue:focus-visible,
+.rg-sdh__row:focus-visible {
+  outline: 2px solid var(--sdh-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Compact / Mobile Container Query (< 400px: cards & small phones) */
+@container (max-width: 400px) {
+  .rg-sdh__bar {
+    gap: 5px;
+    padding: 7px 8px;
+  }
+
+  .rg-sdh__brand-name {
+    font-size: 11.5px;
+  }
+
+  .rg-sdh__dock-pill {
+    padding: 3px 7px;
+    gap: 5px;
+  }
+
+  .rg-sdh__dock-badge {
+    display: none;
+  }
+
+  .rg-sdh__cta {
+    padding: 3px 8px;
+    font-size: 10.5px;
+  }
+
+  .rg-sdh__row-title {
+    font-size: 12.5px;
+  }
+
+  .rg-sdh__row-sub {
+    padding-left: 20px;
+    font-size: 11px;
+  }
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-sdh,
+[data-theme="light"] .rg-sdh:not(.card__stage *):not(.bento__stage *) {
+  --sdh-fg: #18181b;
+  --sdh-muted: rgba(24, 24, 27, 0.48);
+  --sdh-line: rgba(0, 0, 0, 0.08);
+  --sdh-pill-bg: #ffffff;
+  --sdh-ok: #059669;
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-sdh__bar[data-docked="on"],
+[data-theme="light"] .rg-sdh:not(.card__stage *):not(.bento__stage *) .rg-sdh__bar[data-docked="on"] {
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 8px 20px -10px rgba(0, 0, 0, 0.14);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-sdh__dock-pill,
+[data-theme="light"] .rg-sdh:not(.card__stage *):not(.bento__stage *) .rg-sdh__dock-pill {
+  background: rgba(0, 0, 0, 0.045);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-sdh__row:hover,
+[data-theme="light"] .rg-sdh:not(.card__stage *):not(.bento__stage *) .rg-sdh__row:hover {
+  color: rgba(24, 24, 27, 0.84);
+}

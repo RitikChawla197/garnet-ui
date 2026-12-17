@@ -4,7 +4,7 @@ import * as React from "react"
 import "./bento-feature-showcase.css"
 import { motion, useReducedMotion } from "motion/react"
 
-export type ShowcaseWidgetKind = "terminal" | "radar" | "nodes"
+export type ShowcaseWidgetKind = "terminal" | "radar" | "nodes" | "checks" | "metrics"
 
 export interface BentoShowcaseCard {
   id: string
@@ -20,104 +20,117 @@ export interface BentoFeatureShowcaseProps {
   className?: string
 }
 
-function TerminalMini({ active, reduced }: { active: boolean; reduced: boolean }) {
-  const lines = [
-    "$ garnet add morphing-action-bar",
-    "✓ verified motion + reduced-motion",
+function CommandWidget({ active }: { active: boolean }) {
+  const [copied, setCopied] = React.useState(false)
+  const cmd = "npx shadcn@latest add @garnet/tool-call"
+
+  const handleCopy = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    navigator.clipboard?.writeText(cmd).catch(() => {})
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1200)
+  }
+
+  return (
+    <div className="rg-bfs__cli" data-active={active ? "on" : undefined}>
+      <div className="rg-bfs__cli-bar">
+        <code className="rg-bfs__cli-cmd">
+          <span className="rg-bfs__prompt">$</span> {cmd}
+        </code>
+        <button
+          type="button"
+          className="rg-bfs__copy"
+          onClick={handleCopy}
+          aria-label={copied ? "Copied install command" : "Copy install command"}
+        >
+          {copied ? "Copied" : "Copy"}
+        </button>
+      </div>
+      <div className="rg-bfs__cli-out">
+        <span className="rg-bfs__ok-dot" aria-hidden="true" />
+        <span>Wrote components/ui/tool-call.tsx · zero runtime primitives</span>
+      </div>
+    </div>
+  )
+}
+
+function ChecksWidget({ active, reduced }: { active: boolean; reduced: boolean }) {
+  const checks = [
+    { name: "JSON schema", stat: "0.2ms" },
+    { name: "PII scrub", stat: "Clean" },
   ]
   return (
-    <div className="rg-bfs__term" aria-hidden="true">
-      {lines.map((line, i) => (
+    <div className="rg-bfs__checks">
+      {checks.map((item, idx) => (
         <motion.div
-          key={line}
-          className="rg-bfs__term-line"
-          animate={
-            reduced
-              ? undefined
-              : { opacity: active ? 1 : 0.72, x: active ? 2 * (i + 1) : 0 }
-          }
-          transition={{ duration: 0.22, delay: i * 0.06 }}
+          key={item.name}
+          className="rg-bfs__check-row"
+          animate={reduced ? undefined : { x: active ? 2 : 0 }}
+          transition={{ duration: 0.2, delay: idx * 0.04 }}
         >
-          {line}
+          <span className="rg-bfs__check-name">
+            <span className="rg-bfs__ok-dot" aria-hidden="true" />
+            {item.name}
+          </span>
+          <span className="rg-bfs__check-stat">{item.stat}</span>
         </motion.div>
       ))}
     </div>
   )
 }
 
-function RadarMini({ active, reduced }: { active: boolean; reduced: boolean }) {
+function LatencyBarsWidget({ active, reduced }: { active: boolean; reduced: boolean }) {
+  const regions = [
+    { region: "iad1", ms: "11ms", pct: 0.42 },
+    { region: "fra1", ms: "18ms", pct: 0.68 },
+    { region: "sin1", ms: "24ms", pct: 0.88 },
+  ]
   return (
-    <div className="rg-bfs__radar" aria-hidden="true">
-      <svg viewBox="0 0 120 56" className="rg-bfs__svg">
-        <circle cx="60" cy="28" r="10" className="rg-bfs__ring" />
-        <motion.circle
-          cx="60"
-          cy="28"
-          r="20"
-          className="rg-bfs__ring"
-          animate={reduced ? undefined : { scale: active ? 1.08 : 1, opacity: active ? 0.9 : 0.45 }}
-          transition={{ duration: 0.35 }}
-        />
-        <circle cx="60" cy="28" r="3" fill="var(--bfs-accent)" />
-        <circle cx="42" cy="21" r="2.2" fill="var(--bfs-ok)" />
-        <circle cx="79" cy="34" r="2.2" fill="var(--bfs-accent)" />
-      </svg>
-    </div>
-  )
-}
-
-function NodesMini({ active, reduced }: { active: boolean; reduced: boolean }) {
-  return (
-    <div className="rg-bfs__nodes" aria-hidden="true">
-      <svg viewBox="0 0 160 56" className="rg-bfs__svg">
-        <path
-          d="M 24 28 C 60 8, 100 48, 136 28"
-          fill="none"
-          stroke="var(--bfs-line)"
-          strokeWidth="1.5"
-        />
-        <motion.path
-          d="M 24 28 C 60 8, 100 48, 136 28"
-          fill="none"
-          stroke="var(--bfs-accent)"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          initial={false}
-          animate={reduced ? undefined : { pathLength: active ? 1 : 0.42 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        />
-        <circle cx="24" cy="28" r="4" fill="var(--bfs-raise)" stroke="var(--bfs-fg)" strokeWidth="1.2" />
-        <circle cx="80" cy="28" r="4" fill="var(--bfs-raise)" stroke="var(--bfs-accent)" strokeWidth="1.4" />
-        <circle cx="136" cy="28" r="4" fill="var(--bfs-raise)" stroke="var(--bfs-ok)" strokeWidth="1.4" />
-      </svg>
+    <div className="rg-bfs__bars">
+      {regions.map((r, idx) => (
+        <div key={r.region} className="rg-bfs__bar-row">
+          <span className="rg-bfs__bar-lbl">{r.region}</span>
+          <span className="rg-bfs__bar-track">
+            <motion.span
+              className="rg-bfs__bar-fill"
+              initial={false}
+              animate={{
+                scaleX: reduced ? r.pct : active ? r.pct : r.pct * 0.72,
+              }}
+              transition={{ duration: 0.32, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+            />
+          </span>
+          <span className="rg-bfs__bar-val">{r.ms}</span>
+        </div>
+      ))}
     </div>
   )
 }
 
 /**
- * Bento Feature Showcase — Interactive marketing bento grid where each tile
- * embeds a live pure-SVG/Motion mini-preview triggered on hover or focus.
+ * Bento Feature Showcase — Clean Radix / Rare UI monochrome feature grid with
+ * copyable CLI preview, live policy check rows, and regional latency distribution.
  */
 export function BentoFeatureShowcase({
   cards,
   className = "",
 }: BentoFeatureShowcaseProps) {
   const reduced = Boolean(useReducedMotion())
-  const [hoveredId, setHoveredId] = React.useState<string | null>(cards[0]?.id ?? null)
+  const [activeId, setActiveId] = React.useState<string | null>(cards[0]?.id ?? null)
 
   return (
     <div className={`rg-bfs ${className}`.trim()}>
       {cards.map((card) => {
-        const isActive = hoveredId === card.id
+        const isActive = activeId === card.id
         return (
-          <motion.article
+          <article
             key={card.id}
             tabIndex={0}
             className="rg-bfs__card"
             data-span={card.colSpan === 2 ? "2" : "1"}
             data-active={isActive ? "on" : undefined}
-            onMouseEnter={() => setHoveredId(card.id)}
-            onFocus={() => setHoveredId(card.id)}
+            onMouseEnter={() => setActiveId(card.id)}
+            onFocus={() => setActiveId(card.id)}
           >
             <div className="rg-bfs__head">
               <h3 className="rg-bfs__title">{card.title}</h3>
@@ -127,14 +140,14 @@ export function BentoFeatureShowcase({
 
             <div className="rg-bfs__viz">
               {card.kind === "terminal" ? (
-                <TerminalMini active={isActive} reduced={reduced} />
-              ) : card.kind === "radar" ? (
-                <RadarMini active={isActive} reduced={reduced} />
+                <CommandWidget active={isActive} />
+              ) : card.kind === "radar" || card.kind === "checks" ? (
+                <ChecksWidget active={isActive} reduced={reduced} />
               ) : (
-                <NodesMini active={isActive} reduced={reduced} />
+                <LatencyBarsWidget active={isActive} reduced={reduced} />
               )}
             </div>
-          </motion.article>
+          </article>
         )
       })}
     </div>

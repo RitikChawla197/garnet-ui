@@ -48,7 +48,15 @@
   background: var(--tl-element);
   color: var(--tl-dim);
   flex-shrink: 0;
+  overflow: hidden;
   transition: background-color 180ms ease, color 180ms ease;
+}
+
+.rg-tl__layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
 }
 
 .rg-tl__step[data-status="done"] .rg-tl__node {
@@ -137,7 +145,6 @@
   letter-spacing: -0.01em;
   line-height: 1.35;
   color: var(--tl-muted);
-  transition: color 180ms ease;
 }
 
 .rg-tl__step[data-status="done"] .rg-tl__label,
@@ -155,7 +162,6 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: transparent !important;
   animation: rg-tl-shimmer 1.8s linear infinite;
 }
 

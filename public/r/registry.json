@@ -2308,6 +2308,363 @@
           "target": "components/ui/animated-globe.css"
         }
       ]
+    },
+    {
+      "name": "branch-tracker",
+      "type": "registry:ui",
+      "title": "Branch Tracker",
+      "description": "Optical vernier tick ruler with spring-gliding capsule cursor and scroll-activated Standby-to-Live odometer HUD.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/branch-tracker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/branch-tracker.tsx"
+        },
+        {
+          "path": "site/components/ui/branch-tracker.css",
+          "type": "registry:ui",
+          "target": "components/ui/branch-tracker.css"
+        }
+      ]
+    },
+    {
+      "name": "serpentine-branch-timeline",
+      "type": "registry:ui",
+      "title": "Scroll-Driven Serpentine Branch Timeline",
+      "description": "Alternating milestones connected by bifurcating Bezier twigs, rotating faceted diamond gems, and a comet bead.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/serpentine-branch-timeline.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/serpentine-branch-timeline.tsx"
+        },
+        {
+          "path": "site/components/ui/serpentine-branch-timeline.css",
+          "type": "registry:ui",
+          "target": "components/ui/serpentine-branch-timeline.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-docking-header",
+      "type": "registry:ui",
+      "title": "Scroll-Docking Header",
+      "description": "Minimal sticky hero masthead that blooms a live status and active-section capsule once scrolled past the fold.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/scroll-docking-header.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-docking-header.tsx"
+        },
+        {
+          "path": "site/components/ui/scroll-docking-header.css",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-docking-header.css"
+        }
+      ]
+    },
+    {
+      "name": "angled-media-wall",
+      "type": "registry:ui",
+      "title": "Angled Media Wall",
+      "description": "Diagonal multi-row continuous poster wall masked behind a radial vignette with pause-backdrop control.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/angled-media-wall.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/angled-media-wall.tsx"
+        },
+        {
+          "path": "site/components/ui/angled-media-wall.css",
+          "type": "registry:ui",
+          "target": "components/ui/angled-media-wall.css"
+        }
+      ]
+    },
+    {
+      "name": "signal-callout",
+      "type": "registry:ui",
+      "title": "Signal Callout",
+      "description": "Inline diegetic anomaly and branch link with faceted hex waveform emblem and morph-in-place trace drawer.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/signal-callout.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/signal-callout.tsx"
+        },
+        {
+          "path": "site/components/ui/signal-callout.css",
+          "type": "registry:ui",
+          "target": "components/ui/signal-callout.css"
+        }
+      ]
+    },
+    {
+      "name": "animated-node-beam",
+      "type": "registry:ui",
+      "title": "Animated Node Beam",
+      "description": "SVG bezier architecture diagram connecting source, hub, and target nodes with traveling --accent gradient pulses.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/animated-node-beam.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/animated-node-beam.tsx"
+        },
+        {
+          "path": "site/components/ui/animated-node-beam.css",
+          "type": "registry:ui",
+          "target": "components/ui/animated-node-beam.css"
+        }
+      ]
+    },
+    {
+      "name": "animated-terminal",
+      "type": "registry:ui",
+      "title": "Animated Terminal",
+      "description": "Obsidian CLI window that types commands character-by-character, streams stepped output lines, and supports copy and replay.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/animated-terminal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/animated-terminal.tsx"
+        },
+        {
+          "path": "site/components/ui/animated-terminal.css",
+          "type": "registry:ui",
+          "target": "components/ui/animated-terminal.css"
+        }
+      ]
+    },
+    {
+      "name": "holographic-flip-card",
+      "type": "registry:ui",
+      "title": "3D Flip & Holographic Card",
+      "description": "Click-to-flip 3D pass with pointer-steered holographic foil sheen, perspective tilt, and hairline specular rim.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/holographic-flip-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/holographic-flip-card.tsx"
+        },
+        {
+          "path": "site/components/ui/holographic-flip-card.css",
+          "type": "registry:ui",
+          "target": "components/ui/holographic-flip-card.css"
+        }
+      ]
+    },
+    {
+      "name": "glyph-matrix-card",
+      "type": "registry:ui",
+      "title": "Canvas Pixel / Glyph Matrix",
+      "description": "HiDPI canvas glyph and pixel matrix rippling radially outward in --accent around pointer coordinates.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/glyph-matrix-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/glyph-matrix-card.tsx"
+        },
+        {
+          "path": "site/components/ui/glyph-matrix-card.css",
+          "type": "registry:ui",
+          "target": "components/ui/glyph-matrix-card.css"
+        }
+      ]
+    },
+    {
+      "name": "voice-waveform",
+      "type": "registry:ui",
+      "title": "Voice & Audio Waveform Visualizer",
+      "description": "Reactive pulsing orb paired with a multi-bar frequency spectrum supporting simulated voice states or a live AnalyserNode.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/voice-waveform.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/voice-waveform.tsx"
+        },
+        {
+          "path": "site/components/ui/voice-waveform.css",
+          "type": "registry:ui",
+          "target": "components/ui/voice-waveform.css"
+        }
+      ]
+    },
+    {
+      "name": "stacked-notification-pile",
+      "type": "registry:ui",
+      "title": "Stacked Notification / Card Pile",
+      "description": "Depth-stacked 3-card inbox pile that fans smoothly into a scrollable notification feed and collapses with spring physics.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/stacked-notification-pile.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/stacked-notification-pile.tsx"
+        },
+        {
+          "path": "site/components/ui/stacked-notification-pile.css",
+          "type": "registry:ui",
+          "target": "components/ui/stacked-notification-pile.css"
+        }
+      ]
+    },
+    {
+      "name": "resizable-split-panes",
+      "type": "registry:ui",
+      "title": "Resizable Split Panes",
+      "description": "Pointer and keyboard draggable split divider with quick snap presets and zero external split-pane dependency.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/resizable-split-panes.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/resizable-split-panes.tsx"
+        },
+        {
+          "path": "site/components/ui/resizable-split-panes.css",
+          "type": "registry:ui",
+          "target": "components/ui/resizable-split-panes.css"
+        }
+      ]
+    },
+    {
+      "name": "confetti-burst",
+      "type": "registry:ui",
+      "title": "Confetti / Particle Burst",
+      "description": "Lightweight HiDPI canvas particle physics burst triggered on button click or prop update, honoring reduced motion.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/confetti-burst.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/confetti-burst.tsx"
+        },
+        {
+          "path": "site/components/ui/confetti-burst.css",
+          "type": "registry:ui",
+          "target": "components/ui/confetti-burst.css"
+        }
+      ]
+    },
+    {
+      "name": "scroll-text-reveal",
+      "type": "registry:ui",
+      "title": "Scroll Text Reveal",
+      "description": "Paragraph words scrub sequentially from muted 20% opacity to crisp 100% --fg as scroll progresses.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/scroll-text-reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-text-reveal.tsx"
+        },
+        {
+          "path": "site/components/ui/scroll-text-reveal.css",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-text-reveal.css"
+        }
+      ]
+    },
+    {
+      "name": "milestone-beam-timeline",
+      "type": "registry:ui",
+      "title": "Scroll Milestone Beam Timeline",
+      "description": "Vertical changelog timeline where a glowing --accent gradient beam fills smoothly along the rail as milestones enter view.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/milestone-beam-timeline.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/milestone-beam-timeline.tsx"
+        },
+        {
+          "path": "site/components/ui/milestone-beam-timeline.css",
+          "type": "registry:ui",
+          "target": "components/ui/milestone-beam-timeline.css"
+        }
+      ]
+    },
+    {
+      "name": "aurora-beams",
+      "type": "registry:ui",
+      "title": "Aurora & Background Beams",
+      "description": "Organic --accent aurora ribbons layered with angled animated SVG beam streaks for hero backdrops.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/aurora-beams.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/aurora-beams.tsx"
+        },
+        {
+          "path": "site/components/ui/aurora-beams.css",
+          "type": "registry:ui",
+          "target": "components/ui/aurora-beams.css"
+        }
+      ]
+    },
+    {
+      "name": "sonar-radar-sweep",
+      "type": "registry:ui",
+      "title": "Sonar Radar Sweep",
+      "description": "Rotating concentric governance and edge radar sweep with staggered blips and click-to-inspect telemetry.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/sonar-radar-sweep.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sonar-radar-sweep.tsx"
+        },
+        {
+          "path": "site/components/ui/sonar-radar-sweep.css",
+          "type": "registry:ui",
+          "target": "components/ui/sonar-radar-sweep.css"
+        }
+      ]
     }
   ]
 }

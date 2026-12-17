@@ -1,0 +1,154 @@
+/* voice-waveform — minimal concentric vocal iris & HiDPI harmonic canvas visualizer. */
+.rg-vaw {
+  --vaw-fg: #ededef;
+  --vaw-muted: rgba(237, 237, 239, 0.46);
+  --vaw-line: rgba(255, 255, 255, 0.09);
+  --vaw-accent: var(--accent, #c01c3c);
+  --vaw-tone: var(--vaw-accent);
+
+  width: 100%;
+  max-width: 356px;
+  padding: 4px 2px;
+  color: var(--vaw-fg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-vaw[data-state="listening"] {
+  --vaw-tone: #3fb98a;
+}
+
+.rg-vaw[data-state="thinking"] {
+  --vaw-tone: #f59e0b;
+}
+
+.rg-vaw[data-state="idle"] {
+  --vaw-tone: #868593;
+}
+
+.rg-vaw__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--vaw-line);
+}
+
+.rg-vaw__orb-wrap {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.rg-vaw__orb-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vaw-tone) 48%, transparent);
+  will-change: transform, opacity;
+}
+
+.rg-vaw__orb-ring--mid {
+  inset: 3px;
+}
+
+.rg-vaw__orb {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--vaw-tone);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--vaw-tone) 80%, transparent);
+  will-change: transform;
+}
+
+.rg-vaw__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  flex: 1;
+}
+
+.rg-vaw__label {
+  font-size: 13px;
+  font-weight: 560;
+  letter-spacing: -0.015em;
+  color: var(--vaw-fg);
+}
+
+.rg-vaw__hint {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--vaw-muted);
+  white-space: nowrap;
+}
+
+.rg-vaw__modes {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.rg-vaw__mode {
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 540;
+  color: var(--vaw-muted);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.rg-vaw__mode:hover {
+  color: var(--vaw-fg);
+}
+
+.rg-vaw__mode[data-active="on"] {
+  color: var(--vaw-tone);
+  font-weight: 660;
+}
+
+.rg-vaw__mode:focus-visible {
+  outline: 2px solid var(--vaw-tone);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.rg-vaw__stage {
+  position: relative;
+  width: 100%;
+  height: 76px;
+}
+
+.rg-vaw__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-vaw,
+[data-theme="light"] .rg-vaw:not(.card__stage *):not(.bento__stage *) {
+  --vaw-fg: #18181b;
+  --vaw-muted: rgba(24, 24, 27, 0.48);
+  --vaw-line: rgba(0, 0, 0, 0.09);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-vaw[data-state="listening"],
+[data-theme="light"] .rg-vaw[data-state="listening"]:not(.card__stage *):not(.bento__stage *) {
+  --vaw-tone: #059669;
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-vaw[data-state="thinking"],
+[data-theme="light"] .rg-vaw[data-state="thinking"]:not(.card__stage *):not(.bento__stage *) {
+  --vaw-tone: #d97706;
+}

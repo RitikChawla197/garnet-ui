@@ -1,0 +1,269 @@
+/* sonar-radar-sweep — borderless concentric hairline radar with minimal telemetry readout. */
+.rg-srs {
+  --srs-fg: #ededef;
+  --srs-muted: rgba(237, 237, 239, 0.48);
+  --srs-line: rgba(255, 255, 255, 0.1);
+  --srs-accent: var(--accent, #c01c3c);
+  --srs-ok: #3fb98a;
+  --srs-warn: #f59e0b;
+
+  width: 100%;
+  max-width: 344px;
+  padding: 6px 2px;
+  color: var(--srs-fg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-srs__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-srs__title {
+  font-size: 12px;
+  font-weight: 560;
+  color: rgba(237, 237, 239, 0.78);
+}
+
+.rg-srs__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--srs-muted);
+}
+
+.rg-srs__live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--srs-ok);
+  box-shadow: 0 0 8px var(--srs-ok);
+}
+
+.rg-srs__body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rg-srs__scope {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex: none;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.rg-srs__ring {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 999px;
+  border: 1px solid var(--srs-line);
+  pointer-events: none;
+}
+
+.rg-srs__ring--1 {
+  width: 34%;
+  height: 34%;
+}
+
+.rg-srs__ring--2 {
+  width: 66%;
+  height: 66%;
+}
+
+.rg-srs__ring--3 {
+  width: 98%;
+  height: 98%;
+}
+
+.rg-srs__cross {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.rg-srs__cross--x {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+}
+
+.rg-srs__cross--y {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+
+.rg-srs__sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--srs-accent) 34%, transparent) 0deg,
+    color-mix(in srgb, var(--srs-accent) 8%, transparent) 55deg,
+    transparent 95deg,
+    transparent 360deg
+  );
+  animation: rg-srs-spin 3.4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rg-srs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rg-srs__center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: var(--srs-fg);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.rg-srs__blip {
+  --blip-c: var(--srs-ok);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.rg-srs__blip[data-status="alert"] {
+  --blip-c: var(--srs-accent);
+}
+
+.rg-srs__blip[data-status="mitigated"] {
+  --blip-c: var(--srs-warn);
+}
+
+.rg-srs__blip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--blip-c);
+  box-shadow: 0 0 8px var(--blip-c);
+  transition: transform 0.16s ease;
+}
+
+.rg-srs__blip[data-selected="on"] .rg-srs__blip-dot {
+  transform: scale(1.35);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blip-c) 24%, transparent), 0 0 10px var(--blip-c);
+}
+
+.rg-srs__blip-tag {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 7.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  color: var(--srs-fg);
+  opacity: 0.68;
+  pointer-events: none;
+}
+
+.rg-srs__blip[data-selected="on"] .rg-srs__blip-tag {
+  opacity: 1;
+}
+
+.rg-srs__blip:focus-visible {
+  outline: 2px solid var(--srs-accent);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.rg-srs__inspector {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0 6px 14px;
+  border-left: 1px solid var(--srs-line);
+}
+
+.rg-srs__info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rg-srs__info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rg-srs__node-id {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 13px;
+  font-weight: 640;
+  color: var(--srs-fg);
+}
+
+.rg-srs__node-state {
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--srs-ok);
+  background: color-mix(in srgb, var(--srs-ok) 12%, transparent);
+}
+
+.rg-srs__node-state[data-status="alert"] {
+  color: var(--srs-accent);
+  background: color-mix(in srgb, var(--srs-accent) 12%, transparent);
+}
+
+.rg-srs__node-state[data-status="mitigated"] {
+  color: var(--srs-warn);
+  background: color-mix(in srgb, var(--srs-warn) 12%, transparent);
+}
+
+.rg-srs__info-sub {
+  font-size: 11px;
+  color: var(--srs-muted);
+}
+
+/* Light Mode Overrides */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-srs,
+[data-theme="light"] .rg-srs:not(.card__stage *):not(.bento__stage *) {
+  --srs-fg: #18181b;
+  --srs-muted: rgba(24, 24, 27, 0.48);
+  --srs-line: rgba(0, 0, 0, 0.11);
+  --srs-ok: #059669;
+  --srs-warn: #d97706;
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-srs__title,
+[data-theme="light"] .rg-srs:not(.card__stage *):not(.bento__stage *) .rg-srs__title {
+  color: rgba(24, 24, 27, 0.78);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-srs__cross,
+[data-theme="light"] .rg-srs:not(.card__stage *):not(.bento__stage *) .rg-srs__cross {
+  background: rgba(0, 0, 0, 0.08);
+}

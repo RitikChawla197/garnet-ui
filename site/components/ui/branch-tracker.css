@@ -1,0 +1,309 @@
+/* branch-tracker — optical vernier tick ruler & scroll-activated Standby-to-Live HUD. */
+.rg-brt {
+  --brt-fg: #ededef;
+  --brt-muted: rgba(237, 237, 239, 0.46);
+  --brt-hover: rgba(237, 237, 239, 0.85);
+  --brt-line: rgba(255, 255, 255, 0.09);
+  --brt-tick: rgba(255, 255, 255, 0.22);
+  --brt-hud-bg: rgba(255, 255, 255, 0.05);
+  --brt-hud-line: rgba(255, 255, 255, 0.09);
+  --brt-accent: var(--accent, #c01c3c);
+
+  width: 244px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--brt-fg);
+}
+
+.rg-brt__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.rg-brt__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 560;
+  color: rgba(237, 237, 239, 0.72);
+  letter-spacing: -0.01em;
+}
+
+.rg-brt__title-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--brt-tick);
+  transition: background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.rg-brt__title-dot[data-active="on"] {
+  background: var(--brt-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brt-accent) 22%, transparent);
+}
+
+/* Morphing Standby -> Live HUD Capsule */
+.rg-brt__hud {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 4px;
+  border-radius: 999px;
+  background: var(--brt-hud-bg);
+  box-shadow: inset 0 0 0 1px var(--brt-hud-line);
+  transition: background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.rg-brt__hud[data-active="on"] {
+  background: color-mix(in srgb, var(--brt-accent) 13%, var(--brt-hud-bg));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brt-accent) 34%, transparent);
+}
+
+.rg-brt__hud-standby {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 6px;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 560;
+  color: var(--brt-muted);
+  cursor: pointer;
+}
+
+.rg-brt__standby-idx {
+  color: var(--brt-fg);
+  opacity: 0.6;
+}
+
+.rg-brt__hud-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.rg-brt__step {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brt-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.16s, background 0.16s;
+}
+
+.rg-brt__step:hover:not(:disabled) {
+  color: var(--brt-fg);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.rg-brt__step:disabled {
+  opacity: 0.28;
+  cursor: not-allowed;
+}
+
+.rg-brt__count {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 3px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.rg-brt__count-cur-slot {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.rg-brt__count-cur {
+  font-weight: 680;
+  color: var(--brt-fg);
+  line-height: 1;
+}
+
+.rg-brt__count-tot {
+  color: var(--brt-muted);
+}
+
+/* Vernier Ruler & Gliding Cursor */
+.rg-brt__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  gap: 4px;
+}
+
+.rg-brt__ruler {
+  position: relative;
+  width: 10px;
+}
+
+.rg-brt__ruler-line {
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--brt-line);
+}
+
+.rg-brt__ruler-fill {
+  position: absolute;
+  left: 4px;
+  top: 6px;
+  width: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brt-accent) 45%, transparent);
+}
+
+.rg-brt__cursor {
+  position: absolute;
+  left: 3px;
+  top: 0;
+  width: 4px;
+  border-radius: 999px;
+  background: var(--brt-fg);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rg-brt__cursor[data-active="on"] {
+  background: var(--brt-accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--brt-accent) 55%, transparent);
+}
+
+/* Typographic rows with micro horizontal ticks */
+.rg-brt__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rg-brt__row {
+  margin: 0;
+  padding: 0;
+}
+
+.rg-brt__btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 6px 4px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 430;
+  text-align: left;
+  color: var(--brt-muted);
+  cursor: pointer;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.rg-brt__btn:hover {
+  color: var(--brt-hover);
+}
+
+.rg-brt__btn[data-active="on"] {
+  font-weight: 570;
+  color: var(--brt-fg);
+}
+
+.rg-brt__tick {
+  width: 8px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: var(--brt-tick);
+  flex: none;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.rg-brt__tick[data-depth="1"] {
+  width: 5px;
+}
+
+.rg-brt__tick[data-depth="2"] {
+  width: 3px;
+}
+
+.rg-brt__tick[data-active="on"] {
+  width: 12px;
+  background: var(--brt-accent);
+}
+
+.rg-brt__label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-brt__num {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--brt-tick);
+  opacity: 0;
+  transform: translateX(-3px);
+  transition: opacity 0.18s ease, transform 0.18s ease, color 0.18s ease;
+}
+
+.rg-brt__btn[data-active="on"] .rg-brt__num,
+.rg-brt__btn:hover .rg-brt__num {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.rg-brt__btn[data-active="on"] .rg-brt__num {
+  color: var(--brt-accent);
+}
+
+.rg-brt__btn:focus-visible,
+.rg-brt__step:focus-visible,
+.rg-brt__hud-standby:focus-visible {
+  outline: 2px solid var(--brt-accent);
+  outline-offset: 1px;
+}
+
+/* Light Mode Overrides (detail / canvas / hero stage) */
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-brt,
+[data-theme="light"] .rg-brt:not(.card__stage *):not(.bento__stage *) {
+  --brt-fg: #18181b;
+  --brt-muted: rgba(24, 24, 27, 0.48);
+  --brt-hover: rgba(24, 24, 27, 0.85);
+  --brt-line: rgba(0, 0, 0, 0.09);
+  --brt-tick: rgba(0, 0, 0, 0.24);
+  --brt-hud-bg: rgba(0, 0, 0, 0.045);
+  --brt-hud-line: rgba(0, 0, 0, 0.08);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-brt__title,
+[data-theme="light"] .rg-brt:not(.card__stage *):not(.bento__stage *) .rg-brt__title {
+  color: rgba(24, 24, 27, 0.72);
+}
+
+html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-brt__step:hover:not(:disabled),
+[data-theme="light"] .rg-brt:not(.card__stage *):not(.bento__stage *) .rg-brt__step:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.06);
+}

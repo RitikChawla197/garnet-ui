@@ -1,0 +1,141 @@
+"use client"
+
+import * as React from "react"
+import "./scroll-text-reveal.css"
+import { motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react"
+
+export interface ScrollTextRevealProps {
+  /** Narrative sentence whose words scrub from muted 20% to crisp 100% opacity. */
+  text?: string
+  /** Optional eyebrow label pinned inside the sticky frame. */
+  eyebrow?: string
+  /** Viewport height in pixels inside the container. Defaults to 190. */
+  height?: number
+  /** Scrub against page scroll instead of inner container scroll. Defaults to false. */
+  useWindowScroll?: boolean
+  className?: string
+}
+
+interface RevealWordProps {
+  word: string
+  index: number
+  total: number
+  progress: MotionValue<number>
+  reduced: boolean
+}
+
+function RevealWord({ word, index, total, progress, reduced }: RevealWordProps) {
+  const start = (index / total) * 0.85
+  const end = Math.min(1, start + 1 / Math.max(4, total * 0.55))
+  const opacity = useTransform(progress, [start, end], [0.2, 1])
+
+  if (reduced) {
+    return <span className="rg-str__word rg-str__word--reduced">{word} </span>
+  }
+
+  return (
+    <motion.span className="rg-str__word" style={{ opacity }}>
+      {word}{" "}
+    </motion.span>
+  )
+}
+
+/**
+ * Scroll Text Reveal — Sequentially scrubs paragraph words from muted 20%
+ * opacity to crisp 100% --fg as scroll progresses.
+ */
+export function ScrollTextReveal({
+  text = "Garnet primitives distill interface motion into pure CSS variables and tactile springs, so every interaction feels deliberate from first mount.",
+  eyebrow = "Scroll to reveal",
+  height = 190,
+  useWindowScroll = false,
+  className = "",
+}: ScrollTextRevealProps) {
+  const reduced = Boolean(useReducedMotion())
+  const scrollRef = React.useRef<HTMLDivElement>(null)
+  const progress = useMotionValue(0.18)
+  const [pct, setPct] = React.useState(18)
+
+  const words = React.useMemo(() => text.trim().split(/\s+/), [text])
+  const barScale = useTransform(progress, [0, 1], [0.06, 1])
+
+  const syncScroll = React.useCallback(() => {
+    if (useWindowScroll) {
+      const el = scrollRef.current
+      if (!el) return
+      const rect = el.getBoundingClientRect()
+      const vh = window.innerHeight || 800
+      const raw = (vh * 0.8 - rect.top) / (vh * 0.65 + rect.height)
+      const clamped = Math.max(0, Math.min(1, raw))
+      progress.set(clamped)
+      setPct(Math.round(clamped * 100))
+      return
+    }
+
+    const el = scrollRef.current
+    if (!el) return
+    const max = Math.max(1, el.scrollHeight - el.clientHeight)
+    const raw = el.scrollTop / max
+    const clamped = Math.max(0.12, Math.min(1, 0.12 + raw * 0.88))
+    progress.set(clamped)
+    setPct(Math.round(raw * 100))
+  }, [progress, useWindowScroll])
+
+  React.useEffect(() => {
+    if (!useWindowScroll) return
+    syncScroll()
+    window.addEventListener("scroll", syncScroll, { passive: true })
+    return () => window.removeEventListener("scroll", syncScroll)
+  }, [syncScroll, useWindowScroll])
+
+  const scrubToEnd = () => {
+    const el = scrollRef.current
+    if (!el) return
+    const atEnd = el.scrollTop >= el.scrollHeight - el.clientHeight - 8
+    el.scrollTo({ top: atEnd ? 0 : el.scrollHeight, behavior: reduced ? "auto" : "smooth" })
+  }
+
+  return (
+    <div className={`rg-str ${className}`.trim()}>
+      <div className="rg-str__head">
+        <span className="rg-str__eyebrow">{eyebrow}</span>
+        <div className="rg-str__right">
+          <span className="rg-str__pct">{pct}%</span>
+          {!useWindowScroll ? (
+            <button type="button" className="rg-str__jump" onClick={scrubToEnd}>
+              {pct >= 90 ? "Top ↑" : "Scrub ↓"}
+            </button>
+          ) : null}
+        </div>
+      </div>
+
+      <div className="rg-str__track" aria-hidden="true">
+        <motion.div className="rg-str__fill" style={{ scaleX: reduced ? 1 : barScale }} />
+      </div>
+
+      <div
+        ref={scrollRef}
+        className="rg-str__viewport"
+        style={useWindowScroll ? undefined : { height }}
+        onScroll={useWindowScroll ? undefined : syncScroll}
+      >
+        <div className={useWindowScroll ? "rg-str__flow" : "rg-str__spacer"}>
+          <p className="rg-str__prose">
+            {words.map((word, idx) => (
+              <RevealWord
+                key={`${word}-${idx}`}
+                word={word}
+                index={idx}
+                total={words.length}
+                progress={progress}
+                reduced={reduced}
+              />
+            ))}
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default ScrollTextReveal

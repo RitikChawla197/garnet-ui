@@ -106,9 +106,10 @@ export function TokenMeter({
       <div className="rg-meter__foot">
         <span className="rg-meter__pct">{displayPct}% used</span>
         <span className="rg-meter__pill" data-level={level}>
-          <AnimatePresence mode="popLayout" initial={false}>
+          <AnimatePresence mode="wait" initial={false}>
             <motion.span
               key={level}
+              className="rg-meter__pill-in"
               variants={swapVariants}
               initial="initial"
               animate="animate"

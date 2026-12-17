@@ -10,6 +10,7 @@ import { MotionIcon } from "@/components/BrandIcons"
 import { LiquidTooltip } from "@/components/ui/liquid-tooltip"
 import { CodeBlock } from "@/components/CodeBlock"
 import { DocInspector, type TocSection } from "@/components/DocInspector"
+import { DocPager } from "@/components/DocPager"
 import { TokenChips } from "@/components/TokenChips"
 import { extractCssTokens } from "@/lib/highlight"
 import { tsxToJsx } from "@/lib/tsx-to-jsx"
@@ -349,18 +350,10 @@ async function CachedComponentDoc({ slug }: { slug: string }) {
           </div>
         </section>
 
-        <nav className="doc__pager">
-          {prev ? (
-            <Link href={`/components/${prev.slug}`} className="doc__pagerlink">
-              <span>Previous</span><strong>{prev.title}</strong>
-            </Link>
-          ) : <span />}
-          {next ? (
-            <Link href={`/components/${next.slug}`} className="doc__pagerlink doc__pagerlink--next">
-              <span>Next</span><strong>{next.title}</strong>
-            </Link>
-          ) : <span />}
-        </nav>
+        <DocPager
+          prev={prev ? { slug: prev.slug, title: prev.title, category: prev.category } : undefined}
+          next={next ? { slug: next.slug, title: next.title, category: next.category } : undefined}
+        />
       </article>
 
       <DocInspector

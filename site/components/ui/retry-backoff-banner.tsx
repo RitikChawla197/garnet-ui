@@ -129,22 +129,23 @@ export function RetryBackoffBanner({
                 transition={reduce ? INSTANT : SWAP}
               >
                 {status === "retrying" ? (
-                  <>
-                    Retrying in{" "}
-                    <AnimatePresence mode="popLayout" initial={false}>
-                      <motion.span
-                        key={secsLeft}
-                        className="rg-rbb__sec"
-                        initial={reduce ? false : { y: 4, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        exit={reduce ? { opacity: 0 } : { y: -4, opacity: 0 }}
-                        transition={reduce ? INSTANT : SWAP}
-                      >
-                        {secsLeft}
-                      </motion.span>
-                    </AnimatePresence>
-                    s
-                  </>
+                  <span className="rg-rbb__retry-msg">
+                    <span>Retrying in</span>{" "}
+                    <span className="rg-rbb__countdown">
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.span
+                          key={secsLeft}
+                          className="rg-rbb__sec"
+                          initial={reduce ? false : { y: 3, opacity: 0.35 }}
+                          animate={{ y: 0, opacity: 1 }}
+                          exit={reduce ? { opacity: 0 } : { y: -3, opacity: 0.2 }}
+                          transition={reduce ? INSTANT : { duration: 0.09, ease: EASE_OUT }}
+                        >
+                          {secsLeft}s
+                        </motion.span>
+                      </AnimatePresence>
+                    </span>
+                  </span>
                 ) : status === "canceled" ? (
                   "Retry canceled"
                 ) : (

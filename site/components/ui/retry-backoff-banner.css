@@ -83,10 +83,20 @@
   white-space: nowrap;
 }
 
+.rg-rbb__retry-msg {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.rg-rbb__countdown {
+  display: inline-flex;
+  align-items: baseline;
+  min-width: 2ch;
+}
+
 .rg-rbb__sec {
   display: inline-block;
-  min-width: 1ch;
-  text-align: center;
   font-variant-numeric: tabular-nums;
 }
 

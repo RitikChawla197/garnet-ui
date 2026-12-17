@@ -112,6 +112,23 @@ import { MagneticCursor } from "@/components/ui/magnetic-cursor"
 import { ImageTrail } from "@/components/ui/image-trail"
 import { GooeyHover } from "@/components/ui/gooey-hover"
 import { AnimatedGlobe } from "@/components/ui/animated-globe"
+import { BranchTracker } from "@/components/ui/branch-tracker"
+import { SerpentineBranchTimeline } from "@/components/ui/serpentine-branch-timeline"
+import { ScrollDockingHeader } from "@/components/ui/scroll-docking-header"
+import { AngledMediaWall } from "@/components/ui/angled-media-wall"
+import { SignalCallout } from "@/components/ui/signal-callout"
+import { AnimatedNodeBeam } from "@/components/ui/animated-node-beam"
+import { AnimatedTerminal } from "@/components/ui/animated-terminal"
+import { HolographicFlipCard } from "@/components/ui/holographic-flip-card"
+import { GlyphMatrixCard } from "@/components/ui/glyph-matrix-card"
+import { VoiceWaveform, type VoiceState } from "@/components/ui/voice-waveform"
+import { StackedNotificationPile } from "@/components/ui/stacked-notification-pile"
+import { ResizableSplitPanes } from "@/components/ui/resizable-split-panes"
+import { ConfettiBurst } from "@/components/ui/confetti-burst"
+import { ScrollTextReveal } from "@/components/ui/scroll-text-reveal"
+import { MilestoneBeamTimeline } from "@/components/ui/milestone-beam-timeline"
+import { AuroraBeams } from "@/components/ui/aurora-beams"
+import { SonarRadarSweep } from "@/components/ui/sonar-radar-sweep"
 
 
 
@@ -580,20 +597,30 @@ export function SwipeDemo() {
 }
 
 export function SpinnerDemo() {
-  const [variant, setVariant] = React.useState<SpinnerVariant>("orbit")
+  const [variant, setVariant] = React.useState<SpinnerVariant>("facet")
   const [paused, setPaused] = React.useState(false)
 
   return (
-    <div className="demo-center">
+    <div className="demo-center" style={{ gap: 12 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 22, color: "var(--accent, #c01c3c)" }}>
         <Spinner size={18} variant={variant} paused={paused} label="Loading preview" />
         <Spinner size={26} variant={variant} paused={paused} />
         <Spinner size={36} variant={variant} paused={paused} />
       </div>
-      <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-        <button className="ctl" onClick={() => setVariant("orbit")}>Orbit</button>
-        <button className="ctl" onClick={() => setVariant("prism")}>Prism</button>
-        <button className="ctl" onClick={() => setPaused((p) => !p)}>
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
+        {(["facet", "aperture", "lattice", "pendulum", "orbit", "prism"] as const).map((v) => (
+          <button
+            key={v}
+            type="button"
+            className="ctl"
+            data-on={variant === v ? "on" : undefined}
+            onClick={() => setVariant(v)}
+            style={{ textTransform: "capitalize" }}
+          >
+            {v}
+          </button>
+        ))}
+        <button type="button" className="ctl" onClick={() => setPaused((p) => !p)}>
           {paused ? "Resume" : "Pause"}
         </button>
       </div>
@@ -1124,7 +1151,7 @@ export function FooterBlocksDemo() {
     <div className="demo-center">
       <FooterBlocks
         brandName="Garnet Cloud"
-        tagline="Tactile agent primitives for React."
+        tagline="Tactile React & AI interface primitives shipped directly as source."
         statusText="Operational"
         compact
         columns={[
@@ -1132,20 +1159,38 @@ export function FooterBlocksDemo() {
             heading: "Product",
             links: [
               { label: "Components", href: "#components" },
+              { label: "AI Kit", href: "#ai-kit" },
               { label: "Changelog", href: "#changelog" },
+              { label: "Roadmap", href: "#roadmap" },
             ],
           },
           {
-            heading: "Legal",
+            heading: "Resources",
             links: [
-              { label: "License", href: "#license" },
+              { label: "CLI Docs", href: "#cli" },
+              { label: "Motion Guide", href: "#motion" },
+              { label: "Registry", href: "#registry" },
+              { label: "Examples", href: "#examples" },
+            ],
+          },
+          {
+            heading: "Company",
+            links: [
+              { label: "About", href: "#about" },
               { label: "Security", href: "#security" },
+              { label: "License", href: "#license" },
+              { label: "Contact", href: "#contact" },
             ],
           },
         ]}
         socials={[
           { platform: "github", label: "GitHub", href: "#github" },
           { platform: "x", label: "X", href: "#x" },
+          { platform: "discord", label: "Discord", href: "#discord" },
+        ]}
+        legalLinks={[
+          { label: "Privacy", href: "#privacy" },
+          { label: "Terms", href: "#terms" },
         ]}
         copyright="© 2026 Garnet UI"
       />
@@ -1291,7 +1336,7 @@ export function ButtonDemo() {
       </div>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "center", alignItems: "center" }}>
         <Button variant="ghost" size="sm">Ghost sm</Button>
-        <Button variant="destructive" size="sm">Delete</Button>
+        <Button variant="destructive" size="sm" confirmDelete>Delete</Button>
         <Button
           variant="secondary"
           size="icon"
@@ -1822,6 +1867,7 @@ export function EvaluationScorecardDemo() {
 }
 
 export function InputFieldDemo() {
+  const [email, setEmail] = React.useState("")
   const [slug, setSlug] = React.useState("garnet-labs")
   const [forceErr, setForceErr] = React.useState(false)
   const state: InputFieldState = forceErr
@@ -1832,6 +1878,13 @@ export function InputFieldDemo() {
 
   return (
     <div className="demo-center" style={{ gap: 10 }}>
+      <InputField
+        label="Email address"
+        type="email"
+        placeholder="you@company.com"
+        value={email}
+        onValueChange={setEmail}
+      />
       <InputField
         label="Workspace subdomain"
         prefix="https://"
@@ -1861,8 +1914,6 @@ export function ModalDialogDemo() {
   return (
     <div className="demo-center">
       <ModalDialog
-        contained
-        defaultOpen
         triggerLabel="Open deployment check"
         title="Promote revision #42?"
         description="Shifts 100% of production traffic onto the verified build with automatic rollback."
@@ -2180,18 +2231,28 @@ export function OrgChartDemo() {
           id: "ceo",
           name: "R. Patel",
           role: "CEO",
+          department: "Executive",
+          status: "online",
           children: [
             {
               id: "eng",
               name: "M. Lin",
-              role: "VP Eng",
-              children: [{ id: "sec", name: "D. Kim", role: "Security Lead" }],
+              role: "VP Engineering",
+              department: "Platform",
+              status: "online",
+              children: [
+                { id: "sec", name: "D. Kim", role: "Security Lead", department: "Security", status: "busy" },
+              ],
             },
             {
               id: "des",
               name: "S. Takahashi",
               role: "VP Design",
-              children: [{ id: "sys", name: "E. Costa", role: "Design Systems" }],
+              department: "Product",
+              status: "online",
+              children: [
+                { id: "sys", name: "E. Costa", role: "Design Systems", department: "Product", status: "away" },
+              ],
             },
           ],
         }}
@@ -2749,22 +2810,24 @@ export function BentoFeatureShowcaseDemo() {
           {
             id: "b1",
             title: "Zero-dependency registry",
-            description: "Installs directly into your repo.",
+            description: "Copy components straight into your repository with no wrapper packages.",
             kind: "terminal",
             badge: "CLI",
             colSpan: 2,
           },
           {
             id: "b2",
-            title: "Policy radar",
-            description: "Live guardrail checks.",
-            kind: "radar",
+            title: "Policy verification",
+            description: "Deterministic schema & PII validation.",
+            kind: "checks",
+            badge: "Guard",
           },
           {
             id: "b3",
-            title: "Edge routing",
-            description: "Low-latency dispatch.",
-            kind: "nodes",
+            title: "Edge dispatch",
+            description: "Global regional latency breakdown.",
+            kind: "metrics",
+            badge: "P95",
           },
         ]}
       />
@@ -3044,6 +3107,410 @@ export function AnimatedGlobeDemo() {
   )
 }
 
+export function BranchTrackerDemo() {
+  const full = useCanvasFullscreen()
+  const scrollRef = React.useRef<HTMLDivElement>(null)
+  const uid = React.useId().replace(/[^\w-]/g, "")
+  const items = React.useMemo(
+    () => [
+      { id: `${uid}-origin`, label: "Origin", depth: 0 },
+      { id: `${uid}-tokens`, label: "Design Tokens", depth: 1 },
+      { id: `${uid}-springs`, label: "Spring Physics", depth: 1 },
+      { id: `${uid}-runtime`, label: "Core Runtime", depth: 0 },
+      { id: `${uid}-gates`, label: "Policy Gates", depth: 1 },
+      { id: `${uid}-audit`, label: "Edge Audit", depth: 2 },
+    ],
+    [uid],
+  )
+  const h = full ? 440 : 226
+
+  return (
+    <div
+      ref={scrollRef}
+      className="w-full overflow-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+      style={{ height: h }}
+    >
+      <div className="grid">
+        <div
+          className="sticky top-0 z-10 flex items-center justify-center self-start [grid-area:1/1]"
+          style={{ height: h }}
+        >
+          <div style={full ? { transform: "scale(1.18)", transformOrigin: "center" } : undefined}>
+            <BranchTracker items={items} containerRef={scrollRef} offset={48} />
+          </div>
+        </div>
+        <div className="[grid-area:1/1] pointer-events-none" aria-hidden="true">
+          {items.map((item) => (
+            <div key={item.id} id={item.id} style={{ height: Math.round(h * 0.48) }} />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function SerpentineBranchTimelineDemo() {
+  const full = useCanvasFullscreen()
+  const scrollRef = React.useRef<HTMLDivElement>(null)
+  const uid = React.useId().replace(/[^\w-]/g, "")
+  const items = React.useMemo(
+    () => [
+      { id: `${uid}-tokens`, label: "Token Grid", meta: "2024" },
+      { id: `${uid}-motion`, label: "Motion Rail", meta: "Q1" },
+      { id: `${uid}-masks`, label: "SVG Masks", meta: "Q2" },
+      { id: `${uid}-agent`, label: "Agent Loops", meta: "Q3" },
+      { id: `${uid}-gates`, label: "Policy Gates", meta: "Q4" },
+      { id: `${uid}-registry`, label: "Edge Sync", meta: "2026" },
+    ],
+    [uid],
+  )
+  const h = full ? 440 : 226
+
+  return (
+    <div
+      ref={scrollRef}
+      className="w-full overflow-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+      style={{ height: h }}
+    >
+      <div className="grid">
+        <div
+          className="sticky top-0 z-10 flex items-center justify-center self-start [grid-area:1/1] px-4"
+          style={{ height: h }}
+        >
+          <div
+            className="w-full flex justify-center"
+            style={full ? { transform: "scale(1.18)", transformOrigin: "center" } : undefined}
+          >
+            <SerpentineBranchTimeline items={items} containerRef={scrollRef} offset={48} />
+          </div>
+        </div>
+        <div className="[grid-area:1/1] pointer-events-none" aria-hidden="true">
+          {items.map((item) => (
+            <div key={item.id} id={item.id} style={{ height: Math.round(h * 0.5) }} />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function ScrollDockingHeaderDemo() {
+  const full = useCanvasFullscreen()
+  return (
+    <div className="demo-center">
+      <ScrollDockingHeader
+        height={full ? 520 : 216}
+        brand="Garnet Edge"
+        dockBadge="v3.2"
+        ctaLabel="Deploy"
+        threshold={40}
+        heroEyebrow="Global Runtime"
+        heroTitle="Zero cold starts"
+        heroSubtitle="Scroll down to dock"
+        sections={[
+          {
+            id: "sdh-routing",
+            title: "Edge Routing",
+            metric: "11ms",
+            subtitle: "Dispatches tool calls to the nearest healthy regional node.",
+          },
+          {
+            id: "sdh-policy",
+            title: "Policy Sandbox",
+            metric: "0.4ms",
+            subtitle: "Verifies strict schema and PII redaction before execution.",
+          },
+          {
+            id: "sdh-trace",
+            title: "Trace Stream",
+            metric: "60fps",
+            subtitle: "Captures live execution spans without blocking main thread.",
+          },
+          {
+            id: "sdh-sync",
+            title: "Registry Sync",
+            metric: "115 items",
+            subtitle: "Streams signed CSS tokens and component manifests worldwide.",
+          },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function AngledMediaWallDemo() {
+  return (
+    <div className="demo-center">
+      <AngledMediaWall
+        eyebrow="Component Archive"
+        title="Garnet UI Primitives"
+        tiles={[
+          { id: "w1", title: "Animated Globe", tag: "WebGL", accent: "#e11d48" },
+          { id: "w2", title: "Branch Tracker", tag: "HUD", accent: "#38bdf8" },
+          { id: "w3", title: "Tool Call", tag: "AI Kit", accent: "#3fb98a" },
+          { id: "w4", title: "Diff Proposal", tag: "Agent", accent: "#a78bfa" },
+          { id: "w5", title: "Border Beam", tag: "Motion", accent: "#f59e0b" },
+          { id: "w6", title: "Approval Gate", tag: "Policy", accent: "#e11d48" },
+          { id: "w7", title: "Dock", tag: "Spring", accent: "#38bdf8" },
+          { id: "w8", title: "Token Meter", tag: "Telemetry", accent: "#3fb98a" },
+          { id: "w9", title: "Spine Graph", tag: "Bezier", accent: "#a78bfa" },
+        ]}
+      />
+    </div>
+  )
+}
+
+export function SignalCalloutDemo() {
+  const [tone, setTone] = React.useState<"signal" | "trace" | "amber">("signal")
+  const [inspected, setInspected] = React.useState(0)
+
+  return (
+    <div className="demo-center">
+      <SignalCallout
+        tone={tone}
+        eyebrow={
+          tone === "signal"
+            ? "Branch Signal Detected"
+            : tone === "trace"
+              ? "Upstream Verified"
+              : "Latency Drift"
+        }
+        label={
+          tone === "signal"
+            ? "Inspect prerequisite context branch"
+            : tone === "trace"
+              ? "Schema check passed on commit 8f4a"
+              : "Edge route re-balanced (+18ms)"
+        }
+        detail="Detected a forked dependency trace upstream of the active step. Inspect cached context diffs before promoting this branch."
+        metrics={[
+          { label: "Node", value: "branch-04" },
+          { label: "Delta", value: "14ms" },
+        ]}
+        actionLabel={inspected ? `Inspected (${inspected})` : "Jump to branch"}
+        onInspect={() => setInspected((c) => c + 1)}
+      />
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
+        {(["signal", "trace", "amber"] as const).map((t) => (
+          <button
+            key={t}
+            className="ctl"
+            data-on={tone === t ? "on" : undefined}
+            onClick={() => setTone(t)}
+          >
+            {t}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function AnimatedNodeBeamDemo() {
+  const [reverse, setReverse] = React.useState(false)
+  const [active, setActive] = React.useState("hub")
+
+  return (
+    <div className="demo-center" style={{ gap: 10 }}>
+      <AnimatedNodeBeam
+        reverse={reverse}
+        activeNodeId={active}
+        onSelectNode={setActive}
+      />
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
+        <button
+          className="ctl"
+          data-on={reverse ? "on" : undefined}
+          onClick={() => setReverse((v) => !v)}
+        >
+          {reverse ? "Reverse flow" : "Forward flow"}
+        </button>
+        <button
+          className="ctl"
+          data-on={active === "hub" ? "on" : undefined}
+          onClick={() => setActive("hub")}
+        >
+          Hub focus
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export function AnimatedTerminalDemo() {
+  const [preset, setPreset] = React.useState<"install" | "verify">("install")
+
+  return (
+    <div className="demo-center" style={{ gap: 10 }}>
+      <AnimatedTerminal
+        command={
+          preset === "install"
+            ? "npx shadcn@latest add @garnet/animated-beam"
+            : "npm run build && tsc --noEmit"
+        }
+        lines={
+          preset === "install"
+            ? [
+                { text: "✔ Checking registry manifest...", tone: "muted" },
+                { text: "✔ Fetching animated-node-beam.tsx + .css", tone: "info" },
+                { text: "Done. Component ready in components/ui.", tone: "success" },
+              ]
+            : [
+                { text: "✔ Compiled 124 registry components", tone: "muted" },
+                { text: "✔ Zero type errors across routes", tone: "info" },
+                { text: "Ready for edge deployment (1.8s)", tone: "success" },
+              ]
+        }
+      />
+      <div style={{ display: "flex", gap: 6 }}>
+        {(["install", "verify"] as const).map((p) => (
+          <button
+            key={p}
+            className="ctl"
+            data-on={preset === p ? "on" : undefined}
+            onClick={() => setPreset(p)}
+          >
+            {p}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function HolographicFlipCardDemo() {
+  const [flipped, setFlipped] = React.useState(false)
+
+  return (
+    <div className="demo-center" style={{ gap: 10 }}>
+      <HolographicFlipCard flipped={flipped} onFlipChange={setFlipped} />
+    </div>
+  )
+}
+
+export function GlyphMatrixCardDemo() {
+  const [mode, setMode] = React.useState<"glyphs" | "pixels" | "binary">("glyphs")
+
+  return (
+    <div className="demo-center" style={{ gap: 10 }}>
+      <GlyphMatrixCard mode={mode} label="GARNET_VAULT" sublabel="Hover or click" />
+      <div style={{ display: "flex", gap: 6 }}>
+        {(["glyphs", "pixels", "binary"] as const).map((m) => (
+          <button
+            key={m}
+            className="ctl"
+            data-on={mode === m ? "on" : undefined}
+            onClick={() => setMode(m)}
+          >
+            {m}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function VoiceWaveformDemo() {
+  const [state, setState] = React.useState<VoiceState>("speaking")
+
+  return (
+    <div className="demo-center" style={{ gap: 10 }}>
+      <VoiceWaveform state={state} />
+      <div style={{ display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "center" }}>
+        {(["listening", "thinking", "speaking", "idle"] as const).map((s) => (
+          <button
+            key={s}
+            className="ctl"
+            data-on={state === s ? "on" : undefined}
+            onClick={() => setState(s)}
+          >
+            {s}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function StackedNotificationPileDemo() {
+  return (
+    <div className="demo-center">
+      <StackedNotificationPile heading="Deploy Inbox" />
+    </div>
+  )
+}
+
+export function ResizableSplitPanesDemo() {
+  return (
+    <div className="demo-center">
+      <ResizableSplitPanes defaultSplit={44} />
+    </div>
+  )
+}
+
+export function ConfettiBurstDemo() {
+  const [trigger, setTrigger] = React.useState(0)
+
+  return (
+    <div className="demo-center" style={{ gap: 10 }}>
+      <ConfettiBurst trigger={trigger} />
+      <div style={{ display: "flex", gap: 6 }}>
+        <button className="ctl" onClick={() => setTrigger((t) => t + 1)}>
+          Trigger via prop
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export function ScrollTextRevealDemo() {
+  const full = useCanvasFullscreen()
+  return (
+    <div className="demo-center">
+      <ScrollTextReveal height={full ? 260 : 172} />
+    </div>
+  )
+}
+
+export function MilestoneBeamTimelineDemo() {
+  const full = useCanvasFullscreen()
+  return (
+    <div className="demo-center">
+      <MilestoneBeamTimeline height={full ? 280 : 196} />
+    </div>
+  )
+}
+
+export function AuroraBeamsDemo() {
+  const [intensity, setIntensity] = React.useState<"vivid" | "calm">("vivid")
+
+  return (
+    <div className="demo-center" style={{ gap: 10 }}>
+      <AuroraBeams intensity={intensity} />
+      <div style={{ display: "flex", gap: 6 }}>
+        {(["vivid", "calm"] as const).map((lvl) => (
+          <button
+            key={lvl}
+            className="ctl"
+            data-on={intensity === lvl ? "on" : undefined}
+            onClick={() => setIntensity(lvl)}
+          >
+            {lvl}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export function SonarRadarSweepDemo() {
+  return (
+    <div className="demo-center">
+      <SonarRadarSweep />
+    </div>
+  )
+}
+
 /** slug → demo. One entry per catalogue entry. */
 export const DEMOS: Record<string, React.ComponentType> = {
   "tool-call": ToolCallDemo,
@@ -3156,4 +3623,21 @@ export const DEMOS: Record<string, React.ComponentType> = {
   "image-trail": ImageTrailDemo,
   "gooey-hover": GooeyHoverDemo,
   "animated-globe": AnimatedGlobeDemo,
+  "branch-tracker": BranchTrackerDemo,
+  "serpentine-branch-timeline": SerpentineBranchTimelineDemo,
+  "scroll-docking-header": ScrollDockingHeaderDemo,
+  "angled-media-wall": AngledMediaWallDemo,
+  "signal-callout": SignalCalloutDemo,
+  "animated-node-beam": AnimatedNodeBeamDemo,
+  "animated-terminal": AnimatedTerminalDemo,
+  "holographic-flip-card": HolographicFlipCardDemo,
+  "glyph-matrix-card": GlyphMatrixCardDemo,
+  "voice-waveform": VoiceWaveformDemo,
+  "stacked-notification-pile": StackedNotificationPileDemo,
+  "resizable-split-panes": ResizableSplitPanesDemo,
+  "confetti-burst": ConfettiBurstDemo,
+  "scroll-text-reveal": ScrollTextRevealDemo,
+  "milestone-beam-timeline": MilestoneBeamTimelineDemo,
+  "aurora-beams": AuroraBeamsDemo,
+  "sonar-radar-sweep": SonarRadarSweepDemo,
 }

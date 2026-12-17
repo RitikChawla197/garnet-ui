@@ -1,4 +1,4 @@
-/* morphing-dialog — shared layoutId trigger card morphing into a focused dialog. */
+/* morphing-dialog — shared layoutId trigger card morphing into a full-viewport dialog. */
 .rg-mdg {
   --mdg-shell: #141416;
   --mdg-recess: #0d0d10;
@@ -21,6 +21,7 @@
   corner-shape: squircle;
   background: var(--mdg-recess);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 .rg-mdg__trigger {
@@ -72,10 +73,14 @@
 .rg-mdg__title,
 .rg-mdg__dialog-title {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 630;
   letter-spacing: -0.02em;
   color: var(--mdg-fg);
+}
+
+.rg-mdg__dialog-title {
+  font-size: 18px;
 }
 
 .rg-mdg__sub {
@@ -84,13 +89,30 @@
 }
 
 .rg-mdg__backdrop {
+  --mdg-shell: #16161a;
+  --mdg-recess: #0f0f12;
+  --mdg-raise: #242429;
+  --mdg-fg: #f4f4f5;
+  --mdg-muted: #9a9aa6;
+  --mdg-accent: var(--accent, #c01c3c);
+
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  padding: 24px;
+  background: rgba(6, 6, 10, 0.74);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-mdg__backdrop[data-contained="on"] {
   position: absolute;
   inset: 0;
   z-index: 10;
   padding: 10px;
   border-radius: 20px;
-  background: rgba(8, 8, 12, 0.65);
-  backdrop-filter: blur(4px);
   display: flex;
   align-items: stretch;
   justify-content: stretch;
@@ -98,23 +120,30 @@
 
 .rg-mdg__dialog {
   width: 100%;
-  padding: 14px 16px;
-  border-radius: 16px;
+  max-width: 500px;
+  padding: 22px 24px;
+  border-radius: 18px;
   corner-shape: squircle;
   background: var(--mdg-shell);
   color: var(--mdg-fg);
   box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--mdg-accent) 36%, rgba(255, 255, 255, 0.12)),
-    0 20px 40px -14px rgba(0, 0, 0, 0.8);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 24px 60px -16px rgba(0, 0, 0, 0.85);
   display: flex;
   flex-direction: column;
+  gap: 14px;
+}
+
+.rg-mdg__dialog[data-contained="on"] {
+  max-width: none;
+  padding: 14px 16px;
   justify-content: space-between;
   gap: 8px;
 }
 
 .rg-mdg__close {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border: 0;
   border-radius: 999px;
   display: inline-grid;
@@ -126,34 +155,66 @@
 
 .rg-mdg__desc {
   margin: 0;
-  font-size: 12px;
-  line-height: 1.44;
+  font-size: 13.5px;
+  line-height: 1.55;
   color: var(--mdg-muted);
 }
 
 .rg-mdg__specs {
-  margin: 0;
+  margin: 2px 0 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: 8px;
 }
 
 .rg-mdg__spec {
-  padding: 6px 9px;
+  padding: 10px 12px;
   border-radius: 10px;
   background: var(--mdg-recess);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 .rg-mdg__spec dt {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--mdg-muted);
 }
 
 .rg-mdg__spec dd {
-  margin: 2px 0 0;
+  margin: 3px 0 0;
   font-family: var(--mono, ui-monospace, monospace);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 620;
   color: var(--mdg-fg);
+}
+
+/* Light theme support */
+.light .rg-mdg:not(.dark *),
+[data-theme="light"] .rg-mdg:not(.dark *) {
+  --mdg-shell: #ffffff;
+  --mdg-recess: #f4f4f5;
+  --mdg-raise: #e4e4e7;
+  --mdg-fg: #18181b;
+  --mdg-muted: #71717a;
+  --mdg-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 8px 20px -10px rgba(0, 0, 0, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07);
+}
+
+html.light .rg-mdg__backdrop:not(.dark *),
+[data-theme="light"] .rg-mdg__backdrop:not(.dark *) {
+  --mdg-shell: #ffffff;
+  --mdg-recess: #f4f4f5;
+  --mdg-raise: #e4e4e7;
+  --mdg-fg: #18181b;
+  --mdg-muted: #52525b;
+  background: rgba(9, 9, 11, 0.34);
+}
+
+html.light .rg-mdg__backdrop:not(.dark *) .rg-mdg__dialog,
+[data-theme="light"] .rg-mdg__backdrop:not(.dark *) .rg-mdg__dialog {
+  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.07);
+}
+
+html.light .rg-mdg__backdrop:not(.dark *) .rg-mdg__spec,
+[data-theme="light"] .rg-mdg__backdrop:not(.dark *) .rg-mdg__spec {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.065);
 }
