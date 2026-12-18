@@ -1,0 +1,38 @@
+/* draggable-sticker-card — grab-and-throw card for hero canvases. */
+.rg-dsc {
+  --dsc-accent: var(--accent, #c01c3c);
+
+  position: relative;
+  display: inline-block;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+  border-radius: 14px;
+  corner-shape: squircle;
+}
+
+.rg-dsc[data-held="on"] {
+  cursor: grabbing;
+  box-shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.7);
+}
+
+.rg-dsc[data-locked="on"] {
+  cursor: default;
+}
+
+.rg-dsc:focus-visible {
+  outline: 2px solid var(--dsc-accent);
+  outline-offset: 4px;
+}
+
+/* The card is a control, so it keeps its grab affordance; only the flourish
+   is dropped. */
+@media (prefers-reduced-motion: reduce) {
+  .rg-dsc {
+    will-change: auto;
+  }
+  .rg-dsc[data-held="on"] {
+    box-shadow: none;
+  }
+}

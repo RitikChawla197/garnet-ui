@@ -7,10 +7,17 @@ const MARQUEE_TAGS = ["Next.js 16", "React 19", "Motion", "Zero Primitives", "MI
 
 export function MarqueeDemo() {
   const [reverse, setReverse] = React.useState(false)
+  const [axis, setAxis] = React.useState<"horizontal" | "vertical">("horizontal")
 
   return (
     <div className="demo-center" style={{ gap: 14, width: "100%" }}>
-      <Marquee speed={18} reverse={reverse} gap={10}>
+      <Marquee
+        speed={18}
+        reverse={reverse}
+        gap={10}
+        orientation={axis}
+        height={axis === "vertical" ? 132 : undefined}
+      >
         {MARQUEE_TAGS.map((tag) => (
           <span
             key={tag}
@@ -29,9 +36,14 @@ export function MarqueeDemo() {
           </span>
         ))}
       </Marquee>
-      <button className="ctl" onClick={() => setReverse((r) => !r)}>
-        Direction: {reverse ? "Right" : "Left"}
-      </button>
+      <div style={{ display: "flex", gap: 8 }}>
+        <button className="ctl" onClick={() => setAxis((a) => (a === "horizontal" ? "vertical" : "horizontal"))}>
+          Axis: {axis === "horizontal" ? "Horizontal" : "Vertical"}
+        </button>
+        <button className="ctl" onClick={() => setReverse((r) => !r)}>
+          {axis === "horizontal" ? (reverse ? "Right" : "Left") : reverse ? "Down" : "Up"}
+        </button>
+      </div>
     </div>
   )
 }

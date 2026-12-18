@@ -987,10 +987,10 @@ export function ActiveSurface() {
     title: "Marquee",
     category: "Motion",
     drop: "07",
-    tagline: "Infinite GPU-composited horizontal ticker with edge fade and hover pause.",
+    tagline: "Infinite GPU-composited ticker on either axis, with edge fade and hover pause.",
     why: "Customer logos, live event chips, and testimonials need smooth continuous motion that pauses gracefully when users hover or focus an item—without JS layout thrashing.",
     interaction:
-      "Duplicates children seamlessly across a translate3d flex track with gradient edge masks, pauses cleanly on pointer hover or keyboard focus-within, supports reverse flow, and halts under reduced motion.",
+      "Duplicates children seamlessly across a translate3d flex track with gradient edge masks, pauses cleanly on pointer hover or keyboard focus-within, supports reverse flow, and halts under reduced motion. Set orientation to vertical and give it a height to run the same loop down a column — two columns at opposing directions read as a moving wall.",
     dependencies: ["motion"],
     credits: [
       {"label":"Magic UI","href":"https://magicui.design","note":"Edge-faded Marquee infinite loop with hover pause popularized by"},
@@ -998,7 +998,9 @@ export function ActiveSurface() {
     props: [
       { name: "children", type: "React.ReactNode", desc: "Items scrolled repeatedly across the track." },
       { name: "speed", type: "number", def: "22", desc: "Loop duration in seconds." },
-      { name: "reverse", type: "boolean", def: "false", desc: "Reverse horizontal scroll direction." },
+      { name: "reverse", type: "boolean", def: "false", desc: "Reverse the scroll direction. Vertical mode flips bottom-to-top into top-to-bottom." },
+      { name: "orientation", type: '"horizontal" | "vertical"', def: '"horizontal"', desc: "Axis the track travels along." },
+      { name: "height", type: "number | string", desc: "Visible height of a vertical marquee. Vertical mode needs a bounded height or there is nothing to scroll within. Ignored when horizontal." },
       { name: "pauseOnHover", type: "boolean", def: "true", desc: "Pause scrolling when hovered or focused." },
       { name: "fadeEdges", type: "boolean", def: "true", desc: "Apply soft gradient masks on left and right edges." },
       { name: "gap", type: "number", def: "14", desc: "Gap in pixels between items." },
@@ -1012,6 +1014,232 @@ export function StackStrip() {
       <span>React 19</span>
       <span>Motion</span>
     </Marquee>
+  )
+}`,
+  },
+  {
+    slug: "marquee-wall",
+    title: "Marquee Wall",
+    category: "Motion",
+    drop: "12",
+    tagline: "Columns of tiles scrolling vertically in opposing directions.",
+    why: "Integration grids and logo walls go stale as static grids, but a single horizontal ticker cannot show more than a handful of tiles at once. A wall of opposing columns shows depth of ecosystem in a fixed height.",
+    interaction:
+      "Tiles are dealt round-robin across the columns, each column is a vertical marquee, and every other column runs in reverse so neighbouring lanes drift apart instead of marching in step. The wall owns the hover pause, so hovering anywhere stops every column at once and a tile can actually be read. Containers under 420px collapse to a single lane rather than squeezing every column, and reduced motion holds the whole wall still.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component",
+    ],
+    props: [
+      { name: "items", type: "React.ReactNode[]", desc: "Tiles to distribute across the columns, round-robin." },
+      { name: "columns", type: "number", def: "2", desc: "Number of lanes." },
+      { name: "speed", type: "number", def: "26", desc: "Loop duration in seconds for the first column." },
+      { name: "stagger", type: "number", def: "6", desc: "Seconds added to each successive column so lanes drift apart." },
+      { name: "height", type: "number | string", def: "360", desc: "Visible height of the wall." },
+      { name: "gap", type: "number", def: "16", desc: "Gap between tiles and between columns, in pixels." },
+      { name: "pauseOnHover", type: "boolean", def: "true", desc: "Pause every column at once on hover or keyboard focus." },
+      { name: "fadeEdges", type: "boolean", def: "true", desc: "Soft gradient fade at the top and bottom edges." },
+    ],
+    usage: `import { MarqueeWall } from "@/components/ui/marquee-wall"
+
+export function Integrations() {
+  return (
+    <MarqueeWall
+      columns={3}
+      height={420}
+      items={tools.map((t) => (
+        <IntegrationTile key={t.name} {...t} />
+      ))}
+    />
+  )
+}`,
+  },
+  {
+    slug: "draggable-sticker-card",
+    title: "Draggable Sticker Card",
+    category: "Interaction",
+    drop: "12",
+    tagline: "A hero card the visitor can pick up and throw.",
+    why: "Hero canvases scatter product shots around the headline and nothing invites a grab. Drag libraries solve sorting and reordering; none of them solve a card that simply wants to be picked up, leaned into the throw, and settled back without being lost off-screen.",
+    interaction:
+      "Press and the card lifts on a spring and raises above its neighbours. Travel is clamped to a radius around where it started, so a hard flick can never fling it out of the section. The tilt is taken from horizontal throw velocity rather than a fixed keyframe, so a nudge leans a little and a flick leans a lot, then unwinds on release. A pointer lost to a scroll or a window blur still releases cleanly. Keyboard focus lifts it too. Under reduced motion it still drags, because it is a control, but the lift, lean and overshoot are dropped.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component",
+    ],
+    props: [
+      { name: "children", type: "React.ReactNode", desc: "Card contents — a mockup, an image, any node." },
+      { name: "range", type: "number", def: "120", desc: "How far the card may travel from where it started, in pixels." },
+      { name: "rotate", type: "number", def: "0", desc: "Resting tilt in degrees, so a group looks scattered rather than aligned." },
+      { name: "tilt", type: "number", def: "6", desc: "Extra tilt from horizontal throw velocity. Set 0 to keep it flat." },
+      { name: "liftScale", type: "number", def: "1.04", desc: "Scale while held." },
+      { name: "z", type: "number", def: "1", desc: "Stacking order. Raised automatically while held." },
+      { name: "locked", type: "boolean", def: "false", desc: "Disable dragging but keep the resting tilt and styling." },
+      { name: "onDragStart", type: "() => void", desc: "Fired when the card is picked up." },
+      { name: "onDragEnd", type: "() => void", desc: "Fired when it is released." },
+    ],
+    usage: `import { DraggableStickerCard } from "@/components/ui/draggable-sticker-card"
+
+export function HeroCanvas() {
+  return (
+    <DraggableStickerCard range={140} rotate={-4} z={2}>
+      <ProfileCard />
+    </DraggableStickerCard>
+  )
+}`,
+  },
+  {
+    slug: "selection-frame",
+    title: "Selection Frame",
+    category: "Interaction",
+    drop: "12",
+    tagline: "The design-tool selection rectangle, around any element.",
+    why: "Hero mockups that want to look like live design files, and presence UI that needs to outline what a peer has selected, both rebuild the same 1px frame with corner handles every time. Nothing ships it as a wrapper you can put around arbitrary children.",
+    interaction:
+      "Wraps any child in a 1px accent border with four square corner handles and a size badge pinned to the corner you choose. The badge measures the child through a ResizeObserver, so it stays truthful when the element reflows instead of showing a figure baked in at render. Set active to hover and the frame appears on pointer over or keyboard focus, and it springs in and out rather than blinking.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component",
+    ],
+    props: [
+      { name: "children", type: "React.ReactNode", desc: "Element the frame is drawn around." },
+      { name: "active", type: 'boolean | "hover"', def: "true", desc: "Show the frame. \"hover\" reveals it on pointer over or keyboard focus." },
+      { name: "color", type: "string", desc: "Accent for the border, handles and label. Defaults to the theme accent." },
+      { name: "label", type: "string", desc: "Label text. Omit and the live pixel size is shown instead." },
+      { name: "labelCorner", type: '"top-left" | "top-right" | "bottom-left" | "bottom-right"', def: '"top-left"', desc: "Which corner the label sits against." },
+      { name: "handles", type: "boolean", def: "true", desc: "Draw the four square corner handles." },
+      { name: "hideLabel", type: "boolean", def: "false", desc: "Hide the label entirely." },
+    ],
+    usage: `import { SelectionFrame } from "@/components/ui/selection-frame"
+
+export function Mockup() {
+  return (
+    <SelectionFrame active="hover" labelCorner="top-left">
+      <ProfileCard />
+    </SelectionFrame>
+  )
+}`,
+  },
+  {
+    slug: "keycap-cluster",
+    title: "Keycap Cluster",
+    category: "Interaction",
+    drop: "12",
+    tagline: "A keyboard shortcut rendered as physical keys.",
+    why: "Shortcut hints are almost always flat grey text that reads as decoration. A cap with a bevel and real travel reads as a key you could hit — and the markup should say so to a screen reader too.",
+    interaction:
+      "Each key is a kbd with a bright top edge and a dark base, so it sits proud of the surface, and presses down on a spring. Modifier names resolve to their glyphs, so cmd renders ⌘ and shift renders ⇧. Turn on live and the caps light as the real keys go down, with onTrigger firing once the whole combination is held — a window blur clears the held state so it can never stick lit.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component",
+    ],
+    props: [
+      { name: "keys", type: "string[]", desc: "Keys in the shortcut, in order, e.g. [\"Shift\", \"Alt\", \"C\"]." },
+      { name: "separator", type: "string", desc: "Character between caps. Omit and the caps sit in a plain row." },
+      { name: "size", type: '"sm" | "md" | "lg"', def: '"md"', desc: "Cap size." },
+      { name: "live", type: "boolean", def: "false", desc: "Light a cap while its real key is held. Only turn on where the shortcut genuinely works on the page." },
+      { name: "onTrigger", type: "() => void", desc: "Fired when the full combination is pressed, if live." },
+    ],
+    usage: `import { KeycapCluster } from "@/components/ui/keycap-cluster"
+
+export function ShortcutHint() {
+  return <KeycapCluster keys={["cmd", "K"]} live onTrigger={openPalette} />
+}`,
+  },
+  {
+    slug: "marquee-cta",
+    title: "Marquee CTA",
+    category: "Marketing",
+    drop: "12",
+    tagline: "One call to action at display size, scrolling edge to edge.",
+    why: "A closing block usually ends in a small button that has to be hunted for. Setting the invitation at display size and running it across the full width makes the whole strip the target — there is nothing left to aim at.",
+    interaction:
+      "The label repeats across a seamless track with a glyph between each pass, and the whole strip is one link or button rather than a row of them. The repeats are marked decorative, so a screen reader announces a single call to action instead of the same words four times over. Hovering tints the label; reduced motion stops the travel and leaves it readable.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component",
+    ],
+    props: [
+      { name: "label", type: "string", desc: "The call to action, repeated across the strip." },
+      { name: "href", type: "string", desc: "Makes the whole strip a link." },
+      { name: "onClick", type: "() => void", desc: "Makes the whole strip a button." },
+      { name: "separator", type: "React.ReactNode", desc: "Node between repetitions. Defaults to a four-point star." },
+      { name: "speed", type: "number", def: "30", desc: "Loop duration in seconds." },
+      { name: "repeat", type: "number", def: "4", desc: "How many times the label repeats per track." },
+      { name: "reverse", type: "boolean", def: "false", desc: "Scroll the other way." },
+      { name: "size", type: "number | string", def: "clamp(34px, 7vw, 86px)", desc: "Type size of the label. A number is read as pixels." },
+    ],
+    usage: `import { MarqueeCta } from "@/components/ui/marquee-cta"
+
+export function Closing() {
+  return <MarqueeCta label="Try it for free" href="/signup" />
+}`,
+  },
+  {
+    slug: "integration-tile",
+    title: "Integration Tile",
+    category: "Marketing",
+    drop: "12",
+    tagline: "The repeating unit of a partner or ecosystem grid.",
+    why: "Integration grids are built from the same tile every time — a logo plate, a name, one line of copy — and it gets rewritten per page because nothing ships it plainly enough to repeat.",
+    interaction:
+      "Deliberately presentational and stateless, so a marquee wall can stamp out dozens without each one holding its own state. The logo is a node rather than a URL, so consumers hand over their own SVG and it stays crisp at any size, falling back to the first letter when there is none. Give it an href and it becomes a link that lifts on hover and takes a visible focus ring.",
+    dependencies: [],
+    credits: [
+      "Original Garnet UI component",
+    ],
+    props: [
+      { name: "name", type: "string", desc: "Product name." },
+      { name: "description", type: "string", desc: "One line on what the integration does." },
+      { name: "logo", type: "React.ReactNode", desc: "Logo node. Falls back to the first letter of the name." },
+      { name: "href", type: "string", desc: "Makes the tile a link." },
+      { name: "layout", type: '"row" | "stack"', def: '"row"', desc: "Logo beside the text, or above it." },
+    ],
+    usage: `import { IntegrationTile } from "@/components/ui/integration-tile"
+
+export function Tile() {
+  return (
+    <IntegrationTile
+      name="Figma"
+      description="Collaborative interface design."
+      logo={<FigmaMark />}
+      href="/integrations/figma"
+    />
+  )
+}`,
+  },
+  {
+    slug: "pill-navbar",
+    title: "Pill Navbar",
+    category: "Marketing",
+    drop: "12",
+    tagline: "The floating frosted capsule header a marketing page wants.",
+    why: "Every landing page rebuilds this in its own stylesheet — a centred capsule, frosted, with a sliding active pill. Shipping it once removes that duplication and the bug that comes with it.",
+    interaction:
+      "A centred capsule floats over the page, frosted so content reads through it rather than colliding with it, with a shared-layout pill that slides between links as the active route changes. Below 720px the links collapse into a sheet behind a burger that morphs to a cross, and the sheet closes itself if the viewport grows back past the breakpoint. The frosted background declares backdrop-filter without a hand-written -webkit- twin, which is what makes some minifiers drop the standard property and silently lose the blur.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component",
+    ],
+    props: [
+      { name: "brand", type: "React.ReactNode", desc: "Brand lockup — a logo, a wordmark, any node." },
+      { name: "links", type: "{ label: string; href: string }[]", desc: "Primary navigation links." },
+      { name: "actions", type: "React.ReactNode", desc: "Buttons on the right." },
+      { name: "activeHref", type: "string", desc: "Href of the current page, for the sliding active pill." },
+      { name: "fixed", type: "boolean", def: "true", desc: "Pin to the top of the viewport." },
+      { name: "maxWidth", type: "number", def: "1024", desc: "Max width of the capsule, in pixels." },
+      { name: "ariaLabel", type: "string", def: '"Primary"', desc: "Label for the nav landmark." },
+    ],
+    usage: `import { PillNavbar } from "@/components/ui/pill-navbar"
+
+export function Header() {
+  return (
+    <PillNavbar
+      brand={<Logo />}
+      activeHref="/features"
+      links={[{ label: "Features", href: "/features" }]}
+      actions={<a href="/signup">Sign up</a>}
+    />
   )
 }`,
   },
@@ -3927,7 +4155,7 @@ export function ReleaseGate() {
     tagline: "Paragraph words scrub sequentially from muted 20% opacity to crisp 100% --fg.",
     why: "Product manifestos and narrative sections read far better when typography illuminates progressively with the reader's scroll position instead of dumping a flat block of text.",
     interaction:
-      "Scroll inside the viewport (or bind to page scroll with useWindowScroll) to scrub each word smoothly from 20% opacity to 100%. Use the top-right Scrub/Top button for one-click previewing. Renders fully legible at 100% opacity under prefers-reduced-motion.",
+      "Scroll inside the viewport (or bind to page scroll with useWindowScroll) to scrub each word smoothly from 20% opacity to 100%. Use the top-right Scrub/Top button for one-click previewing. Add sticky to pin the block to the viewport while the page scrolls through it, so the paragraph holds still and only the words change. Renders fully legible at 100% opacity under prefers-reduced-motion.",
     dependencies: ["motion"],
     credits: [
       { label: "Magic UI", href: "https://magicui.design", note: "Word-by-word scroll opacity scrub inspired by" },
@@ -3937,6 +4165,9 @@ export function ReleaseGate() {
       { name: "eyebrow", type: "string", def: '"Scroll to reveal"', desc: "Small header label above progress track." },
       { name: "height", type: "number", def: "190", desc: "Inner scrollable viewport height in pixels." },
       { name: "useWindowScroll", type: "boolean", def: "false", desc: "Bind scrub progress to window scroll instead of internal container." },
+      { name: "sticky", type: "boolean", def: "false", desc: "Pin the paragraph to the viewport while the page scrolls through it. Needs useWindowScroll." },
+      { name: "scrubLength", type: "number | string", def: '"180vh"', desc: "How much page scroll the pinned scrub takes." },
+      { name: "stickyTop", type: "number", def: "96", desc: "Distance from the top of the viewport while pinned, in px." },
     ],
     usage: `import { ScrollTextReveal } from "@/components/ui/scroll-text-reveal"
 
@@ -5386,6 +5617,462 @@ export function ClosingCta() {
 
 export function TrustBadges() {
   return <ComplianceSeals />
+}`,
+  },
+  {
+    slug: "streaming-markdown",
+    title: "Streaming Markdown",
+    category: "AI Kit",
+    drop: "48",
+    tagline: "Markdown that settles as tokens land instead of flickering.",
+    why: "Every AI product renders streaming Markdown, and almost every one re-parses the whole string on each token, so finished paragraphs flash and code blocks re-mount mid-stream. There is no drop-in that treats a half-written fence as a normal state.",
+    interaction:
+      "Blocks are parsed from whatever has arrived, including an unterminated code fence or a table still growing a row at a time. A finished block is memoised against its own content, so it never re-renders once the tokens move past it; only the tail is live. New blocks fade up from a slight blur. A caret blinks at the end of whatever the tail happens to be, inside the paragraph, the list item or the code. Fenced blocks carry a language label and a copy button.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "content", type: "string", desc: "The Markdown accumulated so far. Pass it again on every token." },
+      { name: "streaming", type: "boolean", def: "true", desc: "Shows the caret and keeps the tail block live." },
+      { name: "className", type: "string", desc: "Merged onto the root element." },
+    ],
+    usage: `import { StreamingMarkdown } from "@/components/ui/streaming-markdown"
+
+export function Usage({ text, done }: { text: string; done: boolean }) {
+  return <StreamingMarkdown content={text} streaming={!done} />
+}`,
+  },
+  {
+    slug: "prompt-template-builder",
+    title: "Prompt Template Builder",
+    category: "AI Kit",
+    drop: "48",
+    tagline: "A prompt editor where the variables read as pills.",
+    why: "Prompt studios all grow the same editor: placeholders you cannot see, values kept in a second panel, and a token count discovered only after the call. Nothing ships it as one component.",
+    interaction:
+      "A highlight layer sits behind a transparent textarea, so every {{variable}} renders as a pill while you type straight through it. Filling a value turns its pill green, in the prompt and in the panel at once; focusing a value input lights that pill brighter so you can find it in a long prompt. Preview swaps to the filled text. The token estimate tracks the filled prompt, not the template, and the meter turns amber then red against the budget.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "template", type: "string", desc: "The prompt, with {{variable}} placeholders." },
+      { name: "onTemplateChange", type: "(next: string) => void", desc: "Supply to control the template. Omit and the component keeps its own." },
+      { name: "values", type: "Record<string, string>", desc: "Variable values, keyed by name." },
+      { name: "onValuesChange", type: "(next: Record<string, string>) => void", desc: "Supply to control the values." },
+      { name: "maxTokens", type: "number", desc: "Budget the estimate is measured against. Omit to hide the meter." },
+      { name: "label", type: "string", def: '"Prompt template"', desc: "Shown top-left." },
+    ],
+    usage: `import { PromptBuilder } from "@/components/ui/prompt-template-builder"
+
+export function Usage() {
+  const [template, setTemplate] = React.useState("Reply to {{customer}} in {{tone}}.")
+  const [values, setValues] = React.useState<Record<string, string>>({})
+
+  return (
+    <PromptBuilder
+      template={template}
+      onTemplateChange={setTemplate}
+      values={values}
+      onValuesChange={setValues}
+      maxTokens={2000}
+    />
+  )
+}`,
+  },
+  {
+    slug: "context-window-map",
+    title: "Context Window Map",
+    category: "AI Kit",
+    drop: "48",
+    tagline: "Where the context window actually went.",
+    why: "A single percentage tells you the window is nearly full but not what filled it. When retrieval quietly takes sixty percent of the budget, a proportional breakdown is the difference between a fix and a guess.",
+    interaction:
+      "Segments spring to their share of the window rather than snapping, and the unused remainder sits at the end as a dashed region so headroom reads as a real quantity. Hovering a segment or its legend row dims the rest and lifts that band, in both directions. The readout turns amber then red as the total crosses the thresholds.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "segments", type: "ContextSegment[]", desc: "Each with id, label, tokens and an optional colour." },
+      { name: "maxTokens", type: "number", desc: "Size of the context window the segments are measured against." },
+      { name: "label", type: "string", def: '"Context window"', desc: "Shown top-left." },
+      { name: "showHeadroom", type: "boolean", def: "true", desc: "Show the unused remainder as a dashed region." },
+      { name: "warnAt", type: "number", def: "0.75", desc: "Fraction at which the readout turns amber." },
+      { name: "dangerAt", type: "number", def: "0.92", desc: "Fraction at which the readout turns red." },
+    ],
+    usage: `import { ContextWindowMap } from "@/components/ui/context-window-map"
+
+export function Usage() {
+  return (
+    <ContextWindowMap
+      maxTokens={128000}
+      segments={[
+        { id: "sys", label: "System instructions", tokens: 1800 },
+        { id: "rag", label: "Retrieved chunks", tokens: 12400 },
+        { id: "hist", label: "Conversation", tokens: 9100 },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "semantic-cache-hit",
+    title: "Semantic Cache Hit",
+    category: "AI Kit",
+    drop: "48",
+    tagline: "A similarity pill that opens its own savings trace.",
+    why: "Semantic caches are standard in front of an LLM now, and the only surface for one is a log line. A hit is worth showing to the user, or at least to whoever is reading the latency.",
+    interaction:
+      "A ring sweeps to the similarity score on mount, green past the threshold and amber below it. Hovering or focusing the pill opens a panel with the prompt the hit matched against, the latency saved and the tokens never generated, and the threshold it was judged by. The panel closes on blur, so the pill works by keyboard alone.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "similarity", type: "number", desc: "Cosine similarity against the cached prompt, 0 to 1." },
+      { name: "threshold", type: "number", def: "0.85", desc: "At or above this, the lookup counts as a hit." },
+      { name: "savedMs", type: "number", desc: "Milliseconds saved by skipping inference." },
+      { name: "savedTokens", type: "number", desc: "Tokens that never had to be generated." },
+      { name: "cachedPrompt", type: "string", desc: "The prompt the hit matched against." },
+      { name: "store", type: "string", def: '"semantic cache"', desc: "Cache layer name, shown in the panel." },
+    ],
+    usage: `import { SemanticCacheHit } from "@/components/ui/semantic-cache-hit"
+
+export function Usage() {
+  return (
+    <SemanticCacheHit
+      similarity={0.94}
+      savedMs={1840}
+      savedTokens={1260}
+      cachedPrompt="summarise the Q3 revenue report"
+    />
+  )
+}`,
+  },
+  {
+    slug: "structured-output-stream",
+    title: "Structured Output Stream",
+    category: "AI Kit",
+    drop: "48",
+    tagline: "Typed fields hydrating from partial JSON, without the snap.",
+    why: "Streaming a structured object into a form is now routine, and the usual result is a card that grows a row at a time and shoves the page down with every key. Reserving the shape from the schema is the whole trick, and nobody ships it.",
+    interaction:
+      "Every row in the schema is laid out before any data arrives, so the card is its final height from the first token and nothing below it moves. Pending rows hold a skeleton sized by the field's own fill hint, and the next one to land shimmers. Values blur up into place as their key appears; arrays pop their chips in sequence, booleans resolve to a dot, enums to a tinted pill. The progress meter turns green on the last field.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "schema", type: "OutputField[]", desc: "The shape to reserve up front: key, label, type and an optional fill hint." },
+      { name: "data", type: "Record<string, unknown>", desc: "The object as it streams in. An absent key is still pending." },
+      { name: "title", type: "string", def: '"Extracted"', desc: "Shown top-left." },
+      { name: "streaming", type: "boolean", def: "true", desc: "Pulses the next unfilled field." },
+    ],
+    usage: `import { StructuredOutputStream } from "@/components/ui/structured-output-stream"
+
+export function Usage({ partial }: { partial: Record<string, unknown> }) {
+  return (
+    <StructuredOutputStream
+      schema={[
+        { key: "company", label: "Company" },
+        { key: "salary", label: "Base salary", type: "number" },
+        { key: "stack", label: "Stack", type: "array" },
+      ]}
+      data={partial}
+    />
+  )
+}`,
+  },
+  {
+    slug: "mcp-tool-inspector",
+    title: "MCP Tool Inspector",
+    category: "Agent",
+    drop: "48",
+    tagline: "Browse a server's tools, build the arguments, read the call.",
+    why: "MCP is how agents reach the world, and the surface for exploring a server is a standalone dev tool you run separately. Nothing lets you put a schema explorer inside the product you are building.",
+    interaction:
+      "Picking a tool renders a form straight from its JSON Schema: enums become chips, booleans a switch, arrays a comma field, numbers a stepper, each marked required or not. The JSON-RPC request below rewrites itself as you type and can be copied whole. Invoke is held shut until every required argument is filled, then the response drops in beneath as a trace, tagged result or error, with the request id stepping on each call.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "tools", type: "McpTool[]", desc: "Each with name, optional description and an inputSchema." },
+      { name: "onInvoke", type: "(name, args) => unknown | Promise<unknown>", desc: "Called on Invoke. Return or resolve the result to show it in the trace." },
+      { name: "serverName", type: "string", def: '"mcp-server"', desc: "Shown in the title bar." },
+    ],
+    usage: `import { McpInspector } from "@/components/ui/mcp-tool-inspector"
+
+export function Usage() {
+  return (
+    <McpInspector
+      serverName="docs-mcp"
+      tools={[
+        {
+          name: "search_docs",
+          description: "Full-text search across the docs.",
+          inputSchema: {
+            type: "object",
+            properties: { query: { type: "string" }, limit: { type: "number" } },
+            required: ["query"],
+          },
+        },
+      ]}
+      onInvoke={(name, args) => callServer(name, args)}
+    />
+  )
+}`,
+  },
+  {
+    slug: "rbac-permission-matrix",
+    title: "RBAC Permission Matrix",
+    category: "Governance",
+    drop: "48",
+    tagline: "Roles against resources, with inheritance made visible.",
+    why: "Every team settings page rebuilds this grid, and the hard part is never the checkboxes. It is showing that a role inherits a permission rather than holding it, and that someone has overridden the inheritance.",
+    interaction:
+      "A cell cycles inherited, allow, deny and back. Inherited cells are drawn faintly, resolved by walking the role's parent chain, so turning Admin off visibly cascades into Member and Guest. The moment an explicit grant disagrees with what it inherited, an override tag appears under the mark. Changes are counted against the baseline, and a diff bar rises from the bottom with Reset and Save; saving adopts the new state as the baseline.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "roles", type: "RbacRole[]", desc: "Each with id, name, optional inheritsFrom and locked." },
+      { name: "resources", type: "RbacResource[]", desc: "Each with id, label and an optional group." },
+      { name: "value", type: "RbacValue", desc: "Explicit grants only, keyed role then resource. Anything unset inherits." },
+      { name: "onChange", type: "(next: RbacValue) => void", desc: "Supply to control the matrix." },
+      { name: "onSave", type: "(next: RbacValue) => void", desc: "Called when the diff bar is saved." },
+    ],
+    usage: `import { RbacMatrix } from "@/components/ui/rbac-permission-matrix"
+
+export function Usage() {
+  const [value, setValue] = React.useState({ member: { projects: "allow" } })
+
+  return (
+    <RbacMatrix
+      roles={[
+        { id: "admin", name: "Admin" },
+        { id: "member", name: "Member", inheritsFrom: "admin" },
+      ]}
+      resources={[{ id: "projects", label: "Projects" }]}
+      value={value}
+      onChange={setValue}
+    />
+  )
+}`,
+  },
+  {
+    slug: "api-key-vault",
+    title: "API Key Vault",
+    category: "Governance",
+    drop: "48",
+    tagline: "Scoped keys, revealed once, masked forever after.",
+    why: "Key management is the same screen in every developer product, and the one-time reveal is the part that is always rebuilt from scratch and usually got wrong — shown too briefly, or left on screen long enough to end up in a screenshot.",
+    interaction:
+      "Creating a key is gated until it has a name and at least one scope. On submit the list is replaced by a reveal panel, framed amber, with the secret in full and a copy button; dismissing it is a deliberate act, and the key is never shown again. Afterwards the row carries only the prefix, a run of dots and the last four characters, with its scopes as chips and the dates underneath. Revoke turns red on hover rather than sitting red.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "keys", type: "ApiKey[]", desc: "Each with id, name, prefix, last4, scopes and optional date labels." },
+      { name: "scopes", type: "ApiKeyScope[]", desc: "Scopes offered when creating a key." },
+      { name: "expiryPresets", type: "{ id, label }[]", desc: "Defaults to 7, 30, 90 days and no expiry." },
+      { name: "onCreate", type: "(draft) => string | Promise<string>", desc: "Return the full secret. It is shown once." },
+      { name: "onRevoke", type: "(id: string) => void", desc: "Omit to hide the revoke action." },
+      { name: "title", type: "string", def: '"API keys"', desc: "Shown top-left." },
+    ],
+    usage: `import { ApiKeyVault } from "@/components/ui/api-key-vault"
+
+export function Usage() {
+  return (
+    <ApiKeyVault
+      keys={keys}
+      scopes={[
+        { id: "read", label: "read" },
+        { id: "write", label: "write" },
+      ]}
+      onCreate={(draft) => mintKey(draft)}
+      onRevoke={(id) => revoke(id)}
+    />
+  )
+}`,
+  },
+  {
+    slug: "webhook-delivery-log",
+    title: "Webhook Delivery Log",
+    category: "Governance",
+    drop: "48",
+    tagline: "Every attempt, its backoff, and whether the signature held.",
+    why: "When a webhook fails, the question is never just the status code — it is how many times it retried, how long it waited between tries, and whether the HMAC checked out. That trace is what turns a support thread into a two-minute fix, and no component ships it.",
+    interaction:
+      "Rows are colour-keyed by status class rather than pass or fail, so a 401 reads differently from a 500 at a glance. The signature badge sits on the row itself, because a failing HMAC is a different problem from a failing endpoint. Opening a row springs a drawer down with each attempt as a pill carrying its number, status and the backoff it waited, then the request and response bodies. Replay runs inline and appends the new attempt to the trace.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "deliveries", type: "WebhookDelivery[]", desc: "Each with event, url, status, time, optional attempts and bodies." },
+      { name: "onReplay", type: "(id: string) => void | Promise<void>", desc: "Awaited, so the row can show its pending state." },
+      { name: "title", type: "string", def: '"Deliveries"', desc: "Shown top-left." },
+    ],
+    usage: `import { WebhookLog } from "@/components/ui/webhook-delivery-log"
+
+export function Usage() {
+  return (
+    <WebhookLog
+      deliveries={deliveries}
+      onReplay={async (id) => {
+        await fetch(\`/api/webhooks/\${id}/replay\`, { method: "POST" })
+      }}
+    />
+  )
+}`,
+  },
+  {
+    slug: "sso-domain-verifier",
+    title: "SSO Domain Verifier",
+    category: "Governance",
+    drop: "48",
+    tagline: "DNS proof of ownership, then the IdP is sealed in.",
+    why: "Enterprise onboarding always runs through this screen, and it is where self-serve breaks: a record copied wrong, no sign that propagation takes time, no indication of what happens once it passes. It is rebuilt per product and rarely well.",
+    interaction:
+      "The record's name and value are each their own copy target, since those are what get mistyped. Verifying holds the button and raises a ripple pulse labelled as querying resolvers, so the wait reads as work rather than a hang. Failure says plainly that DNS can take an hour rather than implying the record is wrong. On success the status chip turns green, the stepper advances, and the IdP card unfolds already marked locked, its entity ID and ACS URL copyable.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "domain", type: "string", desc: "The domain being verified." },
+      { name: "records", type: "DnsRecord[]", desc: "Each with type, name, value and an optional ttl." },
+      { name: "status", type: '"pending" | "checking" | "verified" | "failed"', desc: "Supply to control the status. Omit and it tracks onVerify." },
+      { name: "onVerify", type: "() => boolean | Promise<boolean>", desc: "Resolve true to verify, false to fail." },
+      { name: "idp", type: "{ name, entityId, acsUrl }", desc: "Shown locked once the domain verifies." },
+      { name: "failedHint", type: "string", desc: "Message shown when verification does not find the record." },
+    ],
+    usage: `import { SsoVerifier } from "@/components/ui/sso-domain-verifier"
+
+export function Usage() {
+  return (
+    <SsoVerifier
+      domain="acme.dev"
+      records={[
+        { type: "TXT", name: "_verify.acme.dev", value: "garnet-site-verification=8f3b", ttl: "3600" },
+      ]}
+      idp={{ name: "Okta SAML", entityId: "urn:garnet:sp:acme", acsUrl: "https://auth.garnet.dev/saml/acs" }}
+      onVerify={() => checkDns("acme.dev")}
+    />
+  )
+}`,
+  },
+  {
+    slug: "timezone-meeting-planner",
+    title: "Timezone Meeting Planner",
+    category: "Interaction",
+    drop: "48",
+    tagline: "One scrubber across every city's working day.",
+    why: "Distributed teams pick meeting times by counting on their fingers. Scheduling products solve it behind a paywall; component libraries skip it entirely, because the overlap bar is the hard part and a row of clocks is not the same thing.",
+    interaction:
+      "Each city gets a 24-cell strip banded into working, fringe and night hours from its own offset, half-hour zones included. Above them sits an overlap bar whose tint is the share of the team actually at work, outlined at the best hours of the day. Dragging anywhere on the grid moves a single scrubber across every row at once, with each city's local clock updating in its label; the readout says how many of the team that hour catches. It is a real slider, so arrow keys, Home and End all work.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "cities", type: "PlannerCity[]", desc: "Each with id, name and offset in hours from UTC. 5.5 is fine." },
+      { name: "value", type: "number", desc: "The UTC hour under the scrubber, 0 to 23." },
+      { name: "onChange", type: "(utcHour: number) => void", desc: "Supply to control the hour." },
+      { name: "workStart", type: "number", def: "9", desc: "Local hour working hours begin." },
+      { name: "workEnd", type: "number", def: "17", desc: "Local hour working hours end." },
+    ],
+    usage: `import { TimezonePlanner } from "@/components/ui/timezone-meeting-planner"
+
+export function Usage() {
+  const [hour, setHour] = React.useState(14)
+
+  return (
+    <TimezonePlanner
+      value={hour}
+      onChange={setHour}
+      cities={[
+        { id: "sf", name: "San Francisco", offset: -8 },
+        { id: "ldn", name: "London", offset: 0 },
+        { id: "blr", name: "Bengaluru", offset: 5.5 },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "cron-schedule-builder",
+    title: "Cron Schedule Builder",
+    category: "Interaction",
+    drop: "48",
+    tagline: "Pick a shape, read the cron, see when it fires.",
+    why: "Anything that runs on a schedule needs this, and the usual answer is a bare text input plus a link to a cron reference. The part that actually prevents mistakes — the next few run times — means writing a matcher, so it never gets built.",
+    interaction:
+      "Frequency, hour, minute and weekday controls compose the expression, and the expression is editable directly; type a cron the controls cannot express and the tab set simply reads custom rather than fighting you. Below it, the next four runs are computed by a real field matcher that handles ranges, steps and lists, including cron's rule that a restricted day-of-month and day-of-week match on either rather than both. The runs are worked out after mount, so server and client markup agree.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "value", type: "string", desc: "A five-field cron expression. Omit onChange to keep state inside." },
+      { name: "onChange", type: "(cron: string) => void", desc: "Supply to control the expression." },
+      { name: "timezone", type: "string", desc: "IANA zone the run times are formatted in." },
+    ],
+    usage: `import { CronBuilder } from "@/components/ui/cron-schedule-builder"
+
+export function Usage() {
+  const [cron, setCron] = React.useState("30 8 * * 1-5")
+
+  return <CronBuilder value={cron} onChange={setCron} timezone="Asia/Kolkata" />
+}`,
+  },
+  {
+    slug: "column-mapper-importer",
+    title: "Column Mapper",
+    category: "Interaction",
+    drop: "48",
+    tagline: "Their headers against your schema, with the data in view.",
+    why: "CSV import is a rite of passage for every B2B product, and the mapping step is the one users abandon. The paid importers charge for exactly this screen; there is no open component that does it.",
+    interaction:
+      "Source headers are matched to schema fields on load by a normalised name pass, exact first, then containment, never taking a field twice. Each row shows two real values from the column, because a header called date tells you nothing and 2026-01-14 tells you everything. Mapping a field outlines the row green; mapping one twice tints both amber and names the clash below. Skipped columns fade back rather than disappearing. Import stays shut until every required field is mapped exactly once.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "columns", type: "SourceColumn[]", desc: "Each with a name and a couple of sample values." },
+      { name: "schema", type: "TargetField[]", desc: "Each with id, label, optional type and required." },
+      { name: "value", type: "ColumnMapping", desc: "Source column name to target field id." },
+      { name: "onChange", type: "(next: ColumnMapping) => void", desc: "Supply to control the mapping." },
+      { name: "onConfirm", type: "(mapping: ColumnMapping) => void", desc: "Omit to hide the import action." },
+      { name: "autoMatch", type: "boolean", def: "true", desc: "Run the name-matching pass on first render." },
+      { name: "fileName", type: "string", def: '"import.csv"', desc: "Shown top-left." },
+    ],
+    usage: `import { CsvMapper } from "@/components/ui/column-mapper-importer"
+
+export function Usage() {
+  return (
+    <CsvMapper
+      fileName="contacts.csv"
+      columns={[{ name: "email_address", samples: ["ada@acme.dev"] }]}
+      schema={[{ id: "email", label: "Email", type: "email", required: true }]}
+      onConfirm={(mapping) => startImport(mapping)}
+    />
+  )
+}`,
+  },
+  {
+    slug: "filter-query-builder",
+    title: "Filter Query Builder",
+    category: "Interaction",
+    drop: "48",
+    tagline: "Property, operator, value, compiled into pills.",
+    why: "Every table, log explorer and issue list grows this control, and it is always bespoke. The operator set has to follow the field type, and that is the bit a generic chip input cannot do.",
+    interaction:
+      "Adding a filter opens a three-column popover, and the operators offered change with the field's type — contains and starts with for text, the comparators for numbers, before and after for dates. Enums and booleans skip the text input for their own choices. Committed filters become pills that spring in and reflow by layout animation; clicking one reopens it for editing in place. The joiner between pills toggles between AND and OR. Escape or a click outside closes without committing.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "fields", type: "FilterField[]", desc: "Each with id, label, optional type and enum options." },
+      { name: "value", type: "Filter[]", desc: "The current filters. Omit onChange to keep the list inside." },
+      { name: "onChange", type: "(next: Filter[]) => void", desc: "Supply to control the list." },
+      { name: "join", type: '"and" | "or"', desc: "How the filters combine." },
+      { name: "onJoinChange", type: "(next) => void", desc: "Supply to control the joiner." },
+    ],
+    usage: `import { FilterBuilder } from "@/components/ui/filter-query-builder"
+
+export function Usage() {
+  const [filters, setFilters] = React.useState([])
+
+  return (
+    <FilterBuilder
+      value={filters}
+      onChange={setFilters}
+      fields={[
+        { id: "status", label: "Status", type: "enum", options: ["open", "closed"] },
+        { id: "age", label: "Age (days)", type: "number" },
+      ]}
+    />
+  )
 }`,
   },
 ]

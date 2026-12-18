@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee-cta",
+  "type": "registry:ui",
+  "title": "Marquee CTA",
+  "description": "One call to action at display size scrolling edge to edge, with the whole strip as the target.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://garnet-ui-lime.vercel.app/r/marquee.json"
+  ],
+  "files": [
+    {
+      "path": "site/components/ui/marquee-cta.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport \"./marquee-cta.css\"\nimport { Marquee } from \"@/components/ui/marquee\"\n\nexport interface MarqueeCtaProps {\n  /** The call to action, repeated across the strip. */\n  label: string\n  /** Makes the whole strip a link. */\n  href?: string\n  onClick?: () => void\n  /** Node between repetitions. Defaults to a four-point star. */\n  separator?: React.ReactNode\n  /** Loop duration in seconds. Defaults to 30. */\n  speed?: number\n  /** How many times the label is repeated per track. Defaults to 4. */\n  repeat?: number\n  /** Scroll the other way. */\n  reverse?: boolean\n  /**\n   * Type size of the label. Defaults to clamp(34px, 7vw, 86px).\n   * A number is read as pixels.\n   */\n  size?: number | string\n  className?: string\n}\n\nfunction Star() {\n  return (\n    <svg viewBox=\"0 0 24 24\" width=\"0.62em\" height=\"0.62em\" aria-hidden=\"true\" className=\"rg-mcta__star\">\n      <path\n        d=\"M12 0c.6 6.3 5.7 11.4 12 12-6.3.6-11.4 5.7-12 12-.6-6.3-5.7-11.4-12-12C6.3 11.4 11.4 6.3 12 0Z\"\n        fill=\"currentColor\"\n      />\n    </svg>\n  )\n}\n\n/**\n * Marquee CTA — one call to action at display size, scrolling edge to edge.\n *\n * A closing block that works as the whole footer: the text is big enough to\n * read at a glance while it moves, and the entire strip is the target, so\n * there is no small button to hunt for. The label is repeated for the loop\n * but announced once, so a screen reader hears a single link rather than the\n * same words four times.\n */\nexport function MarqueeCta({\n  label,\n  href,\n  onClick,\n  separator,\n  speed = 30,\n  repeat = 4,\n  reverse = false,\n  size,\n  className = \"\",\n}: MarqueeCtaProps) {\n  const sep = separator ?? <Star />\n\n  // The size var lives on the root like every Garnet token, so it has to be\n  // set here rather than inherited from a parent.\n  const rootStyle =\n    size === undefined\n      ? undefined\n      : ({ [\"--mcta-size\" as string]: typeof size === \"number\" ? `${size}px` : size } as React.CSSProperties)\n\n  const run = Array.from({ length: Math.max(1, repeat) }, (_, i) => (\n    <span className=\"rg-mcta__run\" key={i}>\n      <span className=\"rg-mcta__label\">{label}</span>\n      <span className=\"rg-mcta__sep\" aria-hidden=\"true\">\n        {sep}\n      </span>\n    </span>\n  ))\n\n  const strip = (\n    <span className=\"rg-mcta__strip\" aria-hidden={href || onClick ? \"true\" : undefined}>\n      <Marquee speed={speed} reverse={reverse} gap={0} fadeEdges={false} pauseOnHover={false}>\n        {run}\n      </Marquee>\n    </span>\n  )\n\n  if (href) {\n    return (\n      <a className={`rg-mcta ${className}`.trim()} style={rootStyle} href={href} aria-label={label}>\n        {strip}\n      </a>\n    )\n  }\n  if (onClick) {\n    return (\n      <button type=\"button\" className={`rg-mcta ${className}`.trim()} style={rootStyle} onClick={onClick} aria-label={label}>\n        {strip}\n      </button>\n    )\n  }\n  return (\n    <div className={`rg-mcta ${className}`.trim()} style={rootStyle}>\n      {strip}\n    </div>\n  )\n}\n\nexport default MarqueeCta\n",
+      "type": "registry:ui",
+      "target": "components/ui/marquee-cta.tsx"
+    },
+    {
+      "path": "site/components/ui/marquee-cta.css",
+      "content": "/* marquee-cta — a single call to action at display size, scrolling edge to edge. */\n.rg-mcta {\n  --mcta-fg: var(--fg, #ededef);\n  --mcta-accent: var(--accent, #c01c3c);\n  --mcta-size: clamp(34px, 7vw, 86px);\n\n  display: block;\n  width: 100%;\n  padding: 0;\n  border: 0;\n  background: transparent;\n  color: var(--mcta-fg);\n  text-decoration: none;\n  cursor: pointer;\n  overflow: hidden;\n}\n\n.rg-mcta:not(a):not(button) {\n  cursor: default;\n}\n\n.rg-mcta__strip {\n  display: block;\n  font-size: var(--mcta-size);\n  font-weight: 600;\n  letter-spacing: -0.035em;\n  line-height: 1.12;\n  white-space: nowrap;\n}\n\n.rg-mcta__run {\n  display: inline-flex;\n  align-items: center;\n  gap: 0.42em;\n  padding-right: 0.42em;\n}\n\n.rg-mcta__sep {\n  display: inline-flex;\n  align-items: center;\n  color: var(--mcta-accent);\n}\n\n.rg-mcta__label {\n  transition: color 200ms ease;\n}\n\n.rg-mcta:hover .rg-mcta__label {\n  color: var(--mcta-accent);\n}\n\n.rg-mcta:focus-visible {\n  outline: 2px solid var(--mcta-accent);\n  outline-offset: 4px;\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/marquee-cta.css"
+    }
+  ]
+}

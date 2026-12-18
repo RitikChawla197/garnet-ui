@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marquee-wall",
+  "type": "registry:ui",
+  "title": "Marquee Wall",
+  "description": "Columns of tiles scrolling vertically in opposing directions, with a single hover pause across the whole wall.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://garnet-ui-lime.vercel.app/r/marquee.json"
+  ],
+  "files": [
+    {
+      "path": "site/components/ui/marquee-wall.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport \"./marquee-wall.css\"\nimport { Marquee } from \"@/components/ui/marquee\"\n\nexport interface MarqueeWallProps {\n  /** Tiles to distribute across the columns, round-robin. */\n  items: React.ReactNode[]\n  /** Number of columns. Defaults to 2. */\n  columns?: number\n  /** Loop duration in seconds for the first column. Defaults to 26. */\n  speed?: number\n  /**\n   * Seconds added to each successive column, so the columns drift apart\n   * instead of locking into step. Defaults to 6.\n   */\n  stagger?: number\n  /** Visible height of the wall. Defaults to 360. */\n  height?: number | string\n  /** Pixel gap between tiles and between columns. Defaults to 16. */\n  gap?: number\n  /** Pause every column at once on hover or keyboard focus. Defaults to true. */\n  pauseOnHover?: boolean\n  /** Soft gradient fade at the top and bottom edges. Defaults to true. */\n  fadeEdges?: boolean\n  className?: string\n}\n\n/**\n * Marquee Wall — columns of tiles scrolling vertically in opposing directions.\n *\n * Each column is a vertical `Marquee`; the wall only distributes the tiles,\n * alternates direction and owns the hover pause, so hovering anywhere stops\n * the whole wall rather than one lane while its neighbours keep moving.\n */\nexport function MarqueeWall({\n  items,\n  columns = 2,\n  speed = 26,\n  stagger = 6,\n  height = 360,\n  gap = 16,\n  pauseOnHover = true,\n  fadeEdges = true,\n  className = \"\",\n}: MarqueeWallProps) {\n  const colCount = Math.max(1, Math.floor(columns))\n\n  // Round-robin, so a short list still fills every column.\n  const lanes = React.useMemo(() => {\n    const out: React.ReactNode[][] = Array.from({ length: colCount }, () => [])\n    items.forEach((item, i) => out[i % colCount].push(item))\n    return out\n  }, [items, colCount])\n\n  const style: React.CSSProperties = {\n    [\"--mqw-gap\" as string]: `${gap}px`,\n    height: typeof height === \"number\" ? `${height}px` : height,\n  }\n\n  return (\n    <div\n      className={`rg-mqw ${className}`.trim()}\n      data-pause={pauseOnHover ? \"on\" : undefined}\n      style={style}\n    >\n      {lanes.map((lane, col) => (\n        <div key={col} className=\"rg-mqw__col\" data-col={col}>\n          <Marquee\n            orientation=\"vertical\"\n            height=\"100%\"\n            speed={speed + stagger * col}\n            reverse={col % 2 === 1}\n            gap={gap}\n            fadeEdges={fadeEdges}\n            // the wall owns the pause so every column stops together\n            pauseOnHover={false}\n          >\n            {lane.map((item, i) => (\n              <div className=\"rg-mqw__item\" key={i}>\n                {item}\n              </div>\n            ))}\n          </Marquee>\n        </div>\n      ))}\n    </div>\n  )\n}\n\nexport default MarqueeWall\n",
+      "type": "registry:ui",
+      "target": "components/ui/marquee-wall.tsx"
+    },
+    {
+      "path": "site/components/ui/marquee-wall.css",
+      "content": "/* marquee-wall — opposing vertical marquee columns forming a moving tile wall. */\n.rg-mqw {\n  --mqw-gap: 16px;\n\n  container-type: inline-size;\n  display: flex;\n  align-items: stretch;\n  gap: var(--mqw-gap);\n  width: 100%;\n  overflow: hidden;\n}\n\n.rg-mqw__col {\n  flex: 1 1 0;\n  min-width: 0;\n  height: 100%;\n}\n\n.rg-mqw__item {\n  display: block;\n}\n\n/* Hovering any column stops the whole wall, so a tile can actually be read. */\n.rg-mqw[data-pause=\"on\"]:hover .rg-mq__track,\n.rg-mqw[data-pause=\"on\"]:focus-within .rg-mq__track {\n  animation-play-state: paused;\n}\n\n/* Below roughly two readable lanes, drop to one — a tile needs about 180px\n   before its label starts wrapping to nothing useful. */\n@container (max-width: 420px) {\n  .rg-mqw__col[data-col]:not([data-col=\"0\"]) {\n    display: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .rg-mqw .rg-mq__track {\n    animation: none;\n  }\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/marquee-wall.css"
+    }
+  ]
+}

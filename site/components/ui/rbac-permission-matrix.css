@@ -1,0 +1,227 @@
+/* rbac-permission-matrix — roles against resources, with inheritance made visible. */
+.rg-rbac {
+  --rb-surface: #18181b;
+  --rb-sunken: #121214;
+  --rb-border: rgba(255, 255, 255, 0.09);
+  --rb-line: rgba(255, 255, 255, 0.055);
+  --rb-fg: #ededef;
+  --rb-muted: #9898a2;
+  --rb-dim: #6e6e78;
+  --rb-allow: #3dd68c;
+  --rb-deny: #e5484d;
+  --rb-accent: #7c7cf0;
+
+  position: relative;
+  display: grid;
+  gap: 0;
+  width: 100%;
+  max-width: 660px;
+  border-radius: 14px;
+  border: 1px solid var(--rb-border);
+  background: var(--rb-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 22px -12px rgba(0, 0, 0, 0.52);
+  color: var(--rb-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+.rg-rbac__scroll { overflow-x: auto; }
+
+.rg-rbac__grid { display: grid; min-width: max-content; }
+
+.rg-rbac__corner,
+.rg-rbac__role {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rb-line);
+  background: var(--rb-surface);
+}
+
+.rg-rbac__role {
+  display: grid;
+  gap: 1px;
+  justify-items: center;
+  text-align: center;
+}
+
+.rg-rbac__role-name {
+  font-size: 11.5px;
+  font-weight: 560;
+  letter-spacing: -0.005em;
+}
+
+.rg-rbac__role-sub {
+  font-size: 9.5px;
+  color: var(--rb-dim);
+  letter-spacing: 0.01em;
+}
+
+.rg-rbac__role[data-locked="true"] .rg-rbac__role-name { color: var(--rb-muted); }
+
+.rg-rbac__res {
+  display: grid;
+  gap: 1px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--rb-line);
+  border-right: 1px solid var(--rb-line);
+  background: var(--rb-surface);
+}
+
+.rg-rbac__res-label { font-size: 12px; letter-spacing: -0.005em; }
+.rg-rbac__res-group { font-size: 10px; color: var(--rb-dim); }
+
+.rg-rbac__cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 9px 6px;
+  border: 0;
+  border-bottom: 1px solid var(--rb-line);
+  background: transparent;
+  color: var(--rb-dim);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.rg-rbac__cell:hover:not(:disabled) { background: rgba(255, 255, 255, 0.04); }
+.rg-rbac__cell:disabled { cursor: not-allowed; }
+.rg-rbac__cell:focus-visible { outline: 2px solid var(--rb-accent); outline-offset: -3px; }
+
+.rg-rbac__mark {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1;
+  transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+/* inherited: a faint outline only */
+.rg-rbac__cell[data-state="allow"] .rg-rbac__mark { color: var(--rb-allow); }
+.rg-rbac__cell[data-state="deny"] .rg-rbac__mark { color: var(--rb-deny); }
+
+.rg-rbac__cell[data-explicit="false"] .rg-rbac__mark {
+  opacity: 0.4;
+  box-shadow: inset 0 0 0 1px var(--rb-line);
+}
+
+.rg-rbac__cell[data-explicit="true"][data-state="allow"] .rg-rbac__mark {
+  background: color-mix(in srgb, var(--rb-allow) 15%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rb-allow) 34%, transparent);
+}
+
+.rg-rbac__cell[data-explicit="true"][data-state="deny"] .rg-rbac__mark {
+  background: color-mix(in srgb, var(--rb-deny) 15%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rb-deny) 34%, transparent);
+}
+
+.rg-rbac__badge {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rb-accent);
+  white-space: nowrap;
+}
+
+.rg-rbac__legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 9px 13px;
+  border-top: 1px solid var(--rb-line);
+}
+
+.rg-rbac__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: var(--rb-muted);
+}
+
+.rg-rbac__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.rg-rbac__swatch[data-state="allow"] { background: color-mix(in srgb, var(--rb-allow) 50%, transparent); }
+.rg-rbac__swatch[data-state="deny"] { background: color-mix(in srgb, var(--rb-deny) 50%, transparent); }
+.rg-rbac__swatch[data-inherited="true"] { box-shadow: inset 0 0 0 1px var(--rb-dim); }
+
+.rg-rbac__hint { margin-left: auto; font-size: 10.5px; color: var(--rb-dim); }
+
+.rg-rbac__diff {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 13px;
+  border-top: 1px solid var(--rb-line);
+  background: color-mix(in srgb, var(--rb-accent) 9%, var(--rb-sunken));
+}
+
+.rg-rbac__diff-text { font-size: 11.5px; color: var(--rb-fg); }
+.rg-rbac__diff-actions { display: inline-flex; gap: 7px; }
+
+.rg-rbac__ghost,
+.rg-rbac__save {
+  padding: 5px 13px;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: filter 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.rg-rbac__ghost {
+  border: 1px solid var(--rb-border);
+  background: transparent;
+  color: var(--rb-muted);
+}
+
+.rg-rbac__ghost:hover { color: var(--rb-fg); }
+
+.rg-rbac__save {
+  border: 0;
+  background: var(--rb-accent);
+  color: #fff;
+  font-weight: 560;
+}
+
+.rg-rbac__save:hover { filter: brightness(1.09); }
+
+.rg-rbac__ghost:focus-visible,
+.rg-rbac__save:focus-visible { outline: 2px solid var(--rb-accent); outline-offset: 2px; }
+
+html.light .rg-rbac {
+  --rb-surface: #ffffff;
+  --rb-sunken: #fafafa;
+  --rb-border: rgba(0, 0, 0, 0.1);
+  --rb-line: rgba(0, 0, 0, 0.07);
+  --rb-fg: #1a1a1e;
+  --rb-muted: #5f5f6b;
+  --rb-dim: #84848f;
+  --rb-allow: #16a34a;
+  --rb-deny: #dc2626;
+  --rb-accent: #5b5bd6;
+}
+
+html.light .rg-rbac__cell:hover:not(:disabled) { background: rgba(0, 0, 0, 0.03); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-rbac__cell,
+  .rg-rbac__mark,
+  .rg-rbac__ghost,
+  .rg-rbac__save { transition: none; }
+}

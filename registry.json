@@ -589,6 +589,54 @@
       ]
     },
     {
+      "name": "marquee-wall",
+      "type": "registry:ui",
+      "title": "Marquee Wall",
+      "description": "Columns of tiles scrolling vertically in opposing directions, with a single hover pause across the whole wall.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/marquee.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/marquee-wall.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/marquee-wall.tsx"
+        },
+        {
+          "path": "site/components/ui/marquee-wall.css",
+          "type": "registry:ui",
+          "target": "components/ui/marquee-wall.css"
+        }
+      ]
+    },
+    {
+      "name": "marquee-cta",
+      "type": "registry:ui",
+      "title": "Marquee CTA",
+      "description": "One call to action at display size scrolling edge to edge, with the whole strip as the target.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/marquee.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/marquee-cta.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/marquee-cta.tsx"
+        },
+        {
+          "path": "site/components/ui/marquee-cta.css",
+          "type": "registry:ui",
+          "target": "components/ui/marquee-cta.css"
+        }
+      ]
+    },
+    {
       "name": "dock",
       "type": "registry:ui",
       "title": "Dock",
@@ -1513,6 +1561,27 @@
       ]
     },
     {
+      "name": "pill-navbar",
+      "type": "registry:ui",
+      "title": "Pill Navbar",
+      "description": "Floating frosted capsule header with a sliding active pill and a mobile sheet.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/pill-navbar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pill-navbar.tsx"
+        },
+        {
+          "path": "site/components/ui/pill-navbar.css",
+          "type": "registry:ui",
+          "target": "components/ui/pill-navbar.css"
+        }
+      ]
+    },
+    {
       "name": "gantt-scheduler",
       "type": "registry:ui",
       "title": "Gantt / Scheduler",
@@ -1593,6 +1662,27 @@
           "path": "site/components/ui/kanban-board.css",
           "type": "registry:ui",
           "target": "components/ui/kanban-board.css"
+        }
+      ]
+    },
+    {
+      "name": "keycap-cluster",
+      "type": "registry:ui",
+      "title": "Keycap Cluster",
+      "description": "A keyboard shortcut rendered as physical keys, with modifier glyphs and an optional live pressed state.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/keycap-cluster.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/keycap-cluster.tsx"
+        },
+        {
+          "path": "site/components/ui/keycap-cluster.css",
+          "type": "registry:ui",
+          "target": "components/ui/keycap-cluster.css"
         }
       ]
     },
@@ -1824,6 +1914,27 @@
           "path": "site/components/ui/drag-to-reorder-list.css",
           "type": "registry:ui",
           "target": "components/ui/drag-to-reorder-list.css"
+        }
+      ]
+    },
+    {
+      "name": "draggable-sticker-card",
+      "type": "registry:ui",
+      "title": "Draggable Sticker Card",
+      "description": "A hero card the visitor can pick up and throw, with velocity lean and travel clamped so it can never be flung off-screen.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/draggable-sticker-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/draggable-sticker-card.tsx"
+        },
+        {
+          "path": "site/components/ui/draggable-sticker-card.css",
+          "type": "registry:ui",
+          "target": "components/ui/draggable-sticker-card.css"
         }
       ]
     },
@@ -2160,6 +2271,24 @@
           "path": "site/components/ui/interactive-hero-showcase.css",
           "type": "registry:ui",
           "target": "components/ui/interactive-hero-showcase.css"
+        }
+      ]
+    },
+    {
+      "name": "integration-tile",
+      "type": "registry:ui",
+      "title": "Integration Tile",
+      "description": "The repeating unit of a partner or ecosystem grid: logo plate, name and one line of copy.",
+      "files": [
+        {
+          "path": "site/components/ui/integration-tile.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/integration-tile.tsx"
+        },
+        {
+          "path": "site/components/ui/integration-tile.css",
+          "type": "registry:ui",
+          "target": "components/ui/integration-tile.css"
         }
       ]
     },
@@ -3106,6 +3235,27 @@
           "path": "site/components/ui/segmented-progress-ring.css",
           "type": "registry:ui",
           "target": "components/ui/segmented-progress-ring.css"
+        }
+      ]
+    },
+    {
+      "name": "selection-frame",
+      "type": "registry:ui",
+      "title": "Selection Frame",
+      "description": "The design-tool selection rectangle around any element, with corner handles and a live size badge.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/selection-frame.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/selection-frame.tsx"
+        },
+        {
+          "path": "site/components/ui/selection-frame.css",
+          "type": "registry:ui",
+          "target": "components/ui/selection-frame.css"
         }
       ]
     },
@@ -4086,6 +4236,300 @@
           "path": "site/components/templates/vectordocs-technical-docs.css",
           "type": "registry:component",
           "target": "components/templates/vectordocs-technical-docs.css"
+        }
+      ]
+    },
+    {
+      "name": "streaming-markdown",
+      "type": "registry:ui",
+      "title": "Streaming Markdown",
+      "description": "Token-tolerant Markdown that parses an unterminated stream and never re-renders a finished block.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/streaming-markdown.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/streaming-markdown.tsx"
+        },
+        {
+          "path": "site/components/ui/streaming-markdown.css",
+          "type": "registry:ui",
+          "target": "components/ui/streaming-markdown.css"
+        }
+      ]
+    },
+    {
+      "name": "prompt-template-builder",
+      "type": "registry:ui",
+      "title": "Prompt Template Builder",
+      "description": "A prompt editor whose {{variables}} render as live pills, with fill preview and a token budget meter.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/prompt-template-builder.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/prompt-template-builder.tsx"
+        },
+        {
+          "path": "site/components/ui/prompt-template-builder.css",
+          "type": "registry:ui",
+          "target": "components/ui/prompt-template-builder.css"
+        }
+      ]
+    },
+    {
+      "name": "context-window-map",
+      "type": "registry:ui",
+      "title": "Context Window Map",
+      "description": "Proportional breakdown of a context window across system, tools, retrieval, history and headroom.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/context-window-map.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/context-window-map.tsx"
+        },
+        {
+          "path": "site/components/ui/context-window-map.css",
+          "type": "registry:ui",
+          "target": "components/ui/context-window-map.css"
+        }
+      ]
+    },
+    {
+      "name": "semantic-cache-hit",
+      "type": "registry:ui",
+      "title": "Semantic Cache Hit",
+      "description": "A similarity-scored cache pill that opens its saved latency and tokens on hover.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/semantic-cache-hit.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/semantic-cache-hit.tsx"
+        },
+        {
+          "path": "site/components/ui/semantic-cache-hit.css",
+          "type": "registry:ui",
+          "target": "components/ui/semantic-cache-hit.css"
+        }
+      ]
+    },
+    {
+      "name": "structured-output-stream",
+      "type": "registry:ui",
+      "title": "Structured Output Stream",
+      "description": "Schema-reserved rows that hydrate from partial streamed JSON without any layout shift.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/structured-output-stream.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/structured-output-stream.tsx"
+        },
+        {
+          "path": "site/components/ui/structured-output-stream.css",
+          "type": "registry:ui",
+          "target": "components/ui/structured-output-stream.css"
+        }
+      ]
+    },
+    {
+      "name": "mcp-tool-inspector",
+      "type": "registry:ui",
+      "title": "MCP Tool Inspector",
+      "description": "An MCP tool browser with a schema-driven argument form and a live JSON-RPC request preview.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/mcp-tool-inspector.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/mcp-tool-inspector.tsx"
+        },
+        {
+          "path": "site/components/ui/mcp-tool-inspector.css",
+          "type": "registry:ui",
+          "target": "components/ui/mcp-tool-inspector.css"
+        }
+      ]
+    },
+    {
+      "name": "rbac-permission-matrix",
+      "type": "registry:ui",
+      "title": "RBAC Permission Matrix",
+      "description": "A role-by-resource matrix with inherited cells, override badges and an unsaved-changes diff bar.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/rbac-permission-matrix.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/rbac-permission-matrix.tsx"
+        },
+        {
+          "path": "site/components/ui/rbac-permission-matrix.css",
+          "type": "registry:ui",
+          "target": "components/ui/rbac-permission-matrix.css"
+        }
+      ]
+    },
+    {
+      "name": "api-key-vault",
+      "type": "registry:ui",
+      "title": "API Key Vault",
+      "description": "Scoped API key creation with expiry presets, a one-time secret reveal and permanently masked rows.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/api-key-vault.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/api-key-vault.tsx"
+        },
+        {
+          "path": "site/components/ui/api-key-vault.css",
+          "type": "registry:ui",
+          "target": "components/ui/api-key-vault.css"
+        }
+      ]
+    },
+    {
+      "name": "webhook-delivery-log",
+      "type": "registry:ui",
+      "title": "Webhook Delivery Log",
+      "description": "A webhook event log with HMAC verification, backoff attempt pills and inline replay.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/webhook-delivery-log.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/webhook-delivery-log.tsx"
+        },
+        {
+          "path": "site/components/ui/webhook-delivery-log.css",
+          "type": "registry:ui",
+          "target": "components/ui/webhook-delivery-log.css"
+        }
+      ]
+    },
+    {
+      "name": "sso-domain-verifier",
+      "type": "registry:ui",
+      "title": "SSO Domain Verifier",
+      "description": "A DNS TXT verification card with copyable records, a propagation pulse and a locked IdP panel.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/sso-domain-verifier.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sso-domain-verifier.tsx"
+        },
+        {
+          "path": "site/components/ui/sso-domain-verifier.css",
+          "type": "registry:ui",
+          "target": "components/ui/sso-domain-verifier.css"
+        }
+      ]
+    },
+    {
+      "name": "timezone-meeting-planner",
+      "type": "registry:ui",
+      "title": "Timezone Meeting Planner",
+      "description": "A 24-hour overlap grid across global timezones with one draggable scrubber and keyboard control.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/timezone-meeting-planner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/timezone-meeting-planner.tsx"
+        },
+        {
+          "path": "site/components/ui/timezone-meeting-planner.css",
+          "type": "registry:ui",
+          "target": "components/ui/timezone-meeting-planner.css"
+        }
+      ]
+    },
+    {
+      "name": "cron-schedule-builder",
+      "type": "registry:ui",
+      "title": "Cron Schedule Builder",
+      "description": "Visual schedule controls that compile to a five-field cron, with the next runs computed live.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/cron-schedule-builder.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/cron-schedule-builder.tsx"
+        },
+        {
+          "path": "site/components/ui/cron-schedule-builder.css",
+          "type": "registry:ui",
+          "target": "components/ui/cron-schedule-builder.css"
+        }
+      ]
+    },
+    {
+      "name": "column-mapper-importer",
+      "type": "registry:ui",
+      "title": "Column Mapper",
+      "description": "A CSV import mapper matching source headers onto a target schema, with samples and duplicate warnings.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/column-mapper-importer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/column-mapper-importer.tsx"
+        },
+        {
+          "path": "site/components/ui/column-mapper-importer.css",
+          "type": "registry:ui",
+          "target": "components/ui/column-mapper-importer.css"
+        }
+      ]
+    },
+    {
+      "name": "filter-query-builder",
+      "type": "registry:ui",
+      "title": "Filter Query Builder",
+      "description": "A typed property/operator/value filter builder that compiles into editable pills.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/filter-query-builder.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/filter-query-builder.tsx"
+        },
+        {
+          "path": "site/components/ui/filter-query-builder.css",
+          "type": "registry:ui",
+          "target": "components/ui/filter-query-builder.css"
         }
       ]
     }

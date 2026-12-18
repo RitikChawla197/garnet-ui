@@ -1,0 +1,41 @@
+/* marquee-wall — opposing vertical marquee columns forming a moving tile wall. */
+.rg-mqw {
+  --mqw-gap: 16px;
+
+  container-type: inline-size;
+  display: flex;
+  align-items: stretch;
+  gap: var(--mqw-gap);
+  width: 100%;
+  overflow: hidden;
+}
+
+.rg-mqw__col {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+}
+
+.rg-mqw__item {
+  display: block;
+}
+
+/* Hovering any column stops the whole wall, so a tile can actually be read. */
+.rg-mqw[data-pause="on"]:hover .rg-mq__track,
+.rg-mqw[data-pause="on"]:focus-within .rg-mq__track {
+  animation-play-state: paused;
+}
+
+/* Below roughly two readable lanes, drop to one — a tile needs about 180px
+   before its label starts wrapping to nothing useful. */
+@container (max-width: 420px) {
+  .rg-mqw__col[data-col]:not([data-col="0"]) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-mqw .rg-mq__track {
+    animation: none;
+  }
+}

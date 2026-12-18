@@ -1,0 +1,55 @@
+/* marquee-cta — a single call to action at display size, scrolling edge to edge. */
+.rg-mcta {
+  --mcta-fg: var(--fg, #ededef);
+  --mcta-accent: var(--accent, #c01c3c);
+  --mcta-size: clamp(34px, 7vw, 86px);
+
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mcta-fg);
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.rg-mcta:not(a):not(button) {
+  cursor: default;
+}
+
+.rg-mcta__strip {
+  display: block;
+  font-size: var(--mcta-size);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+.rg-mcta__run {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  padding-right: 0.42em;
+}
+
+.rg-mcta__sep {
+  display: inline-flex;
+  align-items: center;
+  color: var(--mcta-accent);
+}
+
+.rg-mcta__label {
+  transition: color 200ms ease;
+}
+
+.rg-mcta:hover .rg-mcta__label {
+  color: var(--mcta-accent);
+}
+
+.rg-mcta:focus-visible {
+  outline: 2px solid var(--mcta-accent);
+  outline-offset: 4px;
+}

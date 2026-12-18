@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "integration-tile",
+  "type": "registry:ui",
+  "title": "Integration Tile",
+  "description": "The repeating unit of a partner or ecosystem grid: logo plate, name and one line of copy.",
+  "files": [
+    {
+      "path": "site/components/ui/integration-tile.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport \"./integration-tile.css\"\n\nexport interface IntegrationTileProps {\n  name: string\n  /** One line on what the integration does. */\n  description?: string\n  /** Logo node — an SVG or an image. Falls back to the first letter. */\n  logo?: React.ReactNode\n  /** Makes the tile a link. */\n  href?: string\n  /** Stack the logo above the text instead of beside it. */\n  layout?: \"row\" | \"stack\"\n  className?: string\n}\n\n/**\n * Integration Tile — the repeating unit of a partner or ecosystem grid.\n *\n * Deliberately presentational, so a marquee wall can stamp out dozens without\n * each one owning state. The logo is a node rather than a URL, so consumers\n * hand over their own SVG and keep it crisp at any size.\n */\nexport function IntegrationTile({\n  name,\n  description,\n  logo,\n  href,\n  layout = \"row\",\n  className = \"\",\n}: IntegrationTileProps) {\n  const body = (\n    <>\n      <span className=\"rg-itile__logo\" aria-hidden=\"true\">\n        {logo ?? <span className=\"rg-itile__initial\">{name.slice(0, 1)}</span>}\n      </span>\n      <span className=\"rg-itile__text\">\n        <span className=\"rg-itile__name\">{name}</span>\n        {description && <span className=\"rg-itile__desc\">{description}</span>}\n      </span>\n    </>\n  )\n\n  const cls = `rg-itile ${className}`.trim()\n\n  if (href) {\n    return (\n      <a className={cls} data-layout={layout} href={href}>\n        {body}\n      </a>\n    )\n  }\n  return (\n    <div className={cls} data-layout={layout}>\n      {body}\n    </div>\n  )\n}\n\nexport default IntegrationTile\n",
+      "type": "registry:ui",
+      "target": "components/ui/integration-tile.tsx"
+    },
+    {
+      "path": "site/components/ui/integration-tile.css",
+      "content": "/* integration-tile — repeating unit of a partner or ecosystem grid. */\n.rg-itile {\n  --itile-shell: var(--surface, #141416);\n  --itile-line: var(--line, rgba(255, 255, 255, 0.09));\n  --itile-fg: var(--fg, #ededef);\n  --itile-muted: var(--muted, #868593);\n  --itile-accent: var(--accent, #c01c3c);\n\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 13px 14px;\n  border: 1px solid var(--itile-line);\n  border-radius: 14px;\n  corner-shape: squircle;\n  background: var(--itile-shell);\n  color: var(--itile-fg);\n  text-decoration: none;\n  transition: border-color 180ms ease, transform 180ms ease;\n}\n\n.rg-itile[data-layout=\"stack\"] {\n  flex-direction: column;\n  align-items: flex-start;\n  gap: 10px;\n}\n\na.rg-itile:hover {\n  border-color: color-mix(in srgb, var(--itile-accent) 38%, transparent);\n  transform: translateY(-2px);\n}\n\na.rg-itile:focus-visible {\n  outline: 2px solid var(--itile-accent);\n  outline-offset: 2px;\n}\n\n.rg-itile__logo {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  flex: none;\n  width: 38px;\n  height: 38px;\n  border-radius: 10px;\n  corner-shape: squircle;\n  background: color-mix(in srgb, var(--itile-fg) 7%, transparent);\n  overflow: hidden;\n}\n\n.rg-itile__logo :is(svg, img) {\n  width: 22px;\n  height: 22px;\n  display: block;\n}\n\n.rg-itile__initial {\n  font-size: 15px;\n  font-weight: 650;\n  color: var(--itile-fg);\n}\n\n.rg-itile__text {\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n  min-width: 0;\n}\n\n.rg-itile__name {\n  font-size: 13.5px;\n  font-weight: 600;\n  letter-spacing: -0.012em;\n}\n\n.rg-itile__desc {\n  font-size: 11.5px;\n  line-height: 1.45;\n  color: var(--itile-muted);\n}\n",
+      "type": "registry:ui",
+      "target": "components/ui/integration-tile.css"
+    }
+  ]
+}

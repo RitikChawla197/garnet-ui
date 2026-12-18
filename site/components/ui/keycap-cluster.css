@@ -1,0 +1,69 @@
+/* keycap-cluster — a keyboard shortcut rendered as physical caps. */
+.rg-kc {
+  --kc-face: #202024;
+  --kc-face-top: #2a2a30;
+  --kc-fg: #ededef;
+  --kc-edge: rgba(255, 255, 255, 0.09);
+  --kc-accent: var(--accent, #c01c3c);
+  --kc-size: 13px;
+  --kc-pad: 0 9px;
+  --kc-min: 30px;
+  --kc-h: 30px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-kc[data-size="sm"] { --kc-size: 11.5px; --kc-min: 24px; --kc-h: 24px; --kc-pad: 0 7px; }
+.rg-kc[data-size="lg"] { --kc-size: 15px; --kc-min: 38px; --kc-h: 38px; --kc-pad: 0 12px; }
+
+.rg-kc__cap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--kc-min);
+  height: var(--kc-h);
+  padding: var(--kc-pad);
+  border-radius: 8px;
+  corner-shape: squircle;
+  background: linear-gradient(180deg, var(--kc-face-top), var(--kc-face));
+  color: var(--kc-fg);
+  font-family: inherit;
+  font-size: var(--kc-size);
+  font-weight: 560;
+  line-height: 1;
+  /* the bevel: bright top edge, dark base, so it reads as a key with travel */
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.11),
+    inset 0 0 0 1px var(--kc-edge),
+    0 2px 0 0 rgba(0, 0, 0, 0.55);
+  transition: box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.rg-kc__cap[data-down="on"] {
+  background: linear-gradient(180deg, var(--kc-face), var(--kc-face));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--kc-accent) 55%, transparent),
+    0 0 0 0 rgba(0, 0, 0, 0.55);
+}
+
+.rg-kc__sep {
+  color: var(--muted, #868593);
+  font-size: calc(var(--kc-size) - 1px);
+}
+
+html.light .rg-kc {
+  --kc-face: #f3f4f6;
+  --kc-face-top: #ffffff;
+  --kc-fg: #333333;
+  --kc-edge: rgba(9, 9, 11, 0.12);
+}
+
+html.light .rg-kc__cap {
+  box-shadow:
+    inset 0 1px 0 0 #ffffff,
+    inset 0 0 0 1px var(--kc-edge),
+    0 2px 0 0 rgba(9, 9, 11, 0.14);
+}

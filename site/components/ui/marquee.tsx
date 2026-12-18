@@ -8,8 +8,16 @@ export interface MarqueeProps {
   children: React.ReactNode
   /** Duration in seconds for one complete loop. Defaults to 22. */
   speed?: number
-  /** Scroll right-to-left (default) or left-to-right when true. */
+  /** Scroll right-to-left (default) or left-to-right when true. In vertical
+   * mode this flips bottom-to-top into top-to-bottom. */
   reverse?: boolean
+  /** Axis the track travels along. Defaults to horizontal. */
+  orientation?: "horizontal" | "vertical"
+  /**
+   * Visible height of a vertical marquee. Ignored when horizontal. Vertical
+   * mode needs a bounded height or there is nothing to scroll within.
+   */
+  height?: number | string
   /** Pause track scroll on hover or keyboard focus-within. Defaults to true. */
   pauseOnHover?: boolean
   /** Apply soft gradient fade at start/end edges. Defaults to true. */
@@ -23,6 +31,8 @@ export function Marquee({
   children,
   speed = 22,
   reverse = false,
+  orientation = "horizontal",
+  height,
   pauseOnHover = true,
   fadeEdges = true,
   gap = 14,
@@ -30,14 +40,20 @@ export function Marquee({
 }: MarqueeProps) {
   const reduce = useReducedMotion()
 
+  const vertical = orientation === "vertical"
+
   const style: React.CSSProperties = {
     ["--mq-dur" as string]: `${Math.max(4, speed)}s`,
     ["--mq-gap" as string]: `${gap}px`,
+  }
+  if (vertical && height !== undefined) {
+    style.height = typeof height === "number" ? `${height}px` : height
   }
 
   return (
     <div
       className={`rg-mq ${className}`}
+      data-orientation={vertical ? "vertical" : undefined}
       data-pause={pauseOnHover ? "on" : undefined}
       data-reverse={reverse ? "on" : undefined}
       data-fade={fadeEdges ? "on" : undefined}

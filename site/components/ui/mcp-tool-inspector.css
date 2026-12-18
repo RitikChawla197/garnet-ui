@@ -1,0 +1,326 @@
+/* mcp-tool-inspector — browse a server's tools, build arguments, read the call. */
+.rg-mcp {
+  --mcp-surface: #18181b;
+  --mcp-sunken: #121214;
+  --mcp-border: rgba(255, 255, 255, 0.09);
+  --mcp-line: rgba(255, 255, 255, 0.055);
+  --mcp-fg: #ededef;
+  --mcp-muted: #9898a2;
+  --mcp-dim: #6e6e78;
+  --mcp-accent: #7c7cf0;
+  --mcp-ok: #3dd68c;
+  --mcp-danger: #e5484d;
+  --mcp-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  display: grid;
+  width: 100%;
+  max-width: 660px;
+  border-radius: 14px;
+  border: 1px solid var(--mcp-border);
+  background: var(--mcp-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 22px -12px rgba(0, 0, 0, 0.52);
+  color: var(--mcp-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+.rg-mcp__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--mcp-line);
+}
+
+.rg-mcp__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--mcp-ok);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mcp-ok) 16%, transparent);
+}
+
+.rg-mcp__server {
+  font-family: var(--mcp-mono);
+  font-size: 12px;
+  letter-spacing: -0.01em;
+}
+
+.rg-mcp__count { margin-left: auto; font-size: 11px; color: var(--mcp-dim); }
+
+.rg-mcp__body {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  min-height: 0;
+}
+
+.rg-mcp__list {
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  padding: 7px;
+  border-right: 1px solid var(--mcp-line);
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+.rg-mcp__tool {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--mcp-muted);
+  font: inherit;
+  font-size: 11.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.rg-mcp__tool:hover { color: var(--mcp-fg); background: rgba(255, 255, 255, 0.04); }
+.rg-mcp__tool[data-on="true"] { color: var(--mcp-fg); background: rgba(255, 255, 255, 0.075); }
+.rg-mcp__tool:focus-visible { outline: 2px solid var(--mcp-accent); outline-offset: -2px; }
+
+.rg-mcp__tool-name {
+  font-family: var(--mcp-mono);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rg-mcp__tool-args {
+  flex: none;
+  min-width: 16px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 10px;
+  text-align: center;
+  color: var(--mcp-dim);
+}
+
+.rg-mcp__panel {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 13px 15px;
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+.rg-mcp__about { margin: 0; font-size: 12px; line-height: 1.55; color: var(--mcp-muted); }
+
+.rg-mcp__empty { margin: 0; font-size: 12px; color: var(--mcp-dim); font-style: italic; }
+
+.rg-mcp__form { display: grid; gap: 11px; }
+
+.rg-mcp__field { display: grid; gap: 5px; }
+
+.rg-mcp__field-head { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+
+.rg-mcp__key { font-family: var(--mcp-mono); font-size: 11.5px; }
+
+.rg-mcp__type {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--mcp-mono);
+  font-size: 10px;
+  color: var(--mcp-dim);
+}
+
+.rg-mcp__req { font-size: 10px; color: var(--mcp-accent); letter-spacing: 0.02em; }
+
+.rg-mcp__input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--mcp-border);
+  border-radius: 8px;
+  background: var(--mcp-sunken);
+  color: var(--mcp-fg);
+  font-family: var(--mcp-mono);
+  font-size: 11.5px;
+  outline: none;
+  transition: border-color 150ms ease;
+}
+
+.rg-mcp__input::placeholder { color: var(--mcp-dim); }
+.rg-mcp__input:focus-visible { border-color: color-mix(in srgb, var(--mcp-accent) 55%, transparent); }
+
+.rg-mcp__desc { margin: 0; font-size: 11px; line-height: 1.5; color: var(--mcp-dim); }
+
+.rg-mcp__switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--mcp-border);
+  border-radius: 999px;
+  background: var(--mcp-sunken);
+  color: var(--mcp-muted);
+  font-family: var(--mcp-mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.rg-mcp__switch-knob {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--mcp-dim);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.rg-mcp__switch[aria-checked="true"] { color: var(--mcp-fg); }
+.rg-mcp__switch[aria-checked="true"] .rg-mcp__switch-knob { background: var(--mcp-ok); }
+.rg-mcp__switch:focus-visible { outline: 2px solid var(--mcp-accent); outline-offset: 2px; }
+
+.rg-mcp__enum { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.rg-mcp__opt {
+  padding: 4px 10px;
+  border: 1px solid var(--mcp-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mcp-muted);
+  font-family: var(--mcp-mono);
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+}
+
+.rg-mcp__opt:hover { color: var(--mcp-fg); }
+.rg-mcp__opt[data-on="true"] {
+  color: var(--mcp-accent);
+  border-color: color-mix(in srgb, var(--mcp-accent) 50%, transparent);
+  background: color-mix(in srgb, var(--mcp-accent) 13%, transparent);
+}
+.rg-mcp__opt:focus-visible { outline: 2px solid var(--mcp-accent); outline-offset: 2px; }
+
+.rg-mcp__rpc,
+.rg-mcp__trace {
+  border: 1px solid var(--mcp-line);
+  border-radius: 10px;
+  background: var(--mcp-sunken);
+  overflow: hidden;
+}
+
+.rg-mcp__rpc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 7px 5px 11px;
+  border-bottom: 1px solid var(--mcp-line);
+}
+
+.rg-mcp__rpc-title {
+  font-family: var(--mcp-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  color: var(--mcp-dim);
+}
+
+.rg-mcp__copy {
+  padding: 3px 9px;
+  border: 1px solid var(--mcp-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--mcp-muted);
+  font: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.rg-mcp__copy:hover { color: var(--mcp-fg); }
+.rg-mcp__copy[data-copied="true"] { color: var(--mcp-ok); border-color: color-mix(in srgb, var(--mcp-ok) 40%, transparent); }
+.rg-mcp__copy:focus-visible { outline: 2px solid var(--mcp-accent); outline-offset: 2px; }
+
+.rg-mcp__pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  font-family: var(--mcp-mono);
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--mcp-muted);
+  tab-size: 2;
+}
+
+.rg-mcp__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.rg-mcp__invoke {
+  padding: 6px 15px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--mcp-accent);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 560;
+  cursor: pointer;
+  transition: opacity 150ms ease, filter 150ms ease;
+}
+
+.rg-mcp__invoke:hover:not(:disabled) { filter: brightness(1.09); }
+.rg-mcp__invoke:disabled { opacity: 0.45; cursor: not-allowed; }
+.rg-mcp__invoke:focus-visible { outline: 2px solid var(--mcp-accent); outline-offset: 2px; }
+
+.rg-mcp__missing { font-size: 11px; color: var(--mcp-dim); font-family: var(--mcp-mono); }
+
+.rg-mcp__trace-tag {
+  display: block;
+  padding: 5px 11px;
+  border-bottom: 1px solid var(--mcp-line);
+  font-family: var(--mcp-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  color: var(--mcp-ok);
+}
+
+.rg-mcp__trace[data-state="error"] .rg-mcp__trace-tag { color: var(--mcp-danger); }
+
+html.light .rg-mcp {
+  --mcp-surface: #ffffff;
+  --mcp-sunken: #fafafa;
+  --mcp-border: rgba(0, 0, 0, 0.1);
+  --mcp-line: rgba(0, 0, 0, 0.07);
+  --mcp-fg: #1a1a1e;
+  --mcp-muted: #5f5f6b;
+  --mcp-dim: #84848f;
+  --mcp-accent: #5b5bd6;
+  --mcp-ok: #16a34a;
+}
+
+html.light .rg-mcp__tool:hover { background: rgba(0, 0, 0, 0.035); }
+html.light .rg-mcp__tool[data-on="true"] { background: rgba(0, 0, 0, 0.06); }
+html.light .rg-mcp__tool-args,
+html.light .rg-mcp__type { background: rgba(0, 0, 0, 0.055); }
+
+@media (max-width: 560px) {
+  .rg-mcp__body { grid-template-columns: 1fr; }
+  .rg-mcp__list {
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    border-right: 0;
+    border-bottom: 1px solid var(--mcp-line);
+    overflow-x: auto;
+    max-height: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-mcp__tool,
+  .rg-mcp__input,
+  .rg-mcp__opt,
+  .rg-mcp__copy,
+  .rg-mcp__invoke,
+  .rg-mcp__switch-knob { transition: none; }
+}

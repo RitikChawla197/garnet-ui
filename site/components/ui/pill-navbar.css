@@ -1,0 +1,159 @@
+/* pill-navbar — floating frosted capsule header for marketing pages. */
+.rg-pnav {
+  --pnav-max: 1024px;
+  --pnav-fg: var(--fg, #fafafa);
+  --pnav-muted: var(--muted, #a1a1a1);
+  --pnav-line: var(--line, rgba(255, 255, 255, 0.1));
+  --pnav-accent: var(--accent, #c01c3c);
+
+  width: 100%;
+  z-index: 50;
+}
+
+.rg-pnav[data-fixed="on"] {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  padding: 0 20px;
+}
+
+.rg-pnav__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: var(--pnav-max);
+  margin: 0 auto;
+  padding: 7px 10px 7px 16px;
+  border: 1px solid var(--pnav-line);
+  border-radius: 14px;
+  corner-shape: squircle;
+  background: rgba(38, 38, 38, 0.14);
+  /* standard property only — a hand-written -webkit- twin makes Lightning CSS
+     collapse the pair and emit the prefixed one alone, killing the blur */
+  backdrop-filter: blur(12px);
+}
+
+.rg-pnav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--pnav-fg);
+}
+
+.rg-pnav__links {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.rg-pnav__link {
+  position: relative;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--pnav-muted);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.rg-pnav__link:hover,
+.rg-pnav__link[data-active="on"] {
+  color: var(--pnav-fg);
+}
+
+.rg-pnav__link:focus-visible {
+  outline: 2px solid var(--pnav-accent);
+  outline-offset: 2px;
+}
+
+.rg-pnav__pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.rg-pnav__label {
+  position: relative;
+}
+
+.rg-pnav__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rg-pnav__burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--pnav-line);
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rg-pnav__burger:focus-visible {
+  outline: 2px solid var(--pnav-accent);
+  outline-offset: 2px;
+}
+
+.rg-pnav__burger-glyph,
+.rg-pnav__burger-glyph::before,
+.rg-pnav__burger-glyph::after {
+  display: block;
+  width: 15px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--pnav-fg);
+  transition: transform 200ms ease, opacity 160ms ease;
+}
+
+.rg-pnav__burger-glyph::before,
+.rg-pnav__burger-glyph::after {
+  content: "";
+  position: relative;
+}
+
+.rg-pnav__burger-glyph::before { top: -5px; }
+.rg-pnav__burger-glyph::after { top: 3.5px; }
+
+.rg-pnav__burger-glyph[data-open="on"] { background: transparent; }
+.rg-pnav__burger-glyph[data-open="on"]::before { transform: translateY(5px) rotate(45deg); }
+.rg-pnav__burger-glyph[data-open="on"]::after { transform: translateY(-3.5px) rotate(-45deg); }
+
+.rg-pnav__sheet {
+  display: none;
+  overflow: hidden;
+  max-width: var(--pnav-max);
+  margin: 8px auto 0;
+  padding: 0 6px;
+  border: 1px solid var(--pnav-line);
+  border-radius: 14px;
+  background: rgba(20, 20, 22, 0.86);
+  backdrop-filter: blur(12px);
+}
+
+.rg-pnav__sheet-link {
+  display: block;
+  padding: 12px 12px;
+  color: var(--pnav-muted);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.rg-pnav__sheet-link[data-active="on"] { color: var(--pnav-fg); }
+
+@media (max-width: 720px) {
+  .rg-pnav__links { display: none; }
+  .rg-pnav__burger { display: inline-flex; }
+  .rg-pnav__sheet { display: block; }
+}

@@ -13,6 +13,15 @@ export interface ScrollTextRevealProps {
   height?: number
   /** Scrub against page scroll instead of inner container scroll. Defaults to false. */
   useWindowScroll?: boolean
+  /**
+   * Pin the paragraph to the viewport while the page scrolls through it.
+   * Needs useWindowScroll — there is nothing to pin against otherwise.
+   */
+  sticky?: boolean
+  /** How much page scroll the pinned scrub takes. Defaults to "180vh". */
+  scrubLength?: number | string
+  /** Distance from the top of the viewport while pinned, in px. Defaults to 96. */
+  stickyTop?: number
   className?: string
 }
 
@@ -49,6 +58,9 @@ export function ScrollTextReveal({
   eyebrow = "Scroll to reveal",
   height = 190,
   useWindowScroll = false,
+  sticky = false,
+  scrubLength = "180vh",
+  stickyTop = 96,
   className = "",
 }: ScrollTextRevealProps) {
   const reduced = Boolean(useReducedMotion())
@@ -95,8 +107,23 @@ export function ScrollTextReveal({
     el.scrollTo({ top: atEnd ? 0 : el.scrollHeight, behavior: reduced ? "auto" : "smooth" })
   }
 
+  // Pinning only means anything when the scrub is driven by the page.
+  const pinned = sticky && useWindowScroll
+
   return (
-    <div className={`rg-str ${className}`.trim()}>
+    <div
+      className={`rg-str ${className}`.trim()}
+      data-sticky={pinned ? "on" : undefined}
+      style={
+        pinned
+          ? ({
+              ["--str-scrub" as string]:
+                typeof scrubLength === "number" ? `${scrubLength}px` : scrubLength,
+              ["--str-top" as string]: `${stickyTop}px`,
+            } as React.CSSProperties)
+          : undefined
+      }
+    >
       <div className="rg-str__head">
         <span className="rg-str__eyebrow">{eyebrow}</span>
         <div className="rg-str__right">

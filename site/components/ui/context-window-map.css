@@ -1,0 +1,170 @@
+/* context-window-map — proportional allocation of a context window. */
+.rg-cwm {
+  --cwm-surface: #18181b;
+  --cwm-border: rgba(255, 255, 255, 0.09);
+  --cwm-track: rgba(255, 255, 255, 0.055);
+  --cwm-fg: #ededef;
+  --cwm-muted: #9898a2;
+  --cwm-dim: #6e6e78;
+  --cwm-ok: #ededef;
+  --cwm-warn: #f5a524;
+  --cwm-danger: #e5484d;
+  --cwm-readout: var(--cwm-ok);
+
+  display: grid;
+  gap: 13px;
+  width: 100%;
+  max-width: 480px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--cwm-border);
+  background: var(--cwm-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 22px -12px rgba(0, 0, 0, 0.52);
+  color: var(--cwm-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-cwm[data-level="warn"] { --cwm-readout: var(--cwm-warn); }
+.rg-cwm[data-level="danger"] { --cwm-readout: var(--cwm-danger); }
+
+.rg-cwm__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rg-cwm__label {
+  font-size: 13px;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+
+.rg-cwm__readout {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rg-cwm__used { color: var(--cwm-readout); }
+.rg-cwm__max { color: var(--cwm-dim); }
+
+.rg-cwm__bar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--cwm-track);
+  overflow: hidden;
+}
+
+.rg-cwm__seg,
+.rg-cwm__head-room {
+  flex-basis: 0;
+  min-width: 2px;
+  border-radius: 4px;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.rg-cwm__head-room {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.085) 0 4px,
+    transparent 4px 8px
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.rg-cwm__bar[data-dimmed="true"] .rg-cwm__seg,
+.rg-cwm__bar[data-dimmed="true"] .rg-cwm__head-room { opacity: 0.3; }
+
+.rg-cwm__bar .rg-cwm__seg[data-active="true"],
+.rg-cwm__bar .rg-cwm__head-room[data-active="true"] {
+  opacity: 1;
+  transform: scaleY(1.18);
+}
+
+.rg-cwm__legend {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rg-cwm__item {
+  display: grid;
+  grid-template-columns: 8px 1fr auto auto;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 7px;
+  border-radius: 7px;
+  font-size: 12px;
+  transition: background-color 160ms ease, opacity 160ms ease;
+}
+
+.rg-cwm__item[data-active="true"] { background: rgba(255, 255, 255, 0.045); }
+.rg-cwm__item[data-muted="true"] { opacity: 0.45; }
+
+.rg-cwm__swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+}
+
+.rg-cwm__swatch--empty {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.rg-cwm__name {
+  color: var(--cwm-muted);
+  letter-spacing: -0.005em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rg-cwm__item[data-active="true"] .rg-cwm__name { color: var(--cwm-fg); }
+
+.rg-cwm__tokens {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cwm-fg);
+}
+
+.rg-cwm__pct {
+  min-width: 34px;
+  text-align: right;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--cwm-dim);
+}
+
+html.light .rg-cwm {
+  --cwm-surface: #ffffff;
+  --cwm-border: rgba(0, 0, 0, 0.1);
+  --cwm-track: rgba(0, 0, 0, 0.05);
+  --cwm-fg: #1a1a1e;
+  --cwm-muted: #5f5f6b;
+  --cwm-dim: #84848f;
+  --cwm-ok: #1a1a1e;
+}
+
+html.light .rg-cwm__head-room {
+  background: repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.1) 0 4px, transparent 4px 8px);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07);
+}
+
+html.light .rg-cwm__item[data-active="true"] { background: rgba(0, 0, 0, 0.04); }
+html.light .rg-cwm__swatch--empty { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-cwm__seg,
+  .rg-cwm__head-room,
+  .rg-cwm__item { transition: none; }
+  .rg-cwm__bar .rg-cwm__seg[data-active="true"],
+  .rg-cwm__bar .rg-cwm__head-room[data-active="true"] { transform: none; }
+}
