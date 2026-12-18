@@ -168,7 +168,7 @@ export function PinnedHorizontalScroll({
   )
 
   return (
-    <div className={`rg-phs ${className}`}>
+    <div className={`rg-phs ${className}`} data-page={height === undefined ? "on" : undefined}>
       {height !== undefined ? (
         <div
           ref={scrollerRef}

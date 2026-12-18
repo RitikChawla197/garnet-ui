@@ -19,6 +19,15 @@
   overflow: hidden;
 }
 
+/* Page mode drives the scrub from page scroll, so the root must not be a
+   scroll container — otherwise .rg-phs__sticky pins to this box and scrolls
+   away with it. The track is already clipped by .rg-phs__stage. */
+.rg-phs[data-page="on"] {
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+
 .rg-phs__scroller {
   overflow-y: auto;
   overscroll-behavior: contain;

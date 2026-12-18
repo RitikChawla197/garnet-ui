@@ -6075,6 +6075,343 @@ export function Usage() {
   )
 }`,
   },
+  {
+    slug: "flip-clock-countdown",
+    title: "Flip Clock Countdown",
+    category: "Marketing",
+    drop: "49",
+    tagline: "A split-flap launch clock where only the glyph turns over.",
+    why: "Every launch page, waitlist and sale needs one, and the usual options are a plain number that ticks or a heavy dependency that ships its own date library. A countdown is also the easiest place in a page to create a hydration mismatch, which is why most of them flash on first paint.",
+    interaction:
+      "Each digit sits on a card with a hinge across its middle and a two-tone face, so the seam reads as a real flap. When a digit changes the old glyph rotates away over the hinge while the new one turns up into place on a spring — the card itself never moves, which is what keeps a row of four from jittering. The remaining time is resolved after mount and the digits show dashes until then, so server and client markup always agree. Reaching zero swaps the whole clock for a completion pill and fires onComplete exactly once.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "to", type: "Date | string | number", desc: "The instant counted down to. A string or number is passed to new Date." },
+      { name: "units", type: "CountdownUnit[]", def: '["days","hours","minutes","seconds"]', desc: "Which units to show, largest first." },
+      { name: "labels", type: "Partial<Record<CountdownUnit, string>>", desc: "Override the caption under any unit." },
+      { name: "onComplete", type: "() => void", desc: "Fired once, when the clock reaches zero." },
+      { name: "completeLabel", type: "string", def: '"We\u2019re live"', desc: "Replaces the clock once the target has passed. Pass an empty string to keep the clock at zero." },
+      { name: "size", type: "number", def: "72", desc: "Digit card height in pixels. Everything else scales from it." },
+      { name: "className", type: "string", desc: "Merged onto the root element." },
+    ],
+    usage: `import { FlipClockCountdown } from "@/components/ui/flip-clock-countdown"
+
+export function Usage() {
+  return (
+    <FlipClockCountdown
+      to="2027-03-01T09:00:00Z"
+      completeLabel="Doors open"
+      size={84}
+    />
+  )
+}`,
+  },
+  {
+    slug: "scratch-card-reveal",
+    title: "Scratch Card Reveal",
+    category: "Motion",
+    drop: "49",
+    tagline: "A canvas foil you rub off, with a way out for everyone else.",
+    why: "Reveal mechanics — invite codes, discounts, results — are a stock marketing moment with no React component behind them. The ones that exist tend to be pointer-only, which locks out keyboard and screen reader users entirely and breaks outright under reduced motion.",
+    interaction:
+      "The foil is painted on a canvas at device pixel ratio with a woven diagonal texture, and the pointer erases it with a round brush using destination-out compositing. Releasing the pointer samples the alpha channel on an eight-pixel grid to work out how much is gone; past the threshold the remaining foil fades out on its own and onReveal fires exactly once. A ResizeObserver repaints the foil when the card changes size, so it never ends up stretched. Reduced motion skips the foil and shows the content, and there is always a plain button for anyone not using a pointer.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "children", type: "React.ReactNode", desc: "What sits under the foil." },
+      { name: "coverLabel", type: "string", def: '"Scratch to reveal"', desc: "Words printed on the foil." },
+      { name: "coverHint", type: "string", desc: "A second, smaller line on the foil." },
+      { name: "brushSize", type: "number", def: "26", desc: "Radius of the scratch brush in CSS pixels." },
+      { name: "revealAt", type: "number", def: "0.52", desc: "Fraction scratched away before the rest clears itself." },
+      { name: "onReveal", type: "() => void", desc: "Fired once, when the card clears." },
+      { name: "revealed", type: "boolean", desc: "Skips the foil entirely — for a code already claimed." },
+      { name: "className", type: "string", desc: "Merged onto the root element, which carries data-revealed." },
+    ],
+    usage: `import { ScratchCardReveal } from "@/components/ui/scratch-card-reveal"
+
+export function Usage({ code }: { code: string }) {
+  return (
+    <ScratchCardReveal coverLabel="Scratch to reveal" coverHint="early access code">
+      <code>{code}</code>
+    </ScratchCardReveal>
+  )
+}`,
+  },
+  {
+    slug: "diff-split-viewer",
+    title: "Diff Split Viewer",
+    category: "Interaction",
+    drop: "49",
+    tagline: "A real line diff, split or unified, with the columns kept in step.",
+    why: "Code review, config history and AI-proposed edits all need a diff, and the usual answer is either a heavyweight editor bundle or a naive line-by-line compare that reports every line as changed the moment one is inserted. The alignment is the hard part and it is what gets skipped.",
+    interaction:
+      "Lines are diffed with a longest-common-subsequence pass, so inserting a line shifts nothing after it — only the insertion is marked. Runs of removals and additions are zipped into paired rows, which is what keeps the two columns aligned instead of drifting apart. Split view tints removals on the left and additions on the right and greys the blank counterpart; unified view collapses to one column with signs. Past 1,200 lines the quadratic table is abandoned for a positional compare rather than locking the tab up, and an optional context window hides unchanged stretches.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "before", type: "string", desc: "The original text." },
+      { name: "after", type: "string", desc: "The changed text." },
+      { name: "beforeLabel", type: "string", def: '"Before"', desc: "Heading over the left column." },
+      { name: "afterLabel", type: "string", def: '"After"', desc: "Heading over the right column." },
+      { name: "view", type: '"split" | "unified"', desc: "Supply with onViewChange to control the toggle." },
+      { name: "onViewChange", type: "(next: DiffView) => void", desc: "Omit to let the component own the toggle." },
+      { name: "title", type: "string", desc: "Filename or label shown beside the counts." },
+      { name: "context", type: "number", desc: "Hide unchanged lines beyond this many either side of a change." },
+    ],
+    usage: `import { DiffSplitViewer } from "@/components/ui/diff-split-viewer"
+
+export function Usage({ before, after }: { before: string; after: string }) {
+  return (
+    <DiffSplitViewer
+      before={before}
+      after={after}
+      title="lib/rate-limit.ts"
+      beforeLabel="main"
+      afterLabel="pr #412"
+    />
+  )
+}`,
+  },
+  {
+    slug: "floating-toolbar-editor",
+    title: "Floating Toolbar Editor",
+    category: "Interaction",
+    drop: "49",
+    tagline: "A formatting bar that finds the selection in a plain textarea.",
+    why: "Selection toolbars are everywhere in modern editors and every implementation reaches for contenteditable or a full editor framework to get them. In a textarea — which is what most forms actually use — the browser exposes no rectangle for the selection at all, so the feature is usually abandoned rather than solved.",
+    interaction:
+      "The text is mirrored into a hidden twin with identical font, padding, leading and wrapping, a marker span is placed around the selected range, and that span is measured — which is the only way to locate a textarea's selection. The bar springs up above it with a pointer beneath, tracks scroll, and pressing a button wraps or unwraps the selection rather than only wrapping, so Bold twice returns the text to where it started. Blur is delayed 140ms so a toolbar click lands before the bar disappears, and mousedown is prevented so the selection survives the press.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "value", type: "string", desc: "Markdown source. Omit onChange to keep it inside." },
+      { name: "onChange", type: "(next: string) => void", desc: "Supply to control the text." },
+      { name: "items", type: "ToolbarItem[]", desc: "The actions offered. Each wraps the selection or prefixes the line." },
+      { name: "placeholder", type: "string", desc: "Shown while the editor is empty." },
+      { name: "rows", type: "number", def: "10", desc: "Rows of visible text." },
+      { name: "className", type: "string", desc: "Merged onto the root element." },
+    ],
+    usage: `import { FloatingToolbarEditor } from "@/components/ui/floating-toolbar-editor"
+
+export function Usage() {
+  const [body, setBody] = React.useState("")
+
+  return <FloatingToolbarEditor value={body} onChange={setBody} rows={12} />
+}`,
+  },
+  {
+    slug: "notification-inbox-drawer",
+    title: "Notification Inbox Drawer",
+    category: "Interaction",
+    drop: "49",
+    tagline: "A bell, a count, and an inbox that knows what you have read.",
+    why: "Every application grows a notification bell, and the read state is where they all go wrong — either it lives only on the server so the UI lags a round trip, or only on the client so it forgets. This one works both ways from the same props.",
+    interaction:
+      "Supply onRead and the parent owns read state; omit it and the component tracks it internally, so the same component works in a prototype and in production without a rewrite. The badge springs on each change and is keyed by its own count, so going from two to one is a visible movement rather than a silent swap. Items group under day headings that stick while the list scrolls, filter down to unread or mentions, and reflow by layout animation when the filter changes. Escape and a click outside both close it.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "notifications", type: "InboxNotification[]", desc: "Each with title, a pre-formatted atLabel, and an optional group, kind and actor." },
+      { name: "onRead", type: "(id: string) => void", desc: "Supply to own read state. Omit and the component tracks it itself." },
+      { name: "onReadAll", type: "() => void", desc: "Called by Mark all read." },
+      { name: "onOpenItem", type: "(item: InboxNotification) => void", desc: "Called when an item is pressed, after it is marked read." },
+      { name: "side", type: '"right" | "left"', def: '"right"', desc: "Which edge the panel is anchored to." },
+      { name: "label", type: "string", def: '"Notifications"', desc: "Panel heading and the trigger's accessible name." },
+    ],
+    usage: `import { NotificationInboxDrawer } from "@/components/ui/notification-inbox-drawer"
+
+export function Usage({ items }: { items: InboxNotification[] }) {
+  return (
+    <NotificationInboxDrawer
+      notifications={items}
+      onRead={(id) => markRead(id)}
+      onReadAll={() => markAllRead()}
+    />
+  )
+}`,
+  },
+  {
+    slug: "interactive-changelog-feed",
+    title: "Interactive Changelog Feed",
+    category: "Marketing",
+    drop: "49",
+    tagline: "A release timeline whose entries open where they sit.",
+    why: "Changelogs are either a wall of markdown nobody scans or a feed with no way to find the one line you care about. Filtering by change type is the thing readers actually want, and almost no public changelog offers it.",
+    interaction:
+      "Each release sits on a timeline rail whose node is tinted by its semver tag, and opens in place on a height spring rather than navigating away. The filter row is built from the change kinds actually present in the data, so it never offers a chip that would empty the list; filtering hides whole releases that have nothing left rather than leaving empty shells behind. Several releases can be open at once, because comparing two is the common case.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "releases", type: "ChangelogRelease[]", desc: "Each with version, a pre-formatted dateLabel, changes and an optional semver tag." },
+      { name: "defaultOpenId", type: "string | null", desc: "Which release starts expanded. Pass null for none. Defaults to the first." },
+      { name: "hideFilters", type: "boolean", def: "false", desc: "Hide the change-kind filter row." },
+      { name: "className", type: "string", desc: "Merged onto the root element." },
+    ],
+    usage: `import { InteractiveChangelogFeed } from "@/components/ui/interactive-changelog-feed"
+
+export function Usage({ releases }: { releases: ChangelogRelease[] }) {
+  return <InteractiveChangelogFeed releases={releases} />
+}`,
+  },
+  {
+    slug: "architectural-roadmap-board",
+    title: "Roadmap Board",
+    category: "Marketing",
+    drop: "49",
+    tagline: "A public roadmap whose cards reorder as they are voted.",
+    why: "Public roadmaps build trust and every product eventually wants one, but the vote interaction is where they break — the count updates and the card stays put, so nothing tells you the vote mattered.",
+    interaction:
+      "Voting re-sorts the column immediately and the cards travel to their new positions by layout animation, so the vote has a visible consequence. The count itself is keyed by its value and slides in from the direction the vote went, up for added and down for removed. Like the inbox, it works either way: supply onVote and the parent owns it, omit it and the board reconciles its own optimistic count against the incoming votes.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "columns", type: "RoadmapColumn[]", desc: "Each with id, title and an optional hint line." },
+      { name: "items", type: "RoadmapItem[]", desc: "Each with columnId, title, votes and optional detail, category and etaLabel." },
+      { name: "onVote", type: "(id: string, nextVoted: boolean) => void", desc: "Supply to own vote state. Omit and the board tracks it itself." },
+      { name: "sortByVotes", type: "boolean", def: "true", desc: "Sort each column by vote count, highest first." },
+      { name: "className", type: "string", desc: "Merged onto the root element." },
+    ],
+    usage: `import { ArchitecturalRoadmapBoard } from "@/components/ui/architectural-roadmap-board"
+
+export function Usage({ items }: { items: RoadmapItem[] }) {
+  return (
+    <ArchitecturalRoadmapBoard
+      columns={[
+        { id: "planned", title: "Planned" },
+        { id: "building", title: "Building" },
+        { id: "shipped", title: "Shipped" },
+      ]}
+      items={items}
+      onVote={(id, next) => castVote(id, next)}
+    />
+  )
+}`,
+  },
+  {
+    slug: "budget-burn-forecast",
+    title: "Budget Burn Forecast",
+    category: "Governance",
+    drop: "49",
+    tagline: "Spend to date, the budget line, and where the run rate lands.",
+    why: "A spend number against a budget number tells you nothing until someone works out the pacing in their head. The useful question is whether today's run rate overshoots by month end, and that projection is the part every usage dashboard leaves out.",
+    interaction:
+      "Cumulative spend is drawn as a filled path that strokes itself in on mount, then a dashed projection continues from the last point to the end of the period at the trailing run rate — averaged over a window, so one spike last week does not dominate the forecast. The budget sits behind it as a dashed rule with its own tag. The whole card takes its colour from the forecast rather than from spend to date: under, tight within five percent, or over.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "budget", type: "number", desc: "The budget for the whole period." },
+      { name: "points", type: "BurnPoint[]", desc: "Cumulative spend so far, oldest first — not daily deltas." },
+      { name: "periodLength", type: "number", desc: "Length of the period, in the same unit as the points." },
+      { name: "currency", type: "string", def: '"$"', desc: "Prefix for every figure." },
+      { name: "title", type: "string", def: '"Budget burn"', desc: "Shown top-left." },
+      { name: "window", type: "number", def: "7", desc: "How many trailing points the run rate is averaged over." },
+    ],
+    usage: `import { BudgetBurnForecast } from "@/components/ui/budget-burn-forecast"
+
+export function Usage({ points }: { points: BurnPoint[] }) {
+  return (
+    <BudgetBurnForecast
+      budget={12000}
+      points={points}
+      periodLength={30}
+      title="Inference spend"
+    />
+  )
+}`,
+  },
+  {
+    slug: "interactive-roi-calculator",
+    title: "ROI Calculator",
+    category: "Marketing",
+    drop: "49",
+    tagline: "Sliders in, figures out — and the maths stays yours.",
+    why: "Every B2B site wants a value calculator and every component that tries to be one bakes in a formula that is wrong for almost everybody. The reusable part is the control surface and the way the numbers settle, not the arithmetic.",
+    interaction:
+      "The consumer supplies a compute function and gets back the whole surface — sliders with live readouts, a results grid, a headline figure and a reset that only appears once something has been moved. Each output value is keyed by its own text, so dragging a slider makes the figures roll rather than flicker, and a thrown compute returns no outputs instead of taking the page down. The sliders are real range inputs restyled with a gradient track, so keyboard and screen-reader support come for free.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "inputs", type: "RoiInput[]", desc: "Each with label, min, max, a starting value and optional step, unit, prefix and hint." },
+      { name: "compute", type: "(values) => RoiOutput[]", desc: "Derives the outputs. The maths belongs to the consumer." },
+      { name: "onChange", type: "(values) => void", desc: "Fired whenever a slider moves." },
+      { name: "title", type: "string", def: '"Estimate your return"', desc: "Shown top-left." },
+      { name: "note", type: "string", desc: "A line of assumptions under the results." },
+    ],
+    usage: `import { InteractiveRoiCalculator } from "@/components/ui/interactive-roi-calculator"
+
+export function Usage() {
+  return (
+    <InteractiveRoiCalculator
+      inputs={[
+        { id: "seats", label: "Seats", min: 1, max: 200, value: 24 },
+        { id: "hours", label: "Hours saved weekly", min: 0, max: 20, step: 0.5, value: 3.5, unit: "hrs" },
+      ]}
+      compute={(v) => [
+        { label: "Net annual return", value: formatMoney(v.seats * v.hours * 46 * 65), emphasis: true },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "bounce-sidebar",
+    title: "Bounce Sidebar",
+    category: "Interaction",
+    drop: "49",
+    tagline: "The indicator dot squashes as it leaves and stretches as it lands.",
+    why: "Most nav indicators slide at constant velocity, which reads as a tooltip following the cursor rather than an object with weight. Giving the dot a little inertia costs nothing and makes the whole column feel physical.",
+    interaction:
+      "The dot travels between items on an arc easing, scaling along its direction of travel so it compresses at the start and overshoots slightly on arrival. Heading rows are skipped by the indicator and are not focusable. Controlled via value plus onChange, or left uncontrolled with defaultValue. Items can carry an href, in which case the row renders as a link rather than a button. Under prefers-reduced-motion the dot moves without the squash.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "items", type: "BounceSidebarItem[]", desc: "A string, an object with label and optional href, or an object with label and heading: true." },
+      { name: "value", type: "number", desc: "Controlled index of the active item." },
+      { name: "defaultValue", type: "number", desc: "Starting index when uncontrolled. Defaults to 0." },
+      { name: "onChange", type: "(index: number) => void", desc: "Fires when an item is activated." },
+      { name: "dotColor", type: "string", desc: "Any CSS colour for the indicator. Defaults to the theme accent." },
+    ],
+    usage: `<BounceSidebar
+  items={[
+    { label: "Workspace", heading: true },
+    "Overview",
+    "Activity",
+    { label: "Billing", heading: true },
+    "Invoices",
+  ]}
+  value={index}
+  onChange={setIndex}
+/>`,
+  },
+  {
+    slug: "hook-sidebar",
+    title: "Hook Sidebar",
+    category: "Interaction",
+    drop: "49",
+    tagline: "A rail and a hook that reaches out to whichever item you are on.",
+    why: "Docs sidebars need to show two things at once — where you are, and where you are about to go. One indicator cannot do both, so this splits them: the rail holds the active item, the hook follows the pointer.",
+    interaction:
+      "A vertical rail runs the height of the list with a hooked connector that bends out to the active row. Hover or keyboard focus moves the hook ahead of the selection, so the rail keeps showing where you are while the hook previews where you would land; releasing focus returns it. With dashed set, the rail renders as a repeating gradient rather than a solid line. When items carry hrefs the active row is taken from the current pathname, so it stays correct after navigation without being told. Reduced motion drops the bend animation and snaps the hook.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "items", type: "HookSidebarItem[]", desc: "A string, or an object with label and optional href." },
+      { name: "label", type: "string", desc: "Heading rendered above the list." },
+      { name: "value", type: "number", desc: "Controlled index of the active item." },
+      { name: "defaultValue", type: "number", desc: "Starting index when uncontrolled." },
+      { name: "onChange", type: "(index: number) => void", desc: "Fires when an item is activated." },
+      { name: "color", type: "string", desc: "Any CSS colour for the rail and hook. Defaults to the theme accent." },
+      { name: "dashed", type: "boolean", desc: "Draw the rail as a dashed gradient instead of a solid line." },
+    ],
+    usage: `<HookSidebar
+  label="Docs"
+  items={["Getting started", "Installation", "Theming", "Registry"]}
+  value={index}
+  onChange={setIndex}
+  dashed
+/>`,
+  },
 ]
 
 export const bySlug = (slug: string) => ENTRIES.find((e) => e.slug === slug)

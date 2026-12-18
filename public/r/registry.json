@@ -4532,6 +4532,468 @@
           "target": "components/ui/filter-query-builder.css"
         }
       ]
+    },
+    {
+      "name": "chronicle-creative-portfolio",
+      "type": "registry:block",
+      "title": "Chronicle Creative Portfolio",
+      "description": "Portfolio and studio page for a design practice: angled media wall hero, client marquee, selected work grid with inspectable featured mark, scroll-scrubbed manifesto, pinned process panels, sticky case studies, counters, testimonials, journal and a kinetic CTA.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/angled-media-wall.json",
+        "https://garnet-ui-lime.vercel.app/r/film-grain-overlay.json",
+        "https://garnet-ui-lime.vercel.app/r/footer-blocks.json",
+        "https://garnet-ui-lime.vercel.app/r/magnifier-lens-card.json",
+        "https://garnet-ui-lime.vercel.app/r/marquee.json",
+        "https://garnet-ui-lime.vercel.app/r/marquee-cta.json",
+        "https://garnet-ui-lime.vercel.app/r/number-ticker.json",
+        "https://garnet-ui-lime.vercel.app/r/numbered-quote-carousel.json",
+        "https://garnet-ui-lime.vercel.app/r/pill-navbar.json",
+        "https://garnet-ui-lime.vercel.app/r/pinned-horizontal-scroll.json",
+        "https://garnet-ui-lime.vercel.app/r/scroll-text-reveal.json",
+        "https://garnet-ui-lime.vercel.app/r/selection-frame.json",
+        "https://garnet-ui-lime.vercel.app/r/split-flap-board.json",
+        "https://garnet-ui-lime.vercel.app/r/sticky-card-stack.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/chronicle-creative-portfolio.tsx",
+          "type": "registry:component",
+          "target": "components/templates/chronicle-creative-portfolio.tsx"
+        },
+        {
+          "path": "site/components/templates/chronicle-creative-portfolio.css",
+          "type": "registry:component",
+          "target": "components/templates/chronicle-creative-portfolio.css"
+        }
+      ]
+    },
+    {
+      "name": "flip-clock-countdown",
+      "type": "registry:ui",
+      "title": "Flip Clock Countdown",
+      "description": "A split-flap launch countdown whose digits turn over on a hinge, resolved after mount so server and client markup agree.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/flip-clock-countdown.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/flip-clock-countdown.tsx"
+        },
+        {
+          "path": "site/components/ui/flip-clock-countdown.css",
+          "type": "registry:ui",
+          "target": "components/ui/flip-clock-countdown.css"
+        }
+      ]
+    },
+    {
+      "name": "scratch-card-reveal",
+      "type": "registry:ui",
+      "title": "Scratch Card Reveal",
+      "description": "A canvas foil erased by the pointer with destination-out compositing, clearing itself past a threshold, with reduced-motion and keyboard paths to the content.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/scratch-card-reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scratch-card-reveal.tsx"
+        },
+        {
+          "path": "site/components/ui/scratch-card-reveal.css",
+          "type": "registry:ui",
+          "target": "components/ui/scratch-card-reveal.css"
+        }
+      ]
+    },
+    {
+      "name": "forma-editorial-launch",
+      "type": "registry:block",
+      "title": "Forma Editorial Launch",
+      "description": "Pre-launch and waitlist page: constellation hero with ordered waitlist capture, split-flap countdown to the open date, status-labelled capability grid, scratch-to-reveal invite code, instructor application stepper, pricing matrix, FAQ and closing CTA.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/announcement-pill.json",
+        "https://garnet-ui-lime.vercel.app/r/cta-banner.json",
+        "https://garnet-ui-lime.vercel.app/r/faq-accordion.json",
+        "https://garnet-ui-lime.vercel.app/r/flip-clock-countdown.json",
+        "https://garnet-ui-lime.vercel.app/r/footer-blocks.json",
+        "https://garnet-ui-lime.vercel.app/r/infinite-tunnel.json",
+        "https://garnet-ui-lime.vercel.app/r/liquid-magnet.json",
+        "https://garnet-ui-lime.vercel.app/r/number-ticker.json",
+        "https://garnet-ui-lime.vercel.app/r/particle-constellation.json",
+        "https://garnet-ui-lime.vercel.app/r/pill-navbar.json",
+        "https://garnet-ui-lime.vercel.app/r/pro-pricing-matrix.json",
+        "https://garnet-ui-lime.vercel.app/r/scratch-card-reveal.json",
+        "https://garnet-ui-lime.vercel.app/r/stepper-progress.json",
+        "https://garnet-ui-lime.vercel.app/r/waitlist-envelope.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/forma-editorial-launch.tsx",
+          "type": "registry:component",
+          "target": "components/templates/forma-editorial-launch.tsx"
+        },
+        {
+          "path": "site/components/templates/forma-editorial-launch.css",
+          "type": "registry:component",
+          "target": "components/templates/forma-editorial-launch.css"
+        }
+      ]
+    },
+    {
+      "name": "relay-automation-studio",
+      "type": "registry:block",
+      "title": "Relay Automation Studio",
+      "description": "Workflow automation workspace: collapsible workflow tree, zoomable node canvas over a drag-to-connect builder, schedule and webhook-delivery inspector, run table paired with a latency waterfall, and a collapsible execution dock.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/agent-execution-timeline.json",
+        "https://garnet-ui-lime.vercel.app/r/cron-schedule-builder.json",
+        "https://garnet-ui-lime.vercel.app/r/data-grid.json",
+        "https://garnet-ui-lime.vercel.app/r/json-playground.json",
+        "https://garnet-ui-lime.vercel.app/r/latency-breakdown-waterfall.json",
+        "https://garnet-ui-lime.vercel.app/r/resizable-split-panes.json",
+        "https://garnet-ui-lime.vercel.app/r/retry-backoff-banner.json",
+        "https://garnet-ui-lime.vercel.app/r/tree-view.json",
+        "https://garnet-ui-lime.vercel.app/r/webhook-delivery-log.json",
+        "https://garnet-ui-lime.vercel.app/r/workflow-builder.json",
+        "https://garnet-ui-lime.vercel.app/r/zoom-pan-canvas.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/relay-automation-studio.tsx",
+          "type": "registry:component",
+          "target": "components/templates/relay-automation-studio.tsx"
+        },
+        {
+          "path": "site/components/templates/relay-automation-studio.css",
+          "type": "registry:component",
+          "target": "components/templates/relay-automation-studio.css"
+        }
+      ]
+    },
+    {
+      "name": "diff-split-viewer",
+      "type": "registry:ui",
+      "title": "Diff Split Viewer",
+      "description": "A longest-common-subsequence line diff rendered split or unified, pairing removal and addition runs so the two columns stay aligned.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/diff-split-viewer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/diff-split-viewer.tsx"
+        },
+        {
+          "path": "site/components/ui/diff-split-viewer.css",
+          "type": "registry:ui",
+          "target": "components/ui/diff-split-viewer.css"
+        }
+      ]
+    },
+    {
+      "name": "apex-devtools-playground",
+      "type": "registry:block",
+      "title": "Apex DevTools Playground",
+      "description": "API playground workspace: method and URL bar, endpoint tree with lazy deprecated group, response explorer with headers and server timings, route benchmark grid, latency waterfall, prompt evaluation scorecard, request diff and an MCP tool inspector, over a typed console dock.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/animated-terminal.json",
+        "https://garnet-ui-lime.vercel.app/r/api-response-explorer.json",
+        "https://garnet-ui-lime.vercel.app/r/data-grid.json",
+        "https://garnet-ui-lime.vercel.app/r/diff-split-viewer.json",
+        "https://garnet-ui-lime.vercel.app/r/evaluation-scorecard.json",
+        "https://garnet-ui-lime.vercel.app/r/json-playground.json",
+        "https://garnet-ui-lime.vercel.app/r/latency-breakdown-waterfall.json",
+        "https://garnet-ui-lime.vercel.app/r/mcp-tool-inspector.json",
+        "https://garnet-ui-lime.vercel.app/r/token-meter.json",
+        "https://garnet-ui-lime.vercel.app/r/tree-view.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/apex-devtools-playground.tsx",
+          "type": "registry:component",
+          "target": "components/templates/apex-devtools-playground.tsx"
+        },
+        {
+          "path": "site/components/templates/apex-devtools-playground.css",
+          "type": "registry:component",
+          "target": "components/templates/apex-devtools-playground.css"
+        }
+      ]
+    },
+    {
+      "name": "floating-toolbar-editor",
+      "type": "registry:ui",
+      "title": "Floating Toolbar Editor",
+      "description": "A selection formatting bar for a plain textarea, located by measuring a hidden metric twin, with wrap-and-unwrap actions.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/floating-toolbar-editor.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/floating-toolbar-editor.tsx"
+        },
+        {
+          "path": "site/components/ui/floating-toolbar-editor.css",
+          "type": "registry:ui",
+          "target": "components/ui/floating-toolbar-editor.css"
+        }
+      ]
+    },
+    {
+      "name": "syncboard-multiplayer-canvas",
+      "type": "registry:block",
+      "title": "SyncBoard Multiplayer Canvas",
+      "description": "Collaborative workspace shell: room bar with presence avatars, marquee-selectable shared block canvas, live presence map, filtered kanban board, selection formatting bar over the brief, tapback reactions, and optimistic room settings with server rollback.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/avatar-group.json",
+        "https://garnet-ui-lime.vercel.app/r/drag-select-box.json",
+        "https://garnet-ui-lime.vercel.app/r/filter-query-builder.json",
+        "https://garnet-ui-lime.vercel.app/r/floating-toolbar-editor.json",
+        "https://garnet-ui-lime.vercel.app/r/kanban-board.json",
+        "https://garnet-ui-lime.vercel.app/r/live-presence-canvas.json",
+        "https://garnet-ui-lime.vercel.app/r/optimistic-update-flash.json",
+        "https://garnet-ui-lime.vercel.app/r/presence-cursors.json",
+        "https://garnet-ui-lime.vercel.app/r/reaction-tapback.json",
+        "https://garnet-ui-lime.vercel.app/r/undo-toast.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/syncboard-multiplayer-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/templates/syncboard-multiplayer-canvas.tsx"
+        },
+        {
+          "path": "site/components/templates/syncboard-multiplayer-canvas.css",
+          "type": "registry:component",
+          "target": "components/templates/syncboard-multiplayer-canvas.css"
+        }
+      ]
+    },
+    {
+      "name": "notification-inbox-drawer",
+      "type": "registry:ui",
+      "title": "Notification Inbox Drawer",
+      "description": "A notification bell with a springing unread badge over a grouped, filterable inbox panel that works with either parent-owned or component-owned read state.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/notification-inbox-drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/notification-inbox-drawer.tsx"
+        },
+        {
+          "path": "site/components/ui/notification-inbox-drawer.css",
+          "type": "registry:ui",
+          "target": "components/ui/notification-inbox-drawer.css"
+        }
+      ]
+    },
+    {
+      "name": "orbit-saas-starter-kit",
+      "type": "registry:block",
+      "title": "Orbit SaaS Starter Kit",
+      "description": "Fullstack SaaS app shell: workspace bar with presence and a notification inbox, settings navigation, onboarding spotlight with OTP and password setup, inheriting role matrix, one-time API key reveal, DNS-verified SSO, seat billing with a renewal calendar, and an audit log.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/api-key-vault.json",
+        "https://garnet-ui-lime.vercel.app/r/audit-trail.json",
+        "https://garnet-ui-lime.vercel.app/r/avatar-group.json",
+        "https://garnet-ui-lime.vercel.app/r/multi-step-onboarding-spotlight.json",
+        "https://garnet-ui-lime.vercel.app/r/notification-inbox-drawer.json",
+        "https://garnet-ui-lime.vercel.app/r/otp-input.json",
+        "https://garnet-ui-lime.vercel.app/r/password-strength.json",
+        "https://garnet-ui-lime.vercel.app/r/rbac-permission-matrix.json",
+        "https://garnet-ui-lime.vercel.app/r/renewal-ledger-calendar.json",
+        "https://garnet-ui-lime.vercel.app/r/sso-domain-verifier.json",
+        "https://garnet-ui-lime.vercel.app/r/usage-pricing-card.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/orbit-saas-starter-kit.tsx",
+          "type": "registry:component",
+          "target": "components/templates/orbit-saas-starter-kit.tsx"
+        },
+        {
+          "path": "site/components/templates/orbit-saas-starter-kit.css",
+          "type": "registry:component",
+          "target": "components/templates/orbit-saas-starter-kit.css"
+        }
+      ]
+    },
+    {
+      "name": "interactive-changelog-feed",
+      "type": "registry:ui",
+      "title": "Interactive Changelog Feed",
+      "description": "A release timeline whose entries expand in place, with a change-kind filter row built from the kinds actually present.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/interactive-changelog-feed.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/interactive-changelog-feed.tsx"
+        },
+        {
+          "path": "site/components/ui/interactive-changelog-feed.css",
+          "type": "registry:ui",
+          "target": "components/ui/interactive-changelog-feed.css"
+        }
+      ]
+    },
+    {
+      "name": "architectural-roadmap-board",
+      "type": "registry:ui",
+      "title": "Roadmap Board",
+      "description": "A public roadmap board whose cards re-sort by layout animation as they are voted, working with parent-owned or component-owned vote state.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/architectural-roadmap-board.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/architectural-roadmap-board.tsx"
+        },
+        {
+          "path": "site/components/ui/architectural-roadmap-board.css",
+          "type": "registry:ui",
+          "target": "components/ui/architectural-roadmap-board.css"
+        }
+      ]
+    },
+    {
+      "name": "pulse-changelog-hub",
+      "type": "registry:block",
+      "title": "Pulse Changelog Hub",
+      "description": "Public changelog and roadmap page: release statistics, a release feed filterable by change kind, a votable roadmap board that re-sorts as it is voted, a milestone beam timeline, an FAQ and a sticky page tracker.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/announcement-pill.json",
+        "https://garnet-ui-lime.vercel.app/r/architectural-roadmap-board.json",
+        "https://garnet-ui-lime.vercel.app/r/branch-tracker.json",
+        "https://garnet-ui-lime.vercel.app/r/faq-accordion.json",
+        "https://garnet-ui-lime.vercel.app/r/footer-blocks.json",
+        "https://garnet-ui-lime.vercel.app/r/interactive-changelog-feed.json",
+        "https://garnet-ui-lime.vercel.app/r/milestone-beam-timeline.json",
+        "https://garnet-ui-lime.vercel.app/r/number-ticker.json",
+        "https://garnet-ui-lime.vercel.app/r/pill-navbar.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/pulse-changelog-hub.tsx",
+          "type": "registry:component",
+          "target": "components/templates/pulse-changelog-hub.tsx"
+        },
+        {
+          "path": "site/components/templates/pulse-changelog-hub.css",
+          "type": "registry:component",
+          "target": "components/templates/pulse-changelog-hub.css"
+        }
+      ]
+    },
+    {
+      "name": "budget-burn-forecast",
+      "type": "registry:ui",
+      "title": "Budget Burn Forecast",
+      "description": "Cumulative spend against a budget line with a dashed projection from the trailing run rate, colour-keyed by the forecast rather than by spend to date.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/budget-burn-forecast.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/budget-burn-forecast.tsx"
+        },
+        {
+          "path": "site/components/ui/budget-burn-forecast.css",
+          "type": "registry:ui",
+          "target": "components/ui/budget-burn-forecast.css"
+        }
+      ]
+    },
+    {
+      "name": "interactive-roi-calculator",
+      "type": "registry:ui",
+      "title": "ROI Calculator",
+      "description": "A slider-driven value calculator whose arithmetic is supplied by the consumer, with figures that roll as the inputs move.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/interactive-roi-calculator.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/interactive-roi-calculator.tsx"
+        },
+        {
+          "path": "site/components/ui/interactive-roi-calculator.css",
+          "type": "registry:ui",
+          "target": "components/ui/interactive-roi-calculator.css"
+        }
+      ]
+    },
+    {
+      "name": "ledger-finops-billing-portal",
+      "type": "registry:block",
+      "title": "Ledger FinOps Billing Portal",
+      "description": "Billing and cost analytics portal: live value meters with a streaming sparkline, a budget burn forecast with a run-rate projection, cost breakdown by team, model and user, a re-cuttable pivot table, invoice grid, renewal calendar, plan picker with an ROI calculator, and a live rate-limit rail.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/animated-sparkline.json",
+        "https://garnet-ui-lime.vercel.app/r/budget-burn-forecast.json",
+        "https://garnet-ui-lime.vercel.app/r/cost-usage-dashboard.json",
+        "https://garnet-ui-lime.vercel.app/r/data-grid.json",
+        "https://garnet-ui-lime.vercel.app/r/interactive-roi-calculator.json",
+        "https://garnet-ui-lime.vercel.app/r/live-value-pulse.json",
+        "https://garnet-ui-lime.vercel.app/r/pivot-table.json",
+        "https://garnet-ui-lime.vercel.app/r/quota-rate-limit.json",
+        "https://garnet-ui-lime.vercel.app/r/renewal-ledger-calendar.json",
+        "https://garnet-ui-lime.vercel.app/r/usage-pricing-card.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/ledger-finops-billing-portal.tsx",
+          "type": "registry:component",
+          "target": "components/templates/ledger-finops-billing-portal.tsx"
+        },
+        {
+          "path": "site/components/templates/ledger-finops-billing-portal.css",
+          "type": "registry:component",
+          "target": "components/templates/ledger-finops-billing-portal.css"
+        }
+      ]
     }
   ]
 }

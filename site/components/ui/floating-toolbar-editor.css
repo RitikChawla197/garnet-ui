@@ -1,0 +1,152 @@
+/* floating-toolbar-editor — a formatting bar that finds the selection.
+   The textarea exposes no selection rect, so a hidden metric twin is measured
+   instead; it must match the input's font, padding and wrapping exactly. */
+.rg-fte {
+  --fte-surface: #18181b;
+  --fte-field: #121214;
+  --fte-bar: #222228;
+  --fte-border: rgba(255, 255, 255, 0.09);
+  --fte-fg: #ededef;
+  --fte-muted: #9898a2;
+  --fte-dim: #6e6e78;
+  --fte-accent: var(--accent, #c01c3c);
+
+  /* the input and its twin must agree on every one of these */
+  --fte-font: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fte-size: 13px;
+  --fte-leading: 1.68;
+  --fte-pad-y: 14px;
+  --fte-pad-x: 15px;
+
+  display: grid;
+  gap: 9px;
+  width: 100%;
+  max-width: 560px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color: var(--fte-fg);
+}
+
+.rg-fte__wrap {
+  position: relative;
+  border: 1px solid var(--fte-border);
+  border-radius: 13px;
+  background: var(--fte-field);
+  overflow: hidden;
+}
+
+.rg-fte__input,
+.rg-fte__mirror {
+  margin: 0;
+  padding: var(--fte-pad-y) var(--fte-pad-x);
+  border: 0;
+  font-family: var(--fte-font);
+  font-size: var(--fte-size);
+  line-height: var(--fte-leading);
+  letter-spacing: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  tab-size: 2;
+}
+
+.rg-fte__input {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  background: transparent;
+  color: var(--fte-fg);
+  outline: none;
+}
+
+.rg-fte__input::placeholder { color: var(--fte-dim); }
+.rg-fte__input::selection { background: color-mix(in srgb, var(--fte-accent) 36%, transparent); }
+
+/* measured, never painted */
+.rg-fte__mirror {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  color: transparent;
+}
+
+.rg-fte__bar {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--fte-border);
+  background: var(--fte-bar);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 30px -14px rgba(0, 0, 0, 0.85);
+  transform: translate(-50%, calc(-100% - 9px));
+  transform-origin: bottom center;
+}
+
+/* the little pointer under the bar */
+.rg-fte__bar::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 8px;
+  height: 8px;
+  background: var(--fte-bar);
+  border-right: 1px solid var(--fte-border);
+  border-bottom: 1px solid var(--fte-border);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.rg-fte__act {
+  display: grid;
+  place-items: center;
+  min-width: 27px;
+  height: 27px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--fte-muted);
+  font-family: var(--fte-font);
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.rg-fte__act:hover { color: var(--fte-fg); background: rgba(255, 255, 255, 0.075); }
+.rg-fte__act:focus-visible { outline: 2px solid var(--fte-accent); outline-offset: -2px; }
+.rg-fte__act[data-action="bold"] { font-weight: 700; }
+.rg-fte__act[data-action="italic"] { font-style: italic; }
+.rg-fte__act[data-action="strike"] { text-decoration: line-through; }
+
+.rg-fte__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rg-fte__count,
+.rg-fte__hint {
+  font-family: var(--fte-font);
+  font-size: 10.5px;
+  color: var(--fte-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+html.light .rg-fte {
+  --fte-surface: #ffffff;
+  --fte-field: #fafafa;
+  --fte-bar: #ffffff;
+  --fte-border: rgba(0, 0, 0, 0.1);
+  --fte-fg: #1a1a1e;
+  --fte-muted: #5f5f6b;
+  --fte-dim: #84848f;
+}
+
+html.light .rg-fte__act:hover { background: rgba(0, 0, 0, 0.05); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-fte__act { transition: none; }
+}

@@ -1,0 +1,146 @@
+/* flip-clock-countdown — split-flap launch clock; only the glyph turns over. */
+.rg-fcc {
+  --fcc-size: 72px;
+  --fcc-card: #18181b;
+  --fcc-card-2: #121214;
+  --fcc-border: rgba(255, 255, 255, 0.09);
+  --fcc-hinge: rgba(0, 0, 0, 0.55);
+  --fcc-fg: #ededef;
+  --fcc-muted: #9898a2;
+  --fcc-dim: #6e6e78;
+  --fcc-accent: var(--accent, #c01c3c);
+
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--fcc-size) * 0.14);
+  color: var(--fcc-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-fcc__unit {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--fcc-size) * 0.14);
+}
+
+.rg-fcc__cards {
+  display: flex;
+  gap: calc(var(--fcc-size) * 0.07);
+}
+
+.rg-fcc__card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--fcc-size) * 0.72);
+  height: var(--fcc-size);
+  border-radius: calc(var(--fcc-size) * 0.14);
+  border: 1px solid var(--fcc-border);
+  background: linear-gradient(180deg, var(--fcc-card) 0%, var(--fcc-card) 49.6%, var(--fcc-card-2) 50.4%, var(--fcc-card-2) 100%);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 10px 24px -14px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  overflow: hidden;
+  perspective: 420px;
+}
+
+/* the seam the flap turns on */
+.rg-fcc__hinge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--fcc-hinge);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rg-fcc__digit {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.rg-fcc__glyph {
+  grid-area: 1 / 1;
+  display: block;
+  font-size: calc(var(--fcc-size) * 0.56);
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fcc-fg);
+  transform-origin: center center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.rg-fcc__label {
+  font-size: calc(var(--fcc-size) * 0.145);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fcc-dim);
+}
+
+.rg-fcc__sep {
+  display: grid;
+  align-content: center;
+  gap: calc(var(--fcc-size) * 0.14);
+  height: var(--fcc-size);
+}
+
+.rg-fcc__sep > span {
+  width: calc(var(--fcc-size) * 0.07);
+  height: calc(var(--fcc-size) * 0.07);
+  border-radius: 999px;
+  background: var(--fcc-dim);
+}
+
+.rg-fcc__done {
+  display: inline-flex;
+  align-items: center;
+  padding: calc(var(--fcc-size) * 0.18) calc(var(--fcc-size) * 0.4);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fcc-accent) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fcc-accent) 34%, transparent);
+  color: var(--fcc-accent);
+  font-size: calc(var(--fcc-size) * 0.26);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+.rg-fcc__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+html.light .rg-fcc {
+  --fcc-card: #ffffff;
+  --fcc-card-2: #f4f4f5;
+  --fcc-border: rgba(0, 0, 0, 0.1);
+  --fcc-hinge: rgba(0, 0, 0, 0.12);
+  --fcc-fg: #1a1a1e;
+  --fcc-muted: #5f5f6b;
+  --fcc-dim: #84848f;
+}
+
+@media (max-width: 520px) {
+  .rg-fcc { gap: calc(var(--fcc-size) * 0.1); }
+  .rg-fcc__card { width: calc(var(--fcc-size) * 0.62); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-fcc__glyph { will-change: auto; }
+}

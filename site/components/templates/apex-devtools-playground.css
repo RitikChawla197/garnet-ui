@@ -1,0 +1,431 @@
+/* Apex — devtools & API playground.
+   App shell: URL bar, endpoint rail, tabbed stage, request inspector, console. */
+
+.gt-apx {
+  --apx-bg: #0a0b09;
+  --apx-surface: #11130f;
+  --apx-raise: #171a14;
+  --apx-fg: #eef2e9;
+  --apx-muted: #9ca597;
+  --apx-dim: #697061;
+  --apx-line: rgba(238, 242, 233, 0.1);
+  --apx-line-soft: rgba(238, 242, 233, 0.055);
+  --apx-accent: #a3e635;
+  --apx-ok: #3dd68c;
+  --apx-warn: #f5a524;
+  --apx-danger: #e5484d;
+
+  --accent: #a3e635;
+
+  --apx-sans: var(--sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
+  --apx-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100svh;
+  min-height: 560px;
+  background: var(--apx-bg);
+  color: var(--apx-fg);
+  font-family: var(--apx-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------- top */
+
+.gt-apx__top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--apx-line);
+  background: var(--apx-surface);
+}
+
+.gt-apx__top-left,
+.gt-apx__top-right { display: flex; align-items: center; gap: 9px; }
+
+.gt-apx__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--apx-line);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.gt-apx__icon:hover { border-color: rgba(238, 242, 233, 0.22); background: rgba(238, 242, 233, 0.04); }
+.gt-apx__icon:focus-visible { outline: 2px solid var(--apx-accent); outline-offset: 2px; }
+
+.gt-apx__icon-bars {
+  width: 13px;
+  height: 9px;
+  border-top: 1.5px solid var(--apx-muted);
+  border-bottom: 1.5px solid var(--apx-muted);
+  position: relative;
+}
+
+.gt-apx__icon-bars::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1.5px;
+  background: var(--apx-muted);
+  transform: translateY(-50%);
+}
+
+.gt-apx__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 580;
+  letter-spacing: -0.015em;
+}
+
+.gt-apx__brand-mark {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--apx-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--apx-accent) 20%, transparent);
+}
+
+/* url bar */
+.gt-apx__urlbar {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-width: 0;
+  border: 1px solid var(--apx-line);
+  border-radius: 10px;
+  background: var(--apx-bg);
+  overflow: hidden;
+}
+
+.gt-apx__method {
+  flex: none;
+  padding: 0 10px;
+  border: 0;
+  border-right: 1px solid var(--apx-line);
+  background: var(--apx-raise);
+  color: var(--apx-accent);
+  font-family: var(--apx-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.gt-apx__method[data-method="DELETE"] { color: var(--apx-danger); }
+.gt-apx__method[data-method="GET"] { color: var(--apx-ok); }
+.gt-apx__method:focus-visible { outline: 2px solid var(--apx-accent); outline-offset: -2px; }
+
+.gt-apx__url {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--apx-fg);
+  font-family: var(--apx-mono);
+  font-size: 12px;
+  outline: none;
+}
+
+.gt-apx__url:focus-visible { background: rgba(238, 242, 233, 0.03); }
+
+.gt-apx__send {
+  flex: none;
+  padding: 0 18px;
+  border: 0;
+  border-left: 1px solid var(--apx-line);
+  background: var(--apx-accent);
+  color: #121a04;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 160ms ease, opacity 160ms ease;
+}
+
+.gt-apx__send:hover:not(:disabled) { filter: brightness(1.08); }
+.gt-apx__send:disabled { opacity: 0.6; cursor: default; }
+.gt-apx__send:focus-visible { outline: 2px solid var(--apx-accent); outline-offset: 2px; }
+
+.gt-apx__env {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--apx-accent) 13%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--apx-accent) 26%, transparent);
+  font-family: var(--apx-mono);
+  font-size: 10.5px;
+  color: var(--apx-accent);
+  white-space: nowrap;
+}
+
+.gt-apx__btn {
+  padding: 5px 12px;
+  border: 1px solid var(--apx-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--apx-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.gt-apx__btn:hover { color: var(--apx-fg); border-color: rgba(238, 242, 233, 0.22); }
+.gt-apx__btn:focus-visible { outline: 2px solid var(--apx-accent); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ body */
+
+.gt-apx__body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 330px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gt-apx__rail {
+  overflow: hidden;
+  border-right: 1px solid var(--apx-line);
+  background: var(--apx-surface);
+}
+
+.gt-apx__rail-in {
+  width: 272px;
+  height: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow-y: auto;
+}
+
+.gt-apx__pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--apx-line-soft);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--apx-dim);
+}
+
+.gt-apx__count {
+  font-family: var(--apx-mono);
+  font-size: 10.5px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--apx-dim);
+}
+
+.gt-apx__main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gt-apx__tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--apx-line);
+  background: var(--apx-surface);
+}
+
+.gt-apx__tab {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--apx-dim);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.gt-apx__tab[data-on="true"] { color: var(--apx-fg); background: rgba(238, 242, 233, 0.075); }
+.gt-apx__tab:hover { color: var(--apx-fg); }
+.gt-apx__tab:focus-visible { outline: 2px solid var(--apx-accent); outline-offset: 1px; }
+
+.gt-apx__tabs-spacer { flex: 1; }
+
+.gt-apx__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--apx-mono);
+  font-size: 10.5px;
+  color: var(--apx-dim);
+  white-space: nowrap;
+}
+
+.gt-apx__status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--apx-ok);
+}
+
+.gt-apx__stage { min-height: 0; overflow: auto; padding: 12px; }
+
+.gt-apx__stack { display: grid; gap: 12px; align-content: start; }
+
+.gt-apx__panel {
+  border: 1px solid var(--apx-line);
+  border-radius: 12px;
+  background: var(--apx-surface);
+  overflow: hidden;
+}
+
+.gt-apx__panel-head {
+  padding: 8px 13px;
+  border-bottom: 1px solid var(--apx-line-soft);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--apx-dim);
+}
+
+.gt-apx__panel > :last-child { padding: 12px; }
+
+.gt-apx__note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--apx-dim);
+}
+
+.gt-apx__inspector {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  border-left: 1px solid var(--apx-line);
+  background: var(--apx-surface);
+  min-height: 0;
+}
+
+.gt-apx__inspector-body {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 13px;
+  overflow-y: auto;
+}
+
+/* ------------------------------------------------------------------ dock */
+
+.gt-apx__dock {
+  overflow: hidden;
+  border-top: 1px solid var(--apx-line);
+  background: var(--apx-surface);
+}
+
+.gt-apx__dock-in {
+  max-height: min(250px, 28svh);
+  overflow-y: auto;
+  padding: 12px 13px;
+}
+
+/* =========================================================================
+   Page-scale overrides
+   ========================================================================= */
+
+.gt-apx .rg-tv,
+.gt-apx .rg-are,
+.gt-apx .rg-jpl,
+.gt-apx .rg-dsv,
+.gt-apx .rg-mcp,
+.gt-apx .rg-evl,
+.gt-apx .rg-lbw,
+.gt-apx .rg-trm,
+.gt-apx .rg-meter,
+.gt-apx .rg-dg {
+  max-width: none;
+  width: 100%;
+}
+
+/* widgets sit on the shell's panels rather than carrying their own card */
+.gt-apx__panel .rg-jpl,
+.gt-apx__panel .rg-dg,
+.gt-apx__panel .rg-evl,
+.gt-apx__dock-in .rg-trm {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.gt-apx__rail .rg-tv {
+  min-width: 0;
+  max-width: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 8px 6px;
+}
+
+.gt-apx__rail .rg-tv__row { min-width: 0; }
+
+.gt-apx__rail .rg-tv__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--apx-mono);
+  font-size: 11px;
+}
+
+.gt-apx__rail .rg-tv__meta { flex: none; font-family: var(--apx-mono); }
+
+/* ---------------------------------------------------------- responsive */
+
+@media (max-width: 1240px) {
+  .gt-apx__body { grid-template-columns: auto minmax(0, 1fr); }
+  .gt-apx__inspector { display: none; }
+}
+
+@media (max-width: 900px) {
+  .gt-apx__top { grid-template-columns: auto minmax(0, 1fr); }
+  .gt-apx__top-right { display: none; }
+  .gt-apx__body { grid-template-columns: minmax(0, 1fr); }
+  .gt-apx__rail { display: none; }
+}
+
+/* A tabbed IDE with a console needs height. Below a laptop's, let the page
+   scroll rather than crushing the stage to nothing. */
+@media (max-height: 760px) {
+  .gt-apx {
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+  }
+
+  .gt-apx__body,
+  .gt-apx__main,
+  .gt-apx__stage { overflow: visible; }
+  .gt-apx__body { grid-template-rows: auto; }
+  .gt-apx__rail-in,
+  .gt-apx__inspector-body { overflow-y: visible; }
+  .gt-apx__dock-in { max-height: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-apx__icon,
+  .gt-apx__btn,
+  .gt-apx__tab,
+  .gt-apx__send { transition: none; }
+}

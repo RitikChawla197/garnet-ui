@@ -1,0 +1,164 @@
+/* budget-burn-forecast — spend to date, the budget line, and where the run rate lands. */
+.rg-bbf {
+  --bbf-surface: #18181b;
+  --bbf-recess: #121214;
+  --bbf-border: rgba(255, 255, 255, 0.09);
+  --bbf-line: rgba(255, 255, 255, 0.055);
+  --bbf-fg: #ededef;
+  --bbf-muted: #9898a2;
+  --bbf-dim: #6e6e78;
+  --bbf-ok: #3dd68c;
+  --bbf-tight: #f5a524;
+  --bbf-over: #e5484d;
+  --bbf-accent: var(--accent, #c01c3c);
+  --bbf-tone: var(--bbf-ok);
+  --bbf-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  display: grid;
+  gap: 13px;
+  width: 100%;
+  max-width: 480px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--bbf-border);
+  background: var(--bbf-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 22px -14px rgba(0, 0, 0, 0.55);
+  color: var(--bbf-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-bbf[data-level="tight"] { --bbf-tone: var(--bbf-tight); }
+.rg-bbf[data-level="over"] { --bbf-tone: var(--bbf-over); }
+
+.rg-bbf__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rg-bbf__titles { display: grid; gap: 2px; }
+.rg-bbf__title { font-size: 13px; font-weight: 560; letter-spacing: -0.01em; }
+.rg-bbf__sub { font-family: var(--bbf-mono); font-size: 10.5px; color: var(--bbf-dim); }
+
+.rg-bbf__pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bbf-tone) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bbf-tone) 28%, transparent);
+  color: var(--bbf-tone);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.rg-bbf__chart {
+  position: relative;
+  height: 128px;
+  border-radius: 10px;
+  background: var(--bbf-recess);
+  box-shadow: inset 0 0 0 1px var(--bbf-line);
+  overflow: hidden;
+}
+
+.rg-bbf__chart svg { width: 100%; height: 100%; display: block; }
+
+.rg-bbf__area {
+  fill: color-mix(in srgb, var(--bbf-tone) 14%, transparent);
+  stroke: none;
+}
+
+.rg-bbf__line {
+  fill: none;
+  stroke: var(--bbf-tone);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.rg-bbf__projection {
+  fill: none;
+  stroke: var(--bbf-tone);
+  stroke-width: 0.9;
+  stroke-dasharray: 3 3;
+  stroke-linecap: round;
+  opacity: 0.68;
+  vector-effect: non-scaling-stroke;
+}
+
+.rg-bbf__budget {
+  stroke: var(--bbf-muted);
+  stroke-width: 0.6;
+  stroke-dasharray: 2 2;
+  opacity: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.rg-bbf__dot { fill: var(--bbf-tone); }
+
+.rg-bbf__budget-tag {
+  position: absolute;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--bbf-surface);
+  font-family: var(--bbf-mono);
+  font-size: 9.5px;
+  color: var(--bbf-muted);
+  white-space: nowrap;
+}
+
+.rg-bbf__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding-top: 11px;
+  border-top: 1px solid var(--bbf-line);
+}
+
+.rg-bbf__stats > div { display: grid; gap: 3px; min-width: 0; }
+
+.rg-bbf__stats dt {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bbf-dim);
+}
+
+.rg-bbf__stats dd {
+  margin: 0;
+  font-family: var(--bbf-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.rg-bbf__unit { font-size: 9.5px; color: var(--bbf-dim); margin-left: 1px; }
+.rg-bbf__forecast,
+.rg-bbf__variance { color: var(--bbf-tone); }
+
+.rg-bbf__note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--bbf-dim);
+}
+
+html.light .rg-bbf {
+  --bbf-surface: #ffffff;
+  --bbf-recess: #fafafa;
+  --bbf-border: rgba(0, 0, 0, 0.1);
+  --bbf-line: rgba(0, 0, 0, 0.07);
+  --bbf-fg: #1a1a1e;
+  --bbf-muted: #5f5f6b;
+  --bbf-dim: #84848f;
+  --bbf-ok: #16a34a;
+  --bbf-tight: #b45309;
+  --bbf-over: #dc2626;
+}
+
+@media (max-width: 480px) {
+  .rg-bbf__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

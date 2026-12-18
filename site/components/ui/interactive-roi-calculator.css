@@ -1,0 +1,186 @@
+/* interactive-roi-calculator — sliders in, figures out; the maths is the consumer's. */
+.rg-roi {
+  --roi-surface: #18181b;
+  --roi-recess: #121214;
+  --roi-border: rgba(255, 255, 255, 0.09);
+  --roi-line: rgba(255, 255, 255, 0.055);
+  --roi-fg: #ededef;
+  --roi-muted: #9898a2;
+  --roi-dim: #6e6e78;
+  --roi-accent: var(--accent, #c01c3c);
+  --roi-pos: #3dd68c;
+  --roi-neg: #e5484d;
+  --roi-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  max-width: 480px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--roi-border);
+  background: var(--roi-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 22px -14px rgba(0, 0, 0, 0.55);
+  color: var(--roi-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-roi__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 18px;
+}
+
+.rg-roi__title { font-size: 13px; font-weight: 560; letter-spacing: -0.01em; }
+
+.rg-roi__reset {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--roi-dim);
+  font: inherit;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.rg-roi__reset:hover { color: var(--roi-fg); }
+.rg-roi__reset:focus-visible { outline: 2px solid var(--roi-accent); outline-offset: 2px; border-radius: 4px; }
+
+.rg-roi__inputs { display: grid; gap: 13px; }
+
+.rg-roi__field { display: grid; gap: 7px; }
+
+.rg-roi__field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rg-roi__label { font-size: 12.5px; color: var(--roi-muted); }
+
+.rg-roi__value {
+  font-family: var(--roi-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--roi-fg);
+}
+
+.rg-roi__unit { font-size: 10px; color: var(--roi-dim); margin-left: 2px; }
+
+/* a range input restyled rather than replaced, so keyboard support is free */
+.rg-roi__slider {
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--roi-accent) 0%,
+    var(--roi-accent) var(--roi-pct, 50%),
+    rgba(255, 255, 255, 0.1) var(--roi-pct, 50%),
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  cursor: pointer;
+  outline: none;
+}
+
+.rg-roi__slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--roi-fg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+}
+
+.rg-roi__slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--roi-fg);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+}
+
+.rg-roi__slider:focus-visible { outline: 2px solid var(--roi-accent); outline-offset: 4px; }
+
+.rg-roi__hint { font-size: 10.5px; color: var(--roi-dim); }
+
+.rg-roi__outputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 11px;
+  padding-top: 13px;
+  border-top: 1px solid var(--roi-line);
+}
+
+.rg-roi__out {
+  display: grid;
+  gap: 3px;
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: var(--roi-recess);
+  box-shadow: inset 0 0 0 1px var(--roi-line);
+  min-width: 0;
+}
+
+.rg-roi__out[data-emphasis="true"] {
+  background: color-mix(in srgb, var(--roi-accent) 11%, var(--roi-recess));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--roi-accent) 26%, transparent);
+}
+
+.rg-roi__out-label {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--roi-dim);
+}
+
+.rg-roi__out-value {
+  display: block;
+  font-family: var(--roi-mono);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+.rg-roi__out[data-emphasis="true"] .rg-roi__out-value { font-size: 21px; color: var(--roi-accent); }
+.rg-roi__out[data-tone="positive"] .rg-roi__out-value { color: var(--roi-pos); }
+.rg-roi__out[data-tone="negative"] .rg-roi__out-value { color: var(--roi-neg); }
+
+.rg-roi__out-hint { font-size: 10px; color: var(--roi-dim); }
+
+.rg-roi__note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--roi-dim);
+}
+
+html.light .rg-roi {
+  --roi-surface: #ffffff;
+  --roi-recess: #fafafa;
+  --roi-border: rgba(0, 0, 0, 0.1);
+  --roi-line: rgba(0, 0, 0, 0.07);
+  --roi-fg: #1a1a1e;
+  --roi-muted: #5f5f6b;
+  --roi-dim: #84848f;
+  --roi-pos: #16a34a;
+  --roi-neg: #dc2626;
+}
+
+html.light .rg-roi__slider {
+  background: linear-gradient(to right, var(--roi-accent) 0%, var(--roi-accent) var(--roi-pct, 50%), rgba(0,0,0,.1) var(--roi-pct, 50%), rgba(0,0,0,.1) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-roi__reset { transition: none; }
+}

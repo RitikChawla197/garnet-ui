@@ -1,0 +1,103 @@
+/* scratch-card-reveal — canvas foil erased by the pointer, with a keyboard path out. */
+.rg-scr {
+  --scr-surface: #18181b;
+  --scr-border: rgba(255, 255, 255, 0.09);
+  --scr-fg: #ededef;
+  --scr-muted: #9898a2;
+  --scr-dim: #6e6e78;
+  --scr-accent: var(--accent, #c01c3c);
+
+  display: grid;
+  gap: 9px;
+  width: 100%;
+  max-width: 340px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  color: var(--scr-fg);
+}
+
+.rg-scr__wrap {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid var(--scr-border);
+  background: var(--scr-surface);
+  overflow: hidden;
+  min-height: 112px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 22px -14px rgba(0, 0, 0, 0.55);
+}
+
+.rg-scr__content {
+  display: grid;
+  place-items: center;
+  min-height: inherit;
+  padding: 18px 16px;
+  text-align: center;
+}
+
+.rg-scr__foil {
+  position: absolute;
+  inset: 0;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+  z-index: 2;
+}
+
+.rg-scr[data-revealed="true"] .rg-scr__wrap {
+  border-color: color-mix(in srgb, var(--scr-accent) 32%, transparent);
+}
+
+.rg-scr__foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rg-scr__track {
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.rg-scr__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left center;
+  background: var(--scr-accent);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rg-scr__skip {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--scr-dim);
+  font: inherit;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.rg-scr__skip:hover { color: var(--scr-fg); }
+.rg-scr__skip:focus-visible { outline: 2px solid var(--scr-accent); outline-offset: 2px; border-radius: 4px; }
+
+html.light .rg-scr {
+  --scr-surface: #ffffff;
+  --scr-border: rgba(0, 0, 0, 0.1);
+  --scr-fg: #1a1a1e;
+  --scr-muted: #5f5f6b;
+  --scr-dim: #84848f;
+}
+
+html.light .rg-scr__track { background: rgba(0, 0, 0, 0.09); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-scr__fill,
+  .rg-scr__skip { transition: none; }
+}

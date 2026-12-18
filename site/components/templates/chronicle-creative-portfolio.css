@@ -1,0 +1,868 @@
+/* Chronicle — creative portfolio & studio.
+   Warm editorial palette, outsized type, every section composed from Garnet
+   components. Page-scale overrides for the composed pieces live at the end. */
+
+.gt-chr {
+  --chr-bg: #0d0c0b;
+  --chr-surface: #141210;
+  --chr-raise: #1b1815;
+  --chr-fg: #f2ece3;
+  --chr-muted: #a89f93;
+  --chr-dim: #6e675e;
+  --chr-line: rgba(242, 236, 227, 0.1);
+  --chr-line-soft: rgba(242, 236, 227, 0.055);
+  --chr-accent: #e8763a;
+
+  /* Garnet components read --accent for their own highlights. Scoping it here
+     means every composed piece adopts Chronicle's orange instead of crimson. */
+  --accent: #e8763a;
+
+  --chr-display: var(--display, ui-sans-serif, system-ui, -apple-system, sans-serif);
+  --chr-sans: var(--sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
+  --chr-serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --chr-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+
+  --chr-shell: 1120px;
+  --chr-gutter: clamp(20px, 5vw, 56px);
+
+  position: relative;
+  isolation: isolate;
+  background: var(--chr-bg);
+  color: var(--chr-fg);
+  font-family: var(--chr-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.gt-chr__shell {
+  width: 100%;
+  max-width: var(--chr-shell);
+  margin-inline: auto;
+  padding-inline: var(--chr-gutter);
+}
+
+.gt-chr__word { display: inline-block; white-space: pre; }
+
+/* ------------------------------------------------------------------- nav */
+
+.gt-chr__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--chr-display);
+  font-size: 15px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  color: var(--chr-fg);
+}
+
+.gt-chr__brand-mark {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--chr-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--chr-accent) 20%, transparent);
+}
+
+.gt-chr__navcta {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: var(--chr-fg);
+  color: var(--chr-bg);
+  font-size: 12.5px;
+  font-weight: 560;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 180ms ease, transform 180ms ease;
+}
+
+.gt-chr__navcta:hover { filter: brightness(0.92); transform: translateY(-1px); }
+
+/* ------------------------------------------------------------------ hero */
+
+.gt-chr__hero {
+  position: relative;
+  padding-top: clamp(118px, 17vw, 190px);
+  padding-bottom: clamp(40px, 6vw, 72px);
+}
+
+.gt-chr__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 clamp(22px, 3.4vw, 38px);
+  font-family: var(--chr-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--chr-muted);
+}
+
+.gt-chr__pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--chr-accent);
+  animation: gtChrPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes gtChrPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in srgb, var(--chr-accent) 55%, transparent); }
+  50% { opacity: 0.6; box-shadow: 0 0 0 6px color-mix(in srgb, var(--chr-accent) 0%, transparent); }
+}
+
+.gt-chr__h1 {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--chr-display);
+  font-size: clamp(42px, 8.4vw, 112px);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.gt-chr__h1-em {
+  font-family: var(--chr-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: var(--chr-accent);
+}
+
+.gt-chr__lede {
+  margin: clamp(26px, 3.6vw, 40px) 0 0;
+  max-width: 54ch;
+  font-size: clamp(15px, 1.5vw, 17.5px);
+  line-height: 1.62;
+  color: var(--chr-muted);
+  letter-spacing: -0.005em;
+}
+
+.gt-chr__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(26px, 3.4vw, 38px);
+}
+
+.gt-chr__btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 22px;
+  border: 1px solid var(--chr-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--chr-fg);
+  font-size: 13.5px;
+  font-weight: 540;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease;
+}
+
+.gt-chr__btn:hover {
+  border-color: rgba(242, 236, 227, 0.26);
+  background: rgba(242, 236, 227, 0.045);
+  transform: translateY(-1px);
+}
+
+.gt-chr__btn--primary {
+  background: var(--chr-accent);
+  border-color: var(--chr-accent);
+  color: #15100c;
+}
+
+.gt-chr__btn--primary:hover {
+  background: color-mix(in srgb, var(--chr-accent) 88%, #fff);
+  border-color: color-mix(in srgb, var(--chr-accent) 88%, #fff);
+}
+
+.gt-chr__btn:focus-visible,
+.gt-chr__navcta:focus-visible { outline: 2px solid var(--chr-accent); outline-offset: 3px; }
+
+.gt-chr__herostats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(26px, 4.5vw, 64px);
+  margin: clamp(44px, 6vw, 76px) 0 0;
+  padding-top: clamp(26px, 3.4vw, 38px);
+  border-top: 1px solid var(--chr-line-soft);
+}
+
+.gt-chr__herostat { display: grid; gap: 4px; }
+
+.gt-chr__herostat-v {
+  font-family: var(--chr-display);
+  font-size: clamp(26px, 3.4vw, 40px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: var(--chr-fg);
+}
+
+.gt-chr__herostat-k {
+  margin: 0;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--chr-dim);
+  font-family: var(--chr-mono);
+}
+
+.gt-chr__wall {
+  margin-top: clamp(52px, 8vw, 104px);
+  border-block: 1px solid var(--chr-line-soft);
+}
+
+/* --------------------------------------------------------------- clients */
+
+.gt-chr__clients {
+  padding-block: clamp(24px, 3.4vw, 38px);
+  border-bottom: 1px solid var(--chr-line-soft);
+}
+
+.gt-chr__client {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: clamp(24px, 3.6vw, 52px);
+  font-family: var(--chr-display);
+  font-size: clamp(17px, 2.1vw, 25px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--chr-dim);
+  white-space: nowrap;
+  transition: color 240ms ease;
+}
+
+.gt-chr__clients:hover .gt-chr__client { color: var(--chr-muted); }
+
+/* -------------------------------------------------------------- sections */
+
+.gt-chr__section { padding-block: clamp(64px, 9.5vw, 136px); }
+.gt-chr__section--work { padding-top: clamp(56px, 8vw, 110px); }
+
+.gt-chr__sechead { margin-bottom: clamp(34px, 5vw, 62px); }
+
+.gt-chr__secindex {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--chr-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--chr-accent);
+}
+
+.gt-chr__sectitle {
+  margin: 0;
+  max-width: 20ch;
+  font-family: var(--chr-display);
+  font-size: clamp(30px, 5.2vw, 62px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.gt-chr__seclede {
+  margin: 18px 0 0;
+  max-width: 52ch;
+  font-size: clamp(14.5px, 1.4vw, 16.5px);
+  line-height: 1.6;
+  color: var(--chr-muted);
+}
+
+/* ------------------------------------------------------------------ work */
+
+.gt-chr__featured { margin-bottom: clamp(26px, 4vw, 44px); }
+
+.gt-chr__fcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  border: 1px solid var(--chr-line);
+  border-radius: 20px;
+  background: var(--chr-surface);
+  overflow: hidden;
+}
+
+.gt-chr__fcard-canvas {
+  position: relative;
+  min-height: 300px;
+  background:
+    radial-gradient(120% 100% at 50% 110%, color-mix(in srgb, var(--proj) 26%, transparent) 0%, transparent 62%),
+    var(--chr-raise);
+  overflow: hidden;
+}
+
+.gt-chr__fcard-ring,
+.gt-chr__fcard-sun,
+.gt-chr__fcard-line { position: absolute; }
+
+.gt-chr__fcard-ring {
+  left: 50%;
+  bottom: -38%;
+  width: 74%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border: 1px solid color-mix(in srgb, var(--proj) 48%, transparent);
+  border-radius: 999px;
+}
+
+.gt-chr__fcard-ring--2 { width: 104%; border-color: color-mix(in srgb, var(--proj) 24%, transparent); }
+
+.gt-chr__fcard-sun {
+  left: 50%;
+  bottom: -14%;
+  width: 34%;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: var(--proj);
+  filter: blur(0.5px);
+}
+
+.gt-chr__fcard-line {
+  left: 8%;
+  right: 8%;
+  bottom: 22%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--proj) 70%, transparent), transparent);
+}
+
+.gt-chr__fcard-meta {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: clamp(26px, 3.6vw, 44px);
+}
+
+.gt-chr__fcard-index {
+  font-family: var(--chr-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  color: var(--chr-dim);
+}
+
+.gt-chr__fcard-title {
+  margin: 0;
+  font-family: var(--chr-display);
+  font-size: clamp(28px, 3.8vw, 46px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.gt-chr__fcard-disc {
+  margin: 0;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--proj);
+  font-family: var(--chr-mono);
+}
+
+.gt-chr__fcard-blurb {
+  margin: 4px 0 0;
+  max-width: 44ch;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--chr-muted);
+}
+
+.gt-chr__fcard-year {
+  font-family: var(--chr-mono);
+  font-size: 11.5px;
+  color: var(--chr-dim);
+}
+
+.gt-chr__hint {
+  margin: 12px 0 0;
+  font-family: var(--chr-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--chr-dim);
+}
+
+.gt-chr__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(286px, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gt-chr__card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-height: 258px;
+  padding: clamp(20px, 2.4vw, 28px);
+  border: 1px solid var(--chr-line);
+  border-radius: 16px;
+  background: var(--chr-surface);
+  transition: background-color 240ms ease, border-color 240ms ease, transform 240ms ease;
+}
+
+.gt-chr__card:hover,
+.gt-chr__card[data-selected="true"] {
+  background: var(--chr-raise);
+  border-color: color-mix(in srgb, var(--proj) 42%, transparent);
+  transform: translateY(-2px);
+}
+
+.gt-chr__card-index {
+  font-family: var(--chr-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--proj);
+}
+
+.gt-chr__card-title {
+  margin: 0;
+  font-family: var(--chr-display);
+  font-size: clamp(22px, 2.5vw, 29px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.gt-chr__card-blurb {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--chr-muted);
+}
+
+.gt-chr__card-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--chr-line-soft);
+  font-family: var(--chr-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--chr-dim);
+}
+
+/* ---------------------------------------------------------------- studio */
+
+.gt-chr__section--studio { padding-bottom: clamp(48px, 6vw, 84px); }
+
+.gt-chr__disciplines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0;
+  margin: clamp(40px, 6vw, 72px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--chr-line-soft);
+}
+
+.gt-chr__discipline {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 17px 2px;
+  border-bottom: 1px solid var(--chr-line-soft);
+  font-family: var(--chr-display);
+  font-size: clamp(16px, 1.8vw, 21px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--chr-muted);
+  transition: color 200ms ease, padding-left 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gt-chr__discipline:hover { color: var(--chr-fg); padding-left: 10px; }
+
+.gt-chr__discipline-n {
+  font-family: var(--chr-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--chr-dim);
+}
+
+/* --------------------------------------------------------------- process */
+
+.gt-chr__panels {
+  margin-top: clamp(12px, 2vw, 24px);
+  border-block: 1px solid var(--chr-line-soft);
+}
+
+/* ----------------------------------------------------------- case studies */
+
+.gt-chr__stack { margin-top: clamp(14px, 2vw, 26px); }
+
+/* --------------------------------------------------------------- numbers */
+
+.gt-chr__section--numbers {
+  border-block: 1px solid var(--chr-line-soft);
+  background: var(--chr-surface);
+}
+
+.gt-chr__numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: clamp(24px, 3.6vw, 48px);
+}
+
+.gt-chr__number { display: grid; gap: 7px; }
+
+.gt-chr__number-v {
+  font-family: var(--chr-display);
+  font-size: clamp(38px, 6vw, 72px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: var(--chr-fg);
+}
+
+.gt-chr__number-k {
+  font-family: var(--chr-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--chr-dim);
+}
+
+.gt-chr__flap {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: clamp(38px, 5vw, 62px);
+  padding-top: clamp(26px, 3.4vw, 40px);
+  border-top: 1px solid var(--chr-line-soft);
+}
+
+/* ----------------------------------------------------------------- words */
+
+.gt-chr__quotes { margin-top: clamp(10px, 1.6vw, 20px); }
+
+/* --------------------------------------------------------------- journal */
+
+.gt-chr__journal {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--chr-line-soft);
+}
+
+.gt-chr__post {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1.1fr) minmax(0, 1.6fr) 24px;
+  align-items: baseline;
+  gap: 18px;
+  padding: clamp(20px, 2.6vw, 30px) 2px;
+  border-bottom: 1px solid var(--chr-line-soft);
+  text-decoration: none;
+  color: inherit;
+  transition: padding-left 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+}
+
+.gt-chr__post:hover { padding-left: 12px; background: rgba(242, 236, 227, 0.022); }
+.gt-chr__post:focus-visible { outline: 2px solid var(--chr-accent); outline-offset: -2px; }
+
+.gt-chr__post-date {
+  font-family: var(--chr-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--chr-dim);
+}
+
+.gt-chr__post-title {
+  font-family: var(--chr-display);
+  font-size: clamp(19px, 2.3vw, 27px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.gt-chr__post-excerpt {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--chr-muted);
+}
+
+.gt-chr__post-arrow {
+  justify-self: end;
+  font-size: 15px;
+  color: var(--chr-dim);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+}
+
+.gt-chr__post:hover .gt-chr__post-arrow { transform: translateX(5px); color: var(--chr-accent); }
+
+/* ------------------------------------------------------------------- cta */
+
+.gt-chr__cta {
+  padding-block: clamp(56px, 8vw, 104px);
+  border-top: 1px solid var(--chr-line-soft);
+}
+
+.gt-chr__cta-note {
+  margin: clamp(30px, 4vw, 48px) 0 0;
+  max-width: 56ch;
+  font-size: clamp(14.5px, 1.5vw, 17px);
+  line-height: 1.6;
+  color: var(--chr-muted);
+}
+
+.gt-chr__cta-note a {
+  color: var(--chr-accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--chr-accent) 42%, transparent);
+}
+
+.gt-chr__cta-note a:hover { border-bottom-color: currentColor; }
+
+/* =========================================================================
+   Page-scale overrides.
+   The components are drawn for a 620px docs card; on a full page they need
+   to fill the measure and sit on this palette rather than their own.
+   ========================================================================= */
+
+/* pill navbar */
+.gt-chr .rg-pnav { --pnav-fg: var(--chr-fg); }
+
+/* angled media wall — full bleed, taller band */
+.gt-chr .rg-amw {
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  min-height: clamp(340px, 42vw, 520px);
+}
+
+/* client marquee sits on the page, not in a card */
+.gt-chr__clients .rg-mq { max-width: none; }
+
+/* selection frame + magnifier are wrappers: let them fill their cell */
+.gt-chr .rg-selfr,
+.gt-chr .rg-mlc { display: block; width: 100%; max-width: none; }
+.gt-chr .rg-selfr > * { height: 100%; }
+
+/* Scroll text reveal — in pinned mode the root is the full-height scrub
+   container, so the reading measure belongs on the prose that pins inside it. */
+.gt-chr .rg-str[data-sticky="on"] {
+  max-width: none;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.gt-chr .rg-str__head,
+.gt-chr .rg-str__track {
+  max-width: min(860px, calc(100% - var(--chr-gutter) * 2));
+  margin-inline: auto;
+}
+
+.gt-chr .rg-str__prose {
+  max-width: min(860px, calc(100% - var(--chr-gutter) * 2));
+  margin-inline: auto;
+  font-family: var(--chr-display);
+  font-size: clamp(19px, 2.9vw, 36px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.032em;
+}
+
+/* Pinned horizontal scroll — drawn for a 218px demo panel. On a page the
+   panels carry real copy, so they get width, height and the Chronicle palette. */
+.gt-chr__panels .rg-phs {
+  --phs-shell: var(--chr-surface);
+  --phs-recess: var(--chr-bg);
+  --phs-raise: var(--chr-raise);
+  --phs-fg: var(--chr-fg);
+  --phs-muted: var(--chr-muted);
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.gt-chr__panels .rg-phs__sticky {
+  min-height: 100svh;
+  justify-content: center;
+  gap: clamp(22px, 3vw, 40px);
+  padding: clamp(74px, 9vw, 104px) var(--chr-gutter) clamp(28px, 4vw, 48px);
+}
+
+.gt-chr__panels .rg-phs__top,
+.gt-chr__panels .rg-phs__rail { max-width: var(--chr-shell); width: 100%; margin-inline: auto; }
+
+.gt-chr__panels .rg-phs__track { gap: clamp(14px, 1.6vw, 22px); }
+
+.gt-chr__panels .rg-phs__panel {
+  width: clamp(272px, 32vw, 408px);
+  min-height: clamp(230px, 27vw, 310px);
+  padding: clamp(22px, 2.4vw, 30px);
+  border-radius: 18px;
+  background: var(--chr-surface);
+  box-shadow: inset 0 0 0 1px var(--chr-line);
+}
+
+.gt-chr__panels .rg-phs__step {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--chr-accent);
+}
+
+.gt-chr__panels .rg-phs__panel-title {
+  font-family: var(--chr-display);
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.gt-chr__panels .rg-phs__panel-sub {
+  font-size: clamp(13.5px, 1.3vw, 15px);
+  line-height: 1.58;
+  color: var(--chr-muted);
+}
+
+.gt-chr__panels .rg-phs__badge {
+  font-family: var(--chr-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: var(--chr-dim);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--chr-line);
+}
+
+.gt-chr__panels .rg-phs__counter { font-family: var(--chr-mono); font-size: 11.5px; }
+
+/* sticky card stack */
+.gt-chr__stack .rg-scs {
+  max-width: none;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* quote carousel */
+.gt-chr__quotes .rg-nqc {
+  max-width: none;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* number ticker inherits the display face wherever it appears */
+.gt-chr .rg-nt {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+/* Split-flap board ships with a "Status Gate" label and a flip control for the
+   docs card. On the page the board is the whole point, so the chrome goes. */
+.gt-chr__flap .rg-sfb { max-width: none; }
+
+.gt-chr__flap .rg-sfb__foot { display: none; }
+
+.gt-chr__flap .rg-sfb__cell {
+  background: var(--chr-raise);
+  color: var(--chr-fg);
+  box-shadow: inset 0 0 0 1px var(--chr-line);
+}
+
+/* marquee CTA — full bleed strip */
+.gt-chr__cta .rg-mcta {
+  max-width: none;
+  color: var(--chr-fg);
+}
+
+/* footer — 660px is the docs measure */
+.gt-chr .rg-fb {
+  max-width: none;
+  border-inline: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  background: var(--chr-surface);
+}
+
+.gt-chr .rg-fb > * {
+  max-width: var(--chr-shell);
+  margin-inline: auto;
+  padding-inline: var(--chr-gutter);
+}
+
+/* Film grain ships as a titled demo card. On a page we want only its noise
+   layer, so the frame is stripped to a full-viewport, non-interactive wash. */
+.gt-chr .rg-fgo {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100%;
+  max-width: none;
+  gap: 0;
+  pointer-events: none;
+}
+
+.gt-chr .rg-fgo__frame {
+  height: 100%;
+  padding: 0;
+  border-radius: 0;
+  corner-shape: normal;
+  background: transparent;
+  box-shadow: none;
+}
+
+.gt-chr .rg-fgo__copy,
+.gt-chr .rg-fgo__controls { display: none; }
+
+/* ---------------------------------------------------------- responsive */
+
+@media (max-width: 900px) {
+  .gt-chr__fcard { grid-template-columns: 1fr; }
+  .gt-chr__fcard-canvas { min-height: 220px; }
+  .gt-chr__post {
+    grid-template-columns: 1fr 24px;
+    grid-template-areas: "date arrow" "title title" "excerpt excerpt";
+    gap: 7px;
+  }
+  .gt-chr__post-date { grid-area: date; }
+  .gt-chr__post-title { grid-area: title; }
+  .gt-chr__post-excerpt { grid-area: excerpt; }
+  .gt-chr__post-arrow { grid-area: arrow; }
+}
+
+@media (max-width: 640px) {
+  .gt-chr__herostats { gap: 22px 32px; }
+  .gt-chr__grid { grid-template-columns: 1fr; }
+  .gt-chr__card { min-height: 0; }
+}
+
+/* ------------------------------------------------------ reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-chr__pulse { animation: none; }
+  .gt-chr__btn,
+  .gt-chr__navcta,
+  .gt-chr__card,
+  .gt-chr__client,
+  .gt-chr__discipline,
+  .gt-chr__post,
+  .gt-chr__post-arrow { transition: none; }
+  .gt-chr__discipline:hover,
+  .gt-chr__post:hover { padding-left: 2px; }
+  .gt-chr__post:hover .gt-chr__post-arrow { transform: none; }
+  .gt-chr__btn:hover,
+  .gt-chr__navcta:hover,
+  .gt-chr__card:hover { transform: none; }
+}

@@ -1,0 +1,658 @@
+/* Forma — editorial launch & waitlist.
+   Cool ink with an electric violet accent, deliberately distinct from Solaris
+   blue and Chronicle orange. Page-scale overrides for composed pieces at the end. */
+
+.gt-frm {
+  --frm-bg: #0a0a0c;
+  --frm-surface: #121216;
+  --frm-raise: #17171d;
+  --frm-fg: #f4f4f7;
+  --frm-muted: #a2a2ae;
+  --frm-dim: #6b6b78;
+  --frm-line: rgba(244, 244, 247, 0.1);
+  --frm-line-soft: rgba(244, 244, 247, 0.055);
+  --frm-accent: #7b61ff;
+  --frm-ok: #3dd68c;
+  --frm-warn: #f5a524;
+
+  /* composed Garnet components read this */
+  --accent: #7b61ff;
+
+  --frm-display: var(--display, ui-sans-serif, system-ui, -apple-system, sans-serif);
+  --frm-sans: var(--sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
+  --frm-serif: ui-serif, "Iowan Old Style", Palatino, Georgia, serif;
+  --frm-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+
+  --frm-shell: 1080px;
+  --frm-gutter: clamp(20px, 5vw, 52px);
+
+  position: relative;
+  isolation: isolate;
+  background: var(--frm-bg);
+  color: var(--frm-fg);
+  font-family: var(--frm-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.gt-frm__shell {
+  width: 100%;
+  max-width: var(--frm-shell);
+  margin-inline: auto;
+  padding-inline: var(--frm-gutter);
+}
+
+.gt-frm__word { display: inline-block; white-space: pre; }
+
+/* ------------------------------------------------------------------- nav */
+
+.gt-frm__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--frm-display);
+  font-size: 15px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+.gt-frm__brand-mark {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--frm-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--frm-accent) 22%, transparent);
+}
+
+.gt-frm__navcta {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: var(--frm-accent);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 560;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 180ms ease, transform 180ms ease;
+}
+
+.gt-frm__navcta:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.gt-frm__navcta:focus-visible { outline: 2px solid var(--frm-accent); outline-offset: 3px; }
+
+/* ------------------------------------------------------------------ hero */
+
+.gt-frm__hero {
+  position: relative;
+  padding-top: clamp(116px, 16vw, 184px);
+  padding-bottom: clamp(56px, 8vw, 104px);
+  overflow: hidden;
+}
+
+/* the constellation is the hero's weather, not a card */
+.gt-frm__constellation {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.5;
+  mask-image: radial-gradient(130% 92% at 50% 8%, #000 32%, transparent 78%);
+  pointer-events: none;
+}
+
+.gt-frm__hero-in { position: relative; z-index: 1; }
+
+.gt-frm__h1 {
+  margin: clamp(22px, 3.2vw, 36px) 0 0;
+  max-width: 17ch;
+  font-family: var(--frm-display);
+  font-size: clamp(40px, 7.8vw, 98px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.gt-frm__h1-em {
+  font-family: var(--frm-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  color: var(--frm-accent);
+}
+
+.gt-frm__lede {
+  margin: clamp(24px, 3.2vw, 34px) 0 0;
+  max-width: 52ch;
+  font-size: clamp(15px, 1.5vw, 17.5px);
+  line-height: 1.62;
+  color: var(--frm-muted);
+}
+
+.gt-frm__join { margin-top: clamp(28px, 3.6vw, 40px); display: grid; gap: 10px; }
+
+.gt-frm__joined {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--frm-ok);
+}
+
+.gt-frm__herostats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(24px, 4.2vw, 58px);
+  margin: clamp(40px, 5.6vw, 68px) 0 0;
+  padding-top: clamp(24px, 3.2vw, 34px);
+  border-top: 1px solid var(--frm-line-soft);
+}
+
+.gt-frm__herostats > div { display: grid; gap: 4px; }
+
+.gt-frm__herostats dt {
+  font-family: var(--frm-display);
+  font-size: clamp(26px, 3.4vw, 40px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.gt-frm__herostats dd {
+  margin: 0;
+  font-family: var(--frm-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--frm-dim);
+}
+
+/* -------------------------------------------------------------- countdown */
+
+.gt-frm__countdown {
+  padding-block: clamp(44px, 6.4vw, 84px);
+  border-block: 1px solid var(--frm-line-soft);
+  background: var(--frm-surface);
+}
+
+.gt-frm__countdown-in { display: grid; justify-items: start; }
+
+.gt-frm__eyebrow {
+  margin: 0 0 clamp(18px, 2.4vw, 26px);
+  font-family: var(--frm-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--frm-accent);
+}
+
+.gt-frm__countdown-note {
+  margin: clamp(20px, 2.6vw, 28px) 0 0;
+  font-size: 13px;
+  color: var(--frm-dim);
+}
+
+/* ----------------------------------------------------------------- ticker */
+
+.gt-frm__ticker {
+  overflow: hidden;
+  padding-block: 13px;
+  border-bottom: 1px solid var(--frm-line-soft);
+}
+
+.gt-frm__ticker-track {
+  display: flex;
+  width: max-content;
+  animation: gtFrmTicker 34s linear infinite;
+}
+
+@keyframes gtFrmTicker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.gt-frm__ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 38px);
+  padding-right: clamp(20px, 3vw, 38px);
+  font-family: var(--frm-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--frm-dim);
+  white-space: nowrap;
+}
+
+.gt-frm__ticker-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--frm-accent);
+}
+
+/* --------------------------------------------------------------- sections */
+
+.gt-frm__section { padding-block: clamp(62px, 9vw, 128px); }
+
+.gt-frm__sechead { margin-bottom: clamp(32px, 4.6vw, 56px); }
+
+.gt-frm__secindex {
+  display: block;
+  margin-bottom: 13px;
+  font-family: var(--frm-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--frm-accent);
+}
+
+.gt-frm__sectitle {
+  margin: 0;
+  max-width: 20ch;
+  font-family: var(--frm-display);
+  font-size: clamp(29px, 4.9vw, 58px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.gt-frm__seclede {
+  margin: 17px 0 0;
+  max-width: 54ch;
+  font-size: clamp(14.5px, 1.4vw, 16.5px);
+  line-height: 1.6;
+  color: var(--frm-muted);
+}
+
+/* ------------------------------------------------------------------ ships */
+
+.gt-frm__caps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(282px, 1fr));
+  gap: clamp(13px, 1.6vw, 20px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gt-frm__cap {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  height: 100%;
+  min-height: 212px;
+  padding: clamp(19px, 2.2vw, 26px);
+  border: 1px solid var(--frm-line);
+  border-radius: 16px;
+  background: var(--frm-surface);
+  transition: background-color 220ms ease, border-color 220ms ease, transform 220ms ease;
+}
+
+.gt-frm__cap:hover {
+  background: var(--frm-raise);
+  border-color: color-mix(in srgb, var(--frm-accent) 36%, transparent);
+  transform: translateY(-2px);
+}
+
+.gt-frm__cap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gt-frm__cap-index {
+  font-family: var(--frm-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--frm-dim);
+}
+
+.gt-frm__cap-status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--frm-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gt-frm__cap[data-status="shipping"] .gt-frm__cap-status {
+  color: var(--frm-ok);
+  background: color-mix(in srgb, var(--frm-ok) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--frm-ok) 28%, transparent);
+}
+
+.gt-frm__cap[data-status="building"] .gt-frm__cap-status {
+  color: var(--frm-warn);
+  background: color-mix(in srgb, var(--frm-warn) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--frm-warn) 28%, transparent);
+}
+
+.gt-frm__cap[data-status="planned"] .gt-frm__cap-status {
+  color: var(--frm-dim);
+  box-shadow: inset 0 0 0 1px var(--frm-line);
+}
+
+.gt-frm__cap-title {
+  margin: 0;
+  font-family: var(--frm-display);
+  font-size: clamp(19px, 2.1vw, 24px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.gt-frm__cap-body {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--frm-muted);
+}
+
+/* ----------------------------------------------------------------- invite */
+
+.gt-frm__section--invite {
+  border-block: 1px solid var(--frm-line-soft);
+  background: var(--frm-surface);
+}
+
+.gt-frm__invite {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(28px, 4.6vw, 64px);
+}
+
+.gt-frm__invite .gt-frm__sechead { margin-bottom: clamp(18px, 2.4vw, 26px); }
+
+.gt-frm__invite-body {
+  margin: 0;
+  max-width: 48ch;
+  font-size: clamp(14px, 1.4vw, 16px);
+  line-height: 1.62;
+  color: var(--frm-muted);
+}
+
+.gt-frm__invite-claimed {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--frm-ok);
+}
+
+.gt-frm__invite-card { justify-self: end; width: 100%; max-width: 360px; }
+
+.gt-frm__code { display: grid; gap: 7px; }
+
+.gt-frm__code-v {
+  font-family: var(--frm-mono);
+  font-size: clamp(19px, 2.2vw, 25px);
+  letter-spacing: 0.1em;
+  color: var(--frm-fg);
+}
+
+.gt-frm__code-k {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--frm-dim);
+}
+
+/* ------------------------------------------------------------------ teach */
+
+.gt-frm__section--teach { position: relative; overflow: hidden; }
+
+.gt-frm__tunnel {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.28;
+  mask-image: radial-gradient(90% 70% at 72% 50%, #000 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.gt-frm__teach-in { position: relative; z-index: 1; }
+
+.gt-frm__steps { margin-top: clamp(8px, 1.4vw, 16px); }
+
+.gt-frm__magnet {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-top: clamp(34px, 4.6vw, 58px);
+  min-height: 168px;
+}
+
+.gt-frm__magnet .gt-frm__btn { position: relative; z-index: 2; }
+
+.gt-frm__btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 26px;
+  border: 1px solid var(--frm-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--frm-fg);
+  font-size: 13.5px;
+  font-weight: 540;
+  text-decoration: none;
+  transition: filter 180ms ease, transform 180ms ease;
+}
+
+.gt-frm__btn--primary {
+  background: var(--frm-accent);
+  border-color: var(--frm-accent);
+  color: #fff;
+}
+
+.gt-frm__btn--primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+.gt-frm__btn:focus-visible { outline: 2px solid var(--frm-accent); outline-offset: 3px; }
+
+/* ---------------------------------------------------------------- pricing */
+
+.gt-frm__pricing { margin-top: clamp(8px, 1.4vw, 16px); }
+
+/* -------------------------------------------------------------------- faq */
+
+.gt-frm__section--faq {
+  border-top: 1px solid var(--frm-line-soft);
+}
+
+.gt-frm__faq { margin-top: clamp(8px, 1.4vw, 16px); }
+
+/* -------------------------------------------------------------------- cta */
+
+.gt-frm__cta {
+  padding-block: clamp(52px, 7vw, 96px);
+  border-top: 1px solid var(--frm-line-soft);
+  background: var(--frm-surface);
+}
+
+/* =========================================================================
+   Page-scale overrides. These components are drawn for a 620px docs card and
+   several ship demo chrome — a title, a control strip — that a page must drop.
+   ========================================================================= */
+
+/* Particle constellation ships as a titled demo card. A hero wants the canvas
+   alone, so the stage fills the band and the meta row and controls go. */
+.gt-frm__constellation .rg-pcn {
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  gap: 0;
+}
+
+.gt-frm__constellation .rg-pcn__stage {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.gt-frm__constellation .rg-pcn__canvas { height: 100%; }
+.gt-frm__constellation .rg-pcn__meta,
+.gt-frm__constellation .rg-pcn__controls { display: none; }
+
+/* Infinite tunnel, same treatment. */
+.gt-frm__tunnel .rg-itn {
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  gap: 0;
+}
+
+.gt-frm__tunnel .rg-itn__stage {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.gt-frm__tunnel .rg-itn__canvas { height: 100%; }
+.gt-frm__tunnel .rg-itn__tag,
+.gt-frm__tunnel .rg-itn__controls { display: none; }
+
+/* Liquid magnet sits behind the apply button as a field, not a card. */
+.gt-frm__magnet .rg-lmg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  gap: 0;
+  opacity: 0.8;
+}
+
+.gt-frm__magnet .rg-lmg__stage {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.gt-frm__magnet .rg-lmg__svg { height: 100%; }
+.gt-frm__magnet .rg-lmg__caption,
+.gt-frm__magnet .rg-lmg__controls { display: none; }
+
+/* waitlist envelope at page scale */
+.gt-frm__join .rg-wle { max-width: 440px; }
+
+/* number ticker takes the display face wherever it appears */
+.gt-frm .rg-nt {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+/* countdown: page-scale cards on the section surface */
+.gt-frm__countdown .rg-fcc {
+  --fcc-card: var(--frm-raise);
+  --fcc-card-2: var(--frm-bg);
+  --fcc-border: var(--frm-line);
+  --fcc-fg: var(--frm-fg);
+  --fcc-dim: var(--frm-dim);
+}
+
+/* scratch card fills its column */
+.gt-frm__invite-card .rg-scr {
+  --scr-surface: var(--frm-raise);
+  --scr-border: var(--frm-line);
+  max-width: none;
+}
+
+.gt-frm__invite-card .rg-scr__wrap { min-height: 136px; }
+
+/* Stepper, pricing matrix and FAQ were all measured for the docs card. */
+.gt-frm__steps .rg-stp,
+.gt-frm__pricing .rg-ppm,
+.gt-frm__faq .rg-faq {
+  --ppm-shell: var(--frm-raise);
+  --ppm-recess: var(--frm-bg);
+  --ppm-muted: var(--frm-muted);
+  max-width: none;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* The matrix is a fixed two-column grid for the card. Three tiers on a page
+   want three columns, and the cards want real padding and type. */
+.gt-frm__pricing .rg-ppm__grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 18px);
+}
+
+.gt-frm__pricing .rg-ppm__card {
+  padding: clamp(20px, 2.2vw, 28px);
+  background: var(--frm-surface);
+  box-shadow: inset 0 0 0 1px var(--frm-line);
+}
+
+.gt-frm__pricing .rg-ppm__name {
+  font-size: clamp(14px, 1.5vw, 17px);
+  letter-spacing: -0.015em;
+}
+
+.gt-frm__pricing .rg-ppm__price {
+  font-family: var(--frm-display);
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
+.gt-frm__pricing .rg-ppm__list { font-size: 13px; line-height: 1.7; }
+.gt-frm__pricing .rg-ppm__cta { padding-block: 9px; font-size: 12.5px; }
+
+@media (max-width: 860px) {
+  .gt-frm__pricing .rg-ppm__grid { grid-template-columns: 1fr; }
+}
+
+/* CTA banner and footer run the full shell */
+.gt-frm__cta .rg-ctb {
+  max-width: none;
+  border: 1px solid var(--frm-line);
+  background: var(--frm-raise);
+}
+
+.gt-frm .rg-fb {
+  max-width: none;
+  border-inline: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  background: var(--frm-bg);
+}
+
+.gt-frm .rg-fb > * {
+  max-width: var(--frm-shell);
+  margin-inline: auto;
+  padding-inline: var(--frm-gutter);
+}
+
+/* ---------------------------------------------------------- responsive */
+
+@media (max-width: 900px) {
+  .gt-frm__invite { grid-template-columns: 1fr; }
+  .gt-frm__invite-card { justify-self: start; }
+}
+
+@media (max-width: 640px) {
+  .gt-frm__caps { grid-template-columns: 1fr; }
+  .gt-frm__cap { min-height: 0; }
+  .gt-frm__herostats { gap: 20px 30px; }
+}
+
+/* ------------------------------------------------------ reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-frm__ticker-track { animation: none; }
+  .gt-frm__cap,
+  .gt-frm__btn,
+  .gt-frm__navcta { transition: none; }
+  .gt-frm__cap:hover,
+  .gt-frm__btn--primary:hover,
+  .gt-frm__navcta:hover { transform: none; }
+}

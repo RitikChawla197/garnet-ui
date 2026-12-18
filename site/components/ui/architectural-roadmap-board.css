@@ -1,0 +1,195 @@
+/* architectural-roadmap-board — a public roadmap whose cards reorder as they are voted. */
+.rg-arb {
+  --arb-surface: #18181b;
+  --arb-raise: #1e1e24;
+  --arb-recess: #121214;
+  --arb-border: rgba(255, 255, 255, 0.09);
+  --arb-line: rgba(255, 255, 255, 0.055);
+  --arb-fg: #ededef;
+  --arb-muted: #9898a2;
+  --arb-dim: #6e6e78;
+  --arb-accent: var(--accent, #c01c3c);
+  --arb-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  display: grid;
+  gap: 0;
+  width: 100%;
+  max-width: 920px;
+  border: 1px solid var(--arb-border);
+  border-radius: 14px;
+  background: var(--arb-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 22px -14px rgba(0, 0, 0, 0.6);
+  color: var(--arb-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+.rg-arb__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--arb-line);
+}
+
+.rg-arb__title { font-size: 13px; font-weight: 560; letter-spacing: -0.01em; }
+
+.rg-arb__total {
+  font-family: var(--arb-mono);
+  font-size: 11px;
+  color: var(--arb-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.rg-arb__cols { display: grid; }
+
+.rg-arb__col {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 12px;
+  border-right: 1px solid var(--arb-line);
+  min-width: 0;
+}
+
+.rg-arb__col:last-child { border-right: 0; }
+
+.rg-arb__col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-arb__col-title {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--arb-muted);
+}
+
+.rg-arb__col-count {
+  font-family: var(--arb-mono);
+  font-size: 10px;
+  color: var(--arb-dim);
+}
+
+.rg-arb__col-hint {
+  margin: -2px 0 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--arb-dim);
+}
+
+.rg-arb__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+.rg-arb__card {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--arb-line);
+  border-radius: 11px;
+  background: var(--arb-raise);
+}
+
+.rg-arb__vote {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1px;
+  height: fit-content;
+  padding: 5px 0 6px;
+  border: 1px solid var(--arb-border);
+  border-radius: 8px;
+  background: var(--arb-recess);
+  color: var(--arb-dim);
+  font: inherit;
+  cursor: pointer;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.rg-arb__vote:hover { color: var(--arb-fg); border-color: rgba(255, 255, 255, 0.2); }
+
+.rg-arb__vote[data-on="true"] {
+  color: var(--arb-accent);
+  border-color: color-mix(in srgb, var(--arb-accent) 46%, transparent);
+  background: color-mix(in srgb, var(--arb-accent) 13%, transparent);
+}
+
+.rg-arb__vote:focus-visible { outline: 2px solid var(--arb-accent); outline-offset: 2px; }
+
+.rg-arb__caret { font-size: 8px; line-height: 1; }
+
+.rg-arb__count {
+  font-family: var(--arb-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.rg-arb__body { display: grid; gap: 5px; min-width: 0; }
+
+.rg-arb__card-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 540;
+  letter-spacing: -0.01em;
+  line-height: 1.32;
+}
+
+.rg-arb__detail {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--arb-muted);
+}
+
+.rg-arb__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+.rg-arb__cat {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  font-family: var(--arb-mono);
+  font-size: 9.5px;
+  color: var(--arb-muted);
+}
+
+.rg-arb__eta {
+  font-family: var(--arb-mono);
+  font-size: 9.5px;
+  color: var(--arb-dim);
+}
+
+.rg-arb__empty {
+  padding: 10px 2px;
+  font-size: 11px;
+  color: var(--arb-dim);
+  font-style: italic;
+}
+
+html.light .rg-arb {
+  --arb-surface: #ffffff;
+  --arb-raise: #fafafa;
+  --arb-recess: #f4f4f5;
+  --arb-border: rgba(0, 0, 0, 0.1);
+  --arb-line: rgba(0, 0, 0, 0.07);
+  --arb-fg: #1a1a1e;
+  --arb-muted: #5f5f6b;
+  --arb-dim: #84848f;
+}
+
+html.light .rg-arb__cat { background: rgba(0, 0, 0, 0.045); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
+
+@media (max-width: 760px) {
+  .rg-arb__cols { grid-template-columns: 1fr !important; }
+  .rg-arb__col { border-right: 0; border-bottom: 1px solid var(--arb-line); }
+  .rg-arb__col:last-child { border-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-arb__vote { transition: none; }
+}

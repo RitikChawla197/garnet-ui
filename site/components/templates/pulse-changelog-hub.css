@@ -1,0 +1,237 @@
+/* Pulse — changelog & release hub. A content page, not an app shell: a sticky
+   page tracker beside a long column of releases, roadmap, milestones and FAQ. */
+
+.gt-pls {
+  --pls-bg: #090c0a;
+  --pls-surface: #0f1411;
+  --pls-raise: #141a16;
+  --pls-fg: #eaf2ec;
+  --pls-muted: #94a399;
+  --pls-dim: #626f67;
+  --pls-line: rgba(234, 242, 236, 0.1);
+  --pls-line-soft: rgba(234, 242, 236, 0.055);
+  --pls-accent: #22c55e;
+
+  --accent: #22c55e;
+
+  --pls-sans: var(--sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
+  --pls-display: var(--display, ui-sans-serif, system-ui, sans-serif);
+  --pls-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+
+  --pls-shell: 760px;
+  --pls-gutter: clamp(20px, 5vw, 44px);
+
+  position: relative;
+  background: var(--pls-bg);
+  color: var(--pls-fg);
+  font-family: var(--pls-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.gt-pls__shell {
+  width: 100%;
+  max-width: var(--pls-shell);
+  margin-inline: auto;
+  padding-inline: var(--pls-gutter);
+}
+
+/* ------------------------------------------------------------------- nav */
+
+.gt-pls__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--pls-display);
+  font-size: 15px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
+.gt-pls__brand-mark {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--pls-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pls-accent) 22%, transparent);
+}
+
+.gt-pls__navcta {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: var(--pls-accent);
+  color: #04200f;
+  font-size: 12.5px;
+  font-weight: 580;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: filter 180ms ease, transform 180ms ease;
+}
+
+.gt-pls__navcta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.gt-pls__navcta:focus-visible { outline: 2px solid var(--pls-accent); outline-offset: 3px; }
+
+/* ------------------------------------------------------------------ hero */
+
+.gt-pls__hero {
+  padding-top: clamp(112px, 15vw, 168px);
+  padding-bottom: clamp(36px, 5vw, 60px);
+  border-bottom: 1px solid var(--pls-line-soft);
+}
+
+.gt-pls__h1 {
+  margin: clamp(20px, 2.8vw, 30px) 0 0;
+  max-width: 18ch;
+  font-family: var(--pls-display);
+  font-size: clamp(32px, 5.4vw, 60px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+
+.gt-pls__lede {
+  margin: clamp(18px, 2.4vw, 26px) 0 0;
+  max-width: 58ch;
+  font-size: clamp(14.5px, 1.4vw, 16.5px);
+  line-height: 1.62;
+  color: var(--pls-muted);
+}
+
+.gt-pls__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(22px, 4vw, 52px);
+  margin: clamp(30px, 4.4vw, 48px) 0 0;
+  padding-top: clamp(20px, 2.8vw, 28px);
+  border-top: 1px solid var(--pls-line-soft);
+}
+
+.gt-pls__stats > div { display: grid; gap: 4px; }
+
+.gt-pls__stats dt {
+  font-family: var(--pls-display);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.gt-pls__stats dd {
+  margin: 0;
+  font-family: var(--pls-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pls-dim);
+}
+
+/* ------------------------------------------------------------------ body */
+
+.gt-pls__body { position: relative; }
+
+.gt-pls__tracker {
+  position: fixed;
+  top: 50%;
+  right: clamp(12px, 2.4vw, 30px);
+  z-index: 20;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+.gt-pls__content { min-width: 0; }
+
+/* --------------------------------------------------------------- sections */
+
+.gt-pls__section { padding-block: clamp(52px, 7vw, 92px); }
+
+.gt-pls__section--roadmap,
+.gt-pls__section--faq {
+  border-block: 1px solid var(--pls-line-soft);
+  background: var(--pls-surface);
+}
+
+.gt-pls__sechead { margin-bottom: clamp(26px, 3.6vw, 40px); }
+
+.gt-pls__secindex {
+  display: block;
+  margin-bottom: 11px;
+  font-family: var(--pls-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--pls-accent);
+}
+
+.gt-pls__sectitle {
+  margin: 0;
+  font-family: var(--pls-display);
+  font-size: clamp(25px, 3.8vw, 40px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.036em;
+}
+
+.gt-pls__seclede {
+  margin: 14px 0 0;
+  max-width: 56ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--pls-muted);
+}
+
+.gt-pls__beam { margin-top: 4px; }
+
+/* =========================================================================
+   Page-scale overrides
+   ========================================================================= */
+
+.gt-pls .rg-icf,
+.gt-pls .rg-mbt,
+.gt-pls .rg-faq {
+  max-width: none;
+  width: 100%;
+}
+
+/* the roadmap is wider than the reading column, so it breaks out of it */
+.gt-pls__section--roadmap .gt-pls__shell { max-width: 1120px; }
+.gt-pls__section--roadmap .rg-arb { max-width: none; }
+
+/* these sit on the page rather than in their own card */
+.gt-pls .rg-mbt,
+.gt-pls .rg-faq {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* footer runs the full width with its own inner measure */
+.gt-pls .rg-fb {
+  max-width: none;
+  border-inline: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  background: var(--pls-surface);
+}
+
+.gt-pls .rg-fb > * {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: var(--pls-gutter);
+}
+
+/* ---------------------------------------------------------- responsive */
+
+@media (max-width: 1280px) {
+  .gt-pls__tracker { display: none; }
+}
+
+@media (max-width: 640px) {
+  .gt-pls__stats { gap: 18px 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-pls__navcta { transition: none; }
+  .gt-pls__navcta:hover { transform: none; }
+}
