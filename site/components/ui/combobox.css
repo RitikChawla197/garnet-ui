@@ -215,3 +215,14 @@
     animation-duration: 2s;
   }
 }
+
+/* Keyboard focus ring — these controls set outline:none above. */
+.rg-cb__input:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: -2px;
+}
+
+.rg-cb__opt:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: -2px;
+}

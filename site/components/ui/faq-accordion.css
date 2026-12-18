@@ -216,3 +216,19 @@
   font-weight: 600;
   cursor: pointer;
 }
+
+/* Keyboard focus ring — these controls set outline:none above. */
+.rg-faq__input:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: -2px;
+}
+
+.rg-faq__tab:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: 2px;
+}
+
+.rg-faq__trigger:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: -2px;
+}

@@ -205,3 +205,9 @@
 [data-theme="light"] .rg-lbw:not(.dark *) .rg-lbw__lane {
   background: rgba(0, 0, 0, 0.07);
 }
+
+/* Keyboard focus ring — these controls set outline:none above. */
+.rg-lbw__row:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: -2px;
+}

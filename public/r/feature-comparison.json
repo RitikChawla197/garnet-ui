@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "feature-comparison",
+  "type": "registry:ui",
   "title": "Feature Comparison",
   "description": "Product-vs-competitor matrix with animated checkmarks, partial pills, and row-advantage filtering.",
   "dependencies": [

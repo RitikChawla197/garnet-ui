@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "liquid-tooltip",
+  "type": "registry:ui",
   "title": "Liquid Tooltip",
   "description": "A pointer-tracking tooltip that glides and tilts smoothly with your cursor.",
   "dependencies": [

@@ -48,7 +48,6 @@
   border-radius: 16px;
   corner-shape: squircle;
   backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
   overflow: hidden;
   display: flex;
   flex-direction: column;

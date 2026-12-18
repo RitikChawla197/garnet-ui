@@ -21,7 +21,7 @@
   background: var(--lvp-shell);
   color: var(--lvp-fg);
   box-shadow: var(--lvp-shadow);
-  transition: box-shadow 0.45s ease, background 0.45s ease;
+  transition: box-shadow 0.45s ease;
 }
 
 .rg-lvp[data-tone="up"] {

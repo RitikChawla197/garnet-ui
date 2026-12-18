@@ -247,3 +247,9 @@
 [data-theme="light"] .rg-policy:not(.dark *) .rg-policy__btn--submit:hover {
   background: #27272a;
 }
+
+/* Keyboard focus ring — these controls set outline:none above. */
+.rg-policy__input:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: -2px;
+}

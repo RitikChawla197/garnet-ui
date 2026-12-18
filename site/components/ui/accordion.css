@@ -101,3 +101,9 @@
   line-height: 1.44;
   color: var(--acc-muted);
 }
+
+/* Keyboard focus ring — these controls set outline:none above. */
+.rg-acc__trigger:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: -2px;
+}

@@ -31,7 +31,6 @@
   height: 100%;
   display: block;
   mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, #000 50%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, #000 50%, transparent 100%);
 }
 
 .rg-igp__cell {

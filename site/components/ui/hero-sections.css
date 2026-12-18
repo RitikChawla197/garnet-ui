@@ -161,3 +161,9 @@
   font-size: 10.5px;
   color: var(--hs-muted);
 }
+
+/* Keyboard focus ring — these controls set outline:none above. */
+.rg-hs__btn:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: 2px;
+}

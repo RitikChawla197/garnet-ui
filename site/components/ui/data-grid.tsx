@@ -318,7 +318,28 @@ export function DataGrid<T extends Record<string, string | number>>({
                   key={col.key}
                   className="rg-dg__th"
                   data-align={col.align}
+                  role={col.sortable ? "button" : undefined}
+                  tabIndex={col.sortable ? 0 : undefined}
+                  aria-sort={
+                    col.sortable
+                      ? sorted
+                        ? sortDir === "asc"
+                          ? "ascending"
+                          : "descending"
+                        : "none"
+                      : undefined
+                  }
                   onClick={() => toggleSort(col.key, col.sortable)}
+                  onKeyDown={
+                    col.sortable
+                      ? (e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault()
+                            toggleSort(col.key, col.sortable)
+                          }
+                        }
+                      : undefined
+                  }
                 >
                   <span className="rg-dg__th-label">{col.label}</span>
                   {sorted && (

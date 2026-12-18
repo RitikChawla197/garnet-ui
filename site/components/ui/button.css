@@ -39,7 +39,6 @@
   cursor: pointer;
   outline: none;
   user-select: none;
-  -webkit-user-select: none;
   transition: background-color 0.18s ease, box-shadow 0.18s ease, opacity 0.16s ease;
   will-change: transform;
 }
@@ -266,6 +265,8 @@
   --bn-pad-x: 13px;
   --bn-fs: 13px;
   --bn-radius: 11px;
+  --del-inset: 4px;
+  --del-act: 24px;
 
   position: relative;
   display: inline-flex;
@@ -282,7 +283,6 @@
     0 6px 18px -8px rgba(220, 38, 38, 0.56);
   overflow: hidden;
   user-select: none;
-  -webkit-user-select: none;
   transition: background-color 180ms ease, box-shadow 180ms ease;
 }
 
@@ -290,7 +290,9 @@
   --bn-h: 32px;
   --bn-pad-x: 11px;
   --bn-fs: 12px;
-  --bn-radius: 9px;
+  --bn-radius: 10px;
+  --del-inset: 4px;
+  --del-act: 20px;
 }
 
 .rg-del.rg-btn--lg {
@@ -298,6 +300,8 @@
   --bn-pad-x: 17px;
   --bn-fs: 14px;
   --bn-radius: 13px;
+  --del-inset: 5px;
+  --del-act: 28px;
 }
 
 .rg-del[data-status="deleted"] {
@@ -307,7 +311,16 @@
     0 6px 18px -8px rgba(5, 150, 105, 0.56);
 }
 
+.rg-del__track {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  width: max-content;
+}
+
 .rg-del__trigger {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -322,10 +335,7 @@
   letter-spacing: -0.01em;
   cursor: pointer;
   outline: none;
-}
-
-.rg-del[data-open="on"] .rg-del__trigger {
-  padding: 0 9px;
+  flex: none;
 }
 
 .rg-del__trigger:focus-visible {
@@ -339,45 +349,56 @@
   white-space: nowrap;
 }
 
+.rg-del__panel-wrap {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding-right: var(--del-inset);
+  flex: none;
+}
+
 .rg-del__panel {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  height: calc(100% - 6px);
-  margin-right: 3px;
-  padding: 0 4px;
-  border-radius: calc(var(--bn-radius) - 3px);
-  background: rgba(0, 0, 0, 0.24);
-  overflow: hidden;
+  gap: 3px;
+  height: calc(var(--bn-h) - (var(--del-inset) * 2));
+  padding: 2px;
+  border-radius: calc(var(--bn-radius) - var(--del-inset) + 1px);
+  background: rgba(0, 0, 0, 0.26);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  flex: none;
 }
 
 .rg-del__act {
   display: inline-grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: var(--del-act);
+  height: var(--del-act);
+  padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: calc(var(--bn-radius) - var(--del-inset) - 1px);
   color: #ffffff;
   cursor: pointer;
   outline: none;
-  transition: background-color 140ms ease;
+  flex: none;
+  transition: background-color 140ms ease, transform 120ms ease;
 }
 
 .rg-del__act--yes {
-  background: rgba(255, 255, 255, 0.94);
+  background: #ffffff;
   color: #b91c1c;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
 }
 
 .rg-del__act--yes:hover {
-  background: #ffffff;
+  background: #fef2f2;
 }
 
 .rg-del__act--no {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
 }
 
 .rg-del__act--no:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.28);
 }

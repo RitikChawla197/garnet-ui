@@ -1,0 +1,149 @@
+/* cta-banner — Specular grid conversion closer with coordinated peer-push CTAs. */
+.rg-ctb {
+  --ctb-shell: #141416;
+  --ctb-recess: #0d0d10;
+  --ctb-raise: #242429;
+  --ctb-fg: #ededef;
+  --ctb-muted: #868593;
+  --ctb-grid: rgba(255, 255, 255, 0.045);
+  --ctb-accent: var(--accent, #c01c3c);
+  --ctb-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    0 14px 32px -14px rgba(0, 0, 0, 0.7);
+
+  position: relative;
+  width: 100%;
+  padding: 18px 16px;
+  border-radius: 18px;
+  corner-shape: squircle;
+  background: var(--ctb-shell);
+  color: var(--ctb-fg);
+  box-shadow: var(--ctb-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-ctb__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--ctb-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ctb-grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(circle at 50% 45%, black 18%, transparent 80%);
+  pointer-events: none;
+}
+
+.rg-ctb__glow {
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  width: 220px;
+  height: 100px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--ctb-accent) 26%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.rg-ctb__eyebrow {
+  position: relative;
+  z-index: 1;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ctb-accent);
+}
+
+.rg-ctb__title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  color: var(--ctb-fg);
+}
+
+.rg-ctb__sub {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 290px;
+  font-size: 11px;
+  line-height: 1.42;
+  color: var(--ctb-muted);
+}
+
+.rg-ctb__actions {
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.rg-ctb__btn {
+  padding: 6.5px 13px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rg-ctb__btn--pri {
+  background: var(--ctb-accent);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 6px 16px -6px color-mix(in srgb, var(--ctb-accent) 60%, transparent);
+}
+
+.rg-ctb__btn--sec {
+  background: var(--ctb-raise);
+  color: var(--ctb-fg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.rg-ctb__note {
+  position: relative;
+  z-index: 1;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--ctb-accent);
+}
+
+html.light .rg-ctb:not(.card__stage *):not(.bento__stage *),
+[data-theme="light"] .rg-ctb:not(.card__stage *):not(.bento__stage *) {
+  --ctb-shell: #ffffff;
+  --ctb-recess: #f4f4f9;
+  --ctb-raise: #f4f4f8;
+  --ctb-fg: #18181b;
+  --ctb-muted: #6c6b78;
+  --ctb-grid: rgba(0, 0, 0, 0.045);
+  --ctb-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.055),
+    0 2px 6px rgba(0, 0, 0, 0.05),
+    0 12px 26px -10px rgba(0, 0, 0, 0.09),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+html.light .rg-ctb:not(.card__stage *):not(.bento__stage *) .rg-ctb__btn--sec,
+[data-theme="light"] .rg-ctb:not(.card__stage *):not(.bento__stage *) .rg-ctb__btn--sec {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.09);
+}

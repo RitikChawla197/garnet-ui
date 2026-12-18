@@ -1,0 +1,118 @@
+/* logo-wall — Minimal monochrome customer proof grid with focus dimming. */
+.rg-lwg {
+  --lwg-shell: #141416;
+  --lwg-recess: #0d0d10;
+  --lwg-raise: #202024;
+  --lwg-fg: #ededef;
+  --lwg-muted: #868593;
+  --lwg-accent: var(--accent, #c01c3c);
+  --lwg-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 10px 26px -14px rgba(0, 0, 0, 0.65);
+
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: var(--lwg-shell);
+  color: var(--lwg-fg);
+  box-shadow: var(--lwg-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-lwg__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-lwg__eyebrow {
+  font-size: 10.5px;
+  font-weight: 560;
+  color: var(--lwg-muted);
+}
+
+.rg-lwg__meta {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--lwg-accent);
+}
+
+.rg-lwg__grid {
+  display: grid;
+  gap: 6px;
+}
+
+.rg-lwg__tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4.5px;
+  padding: 9px 4px;
+  border-radius: 10px;
+  background: var(--lwg-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+  color: var(--lwg-fg);
+  cursor: default;
+  transition: opacity 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.rg-lwg__tile[data-dim="on"] {
+  opacity: 0.45;
+}
+
+.rg-lwg__tile[data-active="on"] {
+  background: var(--lwg-raise);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--lwg-accent) 40%, rgba(255, 255, 255, 0.14));
+}
+
+.rg-lwg__mark {
+  display: inline-flex;
+  color: var(--lwg-muted);
+  transition: color 160ms ease;
+}
+
+.rg-lwg__tile[data-active="on"] .rg-lwg__mark {
+  color: var(--lwg-accent);
+}
+
+.rg-lwg__name {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.light .rg-lwg:not(.card__stage *):not(.bento__stage *),
+[data-theme="light"] .rg-lwg:not(.card__stage *):not(.bento__stage *) {
+  --lwg-shell: #ffffff;
+  --lwg-recess: #f4f4f9;
+  --lwg-raise: #ffffff;
+  --lwg-fg: #18181b;
+  --lwg-muted: #6c6b78;
+  --lwg-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.055),
+    0 2px 6px rgba(0, 0, 0, 0.05),
+    0 8px 20px -8px rgba(0, 0, 0, 0.08),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+html.light .rg-lwg:not(.card__stage *):not(.bento__stage *) .rg-lwg__tile,
+[data-theme="light"] .rg-lwg:not(.card__stage *):not(.bento__stage *) .rg-lwg__tile {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07);
+}
+
+html.light .rg-lwg:not(.card__stage *):not(.bento__stage *) .rg-lwg__tile[data-active="on"],
+[data-theme="light"] .rg-lwg:not(.card__stage *):not(.bento__stage *) .rg-lwg__tile[data-active="on"] {
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.06),
+    inset 0 0 0 1px color-mix(in srgb, var(--lwg-accent) 44%, rgba(0, 0, 0, 0.1));
+}

@@ -131,7 +131,7 @@ export function PasswordStrength({
             aria-pressed={visible}
             tabIndex={0}
           >
-            <Eye off={visible} reduce={reduce} />
+            <Eye off={!visible} reduce={reduce} />
           </button>
         )}
       </div>

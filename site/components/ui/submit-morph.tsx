@@ -72,7 +72,7 @@ export function SubmitMorph({
   const body =
     status === "loading" ? (
       <>
-        <Spinner size={18} variant="orbit" />
+        <Spinner size={18} variant="comet" tone="current" />
         {!collapse && <span className="rg-sub__label">{children}</span>}
       </>
     ) : status === "success" ? (

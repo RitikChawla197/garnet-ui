@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "switch-toggle",
+  "type": "registry:ui",
   "title": "Switch / Toggle",
   "description": "Binary switch control with tactile spring thumb travel and built-in async loading spinner.",
   "dependencies": [

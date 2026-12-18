@@ -1,0 +1,1348 @@
+/* solaris-ai-workforce — Exact shadcn Solaris palette (#0A0A0A + #0065FC) powered by customized Garnet UI components. */
+.gt-sol {
+  --bg: #0a0a0a;
+  --fg: #fafafa;
+  --muted: #a1a1a1;
+  --border: rgba(255, 255, 255, 0.1);
+  --accent: #0065fc;
+  --accent-dim: rgba(0, 101, 252, 0.25);
+  --primary-fg: #eff6ff;
+
+  position: relative;
+  min-height: 100vh;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans, "Geist"), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.gt-sol ::selection {
+  background: rgba(0, 101, 252, 0.3);
+  color: #ffffff;
+}
+
+/* Volumetric Top-Down Hero Rays */
+.gt-sol__rays {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 920px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 48% at 50% 4%, rgba(0, 101, 252, 0.2), transparent 72%);
+}
+
+.gt-sol__rays-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Fixed Frosted Pill Navbar (max-w-5xl / 1024px) */
+.gt-sol__header {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  max-width: 1064px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.gt-sol__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 10px 7px 16px;
+  border-radius: 14px;
+  background: rgba(38, 38, 38, 0.14);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.gt-sol__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.gt-sol__brand--lg {
+  font-size: 18px;
+}
+
+.gt-sol__links {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gt-sol__link {
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #fafafa;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.gt-sol__link:hover,
+.gt-sol__link:focus-visible {
+  background: rgba(0, 101, 252, 0.2);
+  outline: none;
+}
+
+.gt-sol__link[data-active="on"] {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.gt-sol__nav-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gt-sol__login {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #fafafa;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 100ms ease;
+}
+
+.gt-sol__login:hover {
+  background: #262626;
+}
+
+.gt-sol__login:active,
+.gt-sol__get-started:active {
+  transform: translateY(1px);
+}
+
+.gt-sol__get-started {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--primary-fg);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, transform 100ms ease;
+}
+
+.gt-sol__get-started:hover {
+  background: rgba(0, 101, 252, 0.85);
+}
+
+.gt-sol__burger {
+  display: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--fg);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.gt-sol__drawer {
+  margin-top: 8px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(18, 18, 18, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.gt-sol__drawer-link {
+  padding: 6px 4px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.gt-sol__main {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 112px 20px 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 92px;
+}
+
+.gt-sol__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 44px;
+}
+
+.gt-sol__hero-copy {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+/* Announcement Pill with BorderBeam wrapper */
+.gt-sol__ann-wrap {
+  position: relative;
+  display: inline-flex;
+  border-radius: 999px;
+}
+
+html .gt-sol.gt-sol .gt-sol__ann .rg-apb {
+  --apb-shell: transparent;
+  --apb-recess: var(--accent);
+  --apb-fg: #fafafa;
+  --apb-muted: rgba(250, 250, 250, 0.88);
+  --apb-accent: var(--accent);
+  background: linear-gradient(90deg, rgba(0, 101, 252, 0.04), rgba(0, 101, 252, 0.16), rgba(0, 101, 252, 0.28));
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+html .gt-sol.gt-sol .gt-sol__ann .rg-apb__badge {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+html .gt-sol.gt-sol .gt-sol__ann .rg-apb__dot {
+  display: none;
+}
+
+.gt-sol__word {
+  display: inline-block;
+  will-change: transform, filter, opacity;
+}
+
+.gt-sol__h1 {
+  margin: 0;
+  font-size: clamp(38px, 5.6vw, 60px);
+  line-height: 0.94;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  color: #fafafa;
+}
+
+.gt-sol__blue {
+  color: #0065fc;
+}
+
+.gt-sol__lead {
+  margin: 0;
+  max-width: 620px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.gt-sol__hero-ctas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.gt-sol__cta {
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.gt-sol__cta--pri {
+  background: var(--accent);
+  color: var(--primary-fg);
+}
+
+.gt-sol__cta--pri:hover {
+  background: rgba(0, 101, 252, 0.88);
+}
+
+.gt-sol__cta--sec {
+  background: rgba(255, 255, 255, 0.02);
+  color: #fafafa;
+  border: 1px solid var(--border);
+}
+
+.gt-sol__cta--sec:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* BrowserWindowMockup -> Solaris Dashboard + Animated ShineBorder + BorderBeam */
+.gt-sol__win {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+}
+
+.gt-sol__shine {
+  position: absolute;
+  inset: -1px;
+  border-radius: 17px;
+  padding: 1px;
+  background: radial-gradient(transparent, transparent, #0065fc, transparent, transparent);
+  background-size: 300% 300%;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+  animation: gtSolShine 14s linear infinite;
+}
+
+@keyframes gtSolShine {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+html .gt-sol.gt-sol .gt-sol__win .rg-bwm {
+  --bwm-shell: rgba(38, 38, 38, 0.5);
+  --bwm-recess: transparent;
+  --bwm-raise: #171717;
+  --bwm-fg: #fafafa;
+  --bwm-muted: #a1a1a1;
+  --bwm-accent: #0065fc;
+  --bwm-shadow: 0 28px 64px -24px rgba(0, 0, 0, 0.85);
+  position: relative;
+  z-index: 1;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+}
+
+html .gt-sol.gt-sol .gt-sol__win .rg-bwm__chrome {
+  padding: 10px 14px;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+html .gt-sol.gt-sol .gt-sol__win .rg-bwm__dots span {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+html .gt-sol.gt-sol .gt-sol__win .rg-bwm__body {
+  padding: 10px;
+}
+
+.gt-sol__win .rg-beam {
+  z-index: 2;
+}
+
+.gt-sol__ws {
+  display: grid;
+  grid-template-columns: 196px 1fr;
+  border-radius: 10px;
+  background: #0a0a0a;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.gt-sol__sb {
+  padding: 16px 14px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.gt-sol__sb-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.gt-sol__sb-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gt-sol__sb-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  color: #a1a1a1;
+}
+
+.gt-sol__sb-list li[data-active="on"] {
+  background: #171717;
+  color: #fafafa;
+  font-weight: 560;
+}
+
+.gt-sol__sb-cnt {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #262626;
+  color: #a1a1a1;
+}
+
+.gt-sol__ws-main {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.gt-sol__ws-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gt-sol__search {
+  width: 240px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  color: #737373;
+}
+
+.gt-sol__user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #a1a1a1;
+}
+
+.gt-sol__user-av {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #262626;
+  color: #fafafa;
+  font-size: 10px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gt-sol__greet {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gt-sol__greet h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fafafa;
+}
+
+.gt-sol__ws-btns {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.gt-sol__ws-btn {
+  padding: 6px 11px;
+  border-radius: 7px;
+  background: #121212;
+  border: 1px solid var(--border);
+  color: #a1a1a1;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.gt-sol__ws-btn:hover {
+  color: #fafafa;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.gt-sol__kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+html .gt-sol.gt-sol .gt-sol__kpis .rg-lvp {
+  --lvp-shell: #121212;
+  --lvp-recess: #171717;
+  --lvp-fg: #fafafa;
+  --lvp-muted: #a1a1a1;
+  --lvp-accent: #0065fc;
+  --lvp-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+
+html .gt-sol.gt-sol .gt-sol__kpis .rg-lvp__live,
+html .gt-sol.gt-sol .gt-sol__kpis .rg-lvp__dot-wrap {
+  display: none;
+}
+
+.gt-sol__ws-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 12px;
+}
+
+html .gt-sol.gt-sol .gt-sol__chart .rg-acd {
+  --acd-shell: #121212;
+  --acd-recess: #0a0a0a;
+  --acd-fg: #fafafa;
+  --acd-muted: #a1a1a1;
+  --acd-accent: #e5e5e5;
+  --acd-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+html .gt-sol.gt-sol .gt-sol__contracts .rg-dg {
+  --dg-shell: #121212;
+  --dg-recess: #0a0a0a;
+  --dg-raise: #171717;
+  --dg-fg: #fafafa;
+  --dg-muted: #a1a1a1;
+  --dg-accent: #0065fc;
+  --dg-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+/* LogoWall -> Seamless Borderless Solaris Proof Matrix */
+.gt-sol__logos {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.gt-sol__logo {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #d4d4d4;
+  opacity: 0.72;
+  transition: opacity 180ms ease, color 180ms ease;
+}
+
+.gt-sol__logo:hover {
+  opacity: 1;
+  color: #fafafa;
+}
+
+.gt-sol__sec {
+  width: 100%;
+  scroll-margin-top: 96px;
+}
+
+.gt-sol__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.gt-sol__eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.gt-sol__h2 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #fafafa;
+  text-align: center;
+}
+
+.gt-sol__bento-intro .gt-sol__h2 {
+  text-align: left;
+}
+
+.gt-sol__sub {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.gt-sol__sub--center {
+  max-width: 540px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.gt-sol__text-link {
+  display: inline-flex;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Bento 2x2 + Mouse-Tracked Radial Spotlight Glow */
+.gt-sol__bento-layout {
+  display: grid;
+  grid-template-columns: 0.4fr 0.6fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.gt-sol__bento-intro {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.gt-sol__bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.gt-sol__bento-card,
+html .gt-sol.gt-sol .gt-sol__caps .rg-foc__card,
+html .gt-sol.gt-sol .gt-sol__ucs .rg-foc__card {
+  position: relative;
+  border-radius: 16px;
+  background: #0a0a0a;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color 180ms ease, box-shadow 220ms ease;
+}
+
+/* Cursor-tracked inner surface spotlight & border ring halo */
+.gt-sol__bento-card::before,
+html .gt-sol.gt-sol .gt-sol__caps .rg-foc__card::before,
+html .gt-sol.gt-sol .gt-sol__ucs .rg-foc__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(110, 168, 255, 0.85),
+    rgba(0, 101, 252, 0.55) 45%,
+    transparent 74%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+  z-index: 2;
+}
+
+.gt-sol__bento-card::after,
+html .gt-sol.gt-sol .gt-sol__caps .rg-foc__card::after,
+html .gt-sol.gt-sol .gt-sol__ucs .rg-foc__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 101, 252, 0.1),
+    transparent 72%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+  z-index: 0;
+}
+
+.gt-sol__bento-card:hover::before,
+.gt-sol__bento-card:hover::after,
+html .gt-sol.gt-sol .gt-sol__caps .rg-foc__card:hover::before,
+html .gt-sol.gt-sol .gt-sol__caps .rg-foc__card:hover::after,
+html .gt-sol.gt-sol .gt-sol__ucs .rg-foc__card:hover::before,
+html .gt-sol.gt-sol .gt-sol__ucs .rg-foc__card:hover::after {
+  opacity: 1;
+}
+
+.gt-sol__bento-card > *,
+html .gt-sol.gt-sol .gt-sol__caps .rg-foc__card > *,
+html .gt-sol.gt-sol .gt-sol__ucs .rg-foc__card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.gt-sol__bento-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gt-sol__bento-head h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.gt-sol__bento-head p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.gt-sol__checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #6ea8ff;
+}
+
+.gt-sol__bento-viz .rg-obc,
+.gt-sol__bento-viz .rg-ilm,
+.gt-sol__bento-viz .rg-anb,
+.gt-sol__bento-viz .rg-wfb {
+  --obc-accent: #0065fc;
+  --ilm-accent: #0065fc;
+  --anb-accent: #0065fc;
+  --wfb-accent: #0065fc;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Capabilities & Use Cases Cards Customized to Exact Solaris Tokens */
+html .gt-sol.gt-sol .gt-sol__caps .rg-foc,
+html .gt-sol.gt-sol .gt-sol__ucs .rg-foc {
+  --foc-shell: #0a0a0a;
+  --foc-recess: #262626;
+  --foc-raise: #0d0d10;
+  --foc-fg: #ffffff;
+  --foc-muted: #a1a1a1;
+  --foc-accent: #0065fc;
+  gap: 16px;
+}
+
+html .gt-sol.gt-sol .gt-sol__caps .rg-foc__card,
+html .gt-sol.gt-sol .gt-sol__ucs .rg-foc__card {
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+html .gt-sol.gt-sol .gt-sol__caps .rg-foc__icon {
+  width: 34px;
+  height: 34px;
+  background: #262626;
+  color: #fafafa;
+  box-shadow: none;
+  transition: color 180ms ease;
+}
+
+html .gt-sol.gt-sol .gt-sol__caps .rg-foc__card[data-active="on"] .rg-foc__icon,
+html .gt-sol.gt-sol .gt-sol__caps .rg-foc__card:hover .rg-foc__icon {
+  color: #0065fc;
+}
+
+html .gt-sol.gt-sol .gt-sol__ucs .rg-foc__pill {
+  background: rgba(0, 101, 252, 0.2);
+  color: #fafafa;
+  box-shadow: none;
+}
+
+html .gt-sol.gt-sol .gt-sol__caps .rg-foc__title,
+html .gt-sol.gt-sol .gt-sol__ucs .rg-foc__title {
+  font-size: 16px;
+}
+
+html .gt-sol.gt-sol .gt-sol__caps .rg-foc__desc,
+html .gt-sol.gt-sol .gt-sol__ucs .rg-foc__desc {
+  font-size: 13px;
+}
+
+html .gt-sol.gt-sol .gt-sol__ucs .rg-foc__metric {
+  width: 100%;
+  padding-top: 12px;
+  margin-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  color: #0065fc;
+}
+
+/* Seamless Testimonials Band (10s auto-advance + subtle grid background) */
+.gt-sol__quote-band {
+  width: 100%;
+  padding: 56px 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #0a0a0a;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.gt-sol__quote-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+html .gt-sol.gt-sol .gt-sol__quote-band .rg-nqc {
+  --nqc-shell: transparent;
+  --nqc-recess: transparent;
+  --nqc-raise: transparent;
+  --nqc-fg: #ffffff;
+  --nqc-muted: rgba(255, 255, 255, 0.7);
+  --nqc-accent: #ffffff;
+  --nqc-grid: transparent;
+  --nqc-shadow: none;
+  padding: 0;
+  gap: 18px;
+}
+
+html .gt-sol.gt-sol .gt-sol__quote-band .rg-nqc__nums {
+  box-shadow: none;
+  gap: 14px;
+}
+
+html .gt-sol.gt-sol .gt-sol__quote-band .rg-nqc__num-bg {
+  box-shadow: inset 0 -2px 0 0 #ffffff;
+  border-radius: 0;
+}
+
+html .gt-sol.gt-sol .gt-sol__quote-band .rg-nqc__rail {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+html .gt-sol.gt-sol .gt-sol__quote-band .rg-nqc__quote {
+  font-size: clamp(19px, 2.4vw, 24px);
+  line-height: 1.4;
+}
+
+/* Pricing with Ambient Blue Radial Orbs */
+.gt-sol__pricing-sec {
+  position: relative;
+}
+
+.gt-sol__pricing-orbs {
+  position: absolute;
+  inset: -60px -80px -160px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+.gt-sol__orb {
+  position: absolute;
+  border-radius: 999px;
+  background: #0065fc;
+  filter: blur(110px);
+}
+
+.gt-sol__orb--top {
+  width: 480px;
+  height: 280px;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.08;
+}
+
+.gt-sol__orb--left {
+  width: 420px;
+  height: 280px;
+  bottom: 20px;
+  left: -40px;
+  opacity: 0.06;
+}
+
+.gt-sol__orb--right {
+  width: 420px;
+  height: 280px;
+  bottom: -20px;
+  right: -40px;
+  opacity: 0.1;
+}
+
+.gt-sol__pricing-sec > *:not(.gt-sol__pricing-orbs) {
+  position: relative;
+  z-index: 1;
+}
+
+.gt-sol__pricing-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+  margin-top: 12px;
+}
+
+.gt-sol__tier {
+  padding: 28px;
+  border-radius: 16px;
+  background: rgba(38, 38, 38, 0.5);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.gt-sol__tier-upper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gt-sol__tier-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fafafa;
+}
+
+.gt-sol__tier-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #a1a1a1;
+}
+
+.gt-sol__tier-price {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.gt-sol__tier-price strong {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.gt-sol__tier-price span {
+  font-size: 12.5px;
+  color: #a1a1a1;
+}
+
+.gt-sol__tier-hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  margin: 4px 0;
+}
+
+.gt-sol__tier-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: #a1a1a1;
+}
+
+.gt-sol__tier-list li::before {
+  content: "✓  ";
+  color: #0065fc;
+  font-weight: 700;
+}
+
+.gt-sol__tier-btn {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--primary-fg);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Customized Garnet UsagePricingCard -> Solid #0065FC Solaris Hero Card */
+.gt-sol__tier-pro {
+  display: flex;
+}
+
+html .gt-sol.gt-sol .gt-sol__tier-pro .rg-upc {
+  --upc-shell: #0065fc;
+  --upc-recess: transparent;
+  --upc-raise: rgba(255, 255, 255, 0.2);
+  --upc-fg: #eff6ff;
+  --upc-muted: rgba(255, 255, 255, 0.78);
+  --upc-accent: #ffffff;
+  --upc-shadow: none;
+  max-width: 100%;
+  width: 100%;
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  justify-content: space-between;
+  gap: 16px;
+}
+
+html .gt-sol.gt-sol .gt-sol__tier-pro .rg-upc__name {
+  font-size: 18px;
+}
+
+html .gt-sol.gt-sol .gt-sol__tier-pro .rg-upc__badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+html .gt-sol.gt-sol .gt-sol__tier-pro .rg-upc__price {
+  font-size: 36px;
+}
+
+html .gt-sol.gt-sol .gt-sol__tier-pro .rg-upc__slider-box {
+  padding: 6px 0 14px;
+  box-shadow: none;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 0;
+}
+
+html .gt-sol.gt-sol .gt-sol__tier-pro .rg-upc__track {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+html .gt-sol.gt-sol .gt-sol__tier-pro .rg-upc__dot {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+html .gt-sol.gt-sol .gt-sol__tier-pro .rg-upc__cta {
+  background: #ffffff;
+  color: #000000;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 13px;
+  box-shadow: none;
+}
+
+/* Seamless Borderless Closing CTA */
+.gt-sol__closing {
+  position: relative;
+  z-index: 1;
+  padding: 24px 0 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.gt-sol__closing-title {
+  margin: 0;
+  font-size: clamp(30px, 4.2vw, 44px);
+  line-height: 1.12;
+  font-weight: 760;
+  letter-spacing: -0.032em;
+  color: #fafafa;
+}
+
+/* Full-Bleed Architectural Solaris Footer with Masked 64px Grid */
+.gt-sol__footer {
+  position: relative;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.gt-sol__footer-gridbg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background-image:
+    linear-gradient(to right, #222222 1px, transparent 1px),
+    linear-gradient(to bottom, #222222 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000000 58%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000000 58%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gt-sol__footer-in {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 64px 24px 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
+}
+
+.gt-sol__footer-top {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.5fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.gt-sol__footer-brandcol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.gt-sol__footer-tag {
+  margin: 0;
+  max-width: 300px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.gt-sol__footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 2px;
+}
+
+.gt-sol__social-ico {
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 150ms ease;
+}
+
+.gt-sol__social-ico:hover {
+  color: #fafafa;
+}
+
+.gt-sol__footer-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-top: 4px;
+}
+
+.gt-sol__footer-head {
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #fafafa;
+}
+
+.gt-sol__footer-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.gt-sol__footer-list a {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.gt-sol__footer-list a:hover {
+  color: #fafafa;
+}
+
+.gt-sol__footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.gt-sol__seals {
+  max-width: 360px;
+  width: 100%;
+}
+
+html .gt-sol.gt-sol .gt-sol__seals .rg-csl {
+  --csl-shell: transparent;
+  --csl-recess: #2b2b2b;
+  --csl-raise: #343434;
+  --csl-fg: #ffffff;
+  --csl-muted: #d4d4d4;
+  --csl-accent: #0065fc;
+  --csl-shadow: none;
+  padding: 0;
+}
+
+html .gt-sol.gt-sol .gt-sol__seals .rg-csl__row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+html .gt-sol.gt-sol .gt-sol__seals .rg-csl__readout {
+  background: #171717;
+}
+
+.gt-sol__copy {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .gt-sol__ws,
+  .gt-sol__kpis,
+  .gt-sol__ws-split,
+  .gt-sol__bento-layout,
+  .gt-sol__bento-grid,
+  .gt-sol__pricing-grid,
+  .gt-sol__footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .gt-sol__bento-intro {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .gt-sol__links,
+  .gt-sol__login {
+    display: none;
+  }
+
+  .gt-sol__burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gt-sol__footer-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+}
+
+.gt-sol__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Centred Monthly / Annual control above the pricing grid */
+.gt-sol__billing-seg {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 26px auto 0;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(38, 38, 38, 0.45);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.gt-sol__billing-tab {
+  position: relative;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 8px 18px;
+  border-radius: 999px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  transition: color 180ms ease;
+}
+
+.gt-sol__billing-tab[data-active="on"] {
+  color: #fafafa;
+}
+
+.gt-sol__billing-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.gt-sol__billing-lbl {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.gt-sol__billing-off {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--primary-fg);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}

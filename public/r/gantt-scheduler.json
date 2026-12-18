@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "gantt-scheduler",
+  "type": "registry:ui",
   "title": "Gantt / Scheduler",
   "description": "Resource timeline grid with spring-animated task bars, schedule shifting, and dependency cues.",
   "dependencies": [

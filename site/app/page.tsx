@@ -4,6 +4,7 @@ import { HomeBento } from "@/components/HomeBento"
 import { SiteFooter } from "@/components/SiteFooter"
 import { Reveal } from "@/components/Motion"
 import { ENTRIES } from "@/content/catalogue"
+import { TEMPLATES } from "@/content/templates"
 
 const WHY_CARDS = [
   {
@@ -63,6 +64,34 @@ export default function Home() {
             </p>
 
             <HomeBento />
+          </section>
+        </Reveal>
+
+        <Reveal>
+          <section className="sec" id="templates">
+            <h2>Or start from a whole page.</h2>
+            <p className="sec__intro">
+              Templates assemble the same components into a finished layout. Nothing bespoke
+              underneath — open any file and it&apos;s the component you already know.
+            </p>
+
+            <div className="home-tpl">
+              {TEMPLATES.slice(0, 3).map((t) => (
+                <Link key={t.slug} href="/templates" className="home-tpl__card">
+                  <span className="home-tpl__shot">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={t.preview} alt={t.previewAlt} loading="lazy" />
+                  </span>
+                  <span className="home-tpl__meta">
+                    <strong>{t.title}</strong>
+                    <span>{t.tagline}</span>
+                  </span>
+                </Link>
+              ))}
+              <Link href="/templates" className="home-tpl__all">
+                All {TEMPLATES.length} templates →
+              </Link>
+            </div>
           </section>
         </Reveal>
 

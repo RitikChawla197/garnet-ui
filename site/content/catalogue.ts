@@ -538,25 +538,25 @@ export function Inbox({ items }: { items: Item[] }) {
     title: "Spinner",
     category: "Interaction",
     drop: "04",
-    tagline: "Signature faceted Garnet crystal, optical aperture, lattice, pendulum, orbital, and prism loaders.",
-    why: "Generic rotating border circles clash with precision interfaces. Garnet's custom SVG geometry pairs faceted crystal crowns, interlocking iris blades, coupled orbital beads, and prism refraction sparks cleanly from 16px buttons to hero stages.",
+    tagline: "Eight custom two-tone kinetic loaders tuned for crisp 16px inline buttons and 36px stages.",
+    why: "Generic rotating border circles feel lifeless. Garnet's custom loader set spans wave ticks, sonar rings, diagonal squircle matrices, gooey metaballs, twin orbital beads, horizon beams, gyro hairlines, and conic comet trails with full dark/light contrast.",
     interaction:
-      "Choose from six custom geometric loaders—Facet (counter-rotating emerald-cut crystal), Aperture (breathing 4-blade iris), Lattice (harmonic diamond shards), Pendulum (intersecting orbital jewels), Orbit (tapered arc + diamond core), and Prism (refraction star)—with instant pause alignment.",
-    dependencies: [],
+      "Switch between all eight custom designs—Vernier, Ripple, Matrix, Beads, Orbit Beads, Horizon, Gyro, and Comet—across 18px, 26px, and 36px scales, or click Pause to freeze cleanly.",
+    dependencies: ["motion"],
     credits: [
-      "Signature faceted Garnet crystal SVG loaders custom-crafted for Garnet UI",
+      "Custom two-tone kinetic SVG & CSS loaders built exclusively for Garnet UI",
     ],
     props: [
-      { name: "size", type: "number", def: "18", desc: "Pixel diameter of the spinner glyph." },
-      { name: "variant", type: '"facet" | "aperture" | "lattice" | "pendulum" | "orbit" | "prism"', def: '"facet"', desc: "Bespoke geometric loader design." },
-      { name: "paused", type: "boolean", def: "false", desc: "Halts animation cleanly in aligned state when work finishes." },
+      { name: "size", type: "number", def: "20", desc: "Pixel diameter of the loader glyph." },
+      { name: "variant", type: '"vernier" | "ripple" | "matrix" | "beads" | "orbit-beads" | "horizon" | "gyro" | "comet"', def: '"orbit-beads"', desc: "Custom kinetic loader style." },
+      { name: "paused", type: "boolean", def: "false", desc: "Halts animation cleanly when work settles." },
       { name: "label", type: "string", desc: "Accessible screen-reader status label; omit inside buttons that already announce state." },
       { name: "className", type: "string", desc: "Merged onto the root span." },
     ],
     usage: `import { Spinner } from "@/components/ui/spinner"
 
 export function Loading() {
-  return <Spinner size={24} variant="facet" label="Loading" />
+  return <Spinner size={24} variant="orbit-beads" label="Loading" />
 }`,
   },
   {
@@ -5173,6 +5173,219 @@ export function SharedBoard() {
 
 export function TraceStream() {
   return <AgentExecutionTimeline />
+}`,
+  },
+  {
+    slug: "announcement-pill",
+    title: "Announcement Pill",
+    category: "Marketing",
+    drop: "47",
+    tagline: "Specular hairline release pill with accent badge, hover sheen, and sliding arrow.",
+    why: "Hero sections need an unobtrusive launch announcement trigger that signals live releases without visual noise.",
+    interaction:
+      "Hover to sweep the specular glint across the pill and nudge the trailing arrow; switch label strings cleanly with blur-to-focus motion.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — Solaris hero release pill crafted with tactile minimalism",
+    ],
+    props: [
+      { name: "badge", type: "string", def: '"New"', desc: "Short status chip shown inside the left pill well." },
+      { name: "label", type: "string", desc: "Headline copy for the announcement release." },
+      { name: "href", type: "string", desc: "Optional anchor destination; renders a button when omitted." },
+      { name: "onClick", type: "() => void", desc: "Click handler when used interactively." },
+    ],
+    usage: `import { AnnouncementPill } from "@/components/ui/announcement-pill"
+
+export function ReleaseBadge() {
+  return <AnnouncementPill badge="New" label="Agent orchestration is live" />
+}`,
+  },
+  {
+    slug: "browser-window-mockup",
+    title: "Browser Window Mockup",
+    category: "Marketing",
+    drop: "47",
+    tagline: "Tactile macOS browser chrome housing interactive SaaS KPIs, telemetry bars, and activity rows.",
+    why: "Product landing heroes often flatten screenshots into static PNGs instead of interactive, theme-aware application previews.",
+    interaction:
+      "Switch workspace tabs inside the window chrome to re-animate telemetry bars and crossfade filtered agent activity rows.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — live light/dark SaaS app frame mockup",
+    ],
+    props: [
+      { name: "url", type: "string", def: '"app.solaris.ai/workspace"', desc: "Address displayed inside the center URL bar." },
+      { name: "title", type: "string", def: '"Dashboard Preview"', desc: "Accessible label and custom child header badge." },
+      { name: "tabs", type: "string[]", def: '["Overview", "Agents", "Audit"]', desc: "Workspace tabs rendered when using the built-in preview." },
+      { name: "kpis", type: "MockupKpi[]", desc: "Top metric cards shown above the split analytics pane." },
+      { name: "children", type: "React.ReactNode", desc: "Optional custom workspace content rendered inside the frame body." },
+    ],
+    usage: `import { BrowserWindowMockup } from "@/components/ui/browser-window-mockup"
+
+export function ProductFrame() {
+  return <BrowserWindowMockup url="app.solaris.ai/workspace" />
+}`,
+  },
+  {
+    slug: "logo-wall",
+    title: "Logo Wall",
+    category: "Marketing",
+    drop: "47",
+    tagline: "Monochrome customer proof grid with staggered blur reveal and hover focus dimming.",
+    why: "Static customer strips benefit from subtle focus-dimming and per-team proof metrics without distracting infinite scrolling.",
+    interaction:
+      "Hover any partner tile to spotlight its accent glyph, read its deployment metric in the header, and softly dim neighboring logos.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — minimalist enterprise customer logo grid",
+    ],
+    props: [
+      { name: "heading", type: "string", def: '"Companies building on Solaris"', desc: "Eyebrow label above the grid." },
+      { name: "items", type: "LogoWallItem[]", desc: "Partner entries with id, name, optional note, and custom SVG mark." },
+      { name: "columns", type: "3 | 4", def: "4", desc: "Grid column count." },
+    ],
+    usage: `import { LogoWall } from "@/components/ui/logo-wall"
+
+export function CustomerProof() {
+  return <LogoWall heading="Trusted by engineering teams" />
+}`,
+  },
+  {
+    slug: "feature-outcome-cards",
+    title: "Feature Outcome Cards",
+    category: "Marketing",
+    drop: "47",
+    tagline: "Hairline capability icon cards and category-pill use-case cards with rising outcome metrics.",
+    why: "Landing pages need distinct visual grammar between platform capabilities (icon badges) and business outcomes (pill + KPI delta).",
+    interaction:
+      "Toggle between capability and outcome layouts; hover any card to illuminate its specular rim and glide the diagonal outcome arrow.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — unified capabilities & use-case metric grid",
+    ],
+    props: [
+      { name: "variant", type: '"capability" | "outcome"', def: '"outcome"', desc: "Switches between icon badge headers and category pill + metric footers." },
+      { name: "items", type: "FeatureOutcomeItem[]", desc: "Cards with title, description, optional badge, and optional metric." },
+      { name: "columns", type: "2 | 3", def: "2", desc: "Number of columns in the card grid." },
+    ],
+    usage: `import { FeatureOutcomeCards } from "@/components/ui/feature-outcome-cards"
+
+export function UseCases() {
+  return (
+    <FeatureOutcomeCards
+      variant="outcome"
+      items={[
+        {
+          id: "sales",
+          badge: "Sales",
+          title: "Automated Lead Generation",
+          description: "Qualify inbound accounts and schedule meetings automatically.",
+          metric: "3x conversion rate, 60% time saved",
+        },
+      ]}
+    />
+  )
+}`,
+  },
+  {
+    slug: "numbered-quote-carousel",
+    title: "Numbered Quote Carousel",
+    category: "Marketing",
+    drop: "47",
+    tagline: "Auto-advancing 01 / 02 / 03 testimonial spotlight with progress rail and blur crossfades.",
+    why: "Single-quote spotlights with numbered chapter tabs hold attention far better than crowded testimonial walls.",
+    interaction:
+      "Click 01–03 index pills to jump between customer quotes or hover anywhere on the card to pause the live progress bar.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — editorial numbered testimonial stage",
+    ],
+    props: [
+      { name: "slides", type: "QuoteSlide[]", desc: "Quotes with quote text, author, role, company, and optional initials." },
+      { name: "intervalMs", type: "number", def: "4200", desc: "Auto-advance duration in milliseconds." },
+      { name: "autoPlay", type: "boolean", def: "true", desc: "Enables timed progress rail cycling unless paused or reduced-motion is set." },
+    ],
+    usage: `import { NumberedQuoteCarousel } from "@/components/ui/numbered-quote-carousel"
+
+export function CustomerSpotlight() {
+  return <NumberedQuoteCarousel />
+}`,
+  },
+  {
+    slug: "usage-pricing-card",
+    title: "Usage Pricing Card",
+    category: "Interaction",
+    drop: "47",
+    tagline: "Seat-scaled pricing tier with Monthly/Annual pill toggle and dotted step slider.",
+    why: "Usage-based SaaS tiers need inline seat estimation inside the tier card itself rather than forcing buyers to do mental math.",
+    interaction:
+      "Drag the dotted seat range slider from 1 to 20 users, switch between Monthly and Annual billing, and expand the info hint to inspect per-seat pricing.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — dynamic seat-slider pricing card",
+    ],
+    props: [
+      { name: "tierName", type: "string", def: '"Professional"', desc: "Plan name displayed in the card header." },
+      { name: "baseMonthly", type: "number", def: "38", desc: "Monthly price for the first included seat." },
+      { name: "perSeatMonthly", type: "number", def: "20", desc: "Monthly increment per additional seat." },
+      { name: "annualDiscountPct", type: "number", def: "10", desc: "Annual billing discount percentage." },
+      { name: "minSeats", type: "number", def: "1", desc: "Minimum selectable seat count." },
+      { name: "maxSeats", type: "number", def: "20", desc: "Maximum selectable seat count." },
+      { name: "defaultSeats", type: "number", def: "3", desc: "Initial seat count." },
+    ],
+    usage: `import { UsagePricingCard } from "@/components/ui/usage-pricing-card"
+
+export function ScaleTier() {
+  return <UsagePricingCard defaultSeats={3} />
+}`,
+  },
+  {
+    slug: "cta-banner",
+    title: "CTA Banner",
+    category: "Marketing",
+    drop: "47",
+    tagline: "Grid-backed closing conversion block with coordinated peer-push primary and secondary CTAs.",
+    why: "Landing page closers feel sharper when the grid atmosphere frames a balanced dual-action pair with physical hover response.",
+    interaction:
+      "Hover either action pill to stretch its footprint while subtly nudging the adjacent button outward on a spring.",
+    dependencies: ["motion"],
+    credits: [
+      { label: "Rare UI", href: "https://rareui.com", note: "Coordinated HeroCta peer-push mechanics inspired by" },
+      "Original Garnet UI component — closing grid CTA block",
+    ],
+    props: [
+      { name: "eyebrow", type: "string", def: '"Ready for production"', desc: "Monospace eyebrow above the headline." },
+      { name: "title", type: "string", def: '"Build your first AI Agent today"', desc: "Main closing headline." },
+      { name: "subtitle", type: "string", desc: "Supporting value statement below the headline." },
+      { name: "primaryLabel", type: "string", def: '"Get Started Free"', desc: "Primary accent button label." },
+      { name: "secondaryLabel", type: "string", def: '"Book Demo"', desc: "Secondary tactile button label." },
+    ],
+    usage: `import { CtaBanner } from "@/components/ui/cta-banner"
+
+export function ClosingCta() {
+  return <CtaBanner title="Build your first AI Agent today" />
+}`,
+  },
+  {
+    slug: "compliance-seals",
+    title: "Compliance Seals",
+    category: "Governance",
+    drop: "47",
+    tagline: "Circular security attestation seals with SVG ring stroke animation and live scope readout.",
+    why: "Enterprise buyers look for SOC 2, GDPR, PCI DSS, and CCPA assurances in footers and trust bars—static images give zero inspection context.",
+    interaction:
+      "Click any circular compliance badge to complete its accent verification ring and reveal its exact audit boundary below.",
+    dependencies: ["motion"],
+    credits: [
+      "Original Garnet UI component — interactive circular security trust seals",
+    ],
+    props: [
+      { name: "seals", type: "ComplianceSealItem[]", desc: "Compliance badges with id, short code, subtitle label, and audit detail." },
+    ],
+    usage: `import { ComplianceSeals } from "@/components/ui/compliance-seals"
+
+export function TrustBadges() {
+  return <ComplianceSeals />
 }`,
   },
 ]

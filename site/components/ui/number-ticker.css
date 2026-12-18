@@ -32,13 +32,6 @@
     #000 84%,
     transparent 100%
   );
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000 16%,
-    #000 84%,
-    transparent 100%
-  );
 }
 
 .rg-nt__spacer {
@@ -76,6 +69,5 @@
 @media (prefers-reduced-motion: reduce) {
   .rg-nt__window {
     mask-image: none;
-    -webkit-mask-image: none;
   }
 }

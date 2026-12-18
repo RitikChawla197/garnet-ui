@@ -58,11 +58,11 @@ export interface ButtonProps {
 
 const INSTANT = { duration: 0 } as const
 const SWAP = { type: "spring" as const, duration: 0.44, bounce: 0.14 }
-const POP = { type: "spring" as const, stiffness: 460, damping: 20, mass: 0.55 }
+const POP = { type: "spring" as const, stiffness: 460, damping: 24, mass: 0.55 }
 const PRESS = { type: "spring" as const, stiffness: 600, damping: 18, mass: 0.45 }
 const TRACK = { stiffness: 420, damping: 36, mass: 0.35 } as const
-const LID_SPRING = { type: "spring" as const, stiffness: 300, damping: 20 }
-const PANEL_SPRING = { type: "spring" as const, stiffness: 380, damping: 24 }
+const LID_SPRING = { type: "spring" as const, stiffness: 360, damping: 26 }
+const PANEL_SPRING = { type: "spring" as const, stiffness: 420, damping: 36, mass: 0.65 }
 const SETTLE_NUDGE = { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const }
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
@@ -118,9 +118,48 @@ function ConfirmDeleteButton({
   const reduce = useReducedMotion()
   const [open, setOpen] = React.useState(false)
   const [status, setStatus] = React.useState<"idle" | "deleted" | "kept">("idle")
+  const [boxWidth, setBoxWidth] = React.useState<number | null>(null)
+  const [animateBox, setAnimateBox] = React.useState(false)
+  const rootRef = React.useRef<HTMLDivElement | null>(null)
   const triggerRef = React.useRef<HTMLButtonElement | null>(null)
+  const panelWrapRef = React.useRef<HTMLDivElement | null>(null)
+  const firstMeasureRef = React.useRef(true)
   const settle = useMotionValue(1)
   const label = children ?? "Delete"
+
+  const resolve = React.useCallback(
+    (next: "deleted" | "kept") => {
+      setOpen(false)
+      setStatus(next)
+      if (next === "deleted") onConfirm?.()
+      else onCancel?.()
+    },
+    [onCancel, onConfirm],
+  )
+
+  React.useLayoutEffect(() => {
+    const trigEl = triggerRef.current
+    if (!trigEl) return
+    const trigW = trigEl.offsetWidth
+    const panelW = open && panelWrapRef.current ? panelWrapRef.current.offsetWidth : 0
+    const next = trigW + panelW
+    setBoxWidth((prev) => (prev === next ? prev : next))
+    if (firstMeasureRef.current) {
+      firstMeasureRef.current = false
+      window.requestAnimationFrame(() => setAnimateBox(true))
+    }
+  }, [open, status, size, label])
+
+  React.useEffect(() => {
+    if (!open) return
+    const onPointerDown = (e: PointerEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
+        resolve("kept")
+      }
+    }
+    document.addEventListener("pointerdown", onPointerDown)
+    return () => document.removeEventListener("pointerdown", onPointerDown)
+  }, [open, resolve])
 
   React.useEffect(() => {
     if (status === "idle") return
@@ -135,135 +174,141 @@ function ConfirmDeleteButton({
     }
   }, [status, reduce, settle])
 
-  const resolve = (next: "deleted" | "kept") => {
-    setOpen(false)
-    setStatus(next)
-    triggerRef.current?.focus()
-    if (next === "deleted") onConfirm?.()
-    else onCancel?.()
-  }
-
   return (
     <motion.div
+      ref={rootRef}
       className={`rg-del rg-btn--${size} ${className}`.trim()}
       data-open={open ? "on" : undefined}
       data-status={status}
       data-disabled={disabled ? "on" : undefined}
-      layout={!reduce}
-      transition={reduce ? INSTANT : PANEL_SPRING}
+      animate={!reduce && boxWidth !== null ? { width: boxWidth } : undefined}
+      transition={reduce || !animateBox ? INSTANT : PANEL_SPRING}
       onKeyDown={(e) => {
-        if (e.key === "Escape" && open) resolve("kept")
+        if (e.key === "Escape" && open) {
+          resolve("kept")
+          triggerRef.current?.focus()
+        }
       }}
     >
-      <motion.button
-        ref={triggerRef}
-        type="button"
-        disabled={disabled}
-        aria-label={ariaLabel ?? (typeof label === "string" ? label : "Delete")}
-        aria-expanded={open}
-        className="rg-del__trigger"
-        onClick={() => {
-          if (disabled) return
-          if (open) return resolve("kept")
-          setStatus("idle")
-          setOpen(true)
-        }}
-        whileTap={reduce || disabled ? undefined : { scale: 0.94 }}
-        transition={PRESS}
-      >
-        <AnimatePresence mode="wait" initial={false}>
-          {status === "deleted" ? (
-            <motion.span
-              key="deleted"
-              className="rg-del__inner"
-              initial={reduce ? false : { opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.85 }}
-              transition={reduce ? INSTANT : { duration: 0.16 }}
-            >
-              <InlineCheck reduce={reduce} />
-              {size !== "icon" && !open && <span>Deleted</span>}
-            </motion.span>
-          ) : (
-            <motion.span
-              key="bin"
-              className="rg-del__inner"
-              initial={reduce ? false : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={reduce ? INSTANT : { duration: 0.14 }}
-            >
-              <motion.svg
-                viewBox="0 0 24 24"
-                width="14"
-                height="14"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                style={{ overflow: "visible", scale: settle }}
-                aria-hidden="true"
+      <div className="rg-del__track">
+        <motion.button
+          ref={triggerRef}
+          type="button"
+          disabled={disabled}
+          aria-label={ariaLabel ?? (typeof label === "string" ? label : "Delete")}
+          aria-expanded={open}
+          className="rg-del__trigger"
+          onClick={() => {
+            if (disabled) return
+            if (open) {
+              resolve("kept")
+              triggerRef.current?.focus()
+              return
+            }
+            setStatus("idle")
+            setOpen(true)
+          }}
+          whileTap={reduce || disabled ? undefined : { scale: 0.96 }}
+          transition={PRESS}
+        >
+          <AnimatePresence mode="popLayout" initial={false}>
+            {status === "deleted" ? (
+              <motion.span
+                key="deleted"
+                className="rg-del__inner"
+                variants={swapVariants}
+                initial={reduce ? false : "enter"}
+                animate="center"
+                exit={reduce ? { opacity: 0, transition: INSTANT } : "exit"}
+                transition={reduce ? INSTANT : SWAP}
               >
-                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                <path d="M10 11v6" />
-                <path d="M14 11v6" />
-                <motion.g
-                  style={{ transformBox: "view-box", transformOrigin: "3px 6px" }}
-                  animate={{ rotate: open ? -35 : 0 }}
-                  transition={reduce ? INSTANT : LID_SPRING}
+                <InlineCheck reduce={reduce} />
+                {size !== "icon" && <span>Deleted</span>}
+              </motion.span>
+            ) : (
+              <motion.span
+                key={open ? "confirm" : "bin"}
+                className="rg-del__inner"
+                variants={swapVariants}
+                initial={reduce ? false : "enter"}
+                animate="center"
+                exit={reduce ? { opacity: 0, transition: INSTANT } : "exit"}
+                transition={reduce ? INSTANT : SWAP}
+              >
+                <motion.svg
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  style={{ overflow: "visible", scale: settle }}
+                  aria-hidden="true"
                 >
-                  <path d="M3 6h18" />
-                  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                </motion.g>
-              </motion.svg>
-              {size !== "icon" && !open && <span>{label}</span>}
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </motion.button>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                  <path d="M10 11v6" />
+                  <path d="M14 11v6" />
+                  <motion.g
+                    style={{ transformBox: "view-box", transformOrigin: "3px 6px" }}
+                    animate={{ rotate: open ? -38 : 0 }}
+                    transition={reduce ? INSTANT : LID_SPRING}
+                  >
+                    <path d="M3 6h18" />
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  </motion.g>
+                </motion.svg>
+                {size !== "icon" && <span>{open ? "Confirm?" : label}</span>}
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </motion.button>
 
-      <AnimatePresence initial={false}>
-        {open && (
+        <div
+          ref={panelWrapRef}
+          className="rg-del__panel-wrap"
+          aria-hidden={!open}
+          style={{ pointerEvents: open ? "auto" : "none" }}
+        >
           <motion.div
-            key="confirm-panel"
             className="rg-del__panel"
-            initial={reduce ? false : { opacity: 0, width: 0 }}
-            animate={{ opacity: 1, width: "auto" }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, width: 0 }}
-            transition={reduce ? INSTANT : PANEL_SPRING}
+            animate={{ opacity: open ? 1 : 0 }}
+            transition={reduce ? INSTANT : { duration: 0.16, ease: EASE_OUT }}
           >
             <motion.button
               type="button"
+              tabIndex={open ? 0 : -1}
               className="rg-del__act rg-del__act--yes"
               aria-label="Confirm delete"
-              onClick={() => resolve("deleted")}
-              initial={reduce ? false : { scale: 0.65, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={reduce ? INSTANT : POP}
-              whileTap={reduce ? undefined : { scale: 0.88 }}
+              onClick={() => {
+                resolve("deleted")
+                triggerRef.current?.focus()
+              }}
+              whileTap={reduce ? undefined : { scale: 0.9 }}
             >
-              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 12.5 9.5 18 20 7" />
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M4.5 12.5 9.5 17.5 19.5 7" />
               </svg>
             </motion.button>
             <motion.button
               type="button"
+              tabIndex={open ? 0 : -1}
               className="rg-del__act rg-del__act--no"
               aria-label="Cancel delete"
-              onClick={() => resolve("kept")}
-              initial={reduce ? false : { scale: 0.65, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={reduce ? INSTANT : { ...POP, delay: 0.04 }}
-              whileTap={reduce ? undefined : { scale: 0.88 }}
+              onClick={() => {
+                resolve("kept")
+                triggerRef.current?.focus()
+              }}
+              whileTap={reduce ? undefined : { scale: 0.9 }}
             >
-              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
                 <path d="M6 6 18 18M18 6 6 18" />
               </svg>
             </motion.button>
           </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      </div>
 
       <span role="status" aria-live="polite" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}>
         {status === "deleted" ? "Deleted" : status === "kept" ? "Kept" : ""}

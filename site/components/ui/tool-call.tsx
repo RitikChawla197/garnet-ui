@@ -142,7 +142,7 @@ export function ToolCall({
                 exit={{ opacity: 0, scale: 0.7 }}
                 transition={{ duration: 0.16 }}
               >
-                <Spinner size={16} variant="orbit" />
+                <Spinner size={16} variant="orbit-beads" />
               </motion.span>
             )}
             {status === "success" && (

@@ -213,3 +213,9 @@
   --rsi-warn-bg: rgba(245, 165, 36, 0.13);
   --rsi-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 18px -8px rgba(0, 0, 0, 0.08);
 }
+
+/* Keyboard focus ring — these controls set outline:none above. */
+.rg-rsi__doc:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: 2px;
+}

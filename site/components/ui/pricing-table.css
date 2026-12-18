@@ -203,3 +203,9 @@
   color: #ffffff;
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
 }
+
+/* Keyboard focus ring — these controls set outline:none above. */
+.rg-pt__tab:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: 2px;
+}

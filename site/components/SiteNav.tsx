@@ -14,6 +14,7 @@ import { GITHUB } from "@/content/catalogue"
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/components", label: "Components" },
+  { href: "/templates", label: "Templates" },
 ]
 
 const NAV_LAYOUT_SPRING = { type: "spring" as const, stiffness: 300, damping: 30 }
@@ -121,6 +122,8 @@ export function SiteNav() {
       active = false
     }
   }, [])
+
+  if (path?.startsWith("/templates/")) return null
 
   return (
     <motion.header

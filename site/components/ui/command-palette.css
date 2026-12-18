@@ -182,3 +182,14 @@
   width: 100%;
   max-width: 440px;
 }
+
+/* Keyboard focus ring — these controls set outline:none above. */
+.rg-cmdp__input:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: -2px;
+}
+
+.rg-cmdp__row:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: -2px;
+}

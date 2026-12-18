@@ -1,6 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tooltip",
+  "type": "registry:ui",
   "title": "Tooltip",
   "description": "A portaled spring tooltip with optional keyboard shortcut badge and automatic edge flipping.",
   "dependencies": [

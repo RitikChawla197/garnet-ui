@@ -260,3 +260,9 @@
 [data-theme="light"] .rg-pvh:not(.dark *) .rg-pvh__line--del {
   background: rgba(229, 72, 77, 0.1);
 }
+
+/* Keyboard focus ring — these controls set outline:none above. */
+.rg-pvh__vtab:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: 2px;
+}

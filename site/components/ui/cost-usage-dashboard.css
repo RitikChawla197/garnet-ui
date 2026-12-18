@@ -287,3 +287,9 @@
   background: rgba(205, 43, 49, 0.1);
   border-color: rgba(205, 43, 49, 0.2);
 }
+
+/* Keyboard focus ring — these controls set outline:none above. */
+.rg-cud__tab:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: 2px;
+}

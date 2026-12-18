@@ -1,0 +1,202 @@
+/* numbered-quote-carousel — Editorial 01/02/03 testimonial spotlight with progress rail. */
+.rg-nqc {
+  --nqc-shell: #141416;
+  --nqc-recess: #0d0d10;
+  --nqc-raise: #242429;
+  --nqc-fg: #ededef;
+  --nqc-muted: #868593;
+  --nqc-grid: rgba(255, 255, 255, 0.04);
+  --nqc-accent: var(--accent, #c01c3c);
+  --nqc-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.075),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 12px 28px -14px rgba(0, 0, 0, 0.65);
+
+  position: relative;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: var(--nqc-shell);
+  color: var(--nqc-fg);
+  box-shadow: var(--nqc-shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-nqc__grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--nqc-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--nqc-grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(circle at 80% 20%, black 20%, transparent 82%);
+  pointer-events: none;
+}
+
+.rg-nqc__top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-nqc__nums {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--nqc-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.rg-nqc__num {
+  position: relative;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--nqc-muted);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.rg-nqc__num[data-active="on"] {
+  color: var(--nqc-fg);
+}
+
+.rg-nqc__num-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  background: var(--nqc-raise);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  z-index: 0;
+}
+
+.rg-nqc__num-lbl {
+  position: relative;
+  z-index: 1;
+}
+
+.rg-nqc__company {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  color: var(--nqc-accent);
+}
+
+.rg-nqc__rail {
+  position: relative;
+  z-index: 1;
+  height: 2px;
+  width: 100%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+
+.rg-nqc__rail-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: var(--nqc-accent);
+}
+
+.rg-nqc__body {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rg-nqc__quote {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  font-weight: 520;
+  letter-spacing: -0.015em;
+  color: var(--nqc-fg);
+}
+
+.rg-nqc__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rg-nqc__avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 10px;
+  font-weight: 650;
+  background: color-mix(in srgb, var(--nqc-accent) 18%, var(--nqc-recess));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nqc-accent) 34%, transparent);
+  color: var(--nqc-fg);
+  flex: none;
+}
+
+.rg-nqc__who {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.rg-nqc__author {
+  font-size: 11px;
+  font-weight: 620;
+  color: var(--nqc-fg);
+}
+
+.rg-nqc__role {
+  font-size: 10px;
+  color: var(--nqc-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.light .rg-nqc:not(.card__stage *):not(.bento__stage *),
+[data-theme="light"] .rg-nqc:not(.card__stage *):not(.bento__stage *) {
+  --nqc-shell: #ffffff;
+  --nqc-recess: #f4f4f9;
+  --nqc-raise: #ffffff;
+  --nqc-fg: #18181b;
+  --nqc-muted: #6c6b78;
+  --nqc-grid: rgba(0, 0, 0, 0.045);
+  --nqc-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.055),
+    0 2px 6px rgba(0, 0, 0, 0.05),
+    0 10px 24px -10px rgba(0, 0, 0, 0.09),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+html.light .rg-nqc:not(.card__stage *):not(.bento__stage *) .rg-nqc__nums,
+[data-theme="light"] .rg-nqc:not(.card__stage *):not(.bento__stage *) .rg-nqc__nums {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.075);
+}
+
+html.light .rg-nqc:not(.card__stage *):not(.bento__stage *) .rg-nqc__num-bg,
+[data-theme="light"] .rg-nqc:not(.card__stage *):not(.bento__stage *) .rg-nqc__num-bg {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+html.light .rg-nqc:not(.card__stage *):not(.bento__stage *) .rg-nqc__rail,
+[data-theme="light"] .rg-nqc:not(.card__stage *):not(.bento__stage *) .rg-nqc__rail {
+  background: rgba(0, 0, 0, 0.07);
+}

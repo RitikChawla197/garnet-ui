@@ -277,8 +277,10 @@
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
-      "description": "A faceted garnet orbital and prism loader for action buttons, tool calls, and AI thinking streams.",
-      "dependencies": [],
+      "description": "Eight custom two-tone kinetic loaders tuned for crisp 16px inline buttons and 36px stages.",
+      "dependencies": [
+        "motion"
+      ],
       "files": [
         {
           "path": "site/components/ui/spinner.tsx",
@@ -3713,6 +3715,377 @@
           "path": "site/components/ui/agent-execution-timeline.css",
           "type": "registry:ui",
           "target": "components/ui/agent-execution-timeline.css"
+        }
+      ]
+    },
+    {
+      "name": "announcement-pill",
+      "type": "registry:ui",
+      "title": "Announcement Pill",
+      "description": "Specular hairline release pill with accent badge, hover sheen, and sliding arrow.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/announcement-pill.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/announcement-pill.tsx"
+        },
+        {
+          "path": "site/components/ui/announcement-pill.css",
+          "type": "registry:ui",
+          "target": "components/ui/announcement-pill.css"
+        }
+      ]
+    },
+    {
+      "name": "browser-window-mockup",
+      "type": "registry:ui",
+      "title": "Browser Window Mockup",
+      "description": "Tactile macOS browser chrome housing interactive SaaS KPIs, telemetry bars, and activity rows.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/browser-window-mockup.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/browser-window-mockup.tsx"
+        },
+        {
+          "path": "site/components/ui/browser-window-mockup.css",
+          "type": "registry:ui",
+          "target": "components/ui/browser-window-mockup.css"
+        }
+      ]
+    },
+    {
+      "name": "logo-wall",
+      "type": "registry:ui",
+      "title": "Logo Wall",
+      "description": "Monochrome customer proof grid with staggered blur reveal and hover focus dimming.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/logo-wall.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/logo-wall.tsx"
+        },
+        {
+          "path": "site/components/ui/logo-wall.css",
+          "type": "registry:ui",
+          "target": "components/ui/logo-wall.css"
+        }
+      ]
+    },
+    {
+      "name": "feature-outcome-cards",
+      "type": "registry:ui",
+      "title": "Feature Outcome Cards",
+      "description": "Hairline capability icon cards and category-pill use-case cards with rising outcome metrics.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/feature-outcome-cards.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/feature-outcome-cards.tsx"
+        },
+        {
+          "path": "site/components/ui/feature-outcome-cards.css",
+          "type": "registry:ui",
+          "target": "components/ui/feature-outcome-cards.css"
+        }
+      ]
+    },
+    {
+      "name": "numbered-quote-carousel",
+      "type": "registry:ui",
+      "title": "Numbered Quote Carousel",
+      "description": "Auto-advancing 01 / 02 / 03 testimonial spotlight with progress rail and blur crossfades.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/numbered-quote-carousel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/numbered-quote-carousel.tsx"
+        },
+        {
+          "path": "site/components/ui/numbered-quote-carousel.css",
+          "type": "registry:ui",
+          "target": "components/ui/numbered-quote-carousel.css"
+        }
+      ]
+    },
+    {
+      "name": "usage-pricing-card",
+      "type": "registry:ui",
+      "title": "Usage Pricing Card",
+      "description": "Seat-scaled pricing tier with Monthly/Annual pill toggle and dotted step slider.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/usage-pricing-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/usage-pricing-card.tsx"
+        },
+        {
+          "path": "site/components/ui/usage-pricing-card.css",
+          "type": "registry:ui",
+          "target": "components/ui/usage-pricing-card.css"
+        }
+      ]
+    },
+    {
+      "name": "cta-banner",
+      "type": "registry:ui",
+      "title": "CTA Banner",
+      "description": "Grid-backed closing conversion block with coordinated peer-push primary and secondary CTAs.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/cta-banner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/cta-banner.tsx"
+        },
+        {
+          "path": "site/components/ui/cta-banner.css",
+          "type": "registry:ui",
+          "target": "components/ui/cta-banner.css"
+        }
+      ]
+    },
+    {
+      "name": "compliance-seals",
+      "type": "registry:ui",
+      "title": "Compliance Seals",
+      "description": "Circular security attestation seals with SVG ring stroke animation and live scope readout.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/compliance-seals.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/compliance-seals.tsx"
+        },
+        {
+          "path": "site/components/ui/compliance-seals.css",
+          "type": "registry:ui",
+          "target": "components/ui/compliance-seals.css"
+        }
+      ]
+    },
+    {
+      "name": "solaris-ai-workforce",
+      "type": "registry:block",
+      "title": "Solaris AI Workforce",
+      "description": "Dark AI-startup landing page: canvas light rays, frosted pill navbar, per-word blur headline reveal, logo marquee, cursor-spotlight bento, scroll-revealed capability and use-case grids, autoplaying quote carousel, seat-scaled pricing, and compliance footer.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/animated-chart-draw-in.json",
+        "https://garnet-ui-lime.vercel.app/r/animated-node-beam.json",
+        "https://garnet-ui-lime.vercel.app/r/announcement-pill.json",
+        "https://garnet-ui-lime.vercel.app/r/browser-window-mockup.json",
+        "https://garnet-ui-lime.vercel.app/r/compliance-seals.json",
+        "https://garnet-ui-lime.vercel.app/r/data-grid.json",
+        "https://garnet-ui-lime.vercel.app/r/feature-outcome-cards.json",
+        "https://garnet-ui-lime.vercel.app/r/isometric-layered-mockup.json",
+        "https://garnet-ui-lime.vercel.app/r/live-value-pulse.json",
+        "https://garnet-ui-lime.vercel.app/r/marquee.json",
+        "https://garnet-ui-lime.vercel.app/r/numbered-quote-carousel.json",
+        "https://garnet-ui-lime.vercel.app/r/orbit-cards.json",
+        "https://garnet-ui-lime.vercel.app/r/usage-pricing-card.json",
+        "https://garnet-ui-lime.vercel.app/r/workflow-builder.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/solaris-ai-workforce.tsx",
+          "type": "registry:component",
+          "target": "components/templates/solaris-ai-workforce.tsx"
+        },
+        {
+          "path": "site/components/templates/solaris-ai-workforce.css",
+          "type": "registry:component",
+          "target": "components/templates/solaris-ai-workforce.css"
+        }
+      ]
+    },
+    {
+      "name": "bounce-sidebar",
+      "type": "registry:ui",
+      "title": "Bounce Sidebar",
+      "description": "Vertical nav list with a spring-loaded indicator dot that squashes and stretches as it travels between items. Controlled or uncontrolled, supports heading rows, honours reduced motion. Next.js only — imports next/link.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/bounce-sidebar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bounce-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hook-sidebar",
+      "type": "registry:ui",
+      "title": "Hook Sidebar",
+      "description": "Vertical nav list with an animated hook-and-rail connector that tracks the active item and follows hover or keyboard focus. Marks the active route from the current pathname. Next.js only — imports next/link and next/navigation.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/hook-sidebar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hook-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "nexus-ai-saas-landing",
+      "type": "registry:block",
+      "title": "Nexus AI SaaS Landing",
+      "description": "Marketing landing page for an AI SaaS product: docking header, split hero, stack marquee, bento showcase, feature comparison, testimonial wall, pricing matrix, FAQ and waitlist capture.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/bento-feature-showcase.json",
+        "https://garnet-ui-lime.vercel.app/r/faq-accordion.json",
+        "https://garnet-ui-lime.vercel.app/r/feature-comparison.json",
+        "https://garnet-ui-lime.vercel.app/r/footer-blocks.json",
+        "https://garnet-ui-lime.vercel.app/r/hero-sections.json",
+        "https://garnet-ui-lime.vercel.app/r/marquee.json",
+        "https://garnet-ui-lime.vercel.app/r/pro-pricing-matrix.json",
+        "https://garnet-ui-lime.vercel.app/r/scroll-docking-header.json",
+        "https://garnet-ui-lime.vercel.app/r/testimonial-wall.json",
+        "https://garnet-ui-lime.vercel.app/r/waitlist-envelope.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/nexus-ai-saas-landing.tsx",
+          "type": "registry:component",
+          "target": "components/templates/nexus-ai-saas-landing.tsx"
+        },
+        {
+          "path": "site/components/templates/nexus-ai-saas-landing.css",
+          "type": "registry:component",
+          "target": "components/templates/nexus-ai-saas-landing.css"
+        }
+      ]
+    },
+    {
+      "name": "garnet-studio-agent-workspace",
+      "type": "registry:block",
+      "title": "Garnet Studio Agent Workspace",
+      "description": "Three-pane agent IDE: thread forks and command palette, a live execution stream with reasoning, tool calls and an approval gate, plus context budget and citations.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/agent-execution-timeline.json",
+        "https://garnet-ui-lime.vercel.app/r/approval-gate.json",
+        "https://garnet-ui-lime.vercel.app/r/citation.json",
+        "https://garnet-ui-lime.vercel.app/r/command-center.json",
+        "https://garnet-ui-lime.vercel.app/r/conversation-branch-tree.json",
+        "https://garnet-ui-lime.vercel.app/r/multi-modal-ai-prompt-composer.json",
+        "https://garnet-ui-lime.vercel.app/r/rag-source-inspector.json",
+        "https://garnet-ui-lime.vercel.app/r/reasoning-stream.json",
+        "https://garnet-ui-lime.vercel.app/r/token-meter.json",
+        "https://garnet-ui-lime.vercel.app/r/tool-call.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/garnet-studio-agent-workspace.tsx",
+          "type": "registry:component",
+          "target": "components/templates/garnet-studio-agent-workspace.tsx"
+        },
+        {
+          "path": "site/components/templates/garnet-studio-agent-workspace.css",
+          "type": "registry:component",
+          "target": "components/templates/garnet-studio-agent-workspace.css"
+        }
+      ]
+    },
+    {
+      "name": "sentinel-ai-governance-console",
+      "type": "registry:block",
+      "title": "Sentinel AI Governance Console",
+      "description": "Governance and FinOps console: capacity gauge, guardrail radar, policy violations, PII redaction, scoped tool permissions, quotas, audit trail and cost dashboard.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/animated-gauge.json",
+        "https://garnet-ui-lime.vercel.app/r/audit-trail.json",
+        "https://garnet-ui-lime.vercel.app/r/cost-usage-dashboard.json",
+        "https://garnet-ui-lime.vercel.app/r/pii-redaction.json",
+        "https://garnet-ui-lime.vercel.app/r/policy-violation.json",
+        "https://garnet-ui-lime.vercel.app/r/quota-rate-limit.json",
+        "https://garnet-ui-lime.vercel.app/r/sonar-radar-sweep.json",
+        "https://garnet-ui-lime.vercel.app/r/tool-permission.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/sentinel-ai-governance-console.tsx",
+          "type": "registry:component",
+          "target": "components/templates/sentinel-ai-governance-console.tsx"
+        },
+        {
+          "path": "site/components/templates/sentinel-ai-governance-console.css",
+          "type": "registry:component",
+          "target": "components/templates/sentinel-ai-governance-console.css"
+        }
+      ]
+    },
+    {
+      "name": "vectordocs-technical-docs",
+      "type": "registry:block",
+      "title": "VectorDocs Technical Documentation",
+      "description": "Developer docs portal: command palette, scroll progress rail, callouts, animated install terminal, code comparison slider, live API response explorer and page index.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/animated-terminal.json",
+        "https://garnet-ui-lime.vercel.app/r/api-response-explorer.json",
+        "https://garnet-ui-lime.vercel.app/r/code-comparison-slider.json",
+        "https://garnet-ui-lime.vercel.app/r/command-palette.json",
+        "https://garnet-ui-lime.vercel.app/r/copy-button.json",
+        "https://garnet-ui-lime.vercel.app/r/proximity-index-rail.json",
+        "https://garnet-ui-lime.vercel.app/r/scroll-progress-rail.json",
+        "https://garnet-ui-lime.vercel.app/r/signal-callout.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/vectordocs-technical-docs.tsx",
+          "type": "registry:component",
+          "target": "components/templates/vectordocs-technical-docs.tsx"
+        },
+        {
+          "path": "site/components/templates/vectordocs-technical-docs.css",
+          "type": "registry:component",
+          "target": "components/templates/vectordocs-technical-docs.css"
         }
       ]
     }

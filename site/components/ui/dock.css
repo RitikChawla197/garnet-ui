@@ -27,7 +27,6 @@
   corner-shape: squircle;
   background: var(--dk-rail);
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--dk-shadow);
 }
 

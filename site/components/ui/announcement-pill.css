@@ -1,0 +1,128 @@
+/* announcement-pill — Hairline specular release banner pill with hover sheen. */
+.rg-apb {
+  --apb-shell: #17171a;
+  --apb-recess: #0d0d10;
+  --apb-fg: #ededef;
+  --apb-muted: #9a9aa6;
+  --apb-accent: var(--accent, #c01c3c);
+  --apb-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 6px 18px -8px rgba(0, 0, 0, 0.65);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 4px 11px 4px 5px;
+  border: 0;
+  border-radius: 999px;
+  corner-shape: squircle;
+  background: var(--apb-shell);
+  color: var(--apb-fg);
+  box-shadow: var(--apb-shadow);
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-apb:focus-visible {
+  outline: 2px solid var(--apb-accent);
+  outline-offset: 2px;
+}
+
+.rg-apb__shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.09) 48%,
+    transparent 76%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.rg-apb:hover .rg-apb__shine {
+  transform: translateX(120%);
+}
+
+.rg-apb__badge {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--apb-accent) 16%, var(--apb-recess));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--apb-accent) 36%, transparent);
+  color: var(--apb-accent);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  flex: none;
+}
+
+.rg-apb__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--apb-accent);
+  box-shadow: 0 0 6px var(--apb-accent);
+}
+
+.rg-apb__label {
+  position: relative;
+  z-index: 1;
+  font-size: 11.5px;
+  font-weight: 540;
+  color: var(--apb-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 160ms ease;
+}
+
+.rg-apb:hover .rg-apb__label {
+  color: var(--apb-fg);
+}
+
+.rg-apb__arrow {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  color: var(--apb-muted);
+  transition: color 160ms ease;
+}
+
+.rg-apb:hover .rg-apb__arrow {
+  color: var(--apb-accent);
+}
+
+html.light .rg-apb:not(.card__stage *):not(.bento__stage *),
+[data-theme="light"] .rg-apb:not(.card__stage *):not(.bento__stage *) {
+  --apb-shell: #ffffff;
+  --apb-recess: #f4f4f9;
+  --apb-fg: #18181b;
+  --apb-muted: #52525b;
+  --apb-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.05),
+    0 6px 16px -6px rgba(0, 0, 0, 0.08),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+html.light .rg-apb:not(.card__stage *):not(.bento__stage *) .rg-apb__shine,
+[data-theme="light"] .rg-apb:not(.card__stage *):not(.bento__stage *) .rg-apb__shine {
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(0, 0, 0, 0.04) 48%,
+    transparent 76%
+  );
+}

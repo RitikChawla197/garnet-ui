@@ -150,3 +150,9 @@
   --conf-pip-off: rgba(0, 0, 0, 0.14);
   --conf-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 18px -8px rgba(0, 0, 0, 0.08);
 }
+
+/* Keyboard focus ring — these controls set outline:none above. */
+.rg-conf__bar:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: 2px;
+}

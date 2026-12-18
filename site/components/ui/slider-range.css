@@ -26,7 +26,6 @@
   box-shadow: var(--sld-shadow);
   font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
   user-select: none;
-  -webkit-user-select: none;
 }
 
 .rg-sld__head {

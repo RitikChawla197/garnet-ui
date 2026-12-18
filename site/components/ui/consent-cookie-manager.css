@@ -338,3 +338,9 @@
 [data-theme="light"] .rg-ccm:not(.dark *) .rg-ccm__btn--primary:hover {
   background: #27272a;
 }
+
+/* Keyboard focus ring — these controls set outline:none above. */
+.rg-ccm__seg-btn:focus-visible {
+  outline: 2px solid var(--accent, #c01c3c);
+  outline-offset: 2px;
+}

@@ -6,9 +6,61 @@ import { motion, useReducedMotion } from "motion/react"
 import { DemoSlot } from "@/components/DemoSlot"
 import { OPEN_COMMAND_EVENT } from "@/components/CommandMenu"
 import { Tooltip } from "@/components/ui/tooltip"
-import { CATEGORIES, ENTRIES } from "@/content/catalogue"
+import { CATEGORIES, ENTRIES, type Entry } from "@/content/catalogue"
 
 type FilterCat = "All" | (typeof CATEGORIES)[number]
+
+/**
+ * Mounts a card's demo only while the card is near the viewport.
+ *
+ * The catalogue lists 185 live components. Mounting every one of them at once
+ * cost ~6s on each Home -> Components navigation and left ~38 infinite CSS
+ * animations and 10 canvas rAF loops running for as long as the page was open,
+ * which held it near 48fps while idle. `.card__stage` is a fixed 276px, so
+ * swapping the demo out changes no layout.
+ */
+function useNearViewport<T extends HTMLElement>() {
+  const ref = React.useRef<T | null>(null)
+  const [near, setNear] = React.useState(false)
+
+  React.useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (typeof IntersectionObserver === "undefined") {
+      setNear(true)
+      return
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => setNear(entry.isIntersecting),
+      { rootMargin: "600px 0px" },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  return [ref, near] as const
+}
+
+function CatalogCard({ entry }: { entry: Entry }) {
+  const [stageRef, near] = useNearViewport<HTMLDivElement>()
+
+  return (
+    <article className="card">
+      <div ref={stageRef} className="card__stage dark">
+        <div className="card__fit">{near ? <DemoSlot slug={entry.slug} /> : null}</div>
+      </div>
+
+      <Link href={`/components/${entry.slug}`} className="card__foot">
+        <h3>{entry.title}</h3>
+        <span className="card__arrow" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+          </svg>
+        </span>
+      </Link>
+    </article>
+  )
+}
 
 export function ComponentsCatalog() {
   const [category, setCategory] = React.useState<FilterCat>("All")
@@ -147,22 +199,7 @@ export function ComponentsCatalog() {
                   }
                   className="cards__cell"
                 >
-                  <article className="card">
-                    <div className="card__stage dark">
-                      <div className="card__fit">
-                        <DemoSlot slug={e.slug} />
-                      </div>
-                    </div>
-
-                    <Link href={`/components/${e.slug}`} className="card__foot">
-                      <h3>{e.title}</h3>
-                      <span className="card__arrow" aria-hidden="true">
-                        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
-                        </svg>
-                      </span>
-                    </Link>
-                  </article>
+                  <CatalogCard entry={e} />
                 </motion.div>
               ))}
             </div>

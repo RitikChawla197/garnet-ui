@@ -10,10 +10,18 @@ A curated collection of **12 production-grade templates** that typically sell fo
 
 | # | Folder | Template Name | Paid Web Equivalent | Category | Previews |
 |---|---|---|---|---|---|
-| 1 | [`nexus-ai-saas-landing/`](./nexus-ai-saas-landing/DESIGN.md) | **Nexus AI SaaS Landing** | $149 (Magic UI Pro / Tailark Pro) | Marketing & AI SaaS | [Dark](./nexus-ai-saas-landing/preview-dark.png) · [Light](./nexus-ai-saas-landing/preview-light.png) |
-| 2 | [`garnet-studio-agent-workspace/`](./garnet-studio-agent-workspace/DESIGN.md) | **Garnet Studio Agent Workspace** | $199 (Vercel AI Studio / Chatbot UI) | AI Product & Chat IDE | [Dark](./garnet-studio-agent-workspace/preview-dark.png) · [Light](./garnet-studio-agent-workspace/preview-light.png) |
-| 3 | [`sentinel-ai-governance-console/`](./sentinel-ai-governance-console/DESIGN.md) | **Sentinel AI Governance Console** | $179 (WorkOS / Vanta / FinOps Pro) | Enterprise Trust & FinOps | [Dark](./sentinel-ai-governance-console/preview-dark.png) · [Light](./sentinel-ai-governance-console/preview-light.png) |
-| 4 | [`vectordocs-technical-docs/`](./vectordocs-technical-docs/DESIGN.md) | **VectorDocs Technical Documentation** | $129 (Mintlify / Nextra Pro) | Documentation & API Portal | [Dark](./vectordocs-technical-docs/preview-dark.png) · [Light](./vectordocs-technical-docs/preview-light.png) |
+| 1 | [`nexus-ai-saas-landing/`](./nexus-ai-saas-landing/DESIGN.md) | **Nexus AI SaaS Landing** | $149 (Magic UI Pro / Tailark Pro) | Marketing & AI SaaS | **Shipped** — [live page](../site/app/templates/nexus/page.tsx) · [preview](../site/public/templates/nexus.jpg) |
+| 2 | [`garnet-studio-agent-workspace/`](./garnet-studio-agent-workspace/DESIGN.md) | **Garnet Studio Agent Workspace** | $199 (Vercel AI Studio / Chatbot UI) | AI Product & Chat IDE | **Shipped** — [live page](../site/app/templates/studio/page.tsx) · [preview](../site/public/templates/studio.jpg) |
+| 3 | [`sentinel-ai-governance-console/`](./sentinel-ai-governance-console/DESIGN.md) | **Sentinel AI Governance Console** | $179 (WorkOS / Vanta / FinOps Pro) | Enterprise Trust & FinOps | **Shipped** — [live page](../site/app/templates/sentinel/page.tsx) · [preview](../site/public/templates/sentinel.jpg) |
+| 4 | [`vectordocs-technical-docs/`](./vectordocs-technical-docs/DESIGN.md) | **VectorDocs Technical Documentation** | $129 (Mintlify / Nextra Pro) | Documentation & API Portal | **Shipped** — [live page](../site/app/templates/vectordocs/page.tsx) · [preview](../site/public/templates/vectordocs.jpg) |
+| 5 | [`solaris-ai-workforce/`](./solaris-ai-workforce/DESIGN.md) | **Solaris AI Workforce** | $149 (shadcn.io Solaris Pro) | AI Agent Startup Landing | **Shipped** — [live page](../site/app/templates/solaris/page.tsx) · [preview](../site/public/templates/solaris.jpg) |
+
+---
+
+> **All five are now shipped.** Once a template ships, its source of truth moves to
+> `site/components/templates/<slug>.{tsx,css}` and the registry (`registry:block`), and it gets a
+> route under `site/app/templates/<route>/`. These folders keep their `DESIGN.md` and preview
+> renders as the design record; The composed source lives in `site/`, so there is no second copy to drift.
 
 ---
 

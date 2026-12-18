@@ -251,7 +251,7 @@ export function ReasoningStream({
           aria-expanded={open}
         >
           <span className="rg-reason__icon" data-streaming={streaming}>
-            <Spinner size={15} variant="prism" paused={!streaming} />
+            <Spinner size={15} variant="gyro" paused={!streaming} />
           </span>
 
           <span className="rg-reason__label-wrap">

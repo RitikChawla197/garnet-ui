@@ -1,0 +1,280 @@
+/* usage-pricing-card — Interactive seat-scaled pricing card with dotted range slider. */
+.rg-upc {
+  --upc-shell: #141416;
+  --upc-recess: #0d0d10;
+  --upc-raise: #242429;
+  --upc-fg: #ededef;
+  --upc-muted: #868593;
+  --upc-accent: var(--accent, #c01c3c);
+  --upc-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--upc-accent) 34%, rgba(255, 255, 255, 0.1)),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    0 14px 30px -14px rgba(0, 0, 0, 0.72);
+
+  width: 100%;
+  max-width: 320px;
+  padding: 12px 14px;
+  border-radius: 17px;
+  corner-shape: squircle;
+  background: var(--upc-shell);
+  color: var(--upc-fg);
+  box-shadow: var(--upc-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-upc__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rg-upc__title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rg-upc__name {
+  font-size: 13px;
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  color: var(--upc-fg);
+}
+
+.rg-upc__badge {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  font-weight: 640;
+  padding: 1.5px 6px;
+  border-radius: 999px;
+  color: var(--upc-accent);
+  background: color-mix(in srgb, var(--upc-accent) 16%, var(--upc-recess));
+}
+
+.rg-upc__seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--upc-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.rg-upc__tab {
+  position: relative;
+  padding: 2.5px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--upc-muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rg-upc__tab[data-active="on"] {
+  color: var(--upc-fg);
+}
+
+.rg-upc__tab-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--upc-raise);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  z-index: 0;
+}
+
+.rg-upc__tab-lbl {
+  position: relative;
+  z-index: 1;
+}
+
+.rg-upc__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.rg-upc__price {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--upc-fg);
+}
+
+.rg-upc__per {
+  font-size: 11px;
+  color: var(--upc-muted);
+}
+
+.rg-upc__slider-box {
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: var(--upc-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rg-upc__seat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rg-upc__seat-lbl {
+  font-size: 11px;
+  color: var(--upc-muted);
+}
+
+.rg-upc__seat-lbl strong {
+  color: var(--upc-fg);
+  font-weight: 650;
+}
+
+.rg-upc__info-btn {
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--upc-muted);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rg-upc__track-wrap {
+  position: relative;
+  height: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.rg-upc__track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.rg-upc__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--upc-accent);
+  transition: width 80ms ease;
+}
+
+.rg-upc__dots {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+  pointer-events: none;
+}
+
+.rg-upc__dot {
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.rg-upc__dot[data-lit="on"] {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.rg-upc__range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rg-upc__thumb {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 2px var(--upc-accent),
+    0 2px 6px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  transition: left 80ms ease;
+}
+
+.rg-upc__hint {
+  margin: 0;
+  font-size: 9.5px;
+  line-height: 1.35;
+  color: var(--upc-muted);
+  overflow: hidden;
+}
+
+.rg-upc__cta {
+  width: 100%;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--upc-accent);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+html.light .rg-upc:not(.card__stage *):not(.bento__stage *),
+[data-theme="light"] .rg-upc:not(.card__stage *):not(.bento__stage *) {
+  --upc-shell: #ffffff;
+  --upc-recess: #f4f4f9;
+  --upc-raise: #ffffff;
+  --upc-fg: #18181b;
+  --upc-muted: #6c6b78;
+  --upc-shadow:
+    0 0 0 1px color-mix(in srgb, var(--upc-accent) 34%, rgba(0, 0, 0, 0.08)),
+    0 2px 6px rgba(0, 0, 0, 0.05),
+    0 12px 26px -10px rgba(0, 0, 0, 0.1),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+html.light .rg-upc:not(.card__stage *):not(.bento__stage *) .rg-upc__seg,
+html.light .rg-upc:not(.card__stage *):not(.bento__stage *) .rg-upc__slider-box,
+[data-theme="light"] .rg-upc:not(.card__stage *):not(.bento__stage *) .rg-upc__seg,
+[data-theme="light"] .rg-upc:not(.card__stage *):not(.bento__stage *) .rg-upc__slider-box {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.075);
+}
+
+html.light .rg-upc:not(.card__stage *):not(.bento__stage *) .rg-upc__tab-bg,
+[data-theme="light"] .rg-upc:not(.card__stage *):not(.bento__stage *) .rg-upc__tab-bg {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.09);
+}
+
+html.light .rg-upc:not(.card__stage *):not(.bento__stage *) .rg-upc__track,
+html.light .rg-upc:not(.card__stage *):not(.bento__stage *) .rg-upc__info-btn,
+[data-theme="light"] .rg-upc:not(.card__stage *):not(.bento__stage *) .rg-upc__track,
+[data-theme="light"] .rg-upc:not(.card__stage *):not(.bento__stage *) .rg-upc__info-btn {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+html.light .rg-upc:not(.card__stage *):not(.bento__stage *) .rg-upc__dot,
+[data-theme="light"] .rg-upc:not(.card__stage *):not(.bento__stage *) .rg-upc__dot {
+  background: rgba(0, 0, 0, 0.22);
+}

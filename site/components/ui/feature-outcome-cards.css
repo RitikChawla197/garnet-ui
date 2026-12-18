@@ -1,0 +1,109 @@
+/* feature-outcome-cards — Capability icon cards and use-case metric outcome cards. */
+.rg-foc {
+  --foc-shell: #141416;
+  --foc-recess: #0d0d10;
+  --foc-raise: #202025;
+  --foc-fg: #ededef;
+  --foc-muted: #868593;
+  --foc-accent: var(--accent, #c01c3c);
+  --foc-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 8px 22px -12px rgba(0, 0, 0, 0.6);
+
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-foc__card {
+  padding: 11px 12px;
+  border-radius: 15px;
+  corner-shape: squircle;
+  background: var(--foc-shell);
+  color: var(--foc-fg);
+  box-shadow: var(--foc-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  transition: box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.rg-foc__card[data-active="on"] {
+  background: var(--foc-raise);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--foc-accent) 40%, rgba(255, 255, 255, 0.14)),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 12px 26px -12px rgba(0, 0, 0, 0.72);
+}
+
+.rg-foc__icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--foc-accent) 14%, var(--foc-recess));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foc-accent) 30%, rgba(255, 255, 255, 0.08));
+  color: var(--foc-accent);
+}
+
+.rg-foc__pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--foc-accent);
+  background: color-mix(in srgb, var(--foc-accent) 14%, var(--foc-recess));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foc-accent) 28%, transparent);
+}
+
+.rg-foc__title {
+  margin: 1px 0 0;
+  font-size: 12px;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  color: var(--foc-fg);
+}
+
+.rg-foc__desc {
+  margin: 0;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--foc-muted);
+}
+
+.rg-foc__metric {
+  margin-top: auto;
+  padding-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--foc-accent);
+}
+
+html.light .rg-foc:not(.card__stage *):not(.bento__stage *),
+[data-theme="light"] .rg-foc:not(.card__stage *):not(.bento__stage *) {
+  --foc-shell: #ffffff;
+  --foc-recess: #f4f4f9;
+  --foc-raise: #fafafa;
+  --foc-fg: #18181b;
+  --foc-muted: #6c6b78;
+  --foc-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.055),
+    0 2px 6px rgba(0, 0, 0, 0.05),
+    0 8px 20px -8px rgba(0, 0, 0, 0.08),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+html.light .rg-foc:not(.card__stage *):not(.bento__stage *) .rg-foc__card[data-active="on"],
+[data-theme="light"] .rg-foc:not(.card__stage *):not(.bento__stage *) .rg-foc__card[data-active="on"] {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--foc-accent) 42%, rgba(0, 0, 0, 0.08)),
+    0 8px 22px -8px rgba(0, 0, 0, 0.12);
+}

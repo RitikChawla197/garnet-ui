@@ -1,0 +1,284 @@
+/* browser-window-mockup — Tactile macOS SaaS frame housing composable preview panes. */
+.rg-bwm {
+  --bwm-shell: #141416;
+  --bwm-recess: #0d0d10;
+  --bwm-raise: #242429;
+  --bwm-fg: #ededef;
+  --bwm-muted: #868593;
+  --bwm-ok: #3fb98a;
+  --bwm-accent: var(--accent, #c01c3c);
+  --bwm-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+    0 14px 32px -14px rgba(0, 0, 0, 0.72);
+
+  width: 100%;
+  border-radius: 16px;
+  corner-shape: squircle;
+  background: var(--bwm-shell);
+  color: var(--bwm-fg);
+  box-shadow: var(--bwm-shadow);
+  overflow: hidden;
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.rg-bwm__chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--bwm-recess);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.rg-bwm__dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+.rg-bwm__dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.rg-bwm__url {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9px;
+  color: var(--bwm-muted);
+}
+
+.rg-bwm__url span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rg-bwm__tag {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9px;
+  color: var(--bwm-muted);
+  white-space: nowrap;
+}
+
+.rg-bwm__tabs {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  flex: none;
+}
+
+.rg-bwm__tab {
+  position: relative;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--bwm-muted);
+  font-size: 9.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.rg-bwm__tab[data-active="on"] {
+  color: var(--bwm-fg);
+}
+
+.rg-bwm__tab-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: var(--bwm-raise);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  z-index: 0;
+}
+
+.rg-bwm__tab-lbl {
+  position: relative;
+  z-index: 1;
+}
+
+.rg-bwm__body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rg-bwm__kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.rg-bwm__kpi {
+  padding: 7px 8px;
+  border-radius: 10px;
+  background: var(--bwm-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rg-bwm__kpi-lbl {
+  font-size: 9px;
+  color: var(--bwm-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rg-bwm__kpi-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.rg-bwm__kpi-val {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--bwm-fg);
+}
+
+.rg-bwm__kpi-delta {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 8.5px;
+  color: var(--bwm-ok);
+}
+
+.rg-bwm__split {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 6px;
+}
+
+.rg-bwm__chart {
+  height: 54px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  background: var(--bwm-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055);
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  align-items: end;
+  gap: 3px;
+}
+
+.rg-bwm__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  transform-origin: bottom center;
+  background: color-mix(in srgb, var(--bwm-accent) 76%, #ffffff 18%);
+}
+
+.rg-bwm__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rg-bwm__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5.5px 8px;
+  border-radius: 9px;
+  background: var(--bwm-recess);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  font-size: 10px;
+}
+
+.rg-bwm__row-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bwm-ok);
+  flex: none;
+}
+
+.rg-bwm__row-name {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9.5px;
+  color: var(--bwm-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rg-bwm__row-stat {
+  margin-left: auto;
+  font-size: 8.5px;
+  color: var(--bwm-muted);
+}
+
+.rg-bwm__row-val {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--bwm-accent);
+  flex: none;
+}
+
+html.light .rg-bwm:not(.card__stage *):not(.bento__stage *),
+[data-theme="light"] .rg-bwm:not(.card__stage *):not(.bento__stage *) {
+  --bwm-shell: #ffffff;
+  --bwm-recess: #f4f4f9;
+  --bwm-raise: #ffffff;
+  --bwm-fg: #18181b;
+  --bwm-muted: #6c6b78;
+  --bwm-ok: #059669;
+  --bwm-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.05),
+    0 12px 28px -10px rgba(0, 0, 0, 0.1),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+html.light .rg-bwm:not(.card__stage *):not(.bento__stage *) .rg-bwm__chrome,
+[data-theme="light"] .rg-bwm:not(.card__stage *):not(.bento__stage *) .rg-bwm__chrome {
+  border-bottom-color: rgba(0, 0, 0, 0.065);
+}
+
+html.light .rg-bwm:not(.card__stage *):not(.bento__stage *) .rg-bwm__dots span,
+[data-theme="light"] .rg-bwm:not(.card__stage *):not(.bento__stage *) .rg-bwm__dots span {
+  background: rgba(0, 0, 0, 0.16);
+}
+
+html.light .rg-bwm:not(.card__stage *):not(.bento__stage *) .rg-bwm__url,
+[data-theme="light"] .rg-bwm:not(.card__stage *):not(.bento__stage *) .rg-bwm__url {
+  background: rgba(0, 0, 0, 0.045);
+}
+
+html.light .rg-bwm:not(.card__stage *):not(.bento__stage *) .rg-bwm__tabs,
+html.light .rg-bwm:not(.card__stage *):not(.bento__stage *) .rg-bwm__kpi,
+html.light .rg-bwm:not(.card__stage *):not(.bento__stage *) .rg-bwm__chart,
+html.light .rg-bwm:not(.card__stage *):not(.bento__stage *) .rg-bwm__row,
+[data-theme="light"] .rg-bwm:not(.card__stage *):not(.bento__stage *) .rg-bwm__tabs,
+[data-theme="light"] .rg-bwm:not(.card__stage *):not(.bento__stage *) .rg-bwm__kpi,
+[data-theme="light"] .rg-bwm:not(.card__stage *):not(.bento__stage *) .rg-bwm__chart,
+[data-theme="light"] .rg-bwm:not(.card__stage *):not(.bento__stage *) .rg-bwm__row {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.075);
+}
+
+html.light .rg-bwm:not(.card__stage *):not(.bento__stage *) .rg-bwm__tab-bg,
+[data-theme="light"] .rg-bwm:not(.card__stage *):not(.bento__stage *) .rg-bwm__tab-bg {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.09);
+}
