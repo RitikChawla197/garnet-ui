@@ -713,6 +713,18 @@ export const TEMPLATES: TemplateEntry[] = [
     ],
     accent: "#ffc815",
   },
+  {
+    slug: "culio",
+    registryName: "culio-coming-soon",
+    title: "Culio",
+    tagline: "Coming soon",
+    why: "A recreation of the shadcn Pro Culio template, and the smallest page in the Pro tier — one screen, no scroll, nothing below the fold. Its whole identity is a hatched technical frame with corner registration marks, which is now a Garnet component rather than four hand-placed background images.",
+    preview: "/templates/culio.jpg",
+    previewAlt: "Culio — single-screen coming soon page framed with diagonal hatching and corner marks",
+    sections: ["Hatched frame", "Nav", "Early access badge", "Headline", "Waitlist capture", "Spots counter", "Footer"],
+    uses: ["hatched-frame", "letter-roll-button", "waitlist-envelope", "number-ticker"],
+    accent: "#ff5400",
+  },
 ]
 
 export const templateCommand = (t: TemplateEntry) =>

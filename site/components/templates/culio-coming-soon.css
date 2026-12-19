@@ -1,0 +1,177 @@
+/* Culio — a single-screen coming-soon page. The whole thing is one fold,
+   framed like a technical drawing, with nothing below it to scroll to. */
+
+.gt-cul {
+  --cul-bg: #f6f6f6;
+  --cul-surface: #ffffff;
+  --cul-fg: #09090b;
+  --cul-muted: #55555d;
+  --cul-dim: #8b8b93;
+  --cul-line: rgba(0, 0, 0, 0.12);
+  --cul-accent: #ff5400;
+
+  --accent: #ff5400;
+  --fg: #09090b;
+  --muted: #55555d;
+  --line: rgba(0, 0, 0, 0.12);
+  --surface: #ffffff;
+
+  --cul-sans: var(--sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
+  --cul-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+
+  min-height: 100svh;
+  background: var(--cul-bg);
+  color: var(--cul-fg);
+  font-family: var(--cul-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The frame wraps the whole page, so its inner box is the page. */
+.gt-cul .rg-hfr { min-height: 100svh; display: grid; }
+.gt-cul .rg-hfr__inner { display: grid; }
+
+.gt-cul__page {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  padding-inline: clamp(12px, 3vw, 32px);
+}
+
+/* ------------------------------------------------------------------- nav */
+
+.gt-cul__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 0 18px;
+}
+
+.gt-cul__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--cul-fg);
+  text-decoration: none;
+}
+
+.gt-cul__mark { color: var(--cul-accent); line-height: 0; }
+
+.gt-cul__links { display: flex; gap: 4px; }
+
+.gt-cul__link {
+  padding: 5px 11px;
+  color: var(--cul-muted);
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.gt-cul__link[data-on="true"] { color: var(--cul-accent); }
+.gt-cul__link:hover { color: var(--cul-fg); }
+.gt-cul__link:focus-visible { outline: 2px solid var(--cul-accent); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ main */
+
+.gt-cul__main {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  min-height: 0;
+  padding: clamp(24px, 5vw, 56px) 0;
+  text-align: center;
+}
+
+.gt-cul__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  box-shadow: inset 0 0 0 1px var(--cul-line);
+  font-family: var(--cul-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cul-muted);
+}
+
+.gt-cul__badge-dot { width: 7px; height: 7px; background: var(--cul-accent); }
+
+.gt-cul__h1 {
+  margin: 0;
+  max-width: 16ch;
+  /* The source runs 60px at weight 400 with -3px tracking: large, light,
+     and set very tight. */
+  font-size: clamp(32px, 6vw, 62px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.gt-cul__lede {
+  margin: 0;
+  max-width: 54ch;
+  font-size: clamp(13.5px, 1.5vw, 15.5px);
+  line-height: 1.62;
+  color: var(--cul-muted);
+  text-wrap: pretty;
+}
+
+.gt-cul__join { width: min(520px, 100%); margin-top: 4px; }
+
+.gt-cul__limit {
+  margin: 0;
+  font-family: var(--cul-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cul-dim);
+}
+
+.gt-cul__limit strong { color: var(--cul-accent); font-weight: 600; }
+
+/* ---------------------------------------------------------------- footer */
+
+.gt-cul__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 0 14px;
+  border-top: 1px solid var(--cul-line);
+  font-family: var(--cul-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cul-dim);
+}
+
+.gt-cul__foot-links { display: flex; gap: 14px; }
+
+.gt-cul__foot-links a { color: inherit; text-decoration: none; transition: color 180ms ease; }
+.gt-cul__foot-links a:hover { color: var(--cul-fg); }
+
+/* ------------------------------------------- composed-component scoping */
+
+.gt-cul .rg-wle { max-width: none; width: 100%; }
+
+/* Sharp corners throughout — the source gives its button no radius at all,
+   which is what makes the page read as a drawing rather than an app. */
+.gt-cul .rg-lrb,
+.gt-cul .rg-wle button { border-radius: 2px; corner-shape: normal; }
+
+@media (max-width: 680px) {
+  .gt-cul__links { display: none; }
+  .gt-cul__foot-mid { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-cul__link,
+  .gt-cul__foot-links a { transition: none; }
+}

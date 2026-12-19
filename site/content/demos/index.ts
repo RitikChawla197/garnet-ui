@@ -238,4 +238,5 @@ export const DEMOS: Record<string, React.ComponentType> = {
   "device-frame-mockup": dynamic(() => import("./device-frame-mockup"), { ssr: false }),
   "store-badge-row": dynamic(() => import("./store-badge-row"), { ssr: false }),
   "scribble-annotation": dynamic(() => import("./scribble-annotation"), { ssr: false }),
+  "hatched-frame": dynamic(() => import("./hatched-frame"), { ssr: false }),
 }

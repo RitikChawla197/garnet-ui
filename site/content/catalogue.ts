@@ -6729,6 +6729,30 @@ export function Usage() {
   Get early <ScribbleAnnotation shape="circle">Access</ScribbleAnnotation>
 </h1>`,
   },
+  {
+    slug: "hatched-frame",
+    title: "Hatched Frame",
+    category: "Marketing",
+    drop: "50",
+    tagline: "Diagonal-hatch bands and registration marks, for pages that want to look like a document.",
+    why: "Coming-soon and waitlist pages keep reaching for the same technical-drawing treatment — hatched tape at the edges, little L-shaped crop marks at the corners — and it is almost always shipped as a background image, which cannot recolour and goes soft when the page gets wider.",
+    interaction:
+      "Bands are a single repeating-linear-gradient reused on every edge, so the stripe angle, pitch and thickness are all variables rather than four hand-tuned images. Crop marks are two borders per corner, which is why they stay exactly one pixel wide at any zoom. Edges can be block only, which is the usual treatment, or all four. Every colour derives from currentColor, so the frame inherits whatever it is dropped into rather than needing a theme of its own. Bands thin out below 560px, where a 26px tape on each edge eats a phone screen.",
+    dependencies: [],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "children", type: "ReactNode", desc: "What the frame wraps." },
+      { name: "band", type: "number", desc: "Band thickness in pixels. Defaults to 26." },
+      { name: "angle", type: "number", desc: "Stripe angle in degrees. Defaults to 45." },
+      { name: "pitch", type: "number", desc: "Stripe pitch in pixels. Defaults to 9." },
+      { name: "edges", type: '"block" | "all"', desc: "Top and bottom only, or all four. Defaults to block." },
+      { name: "cropMarks", type: "boolean", desc: "L-shaped corner marks. Defaults to true." },
+      { name: "color", type: "string", desc: "Stripe colour. Defaults to currentColor at low alpha." },
+    ],
+    usage: `<HatchedFrame edges="block">
+  <ComingSoonHero />
+</HatchedFrame>`,
+  },
 ]
 
 export const bySlug = (slug: string) => ENTRIES.find((e) => e.slug === slug)

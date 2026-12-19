@@ -1,0 +1,95 @@
+/* hatched-frame — the diagonal-hatch bands and corner registration marks
+   that give a page the look of a technical document. */
+
+.rg-hfr {
+  --hfr-band: 26px;
+  --hfr-angle: 45deg;
+  --hfr-pitch: 9px;
+  --hfr-stripe: color-mix(in srgb, currentColor 22%, transparent);
+  --hfr-rule: color-mix(in srgb, currentColor 16%, transparent);
+  --hfr-crop: color-mix(in srgb, currentColor 42%, transparent);
+  --hfr-crop-size: 13px;
+
+  position: relative;
+  width: 100%;
+  font-family: inherit;
+}
+
+/* One gradient, reused by every band: stripes of the pitch, half on. */
+.rg-hfr__band {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    var(--hfr-angle),
+    var(--hfr-stripe) 0,
+    var(--hfr-stripe) 1.2px,
+    transparent 1.2px,
+    transparent var(--hfr-pitch)
+  );
+}
+
+.rg-hfr__band--top,
+.rg-hfr__band--bottom {
+  left: 0;
+  right: 0;
+  height: var(--hfr-band);
+}
+
+.rg-hfr__band--top { top: 0; border-bottom: 1px solid var(--hfr-rule); }
+.rg-hfr__band--bottom { bottom: 0; border-top: 1px solid var(--hfr-rule); }
+
+.rg-hfr__band--left,
+.rg-hfr__band--right {
+  top: var(--hfr-band);
+  bottom: var(--hfr-band);
+  width: var(--hfr-band);
+}
+
+.rg-hfr__band--left { left: 0; border-right: 1px solid var(--hfr-rule); }
+.rg-hfr__band--right { right: 0; border-left: 1px solid var(--hfr-rule); }
+
+/* ------------------------------------------------------------ crop marks */
+
+.rg-hfr__crop {
+  position: absolute;
+  z-index: 2;
+  width: var(--hfr-crop-size);
+  height: var(--hfr-crop-size);
+  pointer-events: none;
+}
+
+.rg-hfr__crop--tl,
+.rg-hfr__crop--tr { top: calc(var(--hfr-band) - 1px); }
+.rg-hfr__crop--bl,
+.rg-hfr__crop--br { bottom: calc(var(--hfr-band) - 1px); }
+
+.rg-hfr[data-edges="block"] .rg-hfr__crop--tl,
+.rg-hfr[data-edges="block"] .rg-hfr__crop--bl { left: 0; }
+.rg-hfr[data-edges="block"] .rg-hfr__crop--tr,
+.rg-hfr[data-edges="block"] .rg-hfr__crop--br { right: 0; }
+
+.rg-hfr[data-edges="all"] .rg-hfr__crop--tl,
+.rg-hfr[data-edges="all"] .rg-hfr__crop--bl { left: calc(var(--hfr-band) - 1px); }
+.rg-hfr[data-edges="all"] .rg-hfr__crop--tr,
+.rg-hfr[data-edges="all"] .rg-hfr__crop--br { right: calc(var(--hfr-band) - 1px); }
+
+/* Two borders per mark make the L; which two depends on the corner. */
+.rg-hfr__crop--tl { border-top: 1.5px solid var(--hfr-crop); border-left: 1.5px solid var(--hfr-crop); }
+.rg-hfr__crop--tr { border-top: 1.5px solid var(--hfr-crop); border-right: 1.5px solid var(--hfr-crop); }
+.rg-hfr__crop--bl { border-bottom: 1.5px solid var(--hfr-crop); border-left: 1.5px solid var(--hfr-crop); }
+.rg-hfr__crop--br { border-bottom: 1.5px solid var(--hfr-crop); border-right: 1.5px solid var(--hfr-crop); }
+
+/* ---------------------------------------------------------------- inner */
+
+.rg-hfr__inner {
+  position: relative;
+  z-index: 0;
+  padding-block: var(--hfr-band);
+}
+
+.rg-hfr[data-edges="all"] .rg-hfr__inner { padding-inline: var(--hfr-band); }
+
+@media (max-width: 560px) {
+  .rg-hfr { --hfr-band: 18px; --hfr-crop-size: 10px; }
+}

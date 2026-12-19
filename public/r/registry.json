@@ -5556,6 +5556,53 @@
           "target": "components/templates/galileo-fintech-waitlist.css"
         }
       ]
+    },
+    {
+      "name": "hatched-frame",
+      "type": "registry:ui",
+      "title": "Hatched Frame",
+      "description": "Diagonal-hatch edge bands with L-shaped corner registration marks, for pages that want to read as a technical document. One repeating gradient reused on every edge with angle, pitch and thickness as variables; marks are borders so they stay hairline at any zoom; all colour derives from currentColor.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/hatched-frame.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hatched-frame.tsx"
+        },
+        {
+          "path": "site/components/ui/hatched-frame.css",
+          "type": "registry:ui",
+          "target": "components/ui/hatched-frame.css"
+        }
+      ]
+    },
+    {
+      "name": "culio-coming-soon",
+      "type": "registry:block",
+      "title": "Culio Coming Soon",
+      "description": "Single-screen coming-soon page: a hatched technical frame with corner registration marks around the whole fold, early-access badge, tightly set headline, inline waitlist capture and a claimed-spots counter. No scroll, no images.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/hatched-frame.json",
+        "https://garnet-ui-lime.vercel.app/r/letter-roll-button.json",
+        "https://garnet-ui-lime.vercel.app/r/number-ticker.json",
+        "https://garnet-ui-lime.vercel.app/r/waitlist-envelope.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/culio-coming-soon.tsx",
+          "type": "registry:component",
+          "target": "components/templates/culio-coming-soon.tsx"
+        },
+        {
+          "path": "site/components/templates/culio-coming-soon.css",
+          "type": "registry:component",
+          "target": "components/templates/culio-coming-soon.css"
+        }
+      ]
     }
   ]
 }
