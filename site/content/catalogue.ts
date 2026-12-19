@@ -6648,6 +6648,63 @@ export function Usage() {
   ]}
 />`,
   },
+  {
+    slug: "device-frame-mockup",
+    title: "Device Frame Mockup",
+    category: "Marketing",
+    drop: "50",
+    tagline: "A phone or tablet shell around anything you put on the screen.",
+    why: "Every app landing page needs one and almost every one ships a PNG of a handset — which dates the moment the hardware does, cannot hold a live component, and adds a heavy image to the fold. The catalogue had a browser window and no device at all.",
+    interaction:
+      "The shell is drawn, not imaged: bezel, side buttons, notch, status bar and home indicator are all CSS and inline SVG, so it scales to any width and costs nothing to download. The screen is a slot, so it takes a screenshot, a video or a live Garnet component, and anything inside is clipped to the rounded screen. Phone and tablet differ in aspect, corner radius and which buttons exist. Tilt presents it three-quarter; float gives it a slow drift. Reduced motion drops both the float and the tilt, because a rotated frame is harder to read for anyone who asked for less movement.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "children", type: "ReactNode", desc: "What appears on the screen — screenshot, video or live component." },
+      { name: "device", type: '"phone" | "tablet"', desc: "Defaults to phone." },
+      { name: "width", type: "number", desc: "Frame width in px; aspect follows the device. Defaults to 280." },
+      { name: "notch", type: "boolean", desc: "Draw the notch. Defaults to true for phones." },
+      { name: "time", type: "string", desc: "Status bar time. Omit to hide the status bar." },
+      { name: "tilt", type: "number", desc: "Rotation in degrees for a three-quarter presentation." },
+      { name: "float", type: "boolean", desc: "Slow vertical drift. Off by default." },
+      { name: "label", type: "string", desc: "Accessible description of what is on the screen." },
+    ],
+    usage: `<DeviceFrameMockup width={260} tilt={-6} float label="Phone showing the inbox">
+  <img src="/screens/inbox.png" alt="" />
+</DeviceFrameMockup>`,
+  },
+  {
+    slug: "store-badge-row",
+    title: "Store Badge Row",
+    category: "Marketing",
+    drop: "50",
+    tagline: "The app-store buttons under a mobile hero, with the artwork left to you.",
+    why: "Hand-rolled store buttons are everywhere and most of them redraw the platform logos, which Apple and Google both prohibit — they supply the badge artwork and require you use it. This gives you the layout, the hit area and the hover, and leaves the mark to the file they hand you.",
+    interaction:
+      "Each badge is a caption line over a name, with the platform glyph in a slot. The default glyph is a neutral download arrow, deliberately not a platform mark: pass the official asset into icon when you ship. Badges stay light on a dark page, which is what both stores' guidelines ask for, while the note underneath flips with the theme. Hover lifts the badge; the row wraps and can be centred.",
+    dependencies: [],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "badges", type: "StoreBadge[]", desc: "Each with caption, name, href and an optional icon slot for the official artwork." },
+      { name: "size", type: '"sm" | "md"', desc: "Defaults to md." },
+      { name: "note", type: "string", desc: "Small line under the row." },
+      { name: "align", type: '"start" | "center"', desc: "Defaults to start." },
+    ],
+    usage: `<StoreBadgeRow
+  align="center"
+  note="Free on iOS and Android"
+  badges={[
+    {
+      id: "ios",
+      caption: "Download on the",
+      name: "App Store",
+      href: "https://apps.apple.com/...",
+      icon: <img src="/badges/apple.svg" alt="" />,
+    },
+    { id: "play", caption: "Get it on", name: "Google Play", href: "https://play.google.com/..." },
+  ]}
+/>`,
+  },
 ]
 
 export const bySlug = (slug: string) => ENTRIES.find((e) => e.slug === slug)

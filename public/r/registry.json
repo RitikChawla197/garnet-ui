@@ -5327,6 +5327,79 @@
           "target": "components/templates/lightbox-ai-studio.css"
         }
       ]
+    },
+    {
+      "name": "device-frame-mockup",
+      "type": "registry:ui",
+      "title": "Device Frame Mockup",
+      "description": "Phone or tablet shell around arbitrary screen content. Bezel, side buttons, notch, status bar and home indicator are drawn in CSS and inline SVG rather than imaged, so it scales freely and holds a live component as easily as a screenshot. Optional tilt and float.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/device-frame-mockup.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/device-frame-mockup.tsx"
+        },
+        {
+          "path": "site/components/ui/device-frame-mockup.css",
+          "type": "registry:ui",
+          "target": "components/ui/device-frame-mockup.css"
+        }
+      ]
+    },
+    {
+      "name": "store-badge-row",
+      "type": "registry:ui",
+      "title": "Store Badge Row",
+      "description": "App-store download buttons for a mobile hero: caption over name with the platform artwork in a slot, because Apple and Google require their own badge files. Neutral default glyph, badges stay light on dark per store guidelines, row wraps and can be centred.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/store-badge-row.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/store-badge-row.tsx"
+        },
+        {
+          "path": "site/components/ui/store-badge-row.css",
+          "type": "registry:ui",
+          "target": "components/ui/store-badge-row.css"
+        }
+      ]
+    },
+    {
+      "name": "chatly-messaging-app",
+      "type": "registry:block",
+      "title": "Chatly Messaging App",
+      "description": "Consumer messaging app landing page: gradient hero with a drawn mark, store download badges, three phone frames running a live chat screen with smart-reply chips, feature grid, review marquee, FAQ and download CTA. Ships no images.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/cta-banner.json",
+        "https://garnet-ui-lime.vercel.app/r/device-frame-mockup.json",
+        "https://garnet-ui-lime.vercel.app/r/faq-accordion.json",
+        "https://garnet-ui-lime.vercel.app/r/feature-outcome-cards.json",
+        "https://garnet-ui-lime.vercel.app/r/footer-blocks.json",
+        "https://garnet-ui-lime.vercel.app/r/letter-roll-button.json",
+        "https://garnet-ui-lime.vercel.app/r/store-badge-row.json",
+        "https://garnet-ui-lime.vercel.app/r/testimonial-wall.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/chatly-messaging-app.tsx",
+          "type": "registry:component",
+          "target": "components/templates/chatly-messaging-app.tsx"
+        },
+        {
+          "path": "site/components/templates/chatly-messaging-app.css",
+          "type": "registry:component",
+          "target": "components/templates/chatly-messaging-app.css"
+        }
+      ]
     }
   ]
 }

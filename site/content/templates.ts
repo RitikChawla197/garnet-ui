@@ -544,6 +544,37 @@ export const TEMPLATES: TemplateEntry[] = [
     ],
     accent: "#b1d134",
   },
+  {
+    slug: "chatly",
+    registryName: "chatly-messaging-app",
+    title: "Chatly",
+    tagline: "Consumer messaging app",
+    why: "A recreation of the shadcn Pro Chatly template, and the first app landing page in Garnet. The source leans on 74 images; this one ships none — the three phones are drawn frames running a live chat screen built from the template's own markup, so the hero resizes, re-themes and re-reads in any language.",
+    preview: "/templates/chatly.jpg",
+    previewAlt: "Chatly — dark messaging app landing page with a violet gradient headline and three phone mockups",
+    sections: [
+      "Nav",
+      "Gradient hero",
+      "Store badges",
+      "Three phone frames",
+      "Feature grid",
+      "Reviews",
+      "FAQ",
+      "Download CTA",
+      "Footer",
+    ],
+    uses: [
+      "letter-roll-button",
+      "store-badge-row",
+      "device-frame-mockup",
+      "feature-outcome-cards",
+      "testimonial-wall",
+      "faq-accordion",
+      "cta-banner",
+      "footer-blocks",
+    ],
+    accent: "#5d60f7",
+  },
 ]
 
 export const templateCommand = (t: TemplateEntry) =>

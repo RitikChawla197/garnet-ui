@@ -1,0 +1,282 @@
+/* Chatly — dark consumer messaging app landing page. Near-black, one violet,
+   and three phones doing the explaining. */
+
+.gt-cht {
+  --cht-bg: #121212;
+  --cht-surface: #171717;
+  --cht-raise: #1d1d1f;
+  --cht-fg: #fafafa;
+  --cht-muted: #a1a1aa;
+  --cht-dim: #6b6b74;
+  --cht-line: rgba(255, 255, 255, 0.1);
+  --cht-accent: #5d60f7;
+
+  --accent: #5d60f7;
+
+  --cht-sans: var(--sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
+  --cht-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+
+  background: var(--cht-bg);
+  color: var(--cht-fg);
+  font-family: var(--cht-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* ------------------------------------------------------------------- nav */
+
+.gt-cht__nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 28px;
+  background: color-mix(in srgb, var(--cht-bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--cht-line);
+}
+
+.gt-cht__brand {
+  font-size: 20px;
+  font-weight: 620;
+  letter-spacing: -0.04em;
+  color: var(--cht-accent);
+  text-decoration: none;
+}
+
+.gt-cht__links { display: flex; gap: 2px; }
+
+.gt-cht__link {
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--cht-muted);
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.gt-cht__link:hover { color: var(--cht-fg); background: rgba(255, 255, 255, 0.05); }
+.gt-cht__link:focus-visible { outline: 2px solid var(--cht-accent); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ hero */
+
+.gt-cht__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 72px);
+  padding: clamp(44px, 7vw, 88px) 24px clamp(10px, 2vw, 24px);
+  background:
+    radial-gradient(70% 55% at 50% 0%, color-mix(in srgb, var(--cht-accent) 20%, transparent), transparent 70%),
+    var(--cht-bg);
+  overflow: hidden;
+}
+
+.gt-cht__hero-in {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  max-width: 740px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.gt-cht__mark { color: var(--cht-accent); line-height: 0; }
+
+.gt-cht__h1 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 560;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.gt-cht__h1-grad {
+  background: linear-gradient(100deg, var(--cht-accent), #a78bfa 55%, #f0abfc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gt-cht__lede {
+  margin: 0;
+  max-width: 52ch;
+  font-size: clamp(13.5px, 1.5vw, 16px);
+  line-height: 1.64;
+  color: var(--cht-muted);
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------- phones */
+
+.gt-cht__devices {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 26px);
+  min-width: 0;
+}
+
+.gt-cht__device--side { padding-bottom: 26px; }
+.gt-cht__device--lead { z-index: 2; }
+
+/* ------------------------------------------------------- phone contents */
+
+.gt-cht__screen {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  height: 100%;
+  padding: 7% 6% 5%;
+  gap: 5%;
+  background: var(--cht-surface);
+  container-type: inline-size;
+}
+
+.gt-cht__screen-head { display: flex; align-items: center; gap: 7px; }
+
+.gt-cht__avatar {
+  width: 9cqw;
+  height: 9cqw;
+  min-width: 18px;
+  min-height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--cht-accent), #f0abfc);
+}
+
+.gt-cht__screen-meta { display: grid; gap: 1px; }
+.gt-cht__screen-name { font-size: 5.2cqw; font-weight: 580; letter-spacing: -0.02em; }
+.gt-cht__screen-status { font-size: 4cqw; color: #4ade80; }
+
+/* Bottom-aligned: a chat thread fills from the composer upward. */
+.gt-cht__thread { display: grid; gap: 4%; align-content: end; }
+
+.gt-cht__bubble {
+  max-width: 82%;
+  padding: 3.6% 5%;
+  border-radius: 14px;
+  font-size: 4.6cqw;
+  line-height: 1.35;
+}
+
+.gt-cht__bubble[data-side="in"] {
+  justify-self: start;
+  border-bottom-left-radius: 5px;
+  background: var(--cht-raise);
+  color: var(--cht-fg);
+}
+
+.gt-cht__bubble[data-side="out"] {
+  justify-self: end;
+  border-bottom-right-radius: 5px;
+  background: var(--cht-accent);
+  color: #fff;
+}
+
+.gt-cht__bubble[data-ai="true"] {
+  background: color-mix(in srgb, var(--cht-accent) 24%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cht-accent) 50%, transparent);
+  color: var(--cht-fg);
+}
+
+.gt-cht__suggestions { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.gt-cht__suggestion {
+  padding: 2.4% 4%;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cht-accent) 45%, transparent);
+  color: color-mix(in srgb, var(--cht-accent) 70%, #fff);
+  font-size: 3.9cqw;
+  white-space: nowrap;
+}
+
+.gt-cht__composer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3% 3% 3% 5%;
+  border-radius: 999px;
+  background: var(--cht-raise);
+}
+
+.gt-cht__composer-field { flex: 1; font-size: 4.2cqw; color: var(--cht-dim); }
+
+.gt-cht__composer-send {
+  display: grid;
+  place-items: center;
+  width: 9cqw;
+  height: 9cqw;
+  min-width: 18px;
+  min-height: 18px;
+  border-radius: 50%;
+  background: var(--cht-accent);
+  color: #fff;
+  font-size: 4.6cqw;
+}
+
+/* -------------------------------------------------------------- sections */
+
+.gt-cht__section {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: clamp(54px, 9vw, 108px) 24px;
+}
+
+.gt-cht__section--faq { max-width: 860px; }
+
+.gt-cht__band {
+  padding: clamp(54px, 9vw, 104px) 24px;
+  background: var(--cht-surface);
+  border-block: 1px solid var(--cht-line);
+}
+
+.gt-cht__band > * { max-width: 1080px; margin-inline: auto; }
+
+.gt-cht__head { display: grid; gap: 11px; margin-bottom: clamp(28px, 4vw, 48px); max-width: 640px; }
+
+.gt-cht__head--center { justify-items: center; text-align: center; margin-inline: auto; }
+
+.gt-cht__eyebrow {
+  font-family: var(--cht-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cht-accent);
+}
+
+.gt-cht__h2 {
+  margin: 0;
+  font-size: clamp(25px, 4vw, 40px);
+  font-weight: 560;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.gt-cht__cta-badges { margin-top: 26px; }
+
+/* --------------------------------------------- composed-component sizing */
+
+.gt-cht .rg-foc,
+.gt-cht .rg-tw,
+.gt-cht .rg-faq,
+.gt-cht .rg-ctb,
+.gt-cht .rg-fb { max-width: none; width: 100%; }
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 860px) {
+  /* Three phones do not fit; keep the lead one and drop the flankers. */
+  .gt-cht__device--side { display: none; }
+}
+
+@media (max-width: 720px) {
+  .gt-cht__links { display: none; }
+  .gt-cht__nav { padding: 12px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-cht__link { transition: none; }
+}

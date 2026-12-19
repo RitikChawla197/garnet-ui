@@ -1,0 +1,142 @@
+/* device-frame-mockup — a phone or tablet shell around arbitrary content.
+   Everything is drawn, so there is no device image to license or ship. */
+
+.rg-dfm {
+  --dfm-w: 280px;
+  --dfm-bezel: #0a0a0c;
+  --dfm-edge: #2a2a30;
+  --dfm-screen: #121214;
+  --dfm-fg: #ededef;
+  --dfm-radius: 13%;
+  --dfm-tilt: 0deg;
+
+  width: var(--dfm-w);
+  max-width: 100%;
+  rotate: var(--dfm-tilt);
+  font-family: inherit;
+}
+
+.rg-dfm[data-device="phone"] { --dfm-ratio: 9 / 19.5; --dfm-radius: 13%; }
+.rg-dfm[data-device="tablet"] { --dfm-ratio: 3 / 4.2; --dfm-radius: 5%; }
+
+.rg-dfm__frame {
+  position: relative;
+  aspect-ratio: var(--dfm-ratio);
+  padding: 2.9%;
+  border-radius: var(--dfm-radius);
+  background: var(--dfm-bezel);
+  box-shadow:
+    inset 0 0 0 1px var(--dfm-edge),
+    inset 0 0 0 3px rgba(0, 0, 0, 0.9),
+    0 30px 60px -28px rgba(0, 0, 0, 0.8);
+}
+
+/* side buttons */
+.rg-dfm__btn {
+  position: absolute;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--dfm-edge);
+}
+
+.rg-dfm__btn--silent { left: -2px; top: 16%; height: 4%; }
+.rg-dfm__btn--up { left: -2px; top: 23%; height: 7%; }
+.rg-dfm__btn--down { left: -2px; top: 32%; height: 7%; }
+.rg-dfm__btn--power { right: -2px; top: 25%; height: 10%; }
+
+.rg-dfm[data-device="tablet"] .rg-dfm__btn--silent { display: none; }
+
+.rg-dfm__screen {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  border-radius: calc(var(--dfm-radius) - 1%);
+  overflow: hidden;
+  background: var(--dfm-screen);
+  color: var(--dfm-fg);
+}
+
+.rg-dfm__notch {
+  position: absolute;
+  top: 1.6%;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;
+  width: 30%;
+  height: 3.4%;
+  min-height: 16px;
+  border-radius: 999px;
+  background: #000;
+}
+
+.rg-dfm__status {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3.5% 6% 1.5%;
+  font-size: clamp(8px, 3.6cqw, 11px);
+  font-weight: 600;
+  container-type: inline-size;
+}
+
+.rg-dfm[data-device="tablet"] .rg-dfm__status { padding: 2% 4% 1%; }
+
+.rg-dfm__time { letter-spacing: -0.01em; }
+
+.rg-dfm__indicators { display: inline-flex; align-items: center; gap: 4px; }
+
+.rg-dfm__content {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.rg-dfm__content > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rg-dfm__home {
+  position: absolute;
+  left: 50%;
+  bottom: 1.2%;
+  translate: -50% 0;
+  z-index: 3;
+  width: 32%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* -------------------------------------------------------------- light */
+
+html.light .rg-dfm,
+[data-theme="light"] .rg-dfm {
+  --dfm-bezel: #e9e9ee;
+  --dfm-edge: #c9c9d2;
+  --dfm-screen: #ffffff;
+  --dfm-fg: #18181b;
+}
+
+html.light .rg-dfm__frame,
+[data-theme="light"] .rg-dfm__frame {
+  box-shadow:
+    inset 0 0 0 1px var(--dfm-edge),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.9),
+    0 30px 60px -30px rgba(0, 0, 0, 0.35);
+}
+
+html.light .rg-dfm__notch,
+[data-theme="light"] .rg-dfm__notch { background: #1a1a1f; }
+
+html.light .rg-dfm__home,
+[data-theme="light"] .rg-dfm__home { background: rgba(0, 0, 0, 0.3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-dfm { rotate: 0deg; }
+}
