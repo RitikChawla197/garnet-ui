@@ -1,0 +1,31 @@
+/* scribble-annotation — the hand-drawn circle, underline or arrow marketing
+   pages put around the one word that matters. */
+
+.rg-scb {
+  --scb-color: var(--accent, #c01c3c);
+
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.rg-scb__text { position: relative; z-index: 1; }
+
+.rg-scb__mark {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Each shape needs its own bleed: a circle has to clear the text on every
+   side, an underline only below it. */
+.rg-scb[data-shape="circle"] .rg-scb__mark { inset: -22% -8%; }
+.rg-scb[data-shape="box"] .rg-scb__mark { inset: -18% -6%; }
+.rg-scb[data-shape="underline"] .rg-scb__mark { inset: 42% -3% -34%; }
+.rg-scb[data-shape="strike"] .rg-scb__mark { inset: 0 -3%; }
+.rg-scb[data-shape="arrow"] .rg-scb__mark { inset: auto -4% -62% -4%; height: 60%; }
+
+/* The mark sits behind the text for enclosing shapes and over it for a
+   strike, which is the one case where covering the glyphs is the point. */
+.rg-scb[data-shape="strike"] .rg-scb__mark { z-index: 2; }

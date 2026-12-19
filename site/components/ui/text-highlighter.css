@@ -34,3 +34,10 @@
   position: relative;
   z-index: 1;
 }
+
+/* -------------------------------------------------------------- light */
+
+html.light .rg-thl,
+[data-theme="light"] .rg-thl {
+  --thl-fg: #18181b;
+}

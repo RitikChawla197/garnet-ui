@@ -6705,6 +6705,30 @@ export function Usage() {
   ]}
 />`,
   },
+  {
+    slug: "scribble-annotation",
+    title: "Scribble Annotation",
+    category: "Marketing",
+    drop: "50",
+    tagline: "The hand-drawn circle around the one word that matters.",
+    why: "Marketing pages have been ringing a word in marker pen for a decade, and it is almost always shipped as a PNG pinned over the text — which means it cannot be recoloured, does not reflow when the headline wraps, and goes soft on a retina display.",
+    interaction:
+      "Five marks — circle, underline, strike, box and arrow — each drawn as a path in a 100x50 box with preserveAspectRatio none, so they stretch to whatever they wrap however the line breaks. Each path overshoots its own start, which is what reads as hand-drawn rather than geometric, and the stroke uses vectorEffect non-scaling-stroke so stretching the box never thickens the line. The mark animates its pathLength in on scroll, or on mount if you ask. Enclosing shapes sit behind the text; strike sits over it, which is the one case where covering the glyphs is the point. Reduced motion renders the finished mark without drawing it.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "children", type: "ReactNode", desc: "The text to annotate." },
+      { name: "shape", type: '"circle" | "underline" | "strike" | "box" | "arrow"', desc: "Defaults to circle." },
+      { name: "color", type: "string", desc: "Any CSS colour. Defaults to the theme accent." },
+      { name: "strokeWidth", type: "number", desc: "Stroke width before stretching. Defaults to 2.2." },
+      { name: "trigger", type: '"view" | "mount"', desc: "Draw on scroll into view, or immediately. Defaults to view." },
+      { name: "delay", type: "number", desc: "Seconds before the stroke starts. Defaults to 0.2." },
+      { name: "duration", type: "number", desc: "Seconds the stroke takes. Defaults to 0.75." },
+    ],
+    usage: `<h1>
+  Get early <ScribbleAnnotation shape="circle">Access</ScribbleAnnotation>
+</h1>`,
+  },
 ]
 
 export const bySlug = (slug: string) => ENTRIES.find((e) => e.slug === slug)

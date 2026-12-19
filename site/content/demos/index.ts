@@ -237,4 +237,5 @@ export const DEMOS: Record<string, React.ComponentType> = {
   "alternating-feature-rows": dynamic(() => import("./alternating-feature-rows"), { ssr: false }),
   "device-frame-mockup": dynamic(() => import("./device-frame-mockup"), { ssr: false }),
   "store-badge-row": dynamic(() => import("./store-badge-row"), { ssr: false }),
+  "scribble-annotation": dynamic(() => import("./scribble-annotation"), { ssr: false }),
 }

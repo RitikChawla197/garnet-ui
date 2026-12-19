@@ -5501,6 +5501,61 @@
           "target": "components/templates/meetingiq-sales-ai.css"
         }
       ]
+    },
+    {
+      "name": "scribble-annotation",
+      "type": "registry:ui",
+      "title": "Scribble Annotation",
+      "description": "Hand-drawn circle, underline, strike, box or arrow around a word, drawn as a stretching SVG path rather than pinned as an image. Each mark overshoots its own start so it reads as drawn; non-scaling stroke keeps the line even when the box stretches; animates its pathLength in on view.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/scribble-annotation.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scribble-annotation.tsx"
+        },
+        {
+          "path": "site/components/ui/scribble-annotation.css",
+          "type": "registry:ui",
+          "target": "components/ui/scribble-annotation.css"
+        }
+      ]
+    },
+    {
+      "name": "galileo-fintech-waitlist",
+      "type": "registry:block",
+      "title": "Galileo Fintech Waitlist",
+      "description": "Light fintech waitlist page: floating pill nav, avatar social proof with a counted total, a headline with a hand-drawn ring around its last word, inline email capture, alternating feature rows, a benefit bento, FAQ and footer.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/alternating-feature-rows.json",
+        "https://garnet-ui-lime.vercel.app/r/avatar-group.json",
+        "https://garnet-ui-lime.vercel.app/r/bento-feature-showcase.json",
+        "https://garnet-ui-lime.vercel.app/r/cta-banner.json",
+        "https://garnet-ui-lime.vercel.app/r/faq-accordion.json",
+        "https://garnet-ui-lime.vercel.app/r/footer-blocks.json",
+        "https://garnet-ui-lime.vercel.app/r/letter-roll-button.json",
+        "https://garnet-ui-lime.vercel.app/r/number-ticker.json",
+        "https://garnet-ui-lime.vercel.app/r/scribble-annotation.json",
+        "https://garnet-ui-lime.vercel.app/r/waitlist-envelope.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/galileo-fintech-waitlist.tsx",
+          "type": "registry:component",
+          "target": "components/templates/galileo-fintech-waitlist.tsx"
+        },
+        {
+          "path": "site/components/templates/galileo-fintech-waitlist.css",
+          "type": "registry:component",
+          "target": "components/templates/galileo-fintech-waitlist.css"
+        }
+      ]
     }
   ]
 }
