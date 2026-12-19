@@ -5434,6 +5434,40 @@
           "target": "components/templates/prodexa-workspace-saas.css"
         }
       ]
+    },
+    {
+      "name": "studio-ix-mvp-studio",
+      "type": "registry:block",
+      "title": "Studio IX MVP Studio",
+      "description": "Dark MVP studio landing page: availability pill, a four-line uppercase hero with one phrase wrapped in a solid accent capsule, counted figures, founder wall, six-week milestone timeline, outcome-led projects, numbered services, testimonials, fixed-price tiers and FAQ.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/announcement-pill.json",
+        "https://garnet-ui-lime.vercel.app/r/case-study-result-card.json",
+        "https://garnet-ui-lime.vercel.app/r/faq-accordion.json",
+        "https://garnet-ui-lime.vercel.app/r/footer-blocks.json",
+        "https://garnet-ui-lime.vercel.app/r/letter-roll-button.json",
+        "https://garnet-ui-lime.vercel.app/r/logo-wall.json",
+        "https://garnet-ui-lime.vercel.app/r/milestone-beam-timeline.json",
+        "https://garnet-ui-lime.vercel.app/r/number-ticker.json",
+        "https://garnet-ui-lime.vercel.app/r/pricing-table.json",
+        "https://garnet-ui-lime.vercel.app/r/testimonial-wall.json",
+        "https://garnet-ui-lime.vercel.app/r/text-highlighter.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/studio-ix-mvp-studio.tsx",
+          "type": "registry:component",
+          "target": "components/templates/studio-ix-mvp-studio.tsx"
+        },
+        {
+          "path": "site/components/templates/studio-ix-mvp-studio.css",
+          "type": "registry:component",
+          "target": "components/templates/studio-ix-mvp-studio.css"
+        }
+      ]
     }
   ]
 }

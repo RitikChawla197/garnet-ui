@@ -1,0 +1,296 @@
+/* Studio IX — dark MVP studio. Black, one electric blue, and a headline
+   that fills the fold in four stacked lines. */
+
+.gt-six {
+  --six-bg: #000000;
+  --six-raise: #0a0a0d;
+  --six-fg: #f4f4f5;
+  --six-muted: #8f8f99;
+  --six-dim: #5e5e69;
+  --six-line: rgba(255, 255, 255, 0.11);
+  --six-accent: #455ce9;
+  --six-deep: #0319d5;
+
+  --accent: #455ce9;
+
+  --six-sans: var(--sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
+  --six-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+
+  background: var(--six-bg);
+  color: var(--six-fg);
+  font-family: var(--six-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* ------------------------------------------------------------------- nav */
+
+.gt-six__nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 13px 26px;
+  background: color-mix(in srgb, var(--six-bg) 80%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--six-line);
+}
+
+.gt-six__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  color: var(--six-fg);
+  text-decoration: none;
+}
+
+.gt-six__mark {
+  width: 20px;
+  height: 20px;
+  background: var(--six-accent);
+  clip-path: polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+}
+
+.gt-six__links { display: flex; gap: 2px; }
+
+.gt-six__link {
+  padding: 6px 11px;
+  border-radius: 8px;
+  color: var(--six-muted);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.gt-six__link:hover { color: var(--six-fg); background: rgba(255, 255, 255, 0.05); }
+.gt-six__link:focus-visible { outline: 2px solid var(--six-accent); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ hero */
+
+.gt-six__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(26px, 4vw, 48px);
+  padding: clamp(34px, 5vw, 64px) clamp(18px, 3vw, 36px) clamp(44px, 6vw, 76px);
+  background:
+    radial-gradient(60% 70% at 72% 40%, color-mix(in srgb, var(--six-accent) 24%, transparent), transparent 70%),
+    var(--six-bg);
+  overflow: hidden;
+}
+
+.gt-six__hero-top { display: flex; justify-content: center; }
+
+/* The headline takes the full fold; the supporting copy sits under it on
+   the right, where the source puts it beside the short line. Splitting the
+   row into two columns instead squeezes the headline into ~680px and makes
+   every line wrap twice. */
+.gt-six__hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 36px);
+}
+
+.gt-six__h1 { display: grid; margin: 0; }
+
+.gt-six__h1-line {
+  display: block;
+  font-size: clamp(30px, 6.6vw, 82px);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+/* The capsule line: text-highlighter's marker band, rounded all the way. */
+.gt-six__h1-line--hl { margin: 0.06em 0; }
+
+.gt-six__hero-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(16px, 3vw, 40px);
+  align-items: end;
+  justify-items: start;
+  padding-top: 4px;
+}
+
+.gt-six__lede {
+  margin: 0;
+  font-size: clamp(13px, 1.4vw, 15.5px);
+  line-height: 1.6;
+  color: var(--six-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+
+.gt-six__cta { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* ----------------------------------------------------------------- stats */
+
+.gt-six__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: clamp(22px, 3vw, 34px) 0 0;
+  border-top: 1px solid var(--six-line);
+  list-style: none;
+}
+
+.gt-six__stat { display: grid; gap: 5px; }
+
+.gt-six__stat-value {
+  font-size: clamp(24px, 3.4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.gt-six__stat-label {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--six-dim);
+}
+
+/* -------------------------------------------------------------- sections */
+
+.gt-six__section {
+  max-width: 1140px;
+  margin-inline: auto;
+  padding: clamp(54px, 9vw, 110px) 24px;
+}
+
+.gt-six__section--faq { max-width: 880px; }
+
+.gt-six__band {
+  padding: clamp(46px, 7vw, 90px) 24px;
+  background: var(--six-raise);
+  border-block: 1px solid var(--six-line);
+}
+
+.gt-six__band > * { max-width: 1140px; margin-inline: auto; }
+
+.gt-six__head { display: grid; gap: 11px; margin-bottom: clamp(28px, 4vw, 48px); max-width: 660px; }
+
+.gt-six__head--center { justify-items: center; text-align: center; margin-inline: auto; }
+
+.gt-six__eyebrow {
+  font-family: var(--six-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--six-accent);
+}
+
+.gt-six__h2 {
+  margin: 0;
+  font-size: clamp(26px, 4.4vw, 48px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.gt-six__sub {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--six-muted);
+}
+
+/* -------------------------------------------------------------- services */
+
+.gt-six__services { display: grid; }
+
+.gt-six__service {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 18px;
+  padding: clamp(22px, 3vw, 34px) 0;
+  border-top: 1px solid var(--six-line);
+}
+
+.gt-six__service:last-child { border-bottom: 1px solid var(--six-line); }
+
+.gt-six__service-n {
+  font-family: var(--six-mono);
+  font-size: 13px;
+  color: var(--six-accent);
+}
+
+.gt-six__service-body { display: grid; gap: 11px; min-width: 0; }
+
+.gt-six__service-title {
+  margin: 0;
+  font-size: clamp(19px, 2.8vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.gt-six__service-blurb {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 13.5px;
+  line-height: 1.64;
+  color: var(--six-muted);
+}
+
+.gt-six__service-items { display: flex; flex-wrap: wrap; gap: 7px; margin: 3px 0 0; padding: 0; list-style: none; }
+
+.gt-six__service-item {
+  padding: 4px 11px;
+  border: 1px solid var(--six-line);
+  border-radius: 999px;
+  font-size: 11.5px;
+  color: var(--six-muted);
+}
+
+/* ------------------------------------------------------------------ work */
+
+.gt-six__work { display: grid; }
+.gt-six__work > :last-child { border-bottom: 1px solid var(--six-line); }
+
+/* -------------------------------------------- composed-component scoping */
+
+.gt-six .rg-lwg,
+.gt-six .rg-mbt,
+.gt-six .rg-tw,
+.gt-six .rg-pt,
+.gt-six .rg-faq,
+.gt-six .rg-fb,
+.gt-six .rg-csr { max-width: none; width: 100%; }
+
+.gt-six .rg-pt { margin-inline: auto; max-width: 1000px; }
+
+/* text-highlighter draws a marker band; here it is a full capsule in the
+   accent, which is what the source wraps its second line in. */
+.gt-six__h1-line--hl .rg-thl__band {
+  border-radius: 999px;
+  background: var(--six-accent);
+}
+
+.gt-six__h1-line--hl .rg-thl__text { padding-inline: 0.22em; }
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 900px) {
+  .gt-six__hero-side { grid-template-columns: minmax(0, 1fr); }
+  .gt-six__links { display: none; }
+}
+
+@media (max-width: 680px) {
+  .gt-six__service { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-six__link { transition: none; }
+}
