@@ -1,0 +1,53 @@
+/* floating-proof-badges — engagement pills that drift around a hero subject.
+   Built from DOM rather than images so they animate, theme and scale. */
+
+.rg-fpb {
+  --fpb-bg: #ffffff;
+  --fpb-fg: #18181b;
+  --fpb-accent: var(--accent, #c01c3c);
+  --fpb-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(0, 0, 0, 0.05);
+
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+}
+
+.rg-fpb__subject { position: relative; z-index: 1; }
+
+.rg-fpb__badge {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  corner-shape: squircle;
+  background: var(--fpb-bg);
+  color: var(--fpb-fg);
+  box-shadow: var(--fpb-shadow);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  /* The scale lives here so motion's y-drift does not clobber it. */
+  scale: var(--fpb-scale, 1);
+  transform-origin: center;
+}
+
+.rg-fpb__icon { color: var(--fpb-accent); flex: none; }
+
+.rg-fpb__value { line-height: 1; }
+
+html.light .rg-fpb,
+[data-theme="light"] .rg-fpb {
+  --fpb-bg: #ffffff;
+  --fpb-fg: #18181b;
+  --fpb-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 640px) {
+  .rg-fpb__badge { font-size: 10.5px; padding: 4px 8px; }
+}

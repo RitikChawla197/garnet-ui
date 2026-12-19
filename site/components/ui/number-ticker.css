@@ -71,3 +71,10 @@
     mask-image: none;
   }
 }
+
+/* -------------------------------------------------------------- light */
+
+html.light .rg-nt,
+[data-theme="light"] .rg-nt {
+  --nt-fg: #18181b;
+}

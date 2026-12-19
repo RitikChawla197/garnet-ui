@@ -232,3 +232,32 @@
   outline: 2px solid var(--accent, #c01c3c);
   outline-offset: -2px;
 }
+
+/* -------------------------------------------------------------- light */
+
+html.light .rg-faq,
+[data-theme="light"] .rg-faq {
+  --faq-shell: #ffffff;
+  --faq-recess: #f3f3f6;
+  --faq-raise: #e9e9ed;
+  --faq-fg: #18181b;
+  --faq-muted: #5c5c66;
+  --faq-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.07),
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 8px 24px -14px rgba(0, 0, 0, 0.14);
+}
+
+html.light .rg-faq__search,
+[data-theme="light"] .rg-faq__search,
+html.light .rg-faq__tabs,
+[data-theme="light"] .rg-faq__tabs,
+html.light .rg-faq__item,
+[data-theme="light"] .rg-faq__item {
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+html.light .rg-faq__tab-bg,
+[data-theme="light"] .rg-faq__tab-bg {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}

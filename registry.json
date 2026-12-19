@@ -4994,6 +4994,181 @@
           "target": "components/templates/ledger-finops-billing-portal.css"
         }
       ]
+    },
+    {
+      "name": "letter-roll-button",
+      "type": "registry:ui",
+      "title": "Letter Roll Button",
+      "description": "Button whose label rolls away one character at a time on hover or focus while a duplicate rolls in behind it. The accessible label is kept whole in a visually-hidden span; solid, outline and ghost variants; reduced motion drops the second row.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/letter-roll-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/letter-roll-button.tsx"
+        },
+        {
+          "path": "site/components/ui/letter-roll-button.css",
+          "type": "registry:ui",
+          "target": "components/ui/letter-roll-button.css"
+        }
+      ]
+    },
+    {
+      "name": "numbered-inquiry-form",
+      "type": "registry:ui",
+      "title": "Numbered Inquiry Form",
+      "description": "Long-form project enquiry laid out as numbered questions with underline fields, multi-select chips for choice questions, inline errors and focus moved to the first unanswered question on submit.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/numbered-inquiry-form.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/numbered-inquiry-form.tsx"
+        },
+        {
+          "path": "site/components/ui/numbered-inquiry-form.css",
+          "type": "registry:ui",
+          "target": "components/ui/numbered-inquiry-form.css"
+        }
+      ]
+    },
+    {
+      "name": "case-study-result-card",
+      "type": "registry:ui",
+      "title": "Case Study Result Card",
+      "description": "Portfolio row that leads with the outcome: summary and deliverable chips on the left, the headline figure in the accent on the right. Reveals on scroll with a capped stagger; becomes a link when given an href.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/case-study-result-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/case-study-result-card.tsx"
+        },
+        {
+          "path": "site/components/ui/case-study-result-card.css",
+          "type": "registry:ui",
+          "target": "components/ui/case-study-result-card.css"
+        }
+      ]
+    },
+    {
+      "name": "reframe-agency-studio",
+      "type": "registry:block",
+      "title": "Reframe Agency Studio",
+      "description": "Light-themed agency and product studio landing page: sticky nav, display hero with rolling letter buttons, client wall, testimonial marquee, service grid with skill chips, outcome-led case studies, CTA band, pricing with a billing toggle, a numbered enquiry form and a full footer.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/announcement-pill.json",
+        "https://garnet-ui-lime.vercel.app/r/case-study-result-card.json",
+        "https://garnet-ui-lime.vercel.app/r/cta-banner.json",
+        "https://garnet-ui-lime.vercel.app/r/feature-outcome-cards.json",
+        "https://garnet-ui-lime.vercel.app/r/footer-blocks.json",
+        "https://garnet-ui-lime.vercel.app/r/letter-roll-button.json",
+        "https://garnet-ui-lime.vercel.app/r/logo-wall.json",
+        "https://garnet-ui-lime.vercel.app/r/numbered-inquiry-form.json",
+        "https://garnet-ui-lime.vercel.app/r/pricing-table.json",
+        "https://garnet-ui-lime.vercel.app/r/testimonial-wall.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/reframe-agency-studio.tsx",
+          "type": "registry:component",
+          "target": "components/templates/reframe-agency-studio.tsx"
+        },
+        {
+          "path": "site/components/templates/reframe-agency-studio.css",
+          "type": "registry:component",
+          "target": "components/templates/reframe-agency-studio.css"
+        }
+      ]
+    },
+    {
+      "name": "floating-proof-badges",
+      "type": "registry:ui",
+      "title": "Floating Proof Badges",
+      "description": "Engagement pills that drift around a hero subject, placed as percentages of the frame so the arrangement holds at any width. Each badge drifts on its own phase; scale rides a CSS variable so the drift cannot clobber it.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/floating-proof-badges.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/floating-proof-badges.tsx"
+        },
+        {
+          "path": "site/components/ui/floating-proof-badges.css",
+          "type": "registry:ui",
+          "target": "components/ui/floating-proof-badges.css"
+        }
+      ]
+    },
+    {
+      "name": "promo-bar",
+      "type": "registry:ui",
+      "title": "Promo Bar",
+      "description": "Full-width dismissible announcement strip for above the nav. Dismissing collapses its height on a spring so the page reclaims the space. Accent and contrast tones, optional tag and CTA, controlled or uncontrolled.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/promo-bar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/promo-bar.tsx"
+        },
+        {
+          "path": "site/components/ui/promo-bar.css",
+          "type": "registry:ui",
+          "target": "components/ui/promo-bar.css"
+        }
+      ]
+    },
+    {
+      "name": "spherule-growth-saas",
+      "type": "registry:block",
+      "title": "Spherule Growth SaaS",
+      "description": "Light social-growth SaaS landing page: dismissible promo bar, hero with engagement badges drifting around a live follower counter, benefit grid, three-step explainer, outcome-led success stories, pricing with a billing toggle, searchable FAQ, review marquee and footer.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/announcement-pill.json",
+        "https://garnet-ui-lime.vercel.app/r/case-study-result-card.json",
+        "https://garnet-ui-lime.vercel.app/r/faq-accordion.json",
+        "https://garnet-ui-lime.vercel.app/r/feature-outcome-cards.json",
+        "https://garnet-ui-lime.vercel.app/r/floating-proof-badges.json",
+        "https://garnet-ui-lime.vercel.app/r/footer-blocks.json",
+        "https://garnet-ui-lime.vercel.app/r/letter-roll-button.json",
+        "https://garnet-ui-lime.vercel.app/r/number-ticker.json",
+        "https://garnet-ui-lime.vercel.app/r/pricing-table.json",
+        "https://garnet-ui-lime.vercel.app/r/promo-bar.json",
+        "https://garnet-ui-lime.vercel.app/r/testimonial-wall.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/spherule-growth-saas.tsx",
+          "type": "registry:component",
+          "target": "components/templates/spherule-growth-saas.tsx"
+        },
+        {
+          "path": "site/components/templates/spherule-growth-saas.css",
+          "type": "registry:component",
+          "target": "components/templates/spherule-growth-saas.css"
+        }
+      ]
     }
   ]
 }

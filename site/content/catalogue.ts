@@ -6412,6 +6412,152 @@ export function Usage() {
   dashed
 />`,
   },
+  {
+    slug: "letter-roll-button",
+    title: "Letter Roll Button",
+    category: "Marketing",
+    drop: "50",
+    tagline: "The label leaves one character at a time, and a second copy arrives behind it.",
+    why: "Agency sites have used this button for years and it is still almost always hand-rolled, usually in a way that breaks screen readers because the label has been shredded into spans.",
+    interaction:
+      "Each character is its own element with a transition-delay keyed to its index, so the label peels away left to right while a duplicate rolls up to replace it. The real label is kept in a visually-hidden span and the glyphs are aria-hidden, so assistive tech reads one word rather than eleven letters. Focus triggers the same roll as hover, so keyboard users see it too. Under prefers-reduced-motion the second row is removed entirely rather than animated.",
+    dependencies: [],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "children", type: "string", desc: "The label. Rolled one character at a time, so keep it short." },
+      { name: "href", type: "string", desc: "Renders an anchor instead of a button." },
+      { name: "variant", type: '"solid" | "outline" | "ghost"', desc: "Defaults to solid, which uses the theme accent." },
+      { name: "size", type: '"sm" | "md" | "lg"', desc: "Defaults to md." },
+      { name: "stagger", type: "number", desc: "Milliseconds between adjacent characters. Defaults to 18." },
+      { name: "disabled", type: "boolean", desc: "Disables the button and drops the roll." },
+    ],
+    usage: `<LetterRollButton href="/contact" size="lg">
+  Book A Call
+</LetterRollButton>`,
+  },
+  {
+    slug: "numbered-inquiry-form",
+    title: "Numbered Inquiry Form",
+    category: "Marketing",
+    drop: "50",
+    tagline: "A project enquiry laid out as numbered questions, not stacked boxes.",
+    why: "A contact form that looks like a form gets form-shaped answers. Numbering the questions and stripping the boxes makes it read as a conversation, which is why studio sites keep rebuilding this layout by hand.",
+    interaction:
+      "Each question is a numbered row with an underline field; the number picks up the accent while its row has focus. Choice questions render as multi-select chips with aria-pressed rather than a select element. Submitting with something missing does not just redden the row — it moves focus to the first unanswered question, so a long form stays usable without scrolling to hunt for the problem. Errors animate in and clear as soon as the field is touched.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "fields", type: "InquiryField[]", desc: "Each with id, label, optional type (text, email, textarea, choice), required and options." },
+      { name: "title", type: "string", desc: "Heading above the questions." },
+      { name: "note", type: "string", desc: "Small line under the heading, e.g. expected reply time." },
+      { name: "submitLabel", type: "string", desc: "Defaults to Submit." },
+      { name: "onSubmit", type: "(values) => void", desc: "Fires once every required field is filled." },
+    ],
+    usage: `<NumberedInquiryForm
+  title="Get your project estimate for free"
+  note="We usually respond within a few days."
+  submitLabel="Submit & Book A Call"
+  fields={[
+    { id: "name", label: "What's your name?", required: true },
+    { id: "email", label: "What's your email?", type: "email", required: true },
+    {
+      id: "services",
+      label: "What services are you looking for?",
+      type: "choice",
+      required: true,
+      options: ["Product Design", "Web Development", "SEO"],
+    },
+    { id: "message", label: "Your message", type: "textarea", required: true },
+  ]}
+  onSubmit={(values) => send(values)}
+/>`,
+  },
+  {
+    slug: "case-study-result-card",
+    title: "Case Study Result Card",
+    category: "Marketing",
+    drop: "50",
+    tagline: "Leads with the number the work moved, not the screenshot.",
+    why: "Portfolio entries usually lead with a picture and bury the outcome in a paragraph. Giving the result its own column makes a list of projects scannable as a list of results, which is what a prospective client is actually reading for.",
+    interaction:
+      "Two columns: what was shipped on the left as a summary plus deliverable chips, and the single number the case is remembered for on the right, set in the accent at display size. Rows reveal on scroll with a stagger capped at four, so a long list does not turn into a slow cascade. Given an href the whole row becomes a link, the hairline picks up the accent on hover and the arrow drifts out. Under 720px the result moves below the summary and left-aligns.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "client", type: "string", desc: "Client or project name." },
+      { name: "summary", type: "string", desc: "What the work was." },
+      { name: "categories", type: "string[]", desc: "Sector or discipline chips beside the name." },
+      { name: "statValue", type: "string", desc: "The headline figure, e.g. 40% or 2.4x." },
+      { name: "statLabel", type: "string", desc: "What the figure measures." },
+      { name: "deliverables", type: "string[]", desc: "What was actually shipped." },
+      { name: "href", type: "string", desc: "Makes the whole row a link." },
+      { name: "index", type: "number", desc: "Position in a list — drives the reveal stagger only." },
+    ],
+    usage: `<CaseStudyResultCard
+  client="Lexos"
+  categories={["Developer Tool", "Design"]}
+  summary="Redesigned the landing page and built a high-performance dashboard."
+  statValue="40%"
+  statLabel="faster page loads"
+  deliverables={["Landing Page Redesign", "Dashboard Development"]}
+  href="/work/lexos"
+  index={0}
+/>`,
+  },
+  {
+    slug: "floating-proof-badges",
+    title: "Floating Proof Badges",
+    category: "Marketing",
+    drop: "50",
+    tagline: "Engagement pills that drift around whatever the hero is selling.",
+    why: "Growth and social products all put little like-and-follower pills around the hero shot, and they are almost always flat PNGs — which means they cannot be themed, cannot be localised, and go blurry on a retina display. There is no reason they should not be DOM.",
+    interaction:
+      "Each badge is placed as a percentage of the frame, so the arrangement holds at any width, and drifts on its own duration and phase — no two ever pulse in unison, which is what makes an image-based version look pasted on. Scale rides a CSS variable rather than the transform, so the drift animation cannot clobber it. Badges are pointer-events: none and carry no semantic weight, so they never sit between the reader and a control. Reduced motion keeps the arrangement and drops the drift.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "badges", type: "ProofBadge[]", desc: "Each with value, optional icon (heart, person, comment, star, bolt), x and y as percentages, and optional scale." },
+      { name: "children", type: "ReactNode", desc: "The subject the badges float around." },
+      { name: "driftSeconds", type: "number", desc: "Seconds for one drift cycle. Defaults to 6." },
+      { name: "driftPx", type: "number", desc: "Drift distance in pixels. Defaults to 10." },
+    ],
+    usage: `<FloatingProofBadges
+  badges={[
+    { id: "a", value: "33", icon: "heart", x: 4, y: 14 },
+    { id: "b", value: "91K", icon: "heart", x: 1, y: 62, scale: 1.1 },
+  ]}
+>
+  <img src="/hero.jpg" alt="" />
+</FloatingProofBadges>`,
+  },
+  {
+    slug: "promo-bar",
+    title: "Promo Bar",
+    category: "Marketing",
+    drop: "50",
+    tagline: "The strip above the nav, and the dismiss that actually collapses it.",
+    why: "Every SaaS site has one and most of them hide on dismiss rather than collapse, which leaves a band of empty space pushing the page down. Animating the height instead means the layout closes up properly.",
+    interaction:
+      "Dismissing animates the bar's height to zero on a spring, so the page reclaims the space rather than keeping a gap. Uncontrolled by default; pass open and onDismiss to drive it from outside, for instance to remember the dismissal. Accent tone picks up the theme accent, contrast tone goes near-black. The CTA renders as a link or a button depending on whether an href is given, and its arrow nudges on hover.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "message", type: "string", desc: "The announcement text." },
+      { name: "tag", type: "string", desc: "Small chip shown before the message." },
+      { name: "ctaLabel", type: "string", desc: "Optional call to action." },
+      { name: "ctaHref", type: "string", desc: "Renders the CTA as a link instead of a button." },
+      { name: "dismissible", type: "boolean", desc: "Show the close button. Defaults to true." },
+      { name: "open", type: "boolean", desc: "Controlled visibility. Leave unset to self-manage." },
+      { name: "onDismiss", type: "() => void", desc: "Fires when the bar is closed." },
+      { name: "tone", type: '"accent" | "contrast"', desc: "Defaults to accent." },
+    ],
+    usage: `<PromoBar
+  tag="New"
+  message="Try Spherule 14 days for free, no credit card required"
+  ctaLabel="Start trial"
+  ctaHref="/signup"
+/>`,
+  },
 ]
 
 export const bySlug = (slug: string) => ENTRIES.find((e) => e.slug === slug)

@@ -227,4 +227,9 @@ export const DEMOS: Record<string, React.ComponentType> = {
   "interactive-roi-calculator": dynamic(() => import("./interactive-roi-calculator"), { ssr: false }),
   "bounce-sidebar": dynamic(() => import("./bounce-sidebar"), { ssr: false }),
   "hook-sidebar": dynamic(() => import("./hook-sidebar"), { ssr: false }),
+  "letter-roll-button": dynamic(() => import("./letter-roll-button"), { ssr: false }),
+  "numbered-inquiry-form": dynamic(() => import("./numbered-inquiry-form"), { ssr: false }),
+  "case-study-result-card": dynamic(() => import("./case-study-result-card"), { ssr: false }),
+  "floating-proof-badges": dynamic(() => import("./floating-proof-badges"), { ssr: false }),
+  "promo-bar": dynamic(() => import("./promo-bar"), { ssr: false }),
 }

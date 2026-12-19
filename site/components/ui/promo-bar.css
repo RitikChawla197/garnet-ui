@@ -1,0 +1,95 @@
+/* promo-bar — full-width dismissible announcement strip above the nav. */
+
+.rg-pmb {
+  --pmb-bg: var(--accent, #c01c3c);
+  --pmb-fg: #ffffff;
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  background: var(--pmb-bg);
+  color: var(--pmb-fg);
+  font-family: inherit;
+}
+
+.rg-pmb[data-tone="contrast"] {
+  --pmb-bg: #0c0c0f;
+  --pmb-fg: #ededef;
+}
+
+.rg-pmb__in {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 44px;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.rg-pmb__tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--pmb-fg) 20%, transparent);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rg-pmb__msg { opacity: 0.96; }
+
+.rg-pmb__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.rg-pmb__cta span { transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+.rg-pmb__cta:hover span { transform: translateX(3px); }
+.rg-pmb__cta:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 3px; }
+
+.rg-pmb__x {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 180ms ease, background-color 180ms ease;
+}
+
+.rg-pmb__x:hover { opacity: 1; background: color-mix(in srgb, var(--pmb-fg) 16%, transparent); }
+.rg-pmb__x:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; opacity: 1; }
+
+@media (max-width: 560px) {
+  .rg-pmb__in { padding: 8px 40px; font-size: 11.5px; gap: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-pmb__cta span,
+  .rg-pmb__x { transition: none; }
+  .rg-pmb__cta:hover span { transform: none; }
+}

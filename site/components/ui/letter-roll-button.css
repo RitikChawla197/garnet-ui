@@ -1,0 +1,119 @@
+/* letter-roll-button — label rolls out character by character on hover, with a
+   second copy rolling in behind it. */
+
+.rg-lrb {
+  --lrb-fg: #0b0b0d;
+  --lrb-bg: #ededef;
+  --lrb-line: rgba(255, 255, 255, 0.18);
+  --lrb-stagger: 18ms;
+  --lrb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  corner-shape: squircle;
+  background: var(--lrb-bg);
+  color: var(--lrb-fg);
+  font-family: inherit;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms var(--lrb-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rg-lrb[data-size="sm"] { padding: 7px 15px; font-size: 12.5px; }
+.rg-lrb[data-size="md"] { padding: 10px 20px; font-size: 13.5px; }
+.rg-lrb[data-size="lg"] { padding: 13px 27px; font-size: 15px; }
+
+.rg-lrb[data-variant="solid"] {
+  background: var(--accent, #c01c3c);
+  color: #fff;
+}
+
+.rg-lrb[data-variant="outline"] {
+  background: transparent;
+  border-color: color-mix(in srgb, currentColor 26%, transparent);
+  color: inherit;
+}
+
+.rg-lrb[data-variant="ghost"] {
+  background: transparent;
+  border-color: transparent;
+  color: inherit;
+}
+
+.rg-lrb:hover:not(:disabled) { transform: translateY(-1px); }
+.rg-lrb:active:not(:disabled) { transform: translateY(0); }
+.rg-lrb:focus-visible { outline: 2px solid var(--accent, #c01c3c); outline-offset: 3px; }
+.rg-lrb:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Screen-reader label; the rolling glyphs are aria-hidden. */
+.rg-lrb__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The rows box is sized by the first row; the second is absolutely placed. */
+.rg-lrb__rows {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.rg-lrb__row {
+  display: flex;
+  white-space: pre;
+}
+
+.rg-lrb__row--in {
+  position: absolute;
+  inset: 0;
+}
+
+.rg-lrb__ch {
+  display: inline-block;
+  transition: transform 420ms var(--lrb-ease);
+  transition-delay: calc(var(--i) * var(--lrb-stagger));
+  will-change: transform;
+}
+
+/* Resting: first row in place, second row waiting below. */
+.rg-lrb__row .rg-lrb__ch { transform: translateY(0); }
+.rg-lrb__row--in .rg-lrb__ch { transform: translateY(110%); }
+
+/* Hover: first row leaves upward, second row arrives. */
+.rg-lrb:hover .rg-lrb__row:not(.rg-lrb__row--in) .rg-lrb__ch,
+.rg-lrb:focus-visible .rg-lrb__row:not(.rg-lrb__row--in) .rg-lrb__ch {
+  transform: translateY(-110%);
+}
+
+.rg-lrb:hover .rg-lrb__row--in .rg-lrb__ch,
+.rg-lrb:focus-visible .rg-lrb__row--in .rg-lrb__ch {
+  transform: translateY(0);
+}
+
+[data-theme="light"] .rg-lrb[data-variant="outline"],
+html.light .rg-lrb[data-variant="outline"] {
+  border-color: rgba(0, 0, 0, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-lrb { transition: none; }
+  .rg-lrb:hover:not(:disabled) { transform: none; }
+  .rg-lrb__ch { transition: none; transition-delay: 0ms !important; }
+  .rg-lrb__row--in { display: none; }
+}

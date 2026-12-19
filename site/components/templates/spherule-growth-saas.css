@@ -1,0 +1,304 @@
+/* Spherule — light social-growth SaaS landing. Soft pink wash behind the
+   hero, coral accent, everything else white. */
+
+.gt-sph {
+  --sph-bg: #ffffff;
+  --sph-wash: #fff5f5;
+  --sph-fg: #101010;
+  --sph-muted: #55555e;
+  --sph-dim: #8a8a94;
+  --sph-line: rgba(0, 0, 0, 0.09);
+  --sph-accent: #ff3040;
+
+  --accent: #ff3040;
+
+  --sph-sans: var(--sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
+  --sph-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+
+  background: var(--sph-bg);
+  color: var(--sph-fg);
+  font-family: var(--sph-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* ------------------------------------------------------------------- nav */
+
+.gt-sph__nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 28px;
+  background: color-mix(in srgb, var(--sph-bg) 84%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--sph-line);
+}
+
+.gt-sph__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  color: var(--sph-fg);
+  text-decoration: none;
+}
+
+.gt-sph__mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid var(--sph-accent);
+  position: relative;
+}
+
+.gt-sph__mark::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--sph-accent) 55%, transparent);
+}
+
+.gt-sph__links { display: flex; align-items: center; gap: 2px; }
+
+.gt-sph__link {
+  padding: 6px 11px;
+  border-radius: 8px;
+  color: var(--sph-muted);
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.gt-sph__link:hover { color: var(--sph-fg); background: rgba(0, 0, 0, 0.04); }
+.gt-sph__link:focus-visible { outline: 2px solid var(--sph-accent); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ hero */
+
+.gt-sph__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+  padding: clamp(44px, 7vw, 86px) clamp(24px, 5vw, 64px) clamp(56px, 8vw, 96px);
+  background:
+    radial-gradient(90% 70% at 72% 20%, color-mix(in srgb, var(--sph-accent) 11%, transparent), transparent 70%),
+    var(--sph-wash);
+  border-bottom: 1px solid var(--sph-line);
+}
+
+.gt-sph__hero-copy { display: grid; justify-items: start; gap: 19px; max-width: 580px; }
+
+.gt-sph__h1 {
+  margin: 0;
+  font-size: clamp(34px, 5.6vw, 64px);
+  font-weight: 620;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.gt-sph__lede {
+  margin: 0;
+  max-width: 46ch;
+  font-size: clamp(14.5px, 1.5vw, 16.5px);
+  line-height: 1.6;
+  color: var(--sph-muted);
+}
+
+.gt-sph__cta { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.gt-sph__microcopy { margin: 0; font-size: 12px; color: var(--sph-dim); }
+
+.gt-sph__hero-art { padding: 10px 26px; }
+
+/* The subject the proof badges orbit — a live follower count rather than a
+   stock photo, so the template ships without an image dependency. */
+.gt-sph__subject {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  max-width: 330px;
+  margin-inline: auto;
+  border-radius: 50%;
+  background:
+    radial-gradient(70% 70% at 50% 30%, color-mix(in srgb, var(--sph-accent) 20%, transparent), transparent 72%),
+    #ffffff;
+  box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--sph-accent) 70%, transparent);
+}
+
+.gt-sph__subject-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--sph-accent) 32%, transparent);
+}
+
+.gt-sph__subject-ring::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--sph-accent) 24%, transparent);
+}
+
+.gt-sph__subject-inner { display: grid; justify-items: center; gap: 2px; }
+
+.gt-sph__subject-count {
+  font-size: clamp(30px, 4.6vw, 46px);
+  font-weight: 640;
+  letter-spacing: -0.045em;
+  color: var(--sph-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.gt-sph__subject-label {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sph-dim);
+}
+
+/* -------------------------------------------------------------- sections */
+
+.gt-sph__section {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: clamp(52px, 8vw, 104px) 24px;
+}
+
+.gt-sph__section--faq { max-width: 860px; }
+
+.gt-sph__band {
+  padding: clamp(52px, 8vw, 100px) 24px;
+  background: var(--sph-wash);
+  border-block: 1px solid var(--sph-line);
+}
+
+.gt-sph__band > * { max-width: 1080px; margin-inline: auto; }
+
+.gt-sph__head { display: grid; gap: 10px; margin-bottom: clamp(26px, 4vw, 46px); max-width: 640px; }
+
+.gt-sph__head--center { justify-items: center; text-align: center; margin-inline: auto; }
+
+.gt-sph__eyebrow {
+  font-family: var(--sph-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--sph-accent);
+}
+
+.gt-sph__h2 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight: 620;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.gt-sph__sub {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--sph-muted);
+}
+
+.gt-sph__stat {
+  font-size: clamp(38px, 6vw, 60px);
+  font-weight: 640;
+  letter-spacing: -0.05em;
+  color: var(--sph-accent);
+  line-height: 1;
+}
+
+/* ----------------------------------------------------------------- steps */
+
+.gt-sph__steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.gt-sph__step {
+  display: grid;
+  gap: 9px;
+  align-content: start;
+  padding: 24px;
+  border: 1px solid var(--sph-line);
+  border-radius: 16px;
+  background: var(--sph-bg);
+}
+
+.gt-sph__step-n {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--sph-accent) 12%, transparent);
+  color: var(--sph-accent);
+  font-size: 13px;
+  font-weight: 640;
+}
+
+.gt-sph__step-title { font-size: 15.5px; font-weight: 580; letter-spacing: -0.02em; }
+
+.gt-sph__step-detail { font-size: 13.5px; line-height: 1.6; color: var(--sph-muted); }
+
+/* --------------------------------------------------------------- stories */
+
+.gt-sph__stories { display: grid; }
+.gt-sph__stories > :last-child { border-bottom: 1px solid var(--sph-line); }
+
+/* ----------------------------------------------------------------- final */
+
+.gt-sph__final {
+  padding: clamp(60px, 9vw, 112px) 24px;
+  background:
+    radial-gradient(70% 120% at 50% 0%, color-mix(in srgb, var(--sph-accent) 13%, transparent), transparent 70%),
+    var(--sph-wash);
+  border-top: 1px solid var(--sph-line);
+}
+
+.gt-sph__final-in { display: grid; justify-items: center; gap: 16px; text-align: center; max-width: 620px; margin-inline: auto; }
+
+/* --------------------------------------------- composed-component sizing */
+
+.gt-sph .rg-pt,
+.gt-sph .rg-tw,
+.gt-sph .rg-faq,
+.gt-sph .rg-foc,
+.gt-sph .rg-fb { max-width: none; width: 100%; }
+
+.gt-sph .rg-pt { margin-inline: auto; max-width: 1000px; }
+
+/* ------------------------------------------------------------ responsive */
+
+@media (max-width: 920px) {
+  .gt-sph__hero { grid-template-columns: minmax(0, 1fr); }
+  .gt-sph__hero-art { order: -1; padding: 0 34px; }
+  .gt-sph__subject { max-width: 250px; }
+}
+
+@media (max-width: 760px) {
+  .gt-sph__links { display: none; }
+  .gt-sph__nav { padding: 11px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-sph__link { transition: none; }
+}
