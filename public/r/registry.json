@@ -5220,6 +5220,59 @@
           "target": "components/templates/zel-designer-portfolio.css"
         }
       ]
+    },
+    {
+      "name": "floating-intro-bubble",
+      "type": "registry:ui",
+      "title": "Floating Intro Bubble",
+      "description": "Corner picture-in-picture greeting for portfolio and studio sites. Mounts on a delay, springs in with a greeting chip, takes any media as a slot with an initials fallback, is dismissible, and hides itself below 720px where it would cover content.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/floating-intro-bubble.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/floating-intro-bubble.tsx"
+        },
+        {
+          "path": "site/components/ui/floating-intro-bubble.css",
+          "type": "registry:ui",
+          "target": "components/ui/floating-intro-bubble.css"
+        }
+      ]
+    },
+    {
+      "name": "arete-creative-developer",
+      "type": "registry:block",
+      "title": "Arete Creative Developer",
+      "description": "Dark maximalist freelance portfolio: a now-creating ticker, oversized uppercase hero with a spinning mark, client wall, counted experience and impact figures, numbered service blocks, outcome-led projects, a full-bleed marquee call-to-action band, testimonials and a floating intro bubble.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/case-study-result-card.json",
+        "https://garnet-ui-lime.vercel.app/r/floating-intro-bubble.json",
+        "https://garnet-ui-lime.vercel.app/r/footer-blocks.json",
+        "https://garnet-ui-lime.vercel.app/r/letter-roll-button.json",
+        "https://garnet-ui-lime.vercel.app/r/logo-wall.json",
+        "https://garnet-ui-lime.vercel.app/r/marquee.json",
+        "https://garnet-ui-lime.vercel.app/r/number-ticker.json",
+        "https://garnet-ui-lime.vercel.app/r/testimonial-wall.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/arete-creative-developer.tsx",
+          "type": "registry:component",
+          "target": "components/templates/arete-creative-developer.tsx"
+        },
+        {
+          "path": "site/components/templates/arete-creative-developer.css",
+          "type": "registry:component",
+          "target": "components/templates/arete-creative-developer.css"
+        }
+      ]
     }
   ]
 }

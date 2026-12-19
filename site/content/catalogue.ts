@@ -6587,6 +6587,36 @@ export function Usage() {
   ]}
 />`,
   },
+  {
+    slug: "floating-intro-bubble",
+    title: "Floating Intro Bubble",
+    category: "Marketing",
+    drop: "50",
+    tagline: "The corner picture-in-picture that introduces the person behind the site.",
+    why: "Freelance and studio sites keep adding a little video of the founder in the corner, and it keeps being built as a fixed div with a video in it that covers the content on a phone and cannot be dismissed. The pattern is fine; the implementations are not.",
+    interaction:
+      "The bubble mounts on a delay rather than rendering hidden, so it costs nothing until it is due, then springs in from below with the greeting chip popping in behind it a beat later. The media is a slot — pass a video, an image, anything — and omitting it falls back to initials on an accent wash rather than an empty box. It hides itself below 720px, where a corner bubble covers the content it is meant to support, and it can be dismissed outright. Hover lifts the frame; reduced motion keeps the bubble and drops the spring.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "greeting", type: "string", desc: "Chip beside the bubble. Defaults to Hello!." },
+      { name: "caption", type: "string", desc: "Lower-third caption over the media." },
+      { name: "media", type: "ReactNode", desc: "Video, image or anything else. Falls back to initials." },
+      { name: "name", type: "string", desc: "Used for the fallback initials and the accessible label." },
+      { name: "corner", type: '"bottom-right" | "bottom-left"', desc: "Which corner it anchors to." },
+      { name: "delayMs", type: "number", desc: "Milliseconds before it appears. Defaults to 1200." },
+      { name: "dismissible", type: "boolean", desc: "Show the close button. Defaults to true." },
+      { name: "onOpen", type: "() => void", desc: "Fires when the bubble is activated; adds a play affordance." },
+      { name: "hideBelow", type: "number", desc: "Viewport width below which it hides. Defaults to 720." },
+    ],
+    usage: `<FloatingIntroBubble
+  name="Denzel Obeng"
+  greeting="Hello!"
+  caption="Design and product"
+  media={<video src="/intro.mp4" autoPlay loop muted playsInline />}
+  onOpen={() => openIntroModal()}
+/>`,
+  },
 ]
 
 export const bySlug = (slug: string) => ENTRIES.find((e) => e.slug === slug)

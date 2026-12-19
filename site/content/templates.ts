@@ -481,6 +481,38 @@ export const TEMPLATES: TemplateEntry[] = [
     ],
     accent: "#070707",
   },
+  {
+    slug: "arete",
+    registryName: "arete-creative-developer",
+    title: "Arete",
+    tagline: "Creative developer portfolio",
+    why: "A recreation of the shadcn Pro Arete template, and the loud counterpart to Zel's quiet: pure black, one electric blue, and type set far larger than is comfortable. It is the only Pro template with a picture-in-picture greeting, which is now a Garnet component rather than a fixed div with a video in it.",
+    preview: "/templates/arete.jpg",
+    previewAlt: "Arete — black creative developer portfolio with an oversized uppercase headline and an electric blue glow",
+    sections: [
+      "Now-creating ticker",
+      "Nav",
+      "Oversized hero",
+      "Client wall",
+      "Experience & impact",
+      "Numbered services",
+      "Featured projects",
+      "Marquee CTA band",
+      "Testimonials",
+      "Footer",
+    ],
+    uses: [
+      "marquee",
+      "letter-roll-button",
+      "floating-intro-bubble",
+      "number-ticker",
+      "logo-wall",
+      "case-study-result-card",
+      "testimonial-wall",
+      "footer-blocks",
+    ],
+    accent: "#2577ff",
+  },
 ]
 
 export const templateCommand = (t: TemplateEntry) =>
