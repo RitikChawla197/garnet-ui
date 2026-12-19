@@ -454,6 +454,33 @@ export const TEMPLATES: TemplateEntry[] = [
     ],
     accent: "#ff3040",
   },
+  {
+    slug: "zel",
+    registryName: "zel-designer-portfolio",
+    title: "Zel",
+    tagline: "Freelance designer portfolio",
+    why: "A recreation of the shadcn Pro Zel Designs template, and the one shape the Pro tier does best: ink on paper, no accent colour, emphasis carried entirely by scale. It is also the page that pushed scroll-text-reveal to support character granularity instead of shipping a near-duplicate component beside it.",
+    preview: "/templates/zel.jpg",
+    previewAlt: "Zel — monochrome designer portfolio with a large light headline and an oversized name marquee",
+    sections: [
+      "Pill nav",
+      "Hero",
+      "Name marquee",
+      "About scrub",
+      "Project index",
+      "Testimonials",
+      "Contacts",
+    ],
+    uses: [
+      "pill-navbar",
+      "copy-button",
+      "marquee",
+      "scroll-text-reveal",
+      "project-index-table",
+      "numbered-quote-carousel",
+    ],
+    accent: "#070707",
+  },
 ]
 
 export const templateCommand = (t: TemplateEntry) =>

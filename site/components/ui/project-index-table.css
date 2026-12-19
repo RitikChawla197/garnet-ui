@@ -1,0 +1,123 @@
+/* project-index-table — a portfolio as an index rather than a card grid.
+   Rows of project and metadata; the preview trails the pointer. */
+
+.rg-pix {
+  --pix-fg: #ededef;
+  --pix-muted: #868593;
+  --pix-dim: #6b6b76;
+  --pix-line: rgba(255, 255, 255, 0.11);
+  --pix-hover: rgba(255, 255, 255, 0.035);
+  --pix-accent: var(--accent, #c01c3c);
+  --pix-cols: 2.2fr 1.2fr 1fr 0.7fr;
+
+  position: relative;
+  width: 100%;
+  color: var(--pix-fg);
+  font-family: inherit;
+}
+
+.rg-pix__head,
+.rg-pix__row {
+  display: grid;
+  grid-template-columns: var(--pix-cols);
+  gap: 16px;
+  align-items: center;
+}
+
+.rg-pix__head {
+  padding: 0 4px 10px;
+  border-bottom: 1px solid var(--pix-line);
+}
+
+.rg-pix__th {
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pix-dim);
+}
+
+.rg-pix__rows { margin: 0; padding: 0; list-style: none; }
+
+.rg-pix__row {
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--pix-line);
+  color: inherit;
+  text-decoration: none;
+  /* background-color only. The nudge lives on the name as a transform,
+     because padding-left animates layout on every frame of the hover. */
+  transition: background-color 220ms ease;
+}
+
+a.rg-pix__row { cursor: pointer; }
+a.rg-pix__row:hover,
+.rg-pix__row[data-on="true"] { background: var(--pix-hover); }
+a.rg-pix__row:focus-visible { outline: 2px solid var(--pix-accent); outline-offset: -2px; }
+
+.rg-pix__name {
+  font-size: clamp(17px, 2.2vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  transition: color 200ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rg-pix__row[data-on="true"] .rg-pix__name {
+  color: var(--pix-accent);
+  transform: translateX(10px);
+}
+
+.rg-pix__meta { font-size: 12.5px; color: var(--pix-muted); }
+
+/* ------------------------------------------------------------- preview */
+
+.rg-pix__preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  width: 230px;
+  /* Offset right of the cursor: centred on it would cover the row name
+     you are hovering, which is the one thing you are trying to read. */
+  margin: -85px 0 0 28px;
+  border-radius: 12px;
+  overflow: hidden;
+  pointer-events: none;
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
+}
+
+.rg-pix__preview img,
+.rg-pix__preview > * { display: block; width: 100%; }
+
+/* -------------------------------------------------------------- light */
+
+html.light .rg-pix,
+[data-theme="light"] .rg-pix {
+  --pix-fg: #18181b;
+  --pix-muted: #5c5c66;
+  --pix-dim: #8a8a94;
+  --pix-line: rgba(0, 0, 0, 0.1);
+  --pix-hover: rgba(0, 0, 0, 0.028);
+}
+
+html.light .rg-pix__preview,
+[data-theme="light"] .rg-pix__preview {
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 760px) {
+  .rg-pix { --pix-cols: 1.6fr 1fr 0.8fr; }
+  .rg-pix__head .rg-pix__th:last-child,
+  .rg-pix__row .rg-pix__meta:last-child { display: none; }
+  .rg-pix__preview { display: none; }
+}
+
+@media (max-width: 520px) {
+  .rg-pix { --pix-cols: 1fr auto; }
+  .rg-pix__head .rg-pix__th:nth-child(3),
+  .rg-pix__row .rg-pix__meta:nth-child(3) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-pix__row,
+  .rg-pix__name { transition: none; }
+  .rg-pix__row[data-on="true"] .rg-pix__name { transform: none; }
+}

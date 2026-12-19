@@ -104,3 +104,16 @@
     stroke-dashoffset: 0;
   }
 }
+
+/* -------------------------------------------------------------- light */
+
+html.light .rg-copy,
+[data-theme="light"] .rg-copy {
+  --cp-bg: #ffffff;
+  --cp-bg-hover: #f4f4f6;
+  --cp-fg: #18181b;
+  --cp-muted: #5c5c66;
+  --cp-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.09),
+    0 1px 2px rgba(0, 0, 0, 0.05);
+}

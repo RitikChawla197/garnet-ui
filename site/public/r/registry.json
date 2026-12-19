@@ -5169,6 +5169,57 @@
           "target": "components/templates/spherule-growth-saas.css"
         }
       ]
+    },
+    {
+      "name": "project-index-table",
+      "type": "registry:ui",
+      "title": "Project Index Table",
+      "description": "Portfolio laid out as an index rather than a card grid: rows of project plus metadata columns, with a preview panel that trails the pointer on a spring. One reused panel so the spring never restarts; preview suppressed under reduced motion and on narrow screens.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/project-index-table.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/project-index-table.tsx"
+        },
+        {
+          "path": "site/components/ui/project-index-table.css",
+          "type": "registry:ui",
+          "target": "components/ui/project-index-table.css"
+        }
+      ]
+    },
+    {
+      "name": "zel-designer-portfolio",
+      "type": "registry:block",
+      "title": "Zel Designer Portfolio",
+      "description": "Monochrome freelance designer portfolio: pill navbar with copy-email, oversized light hero, a name marquee running as a ground line, a character-by-character scroll scrub, a project index with pointer-tracking previews, a numbered quote carousel and a contact block.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/copy-button.json",
+        "https://garnet-ui-lime.vercel.app/r/marquee.json",
+        "https://garnet-ui-lime.vercel.app/r/numbered-quote-carousel.json",
+        "https://garnet-ui-lime.vercel.app/r/pill-navbar.json",
+        "https://garnet-ui-lime.vercel.app/r/project-index-table.json",
+        "https://garnet-ui-lime.vercel.app/r/scroll-text-reveal.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/zel-designer-portfolio.tsx",
+          "type": "registry:component",
+          "target": "components/templates/zel-designer-portfolio.tsx"
+        },
+        {
+          "path": "site/components/templates/zel-designer-portfolio.css",
+          "type": "registry:component",
+          "target": "components/templates/zel-designer-portfolio.css"
+        }
+      ]
     }
   ]
 }

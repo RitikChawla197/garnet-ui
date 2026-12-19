@@ -232,4 +232,5 @@ export const DEMOS: Record<string, React.ComponentType> = {
   "case-study-result-card": dynamic(() => import("./case-study-result-card"), { ssr: false }),
   "floating-proof-badges": dynamic(() => import("./floating-proof-badges"), { ssr: false }),
   "promo-bar": dynamic(() => import("./promo-bar"), { ssr: false }),
+  "project-index-table": dynamic(() => import("./project-index-table"), { ssr: false }),
 }

@@ -4168,6 +4168,7 @@ export function ReleaseGate() {
       { name: "sticky", type: "boolean", def: "false", desc: "Pin the paragraph to the viewport while the page scrolls through it. Needs useWindowScroll." },
       { name: "scrubLength", type: "number | string", def: '"180vh"', desc: "How much page scroll the pinned scrub takes." },
       { name: "stickyTop", type: "number", def: "96", desc: "Distance from the top of the viewport while pinned, in px." },
+          { name: "granularity", type: '"word" | "char"', desc: "What scrubs in at a time. Defaults to word; char gives the slower editorial reveal, at one element per character." },
     ],
     usage: `import { ScrollTextReveal } from "@/components/ui/scroll-text-reveal"
 
@@ -6556,6 +6557,34 @@ export function Usage() {
   message="Try Spherule 14 days for free, no credit card required"
   ctaLabel="Start trial"
   ctaHref="/signup"
+/>`,
+  },
+  {
+    slug: "project-index-table",
+    title: "Project Index Table",
+    category: "Marketing",
+    drop: "50",
+    tagline: "A portfolio as an index, with the preview trailing your cursor.",
+    why: "A card grid makes five projects look like five products. An index makes them look like a body of work, which is what a designer's site is actually arguing. The hover preview is what lets you drop the thumbnails without losing the pictures.",
+    interaction:
+      "Rows carry a project name and as many metadata columns as you give them. Hovering or focusing a row raises it and tints the name; the preview panel follows the pointer on a spring so it trails rather than snaps. One panel is reused across every row — mounting a fresh panel per row would restart the spring on each hover, which reads as a jump. Keyboard focus drives the same highlight, and the preview is suppressed entirely under reduced motion and below 760px, where it would cover the row it describes.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "rows", type: "ProjectIndexRow[]", desc: "Each with project, a meta array for the remaining columns, and optional href and preview." },
+      { name: "headings", type: "string[]", desc: "Column headings. Defaults to Project, Service, Duration, Year." },
+      { name: "preview", type: "boolean", desc: "Show the pointer-following preview. Defaults to true." },
+    ],
+    usage: `<ProjectIndexTable
+  rows={[
+    {
+      id: "astrae",
+      project: "Astrae",
+      meta: ["Design", "3 weeks", "2025"],
+      href: "/work/astrae",
+      preview: <img src="/work/astrae.jpg" alt="" />,
+    },
+  ]}
 />`,
   },
 ]

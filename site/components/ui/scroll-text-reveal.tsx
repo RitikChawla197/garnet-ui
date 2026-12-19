@@ -22,6 +22,12 @@ export interface ScrollTextRevealProps {
   scrubLength?: number | string
   /** Distance from the top of the viewport while pinned, in px. Defaults to 96. */
   stickyTop?: number
+  /**
+   * What scrubs in one at a time. "word" is the default and the right choice
+   * for prose; "char" gives the slower, more deliberate editorial reveal, at
+   * the cost of one element per character — keep the text short for it.
+   */
+  granularity?: "word" | "char"
   className?: string
 }
 
@@ -31,27 +37,32 @@ interface RevealWordProps {
   total: number
   progress: MotionValue<number>
   reduced: boolean
+  /** Characters are laid out without a trailing space; words keep theirs. */
+  spaced?: boolean
 }
 
-function RevealWord({ word, index, total, progress, reduced }: RevealWordProps) {
+function RevealWord({ word, index, total, progress, reduced, spaced = true }: RevealWordProps) {
   const start = (index / total) * 0.85
   const end = Math.min(1, start + 1 / Math.max(4, total * 0.55))
   const opacity = useTransform(progress, [start, end], [0.2, 1])
 
   if (reduced) {
-    return <span className="rg-str__word rg-str__word--reduced">{word} </span>
+    return (
+      <span className="rg-str__word rg-str__word--reduced">{spaced ? `${word} ` : word}</span>
+    )
   }
 
   return (
     <motion.span className="rg-str__word" style={{ opacity }}>
-      {word}{" "}
+      {spaced ? <>{word}{" "}</> : word}
     </motion.span>
   )
 }
 
 /**
- * Scroll Text Reveal — Sequentially scrubs paragraph words from muted 20%
- * opacity to crisp 100% --fg as scroll progresses.
+ * Scroll Text Reveal — Sequentially scrubs a paragraph from muted 20%
+ * opacity to crisp 100% --fg as scroll progresses, one word at a time or,
+ * with granularity="char", one character at a time.
  */
 export function ScrollTextReveal({
   text = "Garnet primitives distill interface motion into pure CSS variables and tactile springs, so every interaction feels deliberate from first mount.",
@@ -61,6 +72,7 @@ export function ScrollTextReveal({
   sticky = false,
   scrubLength = "180vh",
   stickyTop = 96,
+  granularity = "word",
   className = "",
 }: ScrollTextRevealProps) {
   const reduced = Boolean(useReducedMotion())
@@ -68,7 +80,11 @@ export function ScrollTextReveal({
   const progress = useMotionValue(0.18)
   const [pct, setPct] = React.useState(18)
 
-  const words = React.useMemo(() => text.trim().split(/\s+/), [text])
+  // A space is kept as its own token in char mode so the line still wraps.
+  const words = React.useMemo(
+    () => (granularity === "char" ? Array.from(text.trim()) : text.trim().split(/\s+/)),
+    [text, granularity],
+  )
   const barScale = useTransform(progress, [0, 1], [0.06, 1])
 
   const syncScroll = React.useCallback(() => {
@@ -114,6 +130,7 @@ export function ScrollTextReveal({
     <div
       className={`rg-str ${className}`.trim()}
       data-sticky={pinned ? "on" : undefined}
+      data-granularity={granularity === "char" ? "char" : undefined}
       style={
         pinned
           ? ({
@@ -156,6 +173,7 @@ export function ScrollTextReveal({
                 total={words.length}
                 progress={progress}
                 reduced={reduced}
+                spaced={granularity !== "char"}
               />
             ))}
           </p>

@@ -1,0 +1,233 @@
+/* Zel — monochrome freelance designer portfolio. No accent colour in the
+   usual sense: the page is ink on paper, and emphasis comes from scale. */
+
+.gt-zel {
+  --zel-bg: #fdfdfd;
+  --zel-paper: #f6f6f7;
+  --zel-fg: #070707;
+  --zel-muted: #6b6b73;
+  --zel-dim: #9a9aa2;
+  --zel-line: rgba(0, 0, 0, 0.1);
+  --zel-accent: #070707;
+
+  /* pill-navbar reads these page-level tokens rather than its own. */
+  --fg: #070707;
+  --muted: #6b6b73;
+  --line: rgba(0, 0, 0, 0.1);
+  --accent: #070707;
+
+  --zel-sans: var(--sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
+  --zel-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+
+  background: var(--zel-bg);
+  color: var(--zel-fg);
+  font-family: var(--zel-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.gt-zel__brand {
+  font-size: 15px;
+  font-weight: 640;
+  letter-spacing: 0.14em;
+}
+
+/* ------------------------------------------------------------------ hero */
+
+.gt-zel__hero {
+  display: grid;
+  /* minmax(0, 1fr), not the implicit `auto`: the name marquee is one
+     nowrap line at 200px, so an auto track sizes to its max-content and
+     drags every sibling out to ~5600px. overflow-x: clip hides that, but
+     whileInView then sees ~22% of each child on screen and never fires. */
+  grid-template-columns: minmax(0, 1fr);
+  align-content: end;
+  min-height: 86svh;
+  padding: clamp(110px, 16vw, 190px) 0 0;
+  overflow: hidden;
+}
+
+.gt-zel__hero-copy { padding: 0 clamp(20px, 4vw, 44px); }
+
+.gt-zel__h1 {
+  margin: 0;
+  /* The source sets 96px at weight 400 — large and light, not large and bold. */
+  font-size: clamp(42px, 9.5vw, 104px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+.gt-zel__tagline {
+  margin: 18px 0 0;
+  font-size: clamp(14px, 1.6vw, 17px);
+  color: var(--zel-muted);
+}
+
+/* The name as a ground line: oversized, low contrast, running edge to edge. */
+.gt-zel__name {
+  margin-top: clamp(22px, 4vw, 52px);
+  user-select: none;
+}
+
+.gt-zel__name-text {
+  display: inline-block;
+  font-size: clamp(64px, 17vw, 200px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: rgba(7, 7, 7, 0.12);
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------- sections */
+
+.gt-zel__section {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: clamp(60px, 10vw, 128px) clamp(20px, 4vw, 44px);
+}
+
+.gt-zel__marker {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: clamp(26px, 4vw, 44px);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--zel-line);
+}
+
+.gt-zel__num {
+  font-family: var(--zel-mono);
+  font-size: 12px;
+  color: var(--zel-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.gt-zel__label {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--zel-muted);
+}
+
+.gt-zel__h2 {
+  margin: 0 0 clamp(34px, 5vw, 60px);
+  font-size: clamp(34px, 7vw, 76px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+/* -------------------------------------------------------------- contacts */
+
+.gt-zel__section--contact { padding-bottom: clamp(44px, 6vw, 72px); }
+
+.gt-zel__contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(26px, 5vw, 64px);
+  padding-top: clamp(20px, 3vw, 36px);
+  border-top: 1px solid var(--zel-line);
+}
+
+.gt-zel__socials-head {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--zel-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--zel-dim);
+}
+
+.gt-zel__social-list { margin: 0; padding: 0; list-style: none; }
+
+.gt-zel__social {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--zel-line);
+  color: var(--zel-fg);
+  font-size: clamp(15px, 1.9vw, 19px);
+  text-decoration: none;
+  /* colour only here; the nudge is a transform on the label below. */
+  transition: color 200ms ease;
+}
+
+.gt-zel__social > span:first-child {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gt-zel__social:hover { color: var(--zel-muted); }
+.gt-zel__social:hover > span:first-child { transform: translateX(10px); }
+.gt-zel__social:focus-visible { outline: 2px solid var(--zel-accent); outline-offset: 3px; }
+
+.gt-zel__social-arrow { color: var(--zel-dim); transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1); }
+.gt-zel__social:hover .gt-zel__social-arrow { transform: translate(3px, -3px); }
+
+.gt-zel__email { display: grid; align-content: start; gap: 12px; justify-items: start; }
+
+.gt-zel__email-value {
+  font-size: clamp(16px, 2.4vw, 26px);
+  letter-spacing: -0.02em;
+  word-break: break-all;
+}
+
+.gt-zel__colophon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: clamp(44px, 7vw, 86px);
+  padding-top: 18px;
+  border-top: 1px solid var(--zel-line);
+  font-size: 11.5px;
+  color: var(--zel-dim);
+}
+
+/* ------------------------------------------------- project preview chips */
+
+.gt-zel__swatch {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------- composed-component overrides */
+
+.gt-zel .rg-pix,
+.gt-zel .rg-nqc,
+.gt-zel .rg-str { max-width: none; width: 100%; }
+
+/* The index is the page's main event here — give it more room per row. */
+.gt-zel .rg-pix { --pix-cols: 2.6fr 1.3fr 1fr 0.6fr; }
+
+/* The about scrub is set at display size rather than body size. */
+.gt-zel .rg-str__prose {
+  font-size: clamp(20px, 3.4vw, 40px);
+  font-weight: 400;
+  line-height: 1.26;
+  letter-spacing: -0.03em;
+}
+
+/* --------------------------------------------------------- responsive */
+
+@media (max-width: 820px) {
+  .gt-zel__contact-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-zel__social,
+  .gt-zel__social-arrow,
+  .gt-zel__social > span:first-child { transition: none; }
+  .gt-zel__social:hover > span:first-child { transform: none; }
+  .gt-zel__social:hover .gt-zel__social-arrow { transform: none; }
+}
