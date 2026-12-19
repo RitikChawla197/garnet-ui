@@ -6617,6 +6617,37 @@ export function Usage() {
   onOpen={() => openIntroModal()}
 />`,
   },
+  {
+    slug: "alternating-feature-rows",
+    title: "Alternating Feature Rows",
+    category: "Marketing",
+    drop: "50",
+    tagline: "Copy one side, media the other, flipping each row.",
+    why: "The catalogue had a bento, a card grid and a media wall, but not the oldest marketing layout there is. A feature that needs a paragraph and a picture does not fit in a card, and stacking four of them in one column reads as a list rather than an argument.",
+    interaction:
+      "Each row reveals as it enters, with the copy and the media arriving from opposite sides so the row assembles inward instead of sliding in as one block. Sides alternate from whichever edge you start on. Both columns are minmax(0, 1fr), never implicit — the media slot takes anything, including a live component, and an intrinsic width would otherwise size the track and push the copy out. Below 820px the media moves above the copy on every row rather than alternating, which would leave a column of orphaned pictures.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI component"],
+    props: [
+      { name: "rows", type: "FeatureRowItem[]", desc: "Each with title, description and optional eyebrow, bullets, media, ctaLabel and href." },
+      { name: "startSide", type: '"left" | "right"', desc: "Which side the first row's media sits on. Defaults to right." },
+    ],
+    usage: `<AlternatingFeatureRows
+  startSide="right"
+  rows={[
+    {
+      id: "ai",
+      eyebrow: "Artificial intelligence",
+      title: "Models trained on your data",
+      description: "Fine-tuned on what your business knows.",
+      bullets: ["Private training data", "Deployed in your cloud"],
+      ctaLabel: "See the approach",
+      href: "/ai",
+      media: <img src="/ai.jpg" alt="" />,
+    },
+  ]}
+/>`,
+  },
 ]
 
 export const bySlug = (slug: string) => ENTRIES.find((e) => e.slug === slug)

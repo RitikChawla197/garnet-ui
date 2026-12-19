@@ -513,6 +513,37 @@ export const TEMPLATES: TemplateEntry[] = [
     ],
     accent: "#2577ff",
   },
+  {
+    slug: "lightbox",
+    registryName: "lightbox-ai-studio",
+    title: "Lightbox",
+    tagline: "Custom AI studio",
+    why: "A recreation of the shadcn Pro Lightbox template. Its one structural idea that no other Pro template uses is a dark fold over a light body, and that turned out to be the interesting problem: a root-level data-theme cannot express it, so light is declared per section instead. The source paints its fold with a 1920x1200 looping video; this uses aurora-beams and ships no asset.",
+    preview: "/templates/lightbox.jpg",
+    previewAlt: "Lightbox — dark aurora hero with a lime call to action above a light page body",
+    sections: [
+      "Dark hero zone",
+      "About & figures",
+      "Angled case wall",
+      "Alternating services",
+      "Client wall",
+      "FAQ",
+      "CTA",
+      "Footer",
+    ],
+    uses: [
+      "aurora-beams",
+      "letter-roll-button",
+      "alternating-feature-rows",
+      "angled-media-wall",
+      "logo-wall",
+      "faq-accordion",
+      "number-ticker",
+      "cta-banner",
+      "footer-blocks",
+    ],
+    accent: "#b1d134",
+  },
 ]
 
 export const templateCommand = (t: TemplateEntry) =>

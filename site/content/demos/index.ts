@@ -234,4 +234,5 @@ export const DEMOS: Record<string, React.ComponentType> = {
   "promo-bar": dynamic(() => import("./promo-bar"), { ssr: false }),
   "project-index-table": dynamic(() => import("./project-index-table"), { ssr: false }),
   "floating-intro-bubble": dynamic(() => import("./floating-intro-bubble"), { ssr: false }),
+  "alternating-feature-rows": dynamic(() => import("./alternating-feature-rows"), { ssr: false }),
 }
