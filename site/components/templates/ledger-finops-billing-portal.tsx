@@ -105,6 +105,7 @@ export function LedgerFinopsBillingPortalTemplate() {
 
   return (
     <div className="gt-ldg">
+      <h1 className="gt-ldg__sr-title">Ledger — FinOps and billing portal</h1>
       {/* ------------------------------------------------------------ top */}
       <header className="gt-ldg__top">
         <div className="gt-ldg__top-left">

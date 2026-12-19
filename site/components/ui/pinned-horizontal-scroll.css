@@ -90,11 +90,16 @@
 .rg-phs__dots {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  /* 18px rather than 4px. Each dot is 6px with its hit area expanded to
+     24x24, so an 18px gap puts centres exactly 24px apart and no two
+     targets overlap — WCAG 2.5.8 in full rather than by exception. Costs
+     22px of row width for five dots. */
+  gap: 18px;
   flex: none;
 }
 
 .rg-phs__dot {
+  position: relative;
   width: 6px;
   height: 6px;
   padding: 0;
@@ -186,4 +191,14 @@
   font-size: 12px;
   line-height: 1.45;
   color: var(--phs-muted);
+}
+
+/* WCAG 2.5.8 target size: the control stays this size visually, but its hit
+   area is expanded to at least 24x24 with a transparent pseudo-element.
+   Growing the control itself would change the design; growing the target
+   does not. */
+.rg-phs__dot::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
 }

@@ -100,3 +100,12 @@ html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-ssp,
   --ssp-track: rgba(0, 0, 0, 0.14);
   --ssp-line: rgba(0, 0, 0, 0.09);
 }
+
+/* WCAG 2.5.8 target size: the control keeps its size visually; only its
+   hit area grows, via a transparent pseudo-element. Row controls are
+   expanded vertically only, so neighbouring targets never overlap. */
+.rg-ssp__pill::after {
+  content: "";
+  position: absolute;
+  inset: -10px 0;
+}

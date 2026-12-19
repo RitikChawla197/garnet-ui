@@ -38,6 +38,7 @@ export function SentinelAiGovernanceConsoleTemplate() {
 
   return (
     <div className="gt-sentinel comp__demo" data-theme={light ? "light" : undefined}>
+      <h1 className="gt-sentinel__sr-title">Sentinel — AI governance console</h1>
       <header className="gt-sentinel__top">
         <span className="gt-sentinel__brand">Sentinel · Governance & FinOps Console</span>
         <button type="button" className="gt-sentinel__btn" onClick={toggleTheme}>

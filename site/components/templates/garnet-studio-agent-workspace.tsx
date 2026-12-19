@@ -28,6 +28,7 @@ export function GarnetStudioAgentWorkspaceTemplate() {
 
   return (
     <div className="gt-studio comp__demo" data-theme={light ? "light" : undefined}>
+      <h1 className="gt-studio__sr-title">Garnet Studio — agent workspace</h1>
       <header className="gt-studio__top">
         <span className="gt-studio__brand">Garnet Studio · Agent IDE</span>
         <button type="button" className="gt-studio__btn" onClick={toggleTheme}>
@@ -37,7 +38,7 @@ export function GarnetStudioAgentWorkspaceTemplate() {
 
       <div className="gt-studio__grid">
         <aside className="gt-studio__col">
-          <div className="gt-studio__heading">Branches & Commands</div>
+          <h2 className="gt-studio__heading">Branches & Commands</h2>
           <ConversationBranchTree
             defaultActiveId="branch-a"
             nodes={[
@@ -64,7 +65,7 @@ export function GarnetStudioAgentWorkspaceTemplate() {
         </aside>
 
         <section className="gt-studio__col gt-studio__center">
-          <div className="gt-studio__heading">Execution Stream</div>
+          <h2 className="gt-studio__heading">Execution Stream</h2>
           <ReasoningStream
             collapseOnFinish={false}
             text="Analyzing database migration impact across read replicas before scheduling tool execution and final rollout summary."
@@ -91,7 +92,7 @@ export function GarnetStudioAgentWorkspaceTemplate() {
         </section>
 
         <aside className="gt-studio__col">
-          <div className="gt-studio__heading">Context & Citations</div>
+          <h2 className="gt-studio__heading">Context & Citations</h2>
           <TokenMeter used={62400} limit={200000} label="Context Budget" cost={0.56} />
           <div className="gt-studio__card">
             <CitedText

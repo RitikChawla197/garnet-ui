@@ -103,6 +103,7 @@ export function SyncboardMultiplayerCanvasTemplate() {
 
   return (
     <div className="gt-syn">
+      <h1 className="gt-syn__sr-title">SyncBoard — multiplayer canvas</h1>
       {/* ------------------------------------------------------------ top */}
       <header className="gt-syn__top">
         <div className="gt-syn__top-left">

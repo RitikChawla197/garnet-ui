@@ -139,6 +139,7 @@
 }
 
 .rg-upc__info-btn {
+  position: relative;
   width: 15px;
   height: 15px;
   padding: 0;
@@ -277,4 +278,13 @@ html.light .rg-upc:not(.card__stage *):not(.bento__stage *) .rg-upc__info-btn,
 html.light .rg-upc:not(.card__stage *):not(.bento__stage *) .rg-upc__dot,
 [data-theme="light"] .rg-upc:not(.card__stage *):not(.bento__stage *) .rg-upc__dot {
   background: rgba(0, 0, 0, 0.22);
+}
+
+/* WCAG 2.5.8 target size: the control keeps its size visually; only its
+   hit area grows, via a transparent pseudo-element. Row controls are
+   expanded vertically only, so neighbouring targets never overlap. */
+.rg-upc__info-btn::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
 }

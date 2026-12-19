@@ -80,3 +80,13 @@
   pointer-events: none;
   background: var(--mlc-shell);
 }
+
+/* WCAG 2.5.8 target size: the control stays this size visually, but its hit
+   area is expanded to at least 24x24 with a transparent pseudo-element.
+   Growing the control itself would change the design; growing the target
+   does not. */
+.rg-mlc__toggle::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+}

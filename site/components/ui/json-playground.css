@@ -31,6 +31,7 @@
 
 .rg-jpl__tabs button,
 .rg-jpl__actions button {
+  position: relative;
   padding: 0;
   border: 0;
   background: transparent;
@@ -240,4 +241,14 @@ html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-jpl__val--num,
 html.light :is(.hstage, .canvas__stage, .comp__demo) .rg-jpl__val--bool,
 [data-theme="light"] .rg-jpl:not(.card__stage *):not(.bento__stage *) .rg-jpl__val--bool {
   color: #2563eb;
+}
+
+/* WCAG 2.5.8 target size: the control keeps its size visually; only its
+   hit area grows, via a transparent pseudo-element. Row controls are
+   expanded vertically only, so neighbouring targets never overlap. */
+.rg-jpl__tabs button::after,
+.rg-jpl__actions button::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
 }

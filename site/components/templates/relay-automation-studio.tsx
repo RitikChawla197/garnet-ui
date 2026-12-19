@@ -168,6 +168,7 @@ export function RelayAutomationStudioTemplate() {
 
   return (
     <div className="gt-rly">
+      <h1 className="gt-rly__sr-title">Relay — automation studio</h1>
       {/* ------------------------------------------------------------ top */}
       <header className="gt-rly__top">
         <div className="gt-rly__top-left">

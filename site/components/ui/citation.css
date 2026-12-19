@@ -26,6 +26,7 @@
 }
 
 .rg-cite__chip {
+  position: relative;
   display: inline-grid;
   place-items: center;
   min-width: 19px;
@@ -174,4 +175,13 @@
 [data-theme="light"] .rg-cite__card:not(.dark *) .rg-cite__favicon {
   background: #18181b;
   color: #ffffff;
+}
+
+/* WCAG 2.5.8 target size: the control keeps its size visually; only its
+   hit area grows, via a transparent pseudo-element. Row controls are
+   expanded vertically only, so neighbouring targets never overlap. */
+.rg-cite__chip::after {
+  content: "";
+  position: absolute;
+  inset: -3px 0;
 }

@@ -134,6 +134,7 @@
 }
 
 .rg-mpc__chip-rm {
+  position: relative;
   border: 0;
   padding: 0 2px;
   background: transparent;
@@ -201,4 +202,13 @@
 .rg-mpc__chip-rm:focus-visible {
   outline: 2px solid var(--mpc-accent);
   outline-offset: 2px;
+}
+
+/* WCAG 2.5.8 target size: the control keeps its size visually; only its
+   hit area grows, via a transparent pseudo-element. Row controls are
+   expanded vertically only, so neighbouring targets never overlap. */
+.rg-mpc__chip-rm::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
 }

@@ -129,7 +129,7 @@ export function ArchitecturalRoadmapBoard({
                         </button>
 
                         <div className="rg-arb__body">
-                          <h4 className="rg-arb__card-title">{it.title}</h4>
+                          <h3 className="rg-arb__card-title">{it.title}</h3>
                           {it.detail && <p className="rg-arb__detail">{it.detail}</p>}
                           <div className="rg-arb__meta">
                             {it.category && <span className="rg-arb__cat">{it.category}</span>}

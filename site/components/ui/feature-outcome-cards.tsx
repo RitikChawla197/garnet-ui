@@ -128,7 +128,7 @@ export function FeatureOutcomeCards({
               <span className="rg-foc__pill">{item.badge}</span>
             ) : null}
 
-            <h4 className="rg-foc__title">{item.title}</h4>
+            <h3 className="rg-foc__title">{item.title}</h3>
             <p className="rg-foc__desc">{item.description}</p>
 
             {item.metric ? (

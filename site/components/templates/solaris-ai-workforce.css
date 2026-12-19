@@ -1158,6 +1158,7 @@ html .gt-sol.gt-sol .gt-sol__tier-pro .rg-upc__cta {
 }
 
 .gt-sol__social-ico {
+  position: relative;
   color: var(--muted);
   display: inline-flex;
   align-items: center;
@@ -1345,4 +1346,13 @@ html .gt-sol.gt-sol .gt-sol__seals .rg-csl__readout {
   font-size: 11px;
   font-weight: 600;
   line-height: 1;
+}
+
+/* WCAG 2.5.8 target size: the control keeps its size visually; only its
+   hit area grows, via a transparent pseudo-element. Row controls are
+   expanded vertically only, so neighbouring targets never overlap. */
+.gt-sol__social-ico::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
 }

@@ -200,3 +200,13 @@ html.light .rg-nqc:not(.card__stage *):not(.bento__stage *) .rg-nqc__rail,
 [data-theme="light"] .rg-nqc:not(.card__stage *):not(.bento__stage *) .rg-nqc__rail {
   background: rgba(0, 0, 0, 0.07);
 }
+
+/* WCAG 2.5.8 target size: the control stays this size visually, but its hit
+   area is expanded to at least 24x24 with a transparent pseudo-element.
+   Growing the control itself would change the design; growing the target
+   does not. */
+.rg-nqc__num::after {
+  content: "";
+  position: absolute;
+  inset: -4px -1px;
+}
