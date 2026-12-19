@@ -5468,6 +5468,39 @@
           "target": "components/templates/studio-ix-mvp-studio.css"
         }
       ]
+    },
+    {
+      "name": "meetingiq-sales-ai",
+      "type": "registry:block",
+      "title": "MeetingIQ Sales AI",
+      "description": "Pale-blue sales-AI beta landing page: floating pill navbar, large light headline with the waitlist capture in the fold rather than the footer, counted figures, an auto-advancing three-step explainer, benefit grid, review marquee and FAQ.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/cta-banner.json",
+        "https://garnet-ui-lime.vercel.app/r/faq-accordion.json",
+        "https://garnet-ui-lime.vercel.app/r/feature-outcome-cards.json",
+        "https://garnet-ui-lime.vercel.app/r/footer-blocks.json",
+        "https://garnet-ui-lime.vercel.app/r/letter-roll-button.json",
+        "https://garnet-ui-lime.vercel.app/r/number-ticker.json",
+        "https://garnet-ui-lime.vercel.app/r/pill-navbar.json",
+        "https://garnet-ui-lime.vercel.app/r/step-story-player.json",
+        "https://garnet-ui-lime.vercel.app/r/testimonial-wall.json",
+        "https://garnet-ui-lime.vercel.app/r/waitlist-envelope.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/meetingiq-sales-ai.tsx",
+          "type": "registry:component",
+          "target": "components/templates/meetingiq-sales-ai.tsx"
+        },
+        {
+          "path": "site/components/templates/meetingiq-sales-ai.css",
+          "type": "registry:component",
+          "target": "components/templates/meetingiq-sales-ai.css"
+        }
+      ]
     }
   ]
 }

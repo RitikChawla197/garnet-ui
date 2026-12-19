@@ -1,0 +1,178 @@
+/* MeetingIQ — pale blue sales-AI beta page. Everything rounded, one blue,
+   and the signup sitting in the fold rather than at the bottom. */
+
+.gt-miq {
+  --miq-bg: #e9fbff;
+  --miq-surface: #ffffff;
+  --miq-fg: #010101;
+  --miq-muted: #4a5560;
+  --miq-dim: #7d8a96;
+  --miq-line: rgba(0, 0, 0, 0.1);
+  --miq-accent: #49adff;
+  --miq-soft: #92ceff;
+
+  --accent: #49adff;
+  --fg: #010101;
+  --muted: #4a5560;
+  --line: rgba(0, 0, 0, 0.1);
+  --surface: #ffffff;
+
+  --miq-sans: var(--sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
+  --miq-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+
+  background: var(--miq-bg);
+  color: var(--miq-fg);
+  font-family: var(--miq-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.gt-miq__brand { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 640; letter-spacing: -0.025em; }
+
+.gt-miq__mark {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--miq-fg);
+  color: var(--miq-bg);
+}
+
+/* ------------------------------------------------------------------ hero */
+
+.gt-miq__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 60px);
+  padding: clamp(96px, 13vw, 168px) 24px clamp(44px, 7vw, 84px);
+  justify-items: center;
+}
+
+.gt-miq__hero-in {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  max-width: 880px;
+  text-align: center;
+}
+
+.gt-miq__h1 {
+  margin: 0;
+  /* The source runs 96px at weight 400 — big and light, not big and heavy. */
+  font-size: clamp(32px, 6.6vw, 84px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.gt-miq__lede {
+  margin: 0;
+  max-width: 54ch;
+  font-size: clamp(13.5px, 1.5vw, 16px);
+  line-height: 1.62;
+  color: var(--miq-muted);
+  text-wrap: pretty;
+}
+
+.gt-miq__join { display: grid; justify-items: center; gap: 10px; width: min(560px, 100%); margin-top: 6px; }
+
+.gt-miq__join-note { font-size: 12px; color: var(--miq-dim); }
+
+/* ----------------------------------------------------------------- stats */
+
+.gt-miq__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 22px;
+  width: min(720px, 100%);
+  margin: 0;
+  padding: clamp(22px, 3vw, 32px) 0 0;
+  border-top: 1px solid var(--miq-line);
+  list-style: none;
+  text-align: center;
+}
+
+.gt-miq__stat { display: grid; gap: 5px; }
+
+.gt-miq__stat-value {
+  font-size: clamp(24px, 3.2vw, 36px);
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.gt-miq__stat-label {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--miq-dim);
+}
+
+/* -------------------------------------------------------------- sections */
+
+.gt-miq__section {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: clamp(52px, 9vw, 104px) 24px;
+}
+
+.gt-miq__section--faq { max-width: 860px; }
+
+.gt-miq__band {
+  padding: clamp(52px, 9vw, 100px) 24px;
+  background: var(--miq-surface);
+  border-block: 1px solid var(--miq-line);
+}
+
+.gt-miq__band > * { max-width: 1080px; margin-inline: auto; }
+
+.gt-miq__head { display: grid; gap: 11px; margin-bottom: clamp(26px, 4vw, 46px); max-width: 620px; }
+
+.gt-miq__head--center { justify-items: center; text-align: center; margin-inline: auto; }
+
+.gt-miq__eyebrow {
+  font-family: var(--miq-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1d7fc4;
+}
+
+.gt-miq__h2 {
+  margin: 0;
+  font-size: clamp(25px, 4.2vw, 44px);
+  font-weight: 450;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.gt-miq__sub {
+  margin: 0;
+  max-width: 54ch;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--miq-muted);
+}
+
+.gt-miq__player { display: grid; justify-items: center; }
+
+/* --------------------------------------------- composed-component sizing */
+
+.gt-miq .rg-wle,
+.gt-miq .rg-ssp,
+.gt-miq .rg-foc,
+.gt-miq .rg-tw,
+.gt-miq .rg-faq,
+.gt-miq .rg-ctb,
+.gt-miq .rg-fb { max-width: none; width: 100%; }
+
+.gt-miq .rg-ssp { max-width: 760px; }
+
+/* ------------------------------------------------------------ responsive */
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-miq * { scroll-behavior: auto; }
+}
