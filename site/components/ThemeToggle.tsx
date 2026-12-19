@@ -18,6 +18,8 @@ export function ThemeToggle() {
     const root = document.documentElement
     root.classList.toggle("light", next)
     root.style.colorScheme = next ? "light" : "dark"
+    // component CSS keys its light rules off [data-theme], not the class
+    root.setAttribute("data-theme", next ? "light" : "dark")
     try {
       localStorage.setItem("garnet-theme", next ? "light" : "dark")
     } catch {}

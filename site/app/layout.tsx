@@ -1,12 +1,13 @@
 import type { Metadata } from "next"
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google"
+import { Archivo, Inter, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
-import { SiteNav } from "@/components/SiteNav"
+import "./garnet.css"
+import { GarnetNav } from "@/components/GarnetNav"
 import { MotionProvider } from "@/components/Motion"
 
-const fontDisplay = Plus_Jakarta_Sans({
+const fontDisplay = Archivo({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700"],
   variable: "--font-garnet-display",
 })
 
@@ -30,7 +31,7 @@ const WEBSITE_JSON_LD = JSON.stringify({
   url: SITE_URL,
 })
 
-const THEME_INIT = `(function(){try{var t=localStorage.getItem('garnet-theme');if(t==='light'){document.documentElement.classList.add('light');document.documentElement.style.colorScheme='light';}var a=localStorage.getItem('garnet-accent');if(a&&/^#[0-9a-fA-F]{6}$/.test(a)){document.documentElement.style.setProperty('--accent',a);}}catch(e){}})();`
+const THEME_INIT = `(function(){try{var t=localStorage.getItem('garnet-theme');var d=document.documentElement;if(t!=='dark'){d.classList.add('light');d.style.colorScheme='light';d.setAttribute('data-theme','light');}else{d.setAttribute('data-theme','dark');}var a=localStorage.getItem('garnet-accent');if(a&&/^#[0-9a-fA-F]{6}$/.test(a)){document.documentElement.style.setProperty('--accent',a);}}catch(e){}})();`
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -76,8 +77,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <MotionProvider>
-          <SiteNav />
-          {children}
+          <div className="gx-frame">
+            <div className="gx-shell">
+              <GarnetNav />
+              {children}
+            </div>
+          </div>
         </MotionProvider>
       </body>
     </html>

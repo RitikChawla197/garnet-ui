@@ -147,7 +147,6 @@ export function ComponentsCatalog() {
                   <motion.span
                     layoutId="catalog-hover"
                     className="tab__hover"
-                    style={{ borderRadius: 999 }}
                     transition={reduce ? { duration: 0 } : { type: "spring", duration: 0.16, bounce: 0 }}
                   />
                 )}
@@ -155,7 +154,6 @@ export function ComponentsCatalog() {
                   <motion.span
                     layoutId="catalog-pill"
                     className="tab__pill"
-                    style={{ borderRadius: 999 }}
                     transition={
                       reduce ? { duration: 0 } : { type: "spring", stiffness: 580, damping: 38, mass: 0.7 }
                     }

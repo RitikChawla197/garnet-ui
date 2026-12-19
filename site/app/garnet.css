@@ -1,0 +1,448 @@
+/* ============================================================
+   GARNET — site identity taken from the mark itself.
+   The logo is a cut stone: flat facets, hard edges, a specular
+   sweep, and a palette that runs from pale rose to deep garnet.
+   So the site is built from cut planes, not rounded cards.
+   Classes are prefixed .gx- and collide with nothing else.
+   ============================================================ */
+
+:root {
+  /* ink (dark mode) */
+  --gx-bg: #0b0809;
+  --gx-panel: #121011;
+  --gx-panel-2: #191516;
+  --gx-ink: #f5f0f1;
+  --gx-ink-2: #b7acae;
+  --gx-muted: #847a7c;
+  --gx-rule: rgba(245, 240, 241, 0.12);
+  --gx-rule-2: rgba(245, 240, 241, 0.22);
+  --gx-hatch: rgba(245, 240, 241, 0.09);
+}
+
+html.light {
+  /* stone-white (default) */
+  --gx-bg: #f4f3f1;
+  --gx-panel: #ffffff;
+  --gx-panel-2: #ebe8e7;
+  --gx-ink: #121011;
+  --gx-ink-2: #554e50;
+  --gx-muted: #8b8386;
+  --gx-rule: #e2dedd;
+  --gx-rule-2: #cdc6c5;
+  --gx-hatch: rgba(18, 16, 17, 0.09);
+}
+
+:root, html.light {
+  /* The mark's facet colours. --accent is what the palette picker writes,
+     so the whole identity follows it; the fallbacks are the logo's own. */
+  --gx-garnet: var(--accent, #be123c);
+  --gx-garnet-bright: color-mix(in srgb, var(--gx-garnet) 76%, #ffffff);
+  --gx-garnet-deep: color-mix(in srgb, var(--gx-garnet) 68%, #000000);
+  --gx-rose: color-mix(in srgb, var(--gx-garnet) 40%, #ffffff);
+  --gx-cut: 13px;           /* the chamfer — the signature move */
+  --gx-cut-sm: 8px;
+}
+
+body { background: var(--gx-bg); color: var(--gx-ink); }
+
+/* A cut corner, top-left and bottom-right, like the table of a stone. */
+.gx-cut {
+  clip-path: polygon(
+    var(--gx-cut) 0, 100% 0, 100% calc(100% - var(--gx-cut)),
+    calc(100% - var(--gx-cut)) 100%, 0 100%, 0 var(--gx-cut)
+  );
+}
+.gx-cut--sm {
+  clip-path: polygon(
+    var(--gx-cut-sm) 0, 100% 0, 100% calc(100% - var(--gx-cut-sm)),
+    calc(100% - var(--gx-cut-sm)) 100%, 0 100%, 0 var(--gx-cut-sm)
+  );
+}
+
+.gx-label {
+  font-family: var(--font-garnet-mono), ui-monospace, monospace;
+  font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--gx-muted);
+}
+
+/* ---------------- hatched page frame (as on the Culio plate) ----------- */
+.gx-frame { position: relative; min-height: 100svh; padding: 26px; background: var(--gx-bg); }
+.gx-frame::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: repeating-linear-gradient(
+    -45deg, var(--gx-hatch) 0 1px, transparent 1px 9px);
+}
+.gx-shell {
+  position: relative; z-index: 1; min-height: calc(100svh - 52px);
+  background: var(--gx-bg); border: 1px solid var(--gx-rule-2);
+}
+@media (max-width: 760px) { .gx-frame { padding: 12px; } }
+
+.gx-wrap { max-width: 1120px; margin: 0 auto; padding: 0 30px; }
+@media (max-width: 760px) { .gx-wrap { padding: 0 18px; } }
+
+/* ---------------- nav ---------------------------------------------------- */
+.gx-nav {
+  position: sticky; top: 0; z-index: 60;
+  background: color-mix(in srgb, var(--gx-bg) 90%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--gx-rule);
+}
+.gx-nav__in {
+  max-width: 1120px; margin: 0 auto; padding: 0 30px;
+  height: 60px; display: flex; align-items: center; gap: 20px;
+}
+@media (max-width: 760px) { .gx-nav__in { padding: 0 18px; height: 54px; gap: 12px; } }
+
+.gx-nav__brand {
+  display: flex; align-items: center; gap: 9px; text-decoration: none;
+  color: var(--gx-ink); flex: none;
+}
+.gx-nav__word {
+  font-family: var(--font-garnet-display), system-ui, sans-serif;
+  font-size: 16px; font-weight: 700; letter-spacing: -0.035em; line-height: 1;
+}
+.gx-nav__links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.gx-nav__link {
+  position: relative; font-size: 13px; font-weight: 500; color: var(--gx-ink-2);
+  text-decoration: none; padding: 7px 13px; transition: color 0.15s ease;
+}
+.gx-nav__link:hover { color: var(--gx-ink); }
+.gx-nav__link[aria-current="page"] { color: var(--gx-ink); }
+/* active marker: a small garnet facet, not a pill */
+.gx-nav__dot {
+  position: absolute; left: 50%; bottom: 1px; width: 5px; height: 5px;
+  margin-left: -2.5px; background: var(--gx-garnet);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.gx-nav__sep { width: 1px; height: 17px; background: var(--gx-rule); margin: 0 5px; flex: none; }
+.gx-nav__icon {
+  display: inline-grid; place-items: center; width: 31px; height: 31px;
+  color: var(--gx-muted); background: transparent; border: 0; cursor: pointer;
+  transition: color 0.15s ease;
+}
+.gx-nav__icon:hover { color: var(--gx-ink); }
+
+/* ---------------- hero --------------------------------------------------- */
+.gx-hero { padding: 74px 0 64px; text-align: center; position: relative; }
+@media (max-width: 760px) { .gx-hero { padding: 46px 0 44px; } }
+
+.gx-hero__tag {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 7px 14px; border: 1px solid var(--gx-rule-2); background: var(--gx-panel);
+  margin-bottom: 26px;
+}
+.gx-hero__tag i {
+  width: 7px; height: 7px; background: var(--gx-garnet); flex: none;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.gx-hero__title {
+  font-family: var(--font-garnet-display), system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(38px, 6.6vw, 82px);
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  margin: 0 auto 22px;
+  max-width: 15ch;
+  color: var(--gx-ink);
+  text-wrap: balance;
+}
+/* the facet gradient from the mark, used once */
+.gx-hero__title b {
+  font-weight: 600;
+  /* A specular highlight that tracks the pointer, over the facet gradient —
+     the same sweep the logo does, driven by the cursor. Both layers are
+     clipped to the glyphs. --gx-shine is 0 until the words are hovered. */
+  background-image:
+    radial-gradient(38% 150% at var(--gx-mx, 50%) var(--gx-my, 50%),
+      rgba(255, 255, 255, var(--gx-shine, 0)) 0%,
+      rgba(255, 255, 255, 0) 62%),
+    linear-gradient(104deg,
+      var(--gx-rose) 0%, var(--gx-garnet-bright) 34%,
+      var(--gx-garnet) 62%, var(--gx-garnet-deep) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: --gx-shine 0.22s ease;
+}
+@property --gx-shine {
+  syntax: "<number>"; inherits: true; initial-value: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gx-hero__title b { --gx-shine: 0 !important; }
+}
+
+.gx-hero__lede {
+  font-size: 16px; line-height: 1.6; color: var(--gx-ink-2);
+  max-width: 56ch; margin: 0 auto 32px;
+}
+
+.gx-hero__row {
+  display: flex; align-items: stretch; justify-content: center; gap: 10px;
+  flex-wrap: wrap;
+}
+.gx-cmd {
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 6px 0 16px; height: 46px;
+  border: 1px solid var(--gx-rule-2); background: var(--gx-panel);
+  font-family: var(--font-garnet-mono), monospace; font-size: 12.5px;
+  color: var(--gx-ink-2); max-width: 100%; min-width: 0;
+}
+.gx-cmd code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gx-cmd__copy {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none;
+  background: transparent; border: 0; cursor: pointer; color: var(--gx-muted);
+  transition: color 0.15s ease;
+}
+.gx-cmd__copy:hover { color: var(--gx-garnet); }
+
+.gx-btn {
+  display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 22px;
+  background: var(--gx-garnet); color: #fff; text-decoration: none;
+  font-size: 13.5px; font-weight: 600; letter-spacing: -0.012em;
+  border: 0; cursor: pointer; transition: background 0.16s ease;
+}
+.gx-btn:hover { background: var(--gx-garnet-bright); }
+.gx-btn svg { transition: transform 0.18s ease; }
+.gx-btn:hover svg { transform: translateX(3px); }
+
+/* the stone itself, shown large under the fold line */
+.gx-hero__stone {
+  margin: 54px auto 0; display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.gx-hero__stone::before,
+.gx-hero__stone::after {
+  content: ""; position: absolute; top: 50%; width: min(28vw, 300px); height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gx-rule-2));
+}
+.gx-hero__stone::before { right: calc(50% + 86px); }
+.gx-hero__stone::after { left: calc(50% + 86px); transform: scaleX(-1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .gx-btn svg, .gx-btn { transition: none; }
+}
+
+/* ---------------- sections ---------------------------------------------- */
+.gx-sec { padding: 68px 0; border-top: 1px solid var(--gx-rule); }
+@media (max-width: 760px) { .gx-sec { padding: 46px 0; } }
+
+.gx-sec__head { text-align: center; margin-bottom: 40px; }
+.gx-sec__title {
+  font-family: var(--font-garnet-display), system-ui, sans-serif;
+  font-weight: 600; font-size: clamp(27px, 3.7vw, 42px);
+  line-height: 1.02; letter-spacing: -0.04em; margin: 12px 0 0; color: var(--gx-ink);
+  text-wrap: balance;
+}
+.gx-sec__title b { font-weight: 600; color: var(--gx-garnet); }
+.gx-sec__aside {
+  font-size: 14.5px; line-height: 1.6; color: var(--gx-ink-2);
+  max-width: 58ch; margin: 13px auto 0;
+}
+
+/* ---------------- component plates -------------------------------------- */
+.gx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 980px) { .gx-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 620px) { .gx-grid { grid-template-columns: minmax(0,1fr); } }
+
+.gx-plate {
+  display: flex; flex-direction: column; text-decoration: none;
+  border: 1px solid var(--gx-rule-2); background: var(--gx-panel);
+  transition: border-color 0.2s ease;
+}
+.gx-plate:hover { border-color: var(--gx-garnet); }
+
+.gx-plate__stage {
+  --fg: #ededf0; --muted: #8a8a96; --dim: #5c5c68;
+  --surface: #17171c; --surface-2: #1d1d22; --raised: #131318;
+  --line: rgba(255,255,255,.072); --line-2: rgba(255,255,255,.13);
+  --line-strong: rgba(255,255,255,.24); --hover-bg: rgba(255,255,255,.05);
+  --ok: #3fb98a; --ok-text: #8fe3c0;
+  color-scheme: dark; color: #ededf0; background: #0f0c0d;
+  position: relative; display: flex; align-items: center; justify-content: center;
+  height: 208px; padding: 22px; overflow: hidden;
+}
+.gx-plate__fit {
+  position: relative; z-index: 1; width: 100%; max-width: 296px; min-width: 0;
+  display: flex; flex-direction: column; gap: 11px;
+}
+/* a cropped specimen reads as framed, not broken */
+.gx-plate__stage::before, .gx-plate__stage::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 30px; pointer-events: none; z-index: 2;
+}
+.gx-plate__stage::before { top: 0; background: linear-gradient(to bottom, #0f0c0d, transparent); }
+.gx-plate__stage::after { bottom: 0; background: linear-gradient(to top, #0f0c0d, transparent); }
+
+.gx-plate__cap {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-top: 1px solid var(--gx-rule);
+}
+.gx-plate__no {
+  font-family: var(--font-garnet-mono), monospace; font-size: 10px;
+  letter-spacing: 0.1em; color: var(--gx-garnet); flex: none;
+}
+.gx-plate__name {
+  font-size: 13.5px; font-weight: 500; color: var(--gx-ink);
+  letter-spacing: -0.015em;
+}
+.gx-plate__go { margin-left: auto; color: var(--gx-muted); display: grid; place-items: center; }
+.gx-plate:hover .gx-plate__go { color: var(--gx-garnet); }
+
+/* ---------------- template index ---------------------------------------- */
+.gx-index { border-top: 1px solid var(--gx-rule); }
+.gx-index__row {
+  display: grid; grid-template-columns: 58px minmax(0,1fr) minmax(0,1fr) 34px;
+  gap: 18px; align-items: center; padding: 17px 10px;
+  border-bottom: 1px solid var(--gx-rule); text-decoration: none; color: var(--gx-ink);
+  transition: background 0.16s ease;
+}
+.gx-index__row:hover { background: var(--gx-panel); }
+@media (max-width: 760px) {
+  .gx-index__row { grid-template-columns: 40px minmax(0,1fr) 26px; gap: 11px; padding: 14px 6px; }
+  .gx-index__tag { display: none; }
+}
+.gx-index__no {
+  font-family: var(--font-garnet-mono), monospace; font-size: 10.5px;
+  letter-spacing: 0.1em; color: var(--gx-muted);
+}
+.gx-index__row:hover .gx-index__no { color: var(--gx-garnet); }
+.gx-index__name {
+  font-family: var(--font-garnet-display), system-ui, sans-serif;
+  font-weight: 600; font-size: clamp(17px, 2vw, 22px); letter-spacing: -0.035em;
+}
+.gx-index__tag { font-size: 13px; color: var(--gx-muted); }
+.gx-index__arrow { justify-self: end; color: var(--gx-muted); display: grid; place-items: center; }
+.gx-index__row:hover .gx-index__arrow { color: var(--gx-garnet); }
+.gx-index__peek {
+  position: fixed; width: 228px; aspect-ratio: 16/10; pointer-events: none; z-index: 40;
+  border: 1px solid var(--gx-rule-2); background: var(--gx-panel); overflow: hidden;
+  box-shadow: 0 18px 44px -20px rgba(0,0,0,0.45);
+}
+.gx-index__peek img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------------- notes --------------------------------------------------- */
+.gx-notes { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+@media (max-width: 1000px) { .gx-notes { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 620px) { .gx-notes { grid-template-columns: minmax(0,1fr); } }
+.gx-note {
+  border: 1px solid var(--gx-rule-2); background: var(--gx-panel); padding: 22px 20px 24px;
+}
+.gx-note__no {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; margin-bottom: 14px;
+  background: var(--gx-garnet); color: #fff;
+  font-family: var(--font-garnet-mono), monospace; font-size: 10px; font-weight: 600;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.gx-note h3 {
+  font-family: var(--font-garnet-display), system-ui, sans-serif; font-weight: 600;
+  font-size: 16px; letter-spacing: -0.03em; line-height: 1.22; margin: 0 0 9px; color: var(--gx-ink);
+}
+.gx-note p { font-size: 13.5px; line-height: 1.6; color: var(--gx-ink-2); margin: 0; }
+.gx-note code {
+  font-family: var(--font-garnet-mono), monospace; font-size: 12px;
+  background: var(--gx-panel-2); padding: 1px 5px;
+}
+
+/* ---------------- footer -------------------------------------------------- */
+.gx-foot { border-top: 1px solid var(--gx-rule); padding: 44px 0 34px; }
+.gx-foot__grid {
+  display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+  gap: 30px; padding-bottom: 30px; border-bottom: 1px solid var(--gx-rule);
+}
+@media (max-width: 860px) { .gx-foot__grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; } }
+.gx-foot__about { font-size: 13px; line-height: 1.64; color: var(--gx-ink-2); max-width: 36ch; margin: 13px 0 0; }
+.gx-foot__col h4 { margin: 0 0 12px; }
+.gx-foot__col a {
+  display: block; font-size: 13px; color: var(--gx-ink-2); text-decoration: none;
+  padding: 4px 0; transition: color 0.15s ease;
+}
+.gx-foot__col a:hover { color: var(--gx-garnet); }
+.gx-foot__bar {
+  display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; padding-top: 20px;
+}
+.gx-foot__credits { margin-left: auto; text-align: right; max-width: 48ch; line-height: 1.6; }
+
+/* ---------------- inner route headers ------------------------------------ */
+.gx-page__head { padding: 52px 0 30px; border-bottom: 1px solid var(--gx-rule); margin-bottom: 34px; }
+.gx-page__head .gx-sec__head { margin-bottom: 0; }
+.catalog__head { display: none; }
+
+/* the nav is in flow, so the old fixed-nav offsets are dead space */
+:root { --nav-h: 60px; }
+.catalog { padding-top: 0 !important; max-width: 1120px; padding-left: 30px; padding-right: 30px; }
+.docs { padding-top: 0; }
+.doc__rail { top: calc(var(--nav-h) + 20px); }
+.docs__side { top: var(--nav-h); height: calc(100vh - var(--nav-h)); }
+@media (max-width: 760px) { .catalog { padding-left: 18px; padding-right: 18px; } }
+
+/* catalogue filters: flat tabs with a facet marker */
+.catalog__toolbar { justify-content: flex-start; top: 60px; }
+.catalog__toolbar .catalog__tabs {
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+  backdrop-filter: none; padding: 0; gap: 0; width: 100%;
+  border-bottom: 1px solid var(--gx-rule);
+}
+.catalog__toolbar[data-stuck="true"] .catalog__tabs {
+  background: color-mix(in srgb, var(--gx-bg) 92%, transparent);
+  backdrop-filter: blur(10px); border-color: var(--gx-rule); box-shadow: none;
+}
+.catalog__toolbar .catalog__tab { border-radius: 0; padding: 11px 15px; font-weight: 500; color: var(--gx-muted); }
+.catalog__toolbar .catalog__tab[aria-selected="true"] { color: var(--gx-ink); }
+.catalog__toolbar .catalog__tab:not([aria-selected="true"]):hover { color: var(--gx-ink); background: transparent; }
+.catalog__toolbar .catalog__tab .tab__pill {
+  inset: auto 0 -1px 0; height: 2px; border-radius: 0; background: var(--gx-garnet); box-shadow: none;
+}
+.catalog__toolbar .catalog__tab .tab__hover {
+  inset: auto 0 -1px 0; height: 2px; border-radius: 0; background: var(--gx-rule-2); box-shadow: none;
+}
+.catalog__tab-count { color: var(--gx-muted); }
+.catalog__cmd { margin-left: auto; border-radius: 0; background: transparent;
+  border: 1px solid var(--gx-rule-2); color: var(--gx-muted); }
+@media (max-width: 1100px) { .catalog__cmd { position: static; } }
+.catalog__bar { border-bottom: 1px solid var(--gx-rule); padding-bottom: 10px; }
+.catalog__bracket, .catalog__count { color: var(--gx-garnet); }
+
+/* template cards + nav controls keep their old class names */
+.tpl { border-radius: 0; border-color: var(--gx-rule-2); }
+.tpl:hover { border-color: var(--gx-garnet); }
+.tpl__shot, .tpl__open { border-radius: 0; }
+.tpls { justify-content: stretch; margin-top: 0; }
+.tpl__sections li, .tpl__uses a { border-radius: 0; border-color: var(--gx-rule); }
+.gx-nav .snav__theme, .gx-nav .snav__accent {
+  display: inline-grid; place-items: center; width: 31px; height: 31px;
+  border-radius: 0; background: transparent; color: var(--gx-muted);
+}
+.gx-nav .snav__theme:hover, .gx-nav .snav__accent:hover,
+.gx-nav .snav__accent[aria-expanded="true"] { color: var(--gx-ink); background: transparent; }
+.gx-nav .apick { border-radius: 0; border-color: var(--gx-rule-2); background: var(--gx-panel); }
+.gx-nav .apick__swatch { border-radius: 0; }
+
+/* the narrower shell means the template grid needs a smaller column floor
+   or it collapses to a single column */
+.tpls { grid-template-columns: repeat(auto-fill, minmax(468px, 1fr)); }
+@media (max-width: 1000px) { .tpls { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------------- fitting specimens into the plate ----------------------
+   The library already scales oversized components inside its own .card;
+   these mirror those rules for the plate so nothing runs past the edge. */
+.gx-plate__fit .rg-otp { --ot-size: 34px; --ot-gap: 5px; --ot-radius: 9px; }
+.gx-plate__fit .rg-otp__char { font-size: 15px; }
+.gx-plate__fit .rg-fb { zoom: 0.72; }
+.gx-plate__fit .rg-org { zoom: 0.74; }
+.gx-plate__fit .rg-ilm { zoom: 0.84; }
+.gx-plate__fit .rg-bfs { zoom: 0.78; }
+.gx-plate__fit .rg-drp { zoom: 0.86; }
+.gx-plate__fit .rg-pt { zoom: 0.86; }
+.gx-plate__fit .rg-hs { zoom: 0.88; }
+.gx-plate__fit .rg-cud { zoom: 0.92; }
+.gx-plate__fit .rg-rbb { zoom: 0.84; }
+.gx-plate__fit .rg-ccm { zoom: 0.80; }
+.gx-plate__fit .demo-center:has(.rg-inp) { zoom: 0.88; gap: 8px; }
+.gx-plate__fit .demo-center:has(.rg-tool) { zoom: 0.68; gap: 9px; }
+.gx-plate__fit .demo-center:has(.rg-tl) { zoom: 0.74; gap: 9px; }
+.gx-plate__fit .demo-center:has(.rg-gate) { zoom: 0.86; gap: 9px; }
+.gx-plate__fit .demo-center:has(.rg-perm) { zoom: 0.86; gap: 9px; }
+/* nothing may exceed the plate horizontally */
+.gx-plate__fit, .gx-plate__fit > * { max-width: 100%; min-width: 0; }
+
+/* the plate also carries .card__stage, whose height must not win */
+.gx-plate .gx-plate__stage { height: 208px; }

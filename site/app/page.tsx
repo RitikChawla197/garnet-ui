@@ -1,116 +1,167 @@
 import Link from "next/link"
-import { HeroShowcase } from "@/components/HeroShowcase"
-import { HomeBento } from "@/components/HomeBento"
-import { SiteFooter } from "@/components/SiteFooter"
-import { Reveal } from "@/components/Motion"
+import { GarnetHero } from "@/components/GarnetHero"
+import { GarnetIndex } from "@/components/GarnetIndex"
+import { GarnetFooter } from "@/components/GarnetFooter"
+import { DemoSlot } from "@/components/DemoSlot"
 import { ENTRIES } from "@/content/catalogue"
 import { TEMPLATES } from "@/content/templates"
 
-const WHY_CARDS = [
+const FEATURED = [
+  "tool-call",
+  "otp-input",
+  "dock",
+  "reasoning-stream",
+  "border-beam",
+  "agent-timeline",
+]
+
+const NOTES = [
   {
-    num: "01",
-    title: "It's a registry, not a package",
+    no: "1",
+    title: "A registry, not a package",
     body: (
       <>
-        A <code>registry.json</code> at the repo root is the whole distribution system. The CLI copies
-        files into your project and pins to a commit, so installs are reproducible.
+        A <code>registry.json</code> at the repo root is the whole distribution
+        system. The CLI copies files in and pins to a commit.
       </>
     ),
   },
   {
-    num: "02",
+    no: "2",
     title: "You own the file",
     body: (
       <>
-        No version to upgrade, no breaking change to chase. Restyle anything — every colour is a CSS
+        No version to upgrade, no breaking change to chase. Every colour is a CSS
         variable on the component&apos;s own root class.
       </>
     ),
   },
   {
-    num: "03",
+    no: "3",
     title: "Works anywhere React does",
     body: (
       <>
-        No Radix, no Base UI, no React Aria — just React and <code>motion</code>. Drops into a shadcn
-        project on any primitives library, or a plain Vite app with no setup at all.
+        No Radix, no Base UI, no React Aria — just React and <code>motion</code>.
+        Drops into a shadcn project or a plain Vite app.
       </>
     ),
   },
   {
-    num: "04",
+    no: "4",
     title: "Motion that behaves",
     body: (
       <>
-        Every component honours <code>prefers-reduced-motion</code> and is fully keyboard operable.
-        The animation is the point, but it&apos;s never the only way to use it.
+        Everything honours <code>prefers-reduced-motion</code> and is fully keyboard
+        operable. The animation is never the only way to use it.
       </>
     ),
   },
 ]
 
 export default function Home() {
+  const featured = FEATURED.map((s) => ENTRIES.find((e) => e.slug === s)).filter(
+    (e): e is NonNullable<typeof e> => Boolean(e),
+  )
+
   return (
     <>
-      <HeroShowcase />
+      <GarnetHero />
 
-      <main id="top" style={{ paddingBottom: 64 }}>
-        <Reveal>
-          <section className="sec" id="components">
-            <h2>{ENTRIES.length} components built for modern interfaces.</h2>
-            <p className="sec__intro">
-              One file each. Add any of them with the shadcn CLI, using whichever package manager you like.
-              Every preview below is live and interactive.
-            </p>
+      <main id="top">
+        <section className="gx-sec" id="components">
+          <div className="gx-wrap">
+            <header className="gx-sec__head">
+              <span className="gx-label">Selected components</span>
+              <h2 className="gx-sec__title">
+                Every one is <b>live</b> before you take it
+              </h2>
+              <p className="gx-sec__aside">
+                Not screenshots and not videos. Hover, type, click — these are the
+                real components, mounted dark so the detail reads.
+              </p>
+            </header>
 
-            <HomeBento />
-          </section>
-        </Reveal>
-
-        <Reveal>
-          <section className="sec" id="templates">
-            <h2>Or start from a whole page.</h2>
-            <p className="sec__intro">
-              Templates assemble the same components into a finished layout. Nothing bespoke
-              underneath — open any file and it&apos;s the component you already know.
-            </p>
-
-            <div className="home-tpl">
-              {TEMPLATES.slice(0, 3).map((t) => (
-                <Link key={t.slug} href="/templates" className="home-tpl__card">
-                  <span className="home-tpl__shot">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.preview} alt={t.previewAlt} loading="lazy" />
+            <div className="gx-grid">
+              {featured.map((e, i) => (
+                <Link key={e.slug} href={`/components/${e.slug}`} className="gx-plate gx-cut">
+                  <span className="gx-plate__stage card__stage dark">
+                    <span className="gx-plate__fit">
+                      <DemoSlot slug={e.slug} />
+                    </span>
                   </span>
-                  <span className="home-tpl__meta">
-                    <strong>{t.title}</strong>
-                    <span>{t.tagline}</span>
+                  <span className="gx-plate__cap">
+                    <span className="gx-plate__no">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="gx-plate__name">{e.title}</span>
+                    <span className="gx-plate__go" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+                      </svg>
+                    </span>
                   </span>
                 </Link>
               ))}
-              <Link href="/templates" className="home-tpl__all">
-                All {TEMPLATES.length} templates →
-              </Link>
             </div>
-          </section>
-        </Reveal>
 
-        <Reveal>
-          <section className="sec" id="why">
-            <h2>No package. No provider. No primitives.</h2>
-            <div className="why">
-              {WHY_CARDS.map((card) => (
-                <div className="why__card" key={card.num}>
-                  <span className="why__num">{card.num}</span>
-                  <h4>{card.title}</h4>
-                  <p>{card.body}</p>
-                </div>
+            <p style={{ textAlign: "center", marginTop: 30 }}>
+              <Link href="/components" className="gx-btn gx-cut gx-cut--sm">
+                All {ENTRIES.length} components
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M3 8h9.5M9 4.5 12.5 8 9 11.5" />
+                </svg>
+              </Link>
+            </p>
+          </div>
+        </section>
+
+        <section className="gx-sec" id="templates">
+          <div className="gx-wrap">
+            <header className="gx-sec__head">
+              <span className="gx-label">{TEMPLATES.length} templates</span>
+              <h2 className="gx-sec__title">
+                Or take a <b>whole page</b>
+              </h2>
+              <p className="gx-sec__aside">
+                Assembled from the same catalogue. Nothing bespoke underneath — open
+                any file and it is a component you already have.
+              </p>
+            </header>
+
+            <GarnetIndex limit={5} />
+
+            <p style={{ textAlign: "center", marginTop: 30 }}>
+              <Link href="/templates" className="gx-btn gx-cut gx-cut--sm">
+                All {TEMPLATES.length} templates
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M3 8h9.5M9 4.5 12.5 8 9 11.5" />
+                </svg>
+              </Link>
+            </p>
+          </div>
+        </section>
+
+        <section className="gx-sec" id="notes">
+          <div className="gx-wrap">
+            <header className="gx-sec__head">
+              <span className="gx-label">How it works</span>
+              <h2 className="gx-sec__title">
+                No package. No provider. <b>No primitives.</b>
+              </h2>
+            </header>
+
+            <div className="gx-notes">
+              {NOTES.map((n) => (
+                <article className="gx-note gx-cut gx-cut--sm" key={n.no}>
+                  <span className="gx-note__no">{n.no}</span>
+                  <h3>{n.title}</h3>
+                  <p>{n.body}</p>
+                </article>
               ))}
             </div>
-          </section>
-        </Reveal>
+          </div>
+        </section>
       </main>
-      <SiteFooter />
+
+      <GarnetFooter />
     </>
   )
 }

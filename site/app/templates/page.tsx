@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { TemplateCard } from "@/components/TemplateCard"
-import { SiteFooter } from "@/components/SiteFooter"
+import { GarnetFooter } from "@/components/GarnetFooter"
 import { TEMPLATES } from "@/content/templates"
 import { ENTRIES } from "@/content/catalogue"
 
@@ -14,13 +14,22 @@ export default function TemplatesIndex() {
   return (
     <>
       <main className="catalog">
-        <header className="catalog__head">
-          <p className="catalog__eyebrow">Templates</p>
-          <h1>Whole pages, same rules.</h1>
-          <p className="catalog__lede">
-            Each one is assembled from the same {ENTRIES.length} components in the catalogue — no
-            bespoke markup hiding underneath. Install it, open the file, change anything.
-          </p>
+        <header className="gx-page__head">
+          <div className="gx-wrap">
+            <div className="gx-sec__head">
+              <div>
+                <span className="gx-label">{TEMPLATES.length} full-page templates</span>
+                <h1 className="gx-sec__title">
+                  Whole pages, <b>same rules.</b>
+                </h1>
+              </div>
+              <p className="gx-sec__aside">
+                Each one is assembled from the same {ENTRIES.length} components in the
+                catalogue — no bespoke markup hiding underneath. Install it, open the file,
+                change anything.
+              </p>
+            </div>
+          </div>
         </header>
 
         <div className="tpls">
@@ -29,7 +38,7 @@ export default function TemplatesIndex() {
           ))}
         </div>
       </main>
-      <SiteFooter />
+      <GarnetFooter />
     </>
   )
 }

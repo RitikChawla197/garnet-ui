@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { ENTRIES } from "@/content/catalogue"
 import { ComponentsCatalog } from "@/components/ComponentsCatalog"
-import { SiteFooter } from "@/components/SiteFooter"
+import { GarnetFooter } from "@/components/GarnetFooter"
 
 export const metadata: Metadata = {
   title: "Components — Garnet UI",
@@ -13,17 +13,26 @@ export default function ComponentsIndex() {
   return (
     <>
       <main className="catalog">
-        <header className="catalog__head">
-          <h1>Everything, running live.</h1>
-          <p className="catalog__lede">
-            Not screenshots and not videos. Every preview below is the real component—hover a card to
-            replay its entrance, interact directly, or copy the CLI command.
-          </p>
+        <header className="gx-page__head">
+          <div className="gx-wrap">
+            <div className="gx-sec__head">
+              <div>
+                <span className="gx-label">{ENTRIES.length} components</span>
+                <h1 className="gx-sec__title">
+                  Everything, <b>running live.</b>
+                </h1>
+              </div>
+              <p className="gx-sec__aside">
+                Not screenshots and not videos. Every preview below is the real component —
+                hover a card to replay its entrance, interact directly, or copy the CLI command.
+              </p>
+            </div>
+          </div>
         </header>
 
         <ComponentsCatalog />
       </main>
-      <SiteFooter />
+      <GarnetFooter />
     </>
   )
 }
