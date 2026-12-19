@@ -5400,6 +5400,40 @@
           "target": "components/templates/chatly-messaging-app.css"
         }
       ]
+    },
+    {
+      "name": "prodexa-workspace-saas",
+      "type": "registry:block",
+      "title": "Prodexa Workspace SaaS",
+      "description": "Light workspace SaaS landing page: collaborative cursors running across the fold behind the copy, a browser frame holding a live three-column board, counted figures, feature grid, integration tiles, review marquee, pricing with a billing toggle, FAQ and footer.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/browser-window-mockup.json",
+        "https://garnet-ui-lime.vercel.app/r/cta-banner.json",
+        "https://garnet-ui-lime.vercel.app/r/faq-accordion.json",
+        "https://garnet-ui-lime.vercel.app/r/feature-outcome-cards.json",
+        "https://garnet-ui-lime.vercel.app/r/footer-blocks.json",
+        "https://garnet-ui-lime.vercel.app/r/integration-tile.json",
+        "https://garnet-ui-lime.vercel.app/r/letter-roll-button.json",
+        "https://garnet-ui-lime.vercel.app/r/number-ticker.json",
+        "https://garnet-ui-lime.vercel.app/r/presence-cursors.json",
+        "https://garnet-ui-lime.vercel.app/r/pricing-table.json",
+        "https://garnet-ui-lime.vercel.app/r/testimonial-wall.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/prodexa-workspace-saas.tsx",
+          "type": "registry:component",
+          "target": "components/templates/prodexa-workspace-saas.tsx"
+        },
+        {
+          "path": "site/components/templates/prodexa-workspace-saas.css",
+          "type": "registry:component",
+          "target": "components/templates/prodexa-workspace-saas.css"
+        }
+      ]
     }
   ]
 }

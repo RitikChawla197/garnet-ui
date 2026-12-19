@@ -78,3 +78,15 @@ a.rg-itile:focus-visible {
   line-height: 1.45;
   color: var(--itile-muted);
 }
+
+/* -------------------------------------------------------------- light
+   The tile already reads page tokens (--surface, --line, --fg, --muted),
+   so this only supplies values for a page that sets none of them. */
+
+html.light .rg-itile,
+[data-theme="light"] .rg-itile {
+  --itile-shell: var(--surface, #ffffff);
+  --itile-line: var(--line, rgba(0, 0, 0, 0.1));
+  --itile-fg: var(--fg, #18181b);
+  --itile-muted: var(--muted, #5c5c66);
+}

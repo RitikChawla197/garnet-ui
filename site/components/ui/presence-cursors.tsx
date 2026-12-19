@@ -40,6 +40,25 @@ export function PresenceCursors({
   className = "",
 }: PresenceCursorsProps) {
   const reduced = Boolean(useReducedMotion())
+
+  // Positions are authored as percentages but animated as transforms, so the
+  // surface has to be measured. Animating left/top instead would relayout on
+  // every frame and register as cumulative layout shift — negligible in a
+  // small card, 0.09 when this fills a hero.
+  const surfaceRef = React.useRef<HTMLDivElement>(null)
+  const [box, setBox] = React.useState({ w: 0, h: 0 })
+
+  React.useEffect(() => {
+    const el = surfaceRef.current
+    if (!el) return
+    const read = () => setBox({ w: el.clientWidth, h: el.clientHeight })
+    read()
+    if (typeof ResizeObserver === "undefined") return
+    const ro = new ResizeObserver(read)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
   const [coords, setCoords] = React.useState<Record<string, Coord>>({
     u1: { x: 24, y: 34, idle: false },
     u2: { x: 64, y: 62, idle: false },
@@ -70,7 +89,7 @@ export function PresenceCursors({
 
   return (
     <div className={`rg-pcs ${className}`.trim()}>
-      <div className="rg-pcs__surface">
+      <div className="rg-pcs__surface" ref={surfaceRef}>
         <div className="rg-pcs__doc">
           <span className="rg-pcs__doc-label">registry-schema.ts</span>
           <span className="rg-pcs__doc-line rg-pcs__doc-line--long" />
@@ -83,11 +102,11 @@ export function PresenceCursors({
             <motion.div
               key={u.id}
               className="rg-pcs__cursor"
-              animate={
-                reduced
-                  ? { left: `${pos.x}%`, top: `${pos.y}%`, opacity: pos.idle ? 0.45 : 1 }
-                  : { left: `${pos.x}%`, top: `${pos.y}%`, opacity: pos.idle ? 0.38 : 1 }
-              }
+              animate={{
+                x: (pos.x / 100) * box.w,
+                y: (pos.y / 100) * box.h,
+                opacity: pos.idle ? (reduced ? 0.45 : 0.38) : 1,
+              }}
               transition={reduced ? INSTANT : CURSOR_SPRING}
             >
               <svg viewBox="0 0 18 18" className="rg-pcs__arrow" aria-hidden="true">

@@ -48,11 +48,15 @@
 
 .rg-pcs__cursor {
   position: absolute;
+  /* Anchored at the origin; position comes from a transform, so moving a
+     cursor never triggers layout. */
+  top: 0;
+  left: 0;
   display: inline-flex;
   align-items: flex-start;
   gap: 2px;
   pointer-events: none;
-  will-change: left, top, opacity;
+  will-change: transform, opacity;
 }
 
 .rg-pcs__arrow {

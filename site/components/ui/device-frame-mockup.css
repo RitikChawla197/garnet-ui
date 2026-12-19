@@ -94,11 +94,21 @@
   overflow: hidden;
 }
 
+/* Fill the screen, but do not dictate how the child lays out: forcing
+   display: block here clobbers a grid or flex screen built in markup.
+   Replaced elements get the cover treatment; everything else is left alone. */
 .rg-dfm__content > * {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+}
+
+.rg-dfm__content > img,
+.rg-dfm__content > video,
+.rg-dfm__content > picture,
+.rg-dfm__content > canvas,
+.rg-dfm__content > svg {
   display: block;
+  object-fit: cover;
 }
 
 .rg-dfm__home {
