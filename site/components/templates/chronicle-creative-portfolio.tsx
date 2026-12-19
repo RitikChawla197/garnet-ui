@@ -588,8 +588,13 @@ export function ChronicleCreativePortfolioTemplate() {
             <ul className="gt-chr__disciplines">
               {DISCIPLINES.map((d, i) => (
                 <li key={d} className="gt-chr__discipline">
-                  <span className="gt-chr__discipline-n">{String(i + 1).padStart(2, "0")}</span>
-                  {d}
+                  {/* Wrapped so the hover nudge can be a transform: the row
+                      carries the hairline, so translating the row itself
+                      would drag the border with it. */}
+                  <span className="gt-chr__discipline-in">
+                    <span className="gt-chr__discipline-n">{String(i + 1).padStart(2, "0")}</span>
+                    {d}
+                  </span>
                 </li>
               ))}
             </ul>
