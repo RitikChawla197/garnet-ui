@@ -428,7 +428,7 @@ export function SolarisAiWorkforceTemplate() {
 
   return (
     <LayoutGroup id={`gt-sol-${navId}`}>
-      <div className="gt-sol">
+      <div className="gt-sol" data-theme="dark">
         {/* Ambient Volumetric Hero Light Rays */}
         <div className="gt-sol__rays" aria-hidden="true">
           <HeroLightRays reduced={reduced} />

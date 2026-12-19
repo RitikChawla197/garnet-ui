@@ -297,7 +297,7 @@ export function FormaEditorialLaunchTemplate() {
   const [codeClaimed, setCodeClaimed] = React.useState(false)
 
   return (
-    <div className="gt-frm">
+    <div className="gt-frm" data-theme="dark">
       <PillNavbar
         brand={
           <span className="gt-frm__brand">

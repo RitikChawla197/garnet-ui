@@ -446,3 +446,89 @@ body { background: var(--gx-bg); color: var(--gx-ink); }
 
 /* the plate also carries .card__stage, whose height must not win */
 .gx-plate .gx-plate__stage { height: 208px; }
+
+/* ============================================================
+   SMALL SCREENS
+   The nav was overflowing its container by ~180px at 390px wide:
+   the brand, three links and three controls cannot share one row.
+   The document itself did not scroll (an ancestor clips), so this
+   never showed up as page overflow — but GitHub, the palette and
+   the theme toggle were all off-screen and unreachable.
+   Below 720px the nav becomes two rows: brand and controls above,
+   links on their own full-width row beneath a hairline.
+   ============================================================ */
+@media (max-width: 720px) {
+  .gx-nav__in {
+    height: auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+    padding-top: 11px;
+  }
+  .gx-nav__brand { order: 1; margin-right: auto; }
+  .gx-nav__sep { display: none; }
+  .gx-nav__icon,
+  .gx-nav .snav__accent-wrap,
+  .gx-nav .snav__theme { order: 2; }
+
+  .gx-nav__links {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    margin-top: 10px;
+    justify-content: space-between;
+    border-top: 1px solid var(--gx-rule);
+  }
+  .gx-nav__link { flex: 1; text-align: center; padding: 11px 4px; }
+  .gx-nav__rule { left: 50%; right: auto; width: 16px; margin-left: -8px; }
+  .gx-nav__dot { bottom: 2px; }
+}
+
+@media (max-width: 620px) {
+  /* hero: the stone is a flourish, not the message — let the words lead */
+  .gx-hero { padding: 34px 0 36px; }
+  .gx-hero__stone { margin-top: 34px; }
+  .gx-hero__stone svg { width: 86px; height: 86px; }
+  .gx-hero__stone::before { right: calc(50% + 60px); }
+  .gx-hero__stone::after { left: calc(50% + 60px); }
+  .gx-hero__tag { margin-bottom: 18px; }
+  .gx-hero__lede { font-size: 15px; margin-bottom: 24px; }
+
+  /* the install command and CTA each take a full row rather than
+     squeezing onto one line */
+  .gx-hero__row { flex-direction: column; align-items: stretch; }
+  .gx-cmd { justify-content: space-between; }
+  .gx-btn { justify-content: center; }
+
+  .gx-sec { padding: 40px 0; }
+  .gx-sec__head { margin-bottom: 26px; }
+  .gx-plate .gx-plate__stage { height: 190px; }
+
+  /* footer columns stack two-up rather than cramming four */
+  .gx-foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .gx-foot { padding: 34px 0 28px; }
+}
+
+@media (max-width: 430px) {
+  .gx-nav__link { font-size: 12.5px; padding: 11px 2px; }
+  .gx-hero__cmd { font-size: 11px; }
+  .gx-index__row { grid-template-columns: 34px minmax(0, 1fr) 22px; gap: 10px; }
+}
+
+/* The catalogue's category filter was hidden outright below 720px, which
+   leaves 229 components with no filtering on a phone. Shown as a single
+   scrollable row instead — and not sticky there, so it can't collide with
+   the taller two-row mobile nav. */
+@media (max-width: 720px) {
+  .catalog__toolbar { display: flex; position: static; }
+  .catalog__toolbar .catalog__tabs {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .catalog__toolbar .catalog__tabs::-webkit-scrollbar { display: none; }
+  .catalog__toolbar .catalog__tab { flex: none; white-space: nowrap; }
+  .catalog__cmd { display: none; }
+}

@@ -139,7 +139,7 @@ export function ChatlyMessagingAppTemplate() {
         }
 
   return (
-    <div className="gt-cht">
+    <div className="gt-cht" data-theme="dark">
       {/* -------------------------------------------------------------- nav */}
       <header className="gt-cht__nav">
         <a className="gt-cht__brand" href="#top">

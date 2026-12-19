@@ -129,7 +129,7 @@ export function AreteCreativeDeveloperTemplate() {
         }
 
   return (
-    <div className="gt-art">
+    <div className="gt-art" data-theme="dark">
       {/* ----------------------------------------------------- now ticker */}
       <div className="gt-art__ticker">
         <span className="gt-art__ticker-label">Now creating</span>

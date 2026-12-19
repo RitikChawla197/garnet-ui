@@ -79,7 +79,7 @@ export function NexusAiSaasLandingTemplate() {
   }
 
   return (
-    <div className="gt-nexus comp__demo" data-theme={light ? "light" : undefined}>
+    <div className="gt-nexus comp__demo" data-theme={light ? "light" : "dark"}>
       <h1 className="gt-nexus__sr-title">Nexus — AI platform for product teams</h1>
       <div className="gt-nexus__bar">
         <span className="gt-nexus__brand">Nexus AI · Free Garnet Template</span>

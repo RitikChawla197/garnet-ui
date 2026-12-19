@@ -102,7 +102,7 @@ export function SyncboardMultiplayerCanvasTemplate() {
   const [railOpen, setRailOpen] = React.useState(true)
 
   return (
-    <div className="gt-syn">
+    <div className="gt-syn" data-theme="dark">
       <h1 className="gt-syn__sr-title">SyncBoard — multiplayer canvas</h1>
       {/* ------------------------------------------------------------ top */}
       <header className="gt-syn__top">

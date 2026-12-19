@@ -127,7 +127,7 @@ export function StudioIxMvpStudioTemplate() {
         }
 
   return (
-    <div className="gt-six">
+    <div className="gt-six" data-theme="dark">
       {/* -------------------------------------------------------------- nav */}
       <header className="gt-six__nav">
         <a className="gt-six__brand" href="#top">

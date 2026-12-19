@@ -31,7 +31,7 @@ export function VectorDocsTechnicalDocsTemplate() {
   }
 
   return (
-    <div className="gt-docs comp__demo" data-theme={light ? "light" : undefined}>
+    <div className="gt-docs comp__demo" data-theme={light ? "light" : "dark"}>
       <header className="gt-docs__top">
         <span className="gt-docs__brand">VectorDocs · Developer Portal</span>
         <div className="gt-docs__cli">

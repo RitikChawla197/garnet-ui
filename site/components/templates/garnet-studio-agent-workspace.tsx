@@ -27,7 +27,7 @@ export function GarnetStudioAgentWorkspaceTemplate() {
   }
 
   return (
-    <div className="gt-studio comp__demo" data-theme={light ? "light" : undefined}>
+    <div className="gt-studio comp__demo" data-theme={light ? "light" : "dark"}>
       <h1 className="gt-studio__sr-title">Garnet Studio — agent workspace</h1>
       <header className="gt-studio__top">
         <span className="gt-studio__brand">Garnet Studio · Agent IDE</span>

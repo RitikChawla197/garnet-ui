@@ -197,7 +197,7 @@ export function ApexDevtoolsPlaygroundTemplate() {
   }
 
   return (
-    <div className="gt-apx">
+    <div className="gt-apx" data-theme="dark">
       <h1 className="gt-apx__sr-title">Apex — API playground</h1>
       {/* ------------------------------------------------------------ top */}
       <header className="gt-apx__top">

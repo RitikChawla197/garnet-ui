@@ -115,7 +115,7 @@ export function OrbitSaasStarterKitTemplate() {
   const [otpStatus, setOtpStatus] = React.useState<"idle" | "verifying" | "error" | "success">("idle")
 
   return (
-    <div className="gt-orb">
+    <div className="gt-orb" data-theme="dark">
       {/* ------------------------------------------------------------ top */}
       <header className="gt-orb__top">
         <div className="gt-orb__top-left">

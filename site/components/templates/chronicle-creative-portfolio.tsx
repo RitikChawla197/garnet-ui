@@ -420,7 +420,7 @@ export function ChronicleCreativePortfolioTemplate() {
   const rest = PROJECTS.filter((p) => p.id !== featured.id)
 
   return (
-    <div className="gt-chr">
+    <div className="gt-chr" data-theme="dark">
       <FilmGrainOverlay opacity={0.07} animated={!reduced} />
 
       <PillNavbar

@@ -104,7 +104,7 @@ export function LedgerFinopsBillingPortalTemplate() {
   const [railOpen, setRailOpen] = React.useState(true)
 
   return (
-    <div className="gt-ldg">
+    <div className="gt-ldg" data-theme="dark">
       <h1 className="gt-ldg__sr-title">Ledger — FinOps and billing portal</h1>
       {/* ------------------------------------------------------------ top */}
       <header className="gt-ldg__top">

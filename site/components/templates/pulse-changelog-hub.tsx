@@ -168,7 +168,7 @@ function SectionHead({ id, index, title, lede }: { id: string; index: string; ti
 
 export function PulseChangelogHubTemplate() {
   return (
-    <div className="gt-pls">
+    <div className="gt-pls" data-theme="dark">
       <PillNavbar
         brand={
           <span className="gt-pls__brand">

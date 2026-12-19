@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { Archivo, Inter, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import "./garnet.css"
-import { GarnetNav } from "@/components/GarnetNav"
+import { SiteChrome } from "@/components/SiteChrome"
 import { MotionProvider } from "@/components/Motion"
 
 const fontDisplay = Archivo({
@@ -31,7 +31,34 @@ const WEBSITE_JSON_LD = JSON.stringify({
   url: SITE_URL,
 })
 
-const THEME_INIT = `(function(){try{var t=localStorage.getItem('garnet-theme');var d=document.documentElement;if(t!=='dark'){d.classList.add('light');d.style.colorScheme='light';d.setAttribute('data-theme','light');}else{d.setAttribute('data-theme','dark');}var a=localStorage.getItem('garnet-accent');if(a&&/^#[0-9a-fA-F]{6}$/.test(a)){document.documentElement.style.setProperty('--accent',a);}}catch(e){}})();`
+/**
+ * Runs before paint.
+ *
+ * Component CSS in this library uses two different conventions for light
+ * styling — `html.light .rg-x` in some files, `[data-theme="light"] .rg-x`
+ * in others — so both have to be set together or components disagree with
+ * each other.
+ *
+ * A template showcase is a fixed design, not something the visitor themes:
+ * Chronicle is dark whatever the site preference is. Setting the page theme
+ * from the template itself keeps both conventions pointing the same way.
+ * Doing it here rather than in React avoids a flash of the wrong theme.
+ */
+const LIGHT_TEMPLATES = [
+  "culio", "galileo", "lightbox", "meeting-iq",
+  "prodexa", "reframe", "spherule", "zel",
+]
+
+const THEME_INIT = `(function(){try{
+var d=document.documentElement;
+var setLight=function(){d.classList.add('light');d.style.colorScheme='light';d.setAttribute('data-theme','light');};
+var setDark=function(){d.classList.remove('light');d.style.colorScheme='dark';d.setAttribute('data-theme','dark');};
+var m=location.pathname.match(/^\\/templates\\/([^\\/?#]+)/);
+if(m){ (${JSON.stringify(LIGHT_TEMPLATES)}.indexOf(m[1])>-1?setLight:setDark)(); }
+else { var t=localStorage.getItem('garnet-theme'); (t!=='dark'?setLight:setDark)();
+  var a=localStorage.getItem('garnet-accent');
+  if(a&&/^#[0-9a-fA-F]{6}$/.test(a)){d.style.setProperty('--accent',a);} }
+}catch(e){}})();`
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -77,12 +104,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <MotionProvider>
-          <div className="gx-frame">
-            <div className="gx-shell">
-              <GarnetNav />
-              {children}
-            </div>
-          </div>
+          <SiteChrome>{children}</SiteChrome>
         </MotionProvider>
       </body>
     </html>

@@ -167,7 +167,7 @@ export function RelayAutomationStudioTemplate() {
   const [selected, setSelected] = React.useState<string[]>(["wf-invoice"])
 
   return (
-    <div className="gt-rly">
+    <div className="gt-rly" data-theme="dark">
       <h1 className="gt-rly__sr-title">Relay — automation studio</h1>
       {/* ------------------------------------------------------------ top */}
       <header className="gt-rly__top">
