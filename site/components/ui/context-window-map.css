@@ -143,7 +143,7 @@
   color: var(--cwm-dim);
 }
 
-html.light .rg-cwm {
+html.light .rg-cwm:not(.dark *) {
   --cwm-surface: #ffffff;
   --cwm-border: rgba(0, 0, 0, 0.1);
   --cwm-track: rgba(0, 0, 0, 0.05);
@@ -153,13 +153,13 @@ html.light .rg-cwm {
   --cwm-ok: #1a1a1e;
 }
 
-html.light .rg-cwm__head-room {
+html.light .rg-cwm__head-room:not(.dark *) {
   background: repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.1) 0 4px, transparent 4px 8px);
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07);
 }
 
-html.light .rg-cwm__item[data-active="true"] { background: rgba(0, 0, 0, 0.04); }
-html.light .rg-cwm__swatch--empty { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22); }
+html.light .rg-cwm__item:not(.dark *)[data-active="true"] { background: rgba(0, 0, 0, 0.04); }
+html.light .rg-cwm__swatch--empty:not(.dark *) { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22); }
 
 @media (prefers-reduced-motion: reduce) {
   .rg-cwm__seg,

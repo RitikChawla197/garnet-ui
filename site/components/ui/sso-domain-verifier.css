@@ -268,7 +268,7 @@
   padding: 5px 0;
 }
 
-html.light .rg-sso {
+html.light .rg-sso:not(.dark *) {
   --sso-surface: #ffffff;
   --sso-sunken: #fafafa;
   --sso-border: rgba(0, 0, 0, 0.1);

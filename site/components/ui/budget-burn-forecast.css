@@ -146,7 +146,7 @@
   color: var(--bbf-dim);
 }
 
-html.light .rg-bbf {
+html.light .rg-bbf:not(.dark *) {
   --bbf-surface: #ffffff;
   --bbf-recess: #fafafa;
   --bbf-border: rgba(0, 0, 0, 0.1);

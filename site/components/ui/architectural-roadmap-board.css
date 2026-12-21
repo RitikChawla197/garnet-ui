@@ -171,7 +171,7 @@
   font-style: italic;
 }
 
-html.light .rg-arb {
+html.light .rg-arb:not(.dark *) {
   --arb-surface: #ffffff;
   --arb-raise: #fafafa;
   --arb-recess: #f4f4f5;
@@ -182,7 +182,7 @@ html.light .rg-arb {
   --arb-dim: #84848f;
 }
 
-html.light .rg-arb__cat { background: rgba(0, 0, 0, 0.045); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
+html.light .rg-arb__cat:not(.dark *) { background: rgba(0, 0, 0, 0.045); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
 
 @media (max-width: 760px) {
   .rg-arb__cols { grid-template-columns: 1fr !important; }

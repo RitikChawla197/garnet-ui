@@ -125,27 +125,27 @@
 
 /* -------------------------------------------------------------- light */
 
-html.light .rg-dfm,
-[data-theme="light"] .rg-dfm {
+html.light .rg-dfm:not(.dark *),
+[data-theme="light"] .rg-dfm:not(.dark *) {
   --dfm-bezel: #e9e9ee;
   --dfm-edge: #c9c9d2;
   --dfm-screen: #ffffff;
   --dfm-fg: #18181b;
 }
 
-html.light .rg-dfm__frame,
-[data-theme="light"] .rg-dfm__frame {
+html.light .rg-dfm__frame:not(.dark *),
+[data-theme="light"] .rg-dfm__frame:not(.dark *) {
   box-shadow:
     inset 0 0 0 1px var(--dfm-edge),
     inset 0 0 0 3px rgba(255, 255, 255, 0.9),
     0 30px 60px -30px rgba(0, 0, 0, 0.35);
 }
 
-html.light .rg-dfm__notch,
-[data-theme="light"] .rg-dfm__notch { background: #1a1a1f; }
+html.light .rg-dfm__notch:not(.dark *),
+[data-theme="light"] .rg-dfm__notch:not(.dark *) { background: #1a1a1f; }
 
-html.light .rg-dfm__home,
-[data-theme="light"] .rg-dfm__home { background: rgba(0, 0, 0, 0.3); }
+html.light .rg-dfm__home:not(.dark *),
+[data-theme="light"] .rg-dfm__home:not(.dark *) { background: rgba(0, 0, 0, 0.3); }
 
 @media (prefers-reduced-motion: reduce) {
   .rg-dfm { rotate: 0deg; }

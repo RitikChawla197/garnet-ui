@@ -66,8 +66,8 @@
    badge guidelines ask for, but the note has to flip. */
 .rg-sbr { --sbr-muted: #8a8a93; }
 
-html.light .rg-sbr,
-[data-theme="light"] .rg-sbr {
+html.light .rg-sbr:not(.dark *),
+[data-theme="light"] .rg-sbr:not(.dark *) {
   --sbr-muted: #55555e;
   --sbr-line: rgba(0, 0, 0, 0.14);
 }

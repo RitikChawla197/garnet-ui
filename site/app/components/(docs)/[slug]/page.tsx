@@ -39,13 +39,43 @@ export function generateStaticParams() {
   return ENTRIES.map((e) => ({ slug: e.slug }))
 }
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://garnet-ui-lime.vercel.app"
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const entry = bySlug(slug)
   if (!entry) return {}
+
+  // `why` is a full paragraph; the tagline alone is too thin to earn a click
+  // in a result listing. Trim to a sensible meta length rather than letting
+  // search engines truncate mid-sentence.
+  const tagline = entry.tagline.replace(/\s*[.．]\s*$/, "")
+  const long = entry.why ? `${tagline}. ${entry.why}` : entry.tagline
+  const description = long.length > 300 ? `${long.slice(0, 297).trimEnd()}…` : long
+  const url = `${SITE_URL}/components/${entry.slug}`
+  const title = `${entry.title} — React ${entry.category} component — Garnet UI`
+
   return {
-    title: `${entry.title} — Garnet UI`,
-    description: entry.tagline,
+    title,
+    description,
+    alternates: { canonical: `/components/${entry.slug}` },
+    keywords: [
+      entry.title,
+      `react ${entry.title.toLowerCase()}`,
+      `${entry.title.toLowerCase()} component`,
+      "react component",
+      "shadcn registry",
+      "tailwind",
+      "motion",
+    ],
+    openGraph: {
+      type: "article",
+      url,
+      siteName: "Garnet UI",
+      title,
+      description,
+    },
+    twitter: { card: "summary_large_image", title, description },
   }
 }
 
@@ -105,8 +135,42 @@ async function CachedComponentDoc({ slug }: { slug: string }) {
     ...entry.props.map((p) => `- \`${p.name}\` (\`${p.type}\`${p.def ? `, default \`${p.def}\`` : ""}): ${p.desc}`),
   ].join("\n")
 
+  /* Structured data. SoftwareSourceCode is the closest schema.org type for a
+     distributable component, and BreadcrumbList mirrors the breadcrumb that
+     is already drawn above the title — together they are what search engines
+     use to build a rich result rather than a plain blue link. */
+  const jsonLd = JSON.stringify([
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareSourceCode",
+      name: entry.title,
+      description: entry.tagline,
+      url: `${SITE_URL}/components/${entry.slug}`,
+      codeRepository: `https://github.com/${GITHUB}`,
+      programmingLanguage: "TypeScript",
+      runtimePlatform: "React",
+      license: "https://opensource.org/licenses/MIT",
+      isPartOf: { "@type": "SoftwareApplication", name: "Garnet UI",
+        applicationCategory: "DeveloperApplication" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Components", item: `${SITE_URL}/components` },
+        { "@type": "ListItem", position: 2, name: entry.category },
+        { "@type": "ListItem", position: 3, name: entry.title,
+          item: `${SITE_URL}/components/${entry.slug}` },
+      ],
+    },
+  ])
+
   return (
     <div className="doc__grid">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd }}
+      />
       <article className="doc">
         <header className="doc__head">
           <div className="doc__crumb-row">

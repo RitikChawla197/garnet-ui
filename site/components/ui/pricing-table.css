@@ -214,8 +214,8 @@
    The card chrome is built from white inset highlights, which read as haze
    on a light page; on light they become dark hairlines instead. */
 
-html.light .rg-pt,
-[data-theme="light"] .rg-pt {
+html.light .rg-pt:not(.dark *),
+[data-theme="light"] .rg-pt:not(.dark *) {
   --pt-shell: #ffffff;
   --pt-recess: #f1f1f4;
   --pt-raise: #e9e9ed;
@@ -227,29 +227,29 @@ html.light .rg-pt,
     0 8px 24px -12px rgba(0, 0, 0, 0.16);
 }
 
-html.light .rg-pt__toggle,
-[data-theme="light"] .rg-pt__toggle {
+html.light .rg-pt__toggle:not(.dark *),
+[data-theme="light"] .rg-pt__toggle:not(.dark *) {
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 
-html.light .rg-pt__tab-bg,
-[data-theme="light"] .rg-pt__tab-bg {
+html.light .rg-pt__tab-bg:not(.dark *),
+[data-theme="light"] .rg-pt__tab-bg:not(.dark *) {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
-html.light .rg-pt__card[data-hi="on"],
-[data-theme="light"] .rg-pt__card[data-hi="on"] {
+html.light .rg-pt__card:not(.dark *)[data-hi="on"],
+[data-theme="light"] .rg-pt__card:not(.dark *)[data-hi="on"] {
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--pt-accent) 38%, rgba(0, 0, 0, 0.08)),
     0 10px 30px -14px color-mix(in srgb, var(--pt-accent) 40%, transparent);
 }
 
-html.light .rg-pt__cta,
-[data-theme="light"] .rg-pt__cta {
+html.light .rg-pt__cta:not(.dark *),
+[data-theme="light"] .rg-pt__cta:not(.dark *) {
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
-html.light .rg-pt__cta--hi,
-[data-theme="light"] .rg-pt__cta--hi {
+html.light .rg-pt__cta--hi:not(.dark *),
+[data-theme="light"] .rg-pt__cta--hi:not(.dark *) {
   box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--pt-accent) 50%, transparent);
 }

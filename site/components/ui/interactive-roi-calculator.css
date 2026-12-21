@@ -165,7 +165,7 @@
   color: var(--roi-dim);
 }
 
-html.light .rg-roi {
+html.light .rg-roi:not(.dark *) {
   --roi-surface: #ffffff;
   --roi-recess: #fafafa;
   --roi-border: rgba(0, 0, 0, 0.1);
@@ -177,7 +177,7 @@ html.light .rg-roi {
   --roi-neg: #dc2626;
 }
 
-html.light .rg-roi__slider {
+html.light .rg-roi__slider:not(.dark *) {
   background: linear-gradient(to right, var(--roi-accent) 0%, var(--roi-accent) var(--roi-pct, 50%), rgba(0,0,0,.1) var(--roi-pct, 50%), rgba(0,0,0,.1) 100%);
 }
 

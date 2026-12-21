@@ -135,7 +135,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-html.light .rg-fte {
+html.light .rg-fte:not(.dark *) {
   --fte-surface: #ffffff;
   --fte-field: #fafafa;
   --fte-bar: #ffffff;
@@ -145,7 +145,7 @@ html.light .rg-fte {
   --fte-dim: #84848f;
 }
 
-html.light .rg-fte__act:hover { background: rgba(0, 0, 0, 0.05); }
+html.light .rg-fte__act:not(.dark *):hover { background: rgba(0, 0, 0, 0.05); }
 
 @media (prefers-reduced-motion: reduce) {
   .rg-fte__act { transition: none; }

@@ -54,14 +54,14 @@
   font-size: calc(var(--kc-size) - 1px);
 }
 
-html.light .rg-kc {
+html.light .rg-kc:not(.dark *) {
   --kc-face: #f3f4f6;
   --kc-face-top: #ffffff;
   --kc-fg: #333333;
   --kc-edge: rgba(9, 9, 11, 0.12);
 }
 
-html.light .rg-kc__cap {
+html.light .rg-kc__cap:not(.dark *) {
   box-shadow:
     inset 0 1px 0 0 #ffffff,
     inset 0 0 0 1px var(--kc-edge),

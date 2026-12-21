@@ -110,8 +110,8 @@ a.rg-csr:hover .rg-csr__go { transform: translate(3px, -3px); color: var(--csr-a
 
 /* -------------------------------------------------------------- light */
 
-html.light .rg-csr,
-[data-theme="light"] .rg-csr {
+html.light .rg-csr:not(.dark *),
+[data-theme="light"] .rg-csr:not(.dark *) {
   --csr-fg: #18181b;
   --csr-muted: #52525b;
   --csr-dim: #76767f;

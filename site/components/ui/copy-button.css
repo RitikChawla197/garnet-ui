@@ -107,8 +107,8 @@
 
 /* -------------------------------------------------------------- light */
 
-html.light .rg-copy,
-[data-theme="light"] .rg-copy {
+html.light .rg-copy:not(.dark *),
+[data-theme="light"] .rg-copy:not(.dark *) {
   --cp-bg: #ffffff;
   --cp-bg-hover: #f4f4f6;
   --cp-fg: #18181b;

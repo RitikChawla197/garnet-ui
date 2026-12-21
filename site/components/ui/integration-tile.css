@@ -83,8 +83,8 @@ a.rg-itile:focus-visible {
    The tile already reads page tokens (--surface, --line, --fg, --muted),
    so this only supplies values for a page that sets none of them. */
 
-html.light .rg-itile,
-[data-theme="light"] .rg-itile {
+html.light .rg-itile:not(.dark *),
+[data-theme="light"] .rg-itile:not(.dark *) {
   --itile-shell: var(--surface, #ffffff);
   --itile-line: var(--line, rgba(0, 0, 0, 0.1));
   --itile-fg: var(--fg, #18181b);

@@ -2,6 +2,8 @@ import Link from "next/link"
 import { GarnetHero } from "@/components/GarnetHero"
 import { GarnetIndex } from "@/components/GarnetIndex"
 import { GarnetFooter } from "@/components/GarnetFooter"
+import { MarqueeCta } from "@/components/ui/marquee-cta"
+import { SpotlightCard } from "@/components/ui/spotlight-card"
 import { DemoSlot } from "@/components/DemoSlot"
 import { ENTRIES } from "@/content/catalogue"
 import { TEMPLATES } from "@/content/templates"
@@ -71,14 +73,10 @@ export default function Home() {
         <section className="gx-sec" id="components">
           <div className="gx-wrap">
             <header className="gx-sec__head">
-              <span className="gx-label">Selected components</span>
               <h2 className="gx-sec__title">
                 Every one is <b>live</b> before you take it
               </h2>
-              <p className="gx-sec__aside">
-                Not screenshots and not videos. Hover, type, click — these are the
-                real components, mounted dark so the detail reads.
-              </p>
+              
             </header>
 
             <div className="gx-grid">
@@ -116,7 +114,7 @@ export default function Home() {
         <section className="gx-sec" id="templates">
           <div className="gx-wrap">
             <header className="gx-sec__head">
-              <span className="gx-label">{TEMPLATES.length} templates</span>
+              
               <h2 className="gx-sec__title">
                 Or take a <b>whole page</b>
               </h2>
@@ -140,21 +138,32 @@ export default function Home() {
         </section>
 
         <section className="gx-sec" id="notes">
-          <div className="gx-wrap">
-            <header className="gx-sec__head">
-              <span className="gx-label">How it works</span>
-              <h2 className="gx-sec__title">
-                No package. No provider. <b>No primitives.</b>
-              </h2>
-            </header>
+          <h2 className="gx-sr">No package. No provider. No primitives.</h2>
+          <div className="gx-notes__marquee">
+            <MarqueeCta
+              label="No package. No provider. No primitives."
+              href="/components"
+              speed={36}
+              repeat={4}
+              size="clamp(30px, 4.4vw, 54px)"
+            />
+          </div>
 
+          <div className="gx-wrap">
             <div className="gx-notes">
               {NOTES.map((n) => (
-                <article className="gx-note gx-cut gx-cut--sm" key={n.no}>
-                  <span className="gx-note__no">{n.no}</span>
-                  <h3>{n.title}</h3>
-                  <p>{n.body}</p>
-                </article>
+                <SpotlightCard
+                  key={n.no}
+                  maxTilt={5}
+                  spotlightSize={240}
+                  className="gx-note"
+                >
+                  <article className="gx-note__body">
+                    <span className="gx-note__no">{n.no}</span>
+                    <h3>{n.title}</h3>
+                    <p>{n.body}</p>
+                  </article>
+                </SpotlightCard>
               ))}
             </div>
           </div>

@@ -74,7 +74,7 @@
 
 /* -------------------------------------------------------------- light */
 
-html.light .rg-nt,
-[data-theme="light"] .rg-nt {
+html.light .rg-nt:not(.dark *),
+[data-theme="light"] .rg-nt:not(.dark *) {
   --nt-fg: #18181b;
 }

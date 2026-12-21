@@ -148,8 +148,8 @@
 
 /* -------------------------------------------------------------- light */
 
-html.light .rg-nif,
-[data-theme="light"] .rg-nif {
+html.light .rg-nif:not(.dark *),
+[data-theme="light"] .rg-nif:not(.dark *) {
   --nif-fg: #18181b;
   --nif-muted: #52525b;
   --nif-dim: #8a8a94;

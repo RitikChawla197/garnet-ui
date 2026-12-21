@@ -41,8 +41,8 @@
 
 .rg-fpb__value { line-height: 1; }
 
-html.light .rg-fpb,
-[data-theme="light"] .rg-fpb {
+html.light .rg-fpb:not(.dark *),
+[data-theme="light"] .rg-fpb:not(.dark *) {
   --fpb-bg: #ffffff;
   --fpb-fg: #18181b;
   --fpb-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.06);

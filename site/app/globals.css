@@ -508,7 +508,7 @@ footer a{color:var(--muted);text-decoration:none}
 footer a:hover{color:var(--fg)}
 
 /* ---------- full-bleed glowing footer ---------- */
-.gfoot{position:relative;display:block;width:100%;overflow:hidden;margin-top:0;padding:0;border-top:0;
+.gfoot{position:relative;display:block;width:100%;overflow:clip;margin-top:0;padding:0;border-top:0;
   background:var(--bg);color:var(--fg)}
 .gfoot ::selection{background:var(--accent-dim);color:var(--fg)}
 .gfoot__fallback{position:absolute;inset:0;pointer-events:none;

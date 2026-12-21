@@ -18,13 +18,13 @@ export default function TemplatesIndex() {
           <div className="gx-wrap">
             <div className="gx-sec__head">
               <div>
-                <span className="gx-label">{TEMPLATES.length} full-page templates</span>
+                
                 <h1 className="gx-sec__title">
                   Whole pages, <b>same rules.</b>
                 </h1>
               </div>
               <p className="gx-sec__aside">
-                Each one is assembled from the same {ENTRIES.length} components in the
+                Each one is assembled from the same components in the
                 catalogue — no bespoke markup hiding underneath. Install it, open the file,
                 change anything.
               </p>

@@ -102,8 +102,8 @@
 
 /* -------------------------------------------------------------- light */
 
-html.light .rg-avg,
-[data-theme="light"] .rg-avg {
+html.light .rg-avg:not(.dark *),
+[data-theme="light"] .rg-avg:not(.dark *) {
   --avg-shell: #f1f1f4;
   --avg-recess: #e7e7ec;
   --avg-fg: #18181b;

@@ -167,7 +167,7 @@
 
 .rg-cron__run--ghost { color: var(--cr-dim); font-style: italic; }
 
-html.light .rg-cron {
+html.light .rg-cron:not(.dark *) {
   --cr-surface: #ffffff;
   --cr-sunken: #fafafa;
   --cr-border: rgba(0, 0, 0, 0.1);
@@ -179,8 +179,8 @@ html.light .rg-cron {
   --cr-ok: #16a34a;
 }
 
-html.light .rg-cron__freqs { background: rgba(0, 0, 0, 0.045); }
-html.light .rg-cron__freq[data-on="true"] { background: rgba(0, 0, 0, 0.07); }
+html.light .rg-cron__freqs:not(.dark *) { background: rgba(0, 0, 0, 0.045); }
+html.light .rg-cron__freq:not(.dark *)[data-on="true"] { background: rgba(0, 0, 0, 0.07); }
 
 @media (prefers-reduced-motion: reduce) {
   .rg-cron__freq,

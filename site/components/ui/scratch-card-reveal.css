@@ -87,7 +87,7 @@
 .rg-scr__skip:hover { color: var(--scr-fg); }
 .rg-scr__skip:focus-visible { outline: 2px solid var(--scr-accent); outline-offset: 2px; border-radius: 4px; }
 
-html.light .rg-scr {
+html.light .rg-scr:not(.dark *) {
   --scr-surface: #ffffff;
   --scr-border: rgba(0, 0, 0, 0.1);
   --scr-fg: #1a1a1e;
@@ -95,7 +95,7 @@ html.light .rg-scr {
   --scr-dim: #84848f;
 }
 
-html.light .rg-scr__track { background: rgba(0, 0, 0, 0.09); }
+html.light .rg-scr__track:not(.dark *) { background: rgba(0, 0, 0, 0.09); }
 
 @media (prefers-reduced-motion: reduce) {
   .rg-scr__fill,

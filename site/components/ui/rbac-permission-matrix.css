@@ -204,7 +204,7 @@
 .rg-rbac__ghost:focus-visible,
 .rg-rbac__save:focus-visible { outline: 2px solid var(--rb-accent); outline-offset: 2px; }
 
-html.light .rg-rbac {
+html.light .rg-rbac:not(.dark *) {
   --rb-surface: #ffffff;
   --rb-sunken: #fafafa;
   --rb-border: rgba(0, 0, 0, 0.1);
@@ -217,7 +217,7 @@ html.light .rg-rbac {
   --rb-accent: #5b5bd6;
 }
 
-html.light .rg-rbac__cell:hover:not(:disabled) { background: rgba(0, 0, 0, 0.03); }
+html.light .rg-rbac__cell:not(.dark *):hover:not(:disabled) { background: rgba(0, 0, 0, 0.03); }
 
 @media (prefers-reduced-motion: reduce) {
   .rg-rbac__cell,

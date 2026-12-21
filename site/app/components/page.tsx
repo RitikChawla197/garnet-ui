@@ -17,7 +17,7 @@ export default function ComponentsIndex() {
           <div className="gx-wrap">
             <div className="gx-sec__head">
               <div>
-                <span className="gx-label">{ENTRIES.length} components</span>
+                
                 <h1 className="gx-sec__title">
                   Everything, <b>running live.</b>
                 </h1>

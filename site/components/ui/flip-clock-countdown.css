@@ -126,7 +126,7 @@
   border: 0;
 }
 
-html.light .rg-fcc {
+html.light .rg-fcc:not(.dark *) {
   --fcc-card: #ffffff;
   --fcc-card-2: #f4f4f5;
   --fcc-border: rgba(0, 0, 0, 0.1);

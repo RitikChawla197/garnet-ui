@@ -37,7 +37,7 @@
 
 /* -------------------------------------------------------------- light */
 
-html.light .rg-thl,
-[data-theme="light"] .rg-thl {
+html.light .rg-thl:not(.dark *),
+[data-theme="light"] .rg-thl:not(.dark *) {
   --thl-fg: #18181b;
 }

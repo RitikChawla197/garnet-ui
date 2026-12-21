@@ -287,7 +287,7 @@
 
 .rg-mcp__trace[data-state="error"] .rg-mcp__trace-tag { color: var(--mcp-danger); }
 
-html.light .rg-mcp {
+html.light .rg-mcp:not(.dark *) {
   --mcp-surface: #ffffff;
   --mcp-sunken: #fafafa;
   --mcp-border: rgba(0, 0, 0, 0.1);
@@ -299,10 +299,10 @@ html.light .rg-mcp {
   --mcp-ok: #16a34a;
 }
 
-html.light .rg-mcp__tool:hover { background: rgba(0, 0, 0, 0.035); }
-html.light .rg-mcp__tool[data-on="true"] { background: rgba(0, 0, 0, 0.06); }
-html.light .rg-mcp__tool-args,
-html.light .rg-mcp__type { background: rgba(0, 0, 0, 0.055); }
+html.light .rg-mcp__tool:not(.dark *):hover { background: rgba(0, 0, 0, 0.035); }
+html.light .rg-mcp__tool:not(.dark *)[data-on="true"] { background: rgba(0, 0, 0, 0.06); }
+html.light .rg-mcp__tool-args:not(.dark *),
+html.light .rg-mcp__type:not(.dark *) { background: rgba(0, 0, 0, 0.055); }
 
 @media (max-width: 560px) {
   .rg-mcp__body { grid-template-columns: 1fr; }

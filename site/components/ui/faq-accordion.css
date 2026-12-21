@@ -235,8 +235,8 @@
 
 /* -------------------------------------------------------------- light */
 
-html.light .rg-faq,
-[data-theme="light"] .rg-faq {
+html.light .rg-faq:not(.dark *),
+[data-theme="light"] .rg-faq:not(.dark *) {
   --faq-shell: #ffffff;
   --faq-recess: #f3f3f6;
   --faq-raise: #e9e9ed;
@@ -248,16 +248,16 @@ html.light .rg-faq,
     0 8px 24px -14px rgba(0, 0, 0, 0.14);
 }
 
-html.light .rg-faq__search,
-[data-theme="light"] .rg-faq__search,
-html.light .rg-faq__tabs,
-[data-theme="light"] .rg-faq__tabs,
-html.light .rg-faq__item,
-[data-theme="light"] .rg-faq__item {
+html.light .rg-faq__search:not(.dark *),
+[data-theme="light"] .rg-faq__search:not(.dark *),
+html.light .rg-faq__tabs:not(.dark *),
+[data-theme="light"] .rg-faq__tabs:not(.dark *),
+html.light .rg-faq__item:not(.dark *),
+[data-theme="light"] .rg-faq__item:not(.dark *) {
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 
-html.light .rg-faq__tab-bg,
-[data-theme="light"] .rg-faq__tab-bg {
+html.light .rg-faq__tab-bg:not(.dark *),
+[data-theme="light"] .rg-faq__tab-bg:not(.dark *) {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }

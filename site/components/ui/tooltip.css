@@ -68,7 +68,7 @@
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-html.light .rg-tip {
+html.light .rg-tip:not(.dark *) {
   --tp-bg: #1f1f24;
   --tp-fg: #ffffff;
   --tp-kbd-bg: rgba(255, 255, 255, 0.14);

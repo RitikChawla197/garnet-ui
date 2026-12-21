@@ -181,7 +181,7 @@
 .rg-dsv__uline[data-kind="add"] .rg-dsv__sign { color: var(--dsv-add); }
 .rg-dsv__uline[data-kind="del"] .rg-dsv__sign { color: var(--dsv-del); }
 
-html.light .rg-dsv {
+html.light .rg-dsv:not(.dark *) {
   --dsv-surface: #ffffff;
   --dsv-bar: #fafafa;
   --dsv-border: rgba(0, 0, 0, 0.1);
@@ -193,9 +193,9 @@ html.light .rg-dsv {
   --dsv-del: #dc2626;
 }
 
-html.light .rg-dsv__toggle { background: rgba(0, 0, 0, 0.045); }
-html.light .rg-dsv__tab[data-on="true"] { background: rgba(0, 0, 0, 0.07); }
-html.light .rg-dsv__cell[data-blank="true"] { background: rgba(0, 0, 0, 0.018); }
+html.light .rg-dsv__toggle:not(.dark *) { background: rgba(0, 0, 0, 0.045); }
+html.light .rg-dsv__tab:not(.dark *)[data-on="true"] { background: rgba(0, 0, 0, 0.07); }
+html.light .rg-dsv__cell:not(.dark *)[data-blank="true"] { background: rgba(0, 0, 0, 0.018); }
 
 @media (max-width: 620px) {
   .rg-dsv__panes,

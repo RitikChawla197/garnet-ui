@@ -199,7 +199,7 @@
   font-style: italic;
 }
 
-html.light .rg-icf {
+html.light .rg-icf:not(.dark *) {
   --icf-surface: #ffffff;
   --icf-raise: #fafafa;
   --icf-border: rgba(0, 0, 0, 0.1);

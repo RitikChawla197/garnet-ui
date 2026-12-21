@@ -89,8 +89,8 @@ a.rg-pix__row:focus-visible { outline: 2px solid var(--pix-accent); outline-offs
 
 /* -------------------------------------------------------------- light */
 
-html.light .rg-pix,
-[data-theme="light"] .rg-pix {
+html.light .rg-pix:not(.dark *),
+[data-theme="light"] .rg-pix:not(.dark *) {
   --pix-fg: #18181b;
   --pix-muted: #5c5c66;
   --pix-dim: #8a8a94;
@@ -98,8 +98,8 @@ html.light .rg-pix,
   --pix-hover: rgba(0, 0, 0, 0.028);
 }
 
-html.light .rg-pix__preview,
-[data-theme="light"] .rg-pix__preview {
+html.light .rg-pix__preview:not(.dark *),
+[data-theme="light"] .rg-pix__preview:not(.dark *) {
   box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.06);
 }
 

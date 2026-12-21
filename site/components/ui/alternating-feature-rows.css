@@ -118,8 +118,8 @@
 
 /* -------------------------------------------------------------- light */
 
-html.light .rg-afr,
-[data-theme="light"] .rg-afr {
+html.light .rg-afr:not(.dark *),
+[data-theme="light"] .rg-afr:not(.dark *) {
   --afr-fg: #18181b;
   --afr-muted: #55555e;
   --afr-dim: #8a8a94;

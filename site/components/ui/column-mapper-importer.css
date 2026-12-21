@@ -172,7 +172,7 @@
 .rg-cmi__primary:disabled { opacity: 0.45; cursor: not-allowed; }
 .rg-cmi__primary:focus-visible { outline: 2px solid var(--cm-accent); outline-offset: 2px; }
 
-html.light .rg-cmi {
+html.light .rg-cmi:not(.dark *) {
   --cm-surface: #ffffff;
   --cm-sunken: #fafafa;
   --cm-border: rgba(0, 0, 0, 0.1);
@@ -185,8 +185,8 @@ html.light .rg-cmi {
   --cm-warn: #b45309;
 }
 
-html.light .rg-cmi__sample { background: rgba(0, 0, 0, 0.045); }
-html.light .rg-cmi__track { background: rgba(0, 0, 0, 0.09); }
+html.light .rg-cmi__sample:not(.dark *) { background: rgba(0, 0, 0, 0.045); }
+html.light .rg-cmi__track:not(.dark *) { background: rgba(0, 0, 0, 0.09); }
 
 @media (max-width: 520px) {
   .rg-cmi__row { grid-template-columns: 1fr; gap: 6px; }

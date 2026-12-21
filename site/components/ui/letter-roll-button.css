@@ -106,8 +106,8 @@
   transform: translateY(0);
 }
 
-[data-theme="light"] .rg-lrb[data-variant="outline"],
-html.light .rg-lrb[data-variant="outline"] {
+[data-theme="light"] .rg-lrb:not(.dark *)[data-variant="outline"],
+html.light .rg-lrb:not(.dark *)[data-variant="outline"] {
   border-color: rgba(0, 0, 0, 0.16);
 }
 

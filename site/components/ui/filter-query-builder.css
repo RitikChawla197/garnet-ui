@@ -199,7 +199,7 @@
 .rg-fqb__ghost:focus-visible,
 .rg-fqb__apply:focus-visible { outline: 2px solid var(--fq-accent); outline-offset: 2px; }
 
-html.light .rg-fqb {
+html.light .rg-fqb:not(.dark *) {
   --fq-surface: #ffffff;
   --fq-sunken: #fafafa;
   --fq-border: rgba(0, 0, 0, 0.12);
@@ -209,8 +209,8 @@ html.light .rg-fqb {
   --fq-accent: #5b5bd6;
 }
 
-html.light .rg-fqb__chip-main:hover { background: rgba(0, 0, 0, 0.03); }
-html.light .rg-fqb__chip-x:hover { background: rgba(0, 0, 0, 0.04); }
+html.light .rg-fqb__chip-main:not(.dark *):hover { background: rgba(0, 0, 0, 0.03); }
+html.light .rg-fqb__chip-x:not(.dark *):hover { background: rgba(0, 0, 0, 0.04); }
 
 @media (prefers-reduced-motion: reduce) {
   .rg-fqb__chip-main,

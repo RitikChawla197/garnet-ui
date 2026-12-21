@@ -55,10 +55,7 @@ export function GarnetHero() {
   return (
     <section className="gx-hero">
       <div className="gx-wrap">
-        <span className="gx-hero__tag gx-cut gx-cut--sm">
-          <i aria-hidden="true" />
-          <span className="gx-label">{ENTRIES.length} components · open registry</span>
-        </span>
+        
 
         <h1 className="gx-hero__title">
           The interface details{" "}

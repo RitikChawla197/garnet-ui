@@ -132,21 +132,21 @@
 
 /* -------------------------------------------------------------- light */
 
-html.light .rg-fib,
-[data-theme="light"] .rg-fib {
+html.light .rg-fib:not(.dark *),
+[data-theme="light"] .rg-fib:not(.dark *) {
   --fib-bg: #ffffff;
   --fib-fg: #18181b;
 }
 
-html.light .rg-fib__frame,
-[data-theme="light"] .rg-fib__frame {
+html.light .rg-fib__frame:not(.dark *),
+[data-theme="light"] .rg-fib__frame:not(.dark *) {
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, 0.08),
     0 18px 40px -18px rgba(0, 0, 0, 0.3);
 }
 
-html.light .rg-fib__x,
-[data-theme="light"] .rg-fib__x {
+html.light .rg-fib__x:not(.dark *),
+[data-theme="light"] .rg-fib__x:not(.dark *) {
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
