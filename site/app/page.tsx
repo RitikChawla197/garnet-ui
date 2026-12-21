@@ -69,7 +69,7 @@ export default function Home() {
     <>
       <GarnetHero />
 
-      <main id="top">
+      <main id="top" className="gx-main">
         <section className="gx-sec" id="components">
           <div className="gx-wrap">
             <header className="gx-sec__head">
@@ -143,9 +143,9 @@ export default function Home() {
             <MarqueeCta
               label="No package. No provider. No primitives."
               href="/components"
-              speed={36}
+              speed={34}
               repeat={4}
-              size="clamp(30px, 4.4vw, 54px)"
+              size="clamp(38px, 8vw, 104px)"
             />
           </div>
 
