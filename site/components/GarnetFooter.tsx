@@ -52,26 +52,26 @@ const FRAG_SRC = `
     vec2 uv = gl_FragCoord.xy / u_res;
     float t = u_time * 0.24;
 
-    // Organically billowing domain-warped FBM plumes surging upward ~70% from bottom edge
-    vec2 q = vec2(uv.x * 2.15, uv.y * 1.15 - t * 1.1);
+    // Organically billowing domain-warped FBM plumes surging upward past the footer border
+    vec2 q = vec2(uv.x * 2.15, uv.y * 1.28 - t * 1.05);
     float warp = fbm(q * 1.35 - vec2(t * 0.28, t * 0.48));
     float plume = fbm(q + warp * 1.35);
-    float billow = fbm(vec2(uv.x * 3.2 + warp * 0.7, uv.y * 1.7 - t * 1.4));
+    float billow = fbm(vec2(uv.x * 3.2 + warp * 0.7, uv.y * 1.85 - t * 1.35));
 
     float facetA = smoothstep(0.0, 1.0, sin((uv.x * 1.7 - uv.y * 0.85) * 3.0 + t * 0.45) * 0.5 + 0.5);
     float facetB = smoothstep(0.0, 1.0, sin((uv.x * 1.1 + uv.y * 1.35) * 2.3 - t * 0.3) * 0.5 + 0.5);
     float prism = (facetA * 0.6 + facetB * 0.4) * 0.18;
 
-    float bottomCore = smoothstep(0.45, 0.0, uv.y);
-    float upwardReach = smoothstep(0.96, 0.08, uv.y);
+    float bottomCore = smoothstep(0.56, 0.0, uv.y);
+    float upwardReach = smoothstep(0.99, 0.16, uv.y);
     float intensity = clamp(
-      bottomCore * 0.85 +
-        upwardReach * (0.45 + (plume - 0.34) * 1.15 + (billow - 0.42) * 0.55) +
+      bottomCore * 0.88 +
+        upwardReach * (0.62 + (plume - 0.34) * 1.25 + (billow - 0.42) * 0.6) +
         prism * upwardReach,
       0.0,
       1.0
     );
-    intensity = pow(intensity, 1.08);
+    intensity = pow(intensity, 0.96);
 
     vec3 deepWine = u_accent * 0.36;
     vec3 garnet = u_accent * 1.06;
@@ -83,7 +83,7 @@ const FRAG_SRC = `
     col = mix(col, roseHighlight, bottomCore * smoothstep(0.76, 1.0, intensity) * 0.45);
 
     // Light mode keeps a rich warm crimson bloom at the bottom while tapering softly upward
-    float alpha = mix(intensity, intensity * 0.74, u_light);
+    float alpha = mix(intensity, intensity * 0.72, u_light);
     vec3 lightCol = mix(mix(u_accent, vec3(1.0), 0.46), garnet, smoothstep(0.28, 0.92, intensity));
     vec3 finalCol = mix(col, lightCol, u_light);
 
@@ -234,10 +234,14 @@ export function GarnetFooter() {
 
   return (
     <footer className="gx-foot">
-      <div className="gfoot__fallback" aria-hidden="true" />
-      <canvas ref={canvasRef} aria-hidden="true" className="gfoot__canvas" />
-      <GarnetLogo className="gfoot__mark" variant="mono" size={500} aria-hidden="true" />
-      <div className="gfoot__fade" aria-hidden="true" />
+      <div className="gx-foot__bleed" aria-hidden="true">
+        <div className="gfoot__fallback" />
+        <canvas ref={canvasRef} className="gfoot__canvas" />
+        <div className="gfoot__fade" />
+      </div>
+      <div className="gx-foot__mark-clip" aria-hidden="true">
+        <GarnetLogo className="gfoot__mark" variant="mono" size={500} />
+      </div>
 
       <div className="gx-wrap gx-foot__wrap">
         <div className="gx-foot__grid">
