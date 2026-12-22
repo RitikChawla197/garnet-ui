@@ -20,6 +20,16 @@ export interface InputFieldProps {
   errorText?: string
   clearable?: boolean
   disabled?: boolean
+  /**
+   * Form plumbing. Without a name the field cannot be submitted, and
+   * without an autocomplete token the browser cannot fill it — both are
+   * required for this to be usable in a real checkout or sign-up.
+   */
+  name?: string
+  id?: string
+  required?: boolean
+  autoComplete?: string
+  inputMode?: React.ComponentProps<"input">["inputMode"]
   className?: string
 }
 
@@ -59,10 +69,16 @@ export function InputField({
   errorText,
   clearable = true,
   disabled = false,
+  name,
+  id,
+  required,
+  autoComplete,
+  inputMode,
   className = "",
 }: InputFieldProps) {
   const reduce = useReducedMotion()
-  const inputId = React.useId()
+  const autoInputId = React.useId()
+  const inputId = id ?? autoInputId
   const msgId = React.useId()
   const inputRef = React.useRef<HTMLInputElement | null>(null)
   const [internalVal, setInternalVal] = React.useState(defaultValue)
@@ -126,6 +142,10 @@ export function InputField({
             type={resolvedType}
             className="rg-inp__control"
             value={val}
+            name={name}
+            required={required}
+            autoComplete={autoComplete}
+            inputMode={inputMode}
             disabled={disabled}
             placeholder={placeholder ?? "Enter value..."}
             aria-invalid={state === "error"}

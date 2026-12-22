@@ -1,0 +1,180 @@
+.rg-qty-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.rg-qty {
+  --rg-qty-h: 38px;
+  --rg-qty-w: 56px;
+  --rg-qty-radius: 10px;
+  --rg-qty-bg: rgba(255, 255, 255, 0.03);
+  --rg-qty-border: rgba(255, 255, 255, 0.12);
+  --rg-qty-fg: rgba(237, 237, 240, 0.95);
+  --rg-qty-muted: rgba(237, 237, 240, 0.55);
+  --rg-qty-accent: var(--accent, #be123c);
+
+  display: inline-flex;
+  align-items: stretch;
+  background: var(--rg-qty-bg);
+  border: 1px solid var(--rg-qty-border);
+  border-radius: var(--rg-qty-radius);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.rg-qty[data-size="sm"] { --rg-qty-h: 32px; --rg-qty-w: 46px; --rg-qty-radius: 8px; }
+.rg-qty[data-size="lg"] { --rg-qty-h: 46px; --rg-qty-w: 66px; --rg-qty-radius: 12px; }
+
+.rg-qty[data-disabled] { opacity: 0.5; }
+
+/* --- the two buttons --- */
+.rg-qty__btn {
+  flex: 0 0 auto;
+  width: var(--rg-qty-h);
+  height: var(--rg-qty-h);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--rg-qty-muted);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  /* A held button must not start a text selection on the way. */
+  user-select: none;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+
+.rg-qty__btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.rg-qty__btn:hover:not(:disabled) {
+  color: var(--rg-qty-fg);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.rg-qty__btn:active:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.rg-qty__btn:disabled {
+  color: rgba(237, 237, 240, 0.2);
+  cursor: not-allowed;
+}
+
+.rg-qty__btn:focus-visible {
+  outline: 2px solid var(--rg-qty-accent);
+  outline-offset: -2px;
+  border-radius: inherit;
+  color: var(--rg-qty-fg);
+}
+
+/* --- the value --- */
+.rg-qty__field {
+  position: relative;
+  /* Pinned rather than flexible: a text input carries an intrinsic width
+     of about 20 characters, which otherwise sets the track and makes the
+     control three times wider than it should be. */
+  flex: 0 0 var(--rg-qty-w);
+  width: var(--rg-qty-w);
+  display: grid;
+  place-items: center;
+  border-left: 1px solid var(--rg-qty-border);
+  border-right: 1px solid var(--rg-qty-border);
+  overflow: hidden;
+}
+
+.rg-qty__input {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  height: var(--rg-qty-h);
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  /* Transparent at rest so only the rolling digits show; the input is
+     still the real value for assistive tech and for form submission. */
+  color: transparent;
+  caret-color: var(--rg-qty-accent);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rg-qty__field[data-editing] .rg-qty__input { color: var(--rg-qty-fg); }
+.rg-qty__field[data-editing] .rg-qty__roll { opacity: 0; }
+
+.rg-qty__input:focus-visible { outline: 2px solid var(--rg-qty-accent); outline-offset: -2px; }
+
+.rg-qty__roll {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--rg-qty-h);
+  pointer-events: none;
+  transition: opacity 0.1s ease;
+}
+
+.rg-qty__digit {
+  grid-area: 1 / 1;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--rg-qty-fg);
+  line-height: 1;
+}
+
+.rg-qty[data-size="lg"] .rg-qty__input,
+.rg-qty[data-size="lg"] .rg-qty__digit { font-size: 15px; }
+
+.rg-qty__notice {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--rg-qty-muted);
+  max-width: 210px;
+}
+
+/* --- light --- */
+[data-theme="light"] .rg-qty:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rg-qty-bg: rgba(10, 10, 12, 0.015);
+  --rg-qty-border: rgba(10, 10, 12, 0.14);
+  --rg-qty-fg: rgba(18, 18, 22, 0.94);
+  --rg-qty-muted: rgba(18, 18, 22, 0.55);
+}
+
+[data-theme="light"] .rg-qty:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-qty__btn:hover:not(:disabled) {
+  background: rgba(10, 10, 12, 0.045);
+}
+
+[data-theme="light"] .rg-qty:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-qty__btn:active:not(:disabled) {
+  background: rgba(10, 10, 12, 0.075);
+}
+
+[data-theme="light"] .rg-qty:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-qty__btn:disabled {
+  color: rgba(18, 18, 22, 0.22);
+}
+
+[data-theme="light"] .rg-qty-wrap:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-qty__notice {
+  color: rgba(18, 18, 22, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-qty__btn,
+  .rg-qty__roll { transition: none; }
+}

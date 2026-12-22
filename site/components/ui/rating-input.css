@@ -1,0 +1,67 @@
+.rg-rate {
+  --rg-rt-empty: rgba(237, 237, 240, 0.18);
+  --rg-rt-fill: #f5b301;
+  --rg-rt-accent: var(--accent, #be123c);
+  --rg-rt-muted: rgba(237, 237, 240, 0.5);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.rg-rate[data-disabled] { opacity: 0.5; }
+
+.rg-rate__track {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  border-radius: 6px;
+  outline: none;
+  touch-action: none;
+}
+
+.rg-rate[data-readonly] .rg-rate__track,
+.rg-rate[data-disabled] .rg-rate__track { cursor: default; }
+
+.rg-rate__track:focus-visible {
+  box-shadow: 0 0 0 2px var(--rg-rt-accent), 0 0 0 5px color-mix(in srgb, var(--rg-rt-accent) 26%, transparent);
+}
+
+.rg-rate__row {
+  display: flex;
+  gap: 2px;
+  line-height: 0;
+}
+
+.rg-rate__row svg { display: block; fill: var(--rg-rt-empty); }
+
+/* The filled layer is the same row of stars, clipped to a percentage —
+   so 4.3 stars renders exactly, not rounded to the nearest half. */
+.rg-rate__fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: width 0.12s ease-out;
+}
+
+.rg-rate__fill .rg-rate__row svg {
+  fill: var(--rg-rt-fill);
+  filter: drop-shadow(0 1px 2px color-mix(in srgb, var(--rg-rt-fill) 35%, transparent));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-rate__fill { transition: none; }
+}
+
+.rg-rate__caption {
+  font-size: 12px;
+  color: var(--rg-rt-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="light"] .rg-rate:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rg-rt-empty: rgba(10, 10, 12, 0.16);
+  --rg-rt-muted: rgba(18, 18, 22, 0.55);
+}

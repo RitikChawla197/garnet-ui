@@ -1,0 +1,169 @@
+.rg-sig {
+  --rg-sg-bg: rgba(255, 255, 255, 0.025);
+  --rg-sg-border: rgba(255, 255, 255, 0.12);
+  --rg-sg-fg: rgba(237, 237, 240, 0.95);
+  --rg-sg-muted: rgba(237, 237, 240, 0.5);
+  --rg-sg-faint: rgba(237, 237, 240, 0.3);
+  --rg-sg-accent: var(--accent, #be123c);
+
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.rg-sig[data-disabled] { opacity: 0.55; }
+
+.rg-sig__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rg-sig__label { font-size: 12px; font-weight: 500; color: var(--rg-sg-muted); }
+
+.rg-sig__modes {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--rg-sg-border);
+  border-radius: 8px;
+}
+
+.rg-sig__mode {
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--rg-sg-muted);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+
+.rg-sig__mode[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--rg-sg-fg);
+}
+
+.rg-sig__mode:focus-visible { outline: 2px solid var(--rg-sg-accent); outline-offset: 1px; }
+
+.rg-sig__pad {
+  position: relative;
+  border: 1px solid var(--rg-sg-border);
+  border-radius: 11px;
+  background: var(--rg-sg-bg);
+  overflow: hidden;
+}
+
+.rg-sig__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.rg-sig[data-disabled] .rg-sig__canvas { cursor: not-allowed; }
+
+.rg-sig__ghost {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rg-sg-faint);
+  pointer-events: none;
+}
+
+/* The baseline people expect to sign on. */
+.rg-sig__rule {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 34px;
+  height: 1px;
+  background: var(--rg-sg-border);
+  pointer-events: none;
+}
+
+.rg-sig__actions { display: flex; align-items: center; gap: 8px; }
+
+.rg-sig__btn {
+  padding: 5px 11px;
+  border: 1px solid var(--rg-sg-border);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--rg-sg-muted);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.rg-sig__btn:hover:not(:disabled) { color: var(--rg-sg-fg); border-color: rgba(255, 255, 255, 0.24); }
+.rg-sig__btn:focus-visible { outline: 2px solid var(--rg-sg-accent); outline-offset: 1px; }
+.rg-sig__btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.rg-sig__count {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--rg-sg-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- typed fallback --- */
+.rg-sig__typed { display: flex; flex-direction: column; gap: 8px; }
+
+.rg-sig__type-input {
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--rg-sg-border);
+  border-radius: 9px;
+  background: var(--rg-sg-bg);
+  color: var(--rg-sg-fg);
+  font: inherit;
+  font-size: 13.5px;
+  outline: none;
+}
+
+.rg-sig__type-input::placeholder { color: var(--rg-sg-muted); }
+
+.rg-sig__type-input:focus-visible {
+  border-color: var(--rg-sg-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rg-sg-accent) 18%, transparent);
+}
+
+.rg-sig__preview {
+  margin: 0;
+  padding: 14px 18px 18px;
+  border: 1px solid var(--rg-sg-border);
+  border-bottom-width: 2px;
+  border-radius: 11px;
+  background: var(--rg-sg-bg);
+  font-family: var(--font-garnet-serif, ui-serif, Georgia, serif);
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--rg-sg-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-theme="light"] .rg-sig:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rg-sg-bg: rgba(10, 10, 12, 0.015);
+  --rg-sg-border: rgba(10, 10, 12, 0.14);
+  --rg-sg-fg: rgba(18, 18, 22, 0.94);
+  --rg-sg-muted: rgba(18, 18, 22, 0.52);
+  --rg-sg-faint: rgba(18, 18, 22, 0.32);
+}
+
+[data-theme="light"] .rg-sig:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-sig__mode[aria-pressed="true"] {
+  background: rgba(10, 10, 12, 0.07);
+}

@@ -1,0 +1,82 @@
+.rg-mask {
+  --rg-mk-bg: rgba(255, 255, 255, 0.03);
+  --rg-mk-border: rgba(255, 255, 255, 0.12);
+  --rg-mk-fg: rgba(237, 237, 240, 0.95);
+  --rg-mk-ghost: rgba(237, 237, 240, 0.22);
+  --rg-mk-muted: rgba(237, 237, 240, 0.44);
+  --rg-mk-accent: var(--accent, #be123c);
+  --rg-mk-ok: #34d399;
+
+  width: 100%;
+  max-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.rg-mask[data-disabled] { opacity: 0.55; }
+.rg-mask__label { font-size: 12px; font-weight: 500; color: rgba(237, 237, 240, 0.62); }
+
+.rg-mask__box { position: relative; display: grid; }
+
+/* The ghost sits under the input showing the slots still to fill. Both
+   use the same monospace metrics so the characters line up exactly. */
+.rg-mask__ghost,
+.rg-mask__input {
+  grid-area: 1 / 1;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-family: var(--font-garnet-mono), ui-monospace, monospace;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  line-height: 38px;
+  white-space: pre;
+}
+
+.rg-mask__ghost {
+  color: var(--rg-mk-ghost);
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.rg-mask__done { color: transparent; }
+
+.rg-mask__input {
+  border-color: var(--rg-mk-border);
+  background: var(--rg-mk-bg);
+  color: var(--rg-mk-fg);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rg-mask__input:hover:not(:disabled) { border-color: rgba(255, 255, 255, 0.2); }
+
+.rg-mask__input:focus-visible {
+  border-color: var(--rg-mk-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rg-mk-accent) 18%, transparent);
+}
+
+.rg-mask__hint {
+  margin: 0;
+  padding-left: 2px;
+  font-size: 11px;
+  color: var(--rg-mk-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rg-mask__hint[data-done] { color: var(--rg-mk-ok); }
+
+[data-theme="light"] .rg-mask:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rg-mk-bg: rgba(10, 10, 12, 0.015);
+  --rg-mk-border: rgba(10, 10, 12, 0.14);
+  --rg-mk-fg: rgba(18, 18, 22, 0.94);
+  --rg-mk-ghost: rgba(18, 18, 22, 0.24);
+  --rg-mk-muted: rgba(18, 18, 22, 0.46);
+  --rg-mk-ok: #047857;
+}
+
+[data-theme="light"] .rg-mask:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-mask__label { color: rgba(18, 18, 22, 0.66); }

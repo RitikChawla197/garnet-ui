@@ -1,0 +1,98 @@
+.rg-nsc {
+  --rg-ns-bg: rgba(255, 255, 255, 0.03);
+  --rg-ns-border: rgba(255, 255, 255, 0.12);
+  --rg-ns-fg: rgba(237, 237, 240, 0.95);
+  --rg-ns-muted: rgba(237, 237, 240, 0.46);
+  --rg-ns-accent: var(--accent, #be123c);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.rg-nsc[data-disabled] { opacity: 0.55; }
+
+.rg-nsc__label {
+  font-size: 12px;
+  color: var(--rg-ns-muted);
+  user-select: none;
+}
+
+.rg-nsc__value,
+.rg-nsc__input {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  min-width: 86px;
+  padding: 0 9px;
+  border: 1px solid var(--rg-ns-border);
+  border-radius: 8px;
+  background: var(--rg-ns-bg);
+  color: var(--rg-ns-fg);
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.rg-nsc__value {
+  /* The cursor is the whole affordance — it has to say "drag me". */
+  cursor: ew-resize;
+  user-select: none;
+  touch-action: none;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.rg-nsc__value:hover { border-color: rgba(255, 255, 255, 0.22); }
+
+.rg-nsc__value:focus-visible {
+  border-color: var(--rg-ns-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rg-ns-accent) 18%, transparent);
+}
+
+.rg-nsc__value[data-scrubbing] {
+  border-color: var(--rg-ns-accent);
+  background: color-mix(in srgb, var(--rg-ns-accent) 10%, transparent);
+}
+
+.rg-nsc__grip {
+  width: 13px;
+  height: 13px;
+  stroke: var(--rg-ns-muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex: 0 0 auto;
+}
+
+.rg-nsc__value[data-scrubbing] .rg-nsc__grip { stroke: var(--rg-ns-accent); }
+
+.rg-nsc__num { flex: 1 1 auto; text-align: right; }
+.rg-nsc__suffix { color: var(--rg-ns-muted); font-size: 11.5px; }
+
+.rg-nsc__input {
+  cursor: text;
+  border-color: var(--rg-ns-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rg-ns-accent) 16%, transparent);
+  text-align: right;
+}
+
+.rg-nsc__hint {
+  font-size: 10.5px;
+  color: var(--rg-ns-muted);
+  white-space: nowrap;
+}
+
+[data-theme="light"] .rg-nsc:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rg-ns-bg: rgba(10, 10, 12, 0.015);
+  --rg-ns-border: rgba(10, 10, 12, 0.14);
+  --rg-ns-fg: rgba(18, 18, 22, 0.94);
+  --rg-ns-muted: rgba(18, 18, 22, 0.48);
+}
+
+[data-theme="light"] .rg-nsc:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-nsc__value:hover {
+  border-color: rgba(10, 10, 12, 0.24);
+}

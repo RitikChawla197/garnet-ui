@@ -398,6 +398,20 @@ html.light .hero__pill-callout{color:#18181b;background:linear-gradient(180deg,#
 .card .demo-center:has(.rg-perm){zoom:.88;gap:10px}
 .card .rg-rbb{zoom:.84}
 .card .rg-ccm{zoom:.80}
+/* In a catalogue card only the card itself is shown — four input fields at
+   that size are unreadable and unusable. The details page shows the whole
+   component. display:none also takes the inputs out of the tab order, so
+   the card does not trap keyboard users in fields they cannot see. */
+.card .rg-pay__fields{display:none}
+.card .rg-pay{gap:0}
+
+/* The notification panel drops below its trigger and is up to 420px tall, so
+   a centred trigger leaves it nowhere to go — it opened 345px past the card.
+   In a card the trigger is pulled to the top and the panel is capped to what
+   is left; its list already scrolls inside, so nothing is lost. The details
+   page keeps the full 420px. */
+.card__stage:has(.rg-nid){align-items:flex-start}
+.card .rg-nid__panel{max-height:300px}
 
 .bento__meta{display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:4px 6px 2px;text-decoration:none;border-radius:8px;transition:color .16s}
@@ -1085,7 +1099,12 @@ html.light .catalog__tab .tab__pill{background:#ffffff;
 .card:hover{border-color:color-mix(in srgb,var(--accent) 36%,transparent);transform:translateY(-3px);
   box-shadow:0 18px 40px -26px color-mix(in srgb,var(--accent) 45%,transparent)}
 
-.card__stage{position:relative;height:276px;display:flex;align-items:center;align-items:safe center;justify-content:center;
+/* Grid rows stretch to their tallest card. The stage grows with the card so
+   that extra height goes to the preview instead of leaving a gap under the
+   footer, which keeps every card in a row looking the same size.
+   min-height, not height: a component can ask for more via entry.stageHeight,
+   and the inline style sets this property. */
+.card__stage{position:relative;min-height:276px;flex:1;display:flex;align-items:center;align-items:safe center;justify-content:center;
   padding:20px 18px;overflow:hidden}
 .card__fit{position:relative;z-index:1;width:100%;max-width:440px;min-width:0;display:flex;flex-direction:column;gap:12px}
 
@@ -1716,7 +1735,7 @@ html.light .canvas{border-color:#e5e7eb}
 .tpl:hover{border-color:color-mix(in srgb,var(--tpl-accent) 38%,transparent);
   transform:translateY(-3px);box-shadow:0 18px 40px -26px rgba(9,9,11,.5)}
 
-.tpl__shot{position:relative;display:block;aspect-ratio:1272/588;overflow:hidden;
+.tpl__shot{position:relative;display:block;aspect-ratio:1272/520;overflow:hidden;
   background:var(--hero-bg);border-bottom:1px solid var(--card-shell-line)}
 .tpl__shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;
   transition:transform 420ms cubic-bezier(.22,1,.36,1)}
@@ -1729,7 +1748,10 @@ html.light .canvas{border-color:#e5e7eb}
   opacity:0;transform:translateY(6px);transition:opacity 200ms ease,transform 200ms ease}
 .tpl:hover .tpl__open,.tpl__shot:focus-visible .tpl__open{opacity:1;transform:translateY(0)}
 
-.tpl__body{display:flex;flex-direction:column;gap:14px;padding:20px}
+.tpl__body{display:flex;flex-direction:column;gap:11px;padding:16px}
+/* Browse view: two lines of rationale is enough to choose by. The full
+   text is on the template's own page. */
+.tpl__why{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tpl__head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
 .tpl__head h3{margin:0;font-family:var(--display);font-size:20px;letter-spacing:-.02em}
 .tpl__tagline{margin:0;color:var(--dim);font-size:13px}

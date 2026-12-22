@@ -1,0 +1,108 @@
+.rg-pg {
+  --rg-pg-fg: rgba(237, 237, 240, 0.95);
+  --rg-pg-muted: rgba(237, 237, 240, 0.52);
+  --rg-pg-faint: rgba(237, 237, 240, 0.3);
+  --rg-pg-border: rgba(255, 255, 255, 0.12);
+  --rg-pg-bg: rgba(255, 255, 255, 0.03);
+  --rg-pg-accent: var(--accent, #be123c);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.rg-pg[data-disabled] { opacity: 0.55; }
+
+.rg-pg__list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rg-pg__page,
+.rg-pg__arrow {
+  display: inline-grid;
+  place-items: center;
+  /* Fixed box so the row never reflows between pages. */
+  min-width: 30px;
+  height: 30px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--rg-pg-muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: color 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.rg-pg__page:hover:not(:disabled):not([data-on]),
+.rg-pg__arrow:hover:not(:disabled) {
+  color: var(--rg-pg-fg);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rg-pg__page[data-on] {
+  color: var(--rg-pg-fg);
+  background: color-mix(in srgb, var(--rg-pg-accent) 18%, transparent);
+  border-color: color-mix(in srgb, var(--rg-pg-accent) 55%, transparent);
+  font-weight: 600;
+}
+
+.rg-pg__page:focus-visible,
+.rg-pg__arrow:focus-visible { outline: 2px solid var(--rg-pg-accent); outline-offset: 1px; }
+
+.rg-pg__page:disabled,
+.rg-pg__arrow:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.rg-pg__arrow svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+.rg-pg__gap {
+  display: inline-grid;
+  place-items: center;
+  /* Must match .rg-pg__page exactly. A narrower ellipsis means a row with
+     two gaps is narrower than one with none, and the fixed-width promise
+     quietly stops being true. */
+  min-width: 30px;
+  height: 30px;
+  color: var(--rg-pg-faint);
+  user-select: none;
+}
+
+.rg-pg__jump { margin-left: 6px; }
+
+.rg-pg__jump input {
+  width: 62px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--rg-pg-border);
+  border-radius: 7px;
+  background: var(--rg-pg-bg);
+  color: var(--rg-pg-fg);
+  font: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.rg-pg__jump input::placeholder { color: var(--rg-pg-faint); }
+.rg-pg__jump input:focus-visible { border-color: var(--rg-pg-accent); }
+
+[data-theme="light"] .rg-pg:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rg-pg-fg: rgba(18, 18, 22, 0.94);
+  --rg-pg-muted: rgba(18, 18, 22, 0.56);
+  --rg-pg-faint: rgba(18, 18, 22, 0.34);
+  --rg-pg-border: rgba(10, 10, 12, 0.14);
+  --rg-pg-bg: rgba(10, 10, 12, 0.015);
+}
+
+[data-theme="light"] .rg-pg:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-pg__page:hover:not(:disabled):not([data-on]),
+[data-theme="light"] .rg-pg:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-pg__arrow:hover:not(:disabled) {
+  background: rgba(10, 10, 12, 0.06);
+}

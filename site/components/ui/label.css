@@ -1,0 +1,31 @@
+.rg-label {
+  --lb-fg: #ededf0;
+  --lb-muted: #8a8a96;
+  --lb-req: var(--accent, #c01c3c);
+
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--lb-fg);
+  cursor: default;
+}
+
+.rg-label__req { color: var(--lb-req); font-weight: 600; }
+.rg-label__hint { font-size: 12px; font-weight: 400; color: var(--lb-muted); }
+
+/* visually hidden, still announced */
+.rg-sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+[data-theme="light"] .rg-label:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --lb-fg: #18181b;
+  --lb-muted: rgba(24, 24, 27, 0.56);
+}

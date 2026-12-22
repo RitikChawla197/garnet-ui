@@ -1,0 +1,162 @@
+.rg-tsel {
+  --rg-ts-bg: rgba(255, 255, 255, 0.025);
+  --rg-ts-border: rgba(255, 255, 255, 0.12);
+  --rg-ts-fg: rgba(237, 237, 240, 0.95);
+  --rg-ts-muted: rgba(237, 237, 240, 0.46);
+  --rg-ts-faint: rgba(237, 237, 240, 0.32);
+  --rg-ts-accent: var(--accent, #be123c);
+
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rg-ts-border);
+  border-radius: 11px;
+  background: var(--rg-ts-bg);
+  overflow: hidden;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.rg-tsel[data-disabled] { opacity: 0.55; }
+
+.rg-tsel__search {
+  height: 34px;
+  padding: 0 11px;
+  border: 0;
+  border-bottom: 1px solid var(--rg-ts-border);
+  background: transparent;
+  color: var(--rg-ts-fg);
+  font: inherit;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.rg-tsel__search::placeholder { color: var(--rg-ts-faint); }
+.rg-tsel__search:focus-visible { border-bottom-color: var(--rg-ts-accent); }
+
+.rg-tsel__tree {
+  max-height: 220px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+}
+
+.rg-tsel__row {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  /* Indent from the node's own depth, so nesting needs no wrapper lists. */
+  padding-left: calc(var(--rg-ts-depth, 0) * 16px);
+}
+
+.rg-tsel__twisty {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--rg-ts-faint);
+  cursor: pointer;
+}
+
+.rg-tsel__twisty:disabled { cursor: default; }
+
+.rg-tsel__twisty svg {
+  width: 11px;
+  height: 11px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  transition: transform 0.15s ease;
+}
+
+.rg-tsel__twisty svg[data-open] { transform: rotate(90deg); }
+
+@media (prefers-reduced-motion: reduce) { .rg-tsel__twisty svg { transition: none; } }
+
+.rg-tsel__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--rg-ts-fg);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rg-tsel__label:hover:not(:disabled) { background: rgba(255, 255, 255, 0.06); }
+.rg-tsel__label:focus-visible { outline: 2px solid var(--rg-ts-accent); outline-offset: -2px; }
+.rg-tsel__label:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.rg-tsel__box {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--rg-ts-border);
+  border-radius: 4px;
+}
+
+.rg-tsel__box[data-state="on"],
+.rg-tsel__box[data-state="partial"] {
+  background: var(--rg-ts-accent);
+  border-color: var(--rg-ts-accent);
+}
+
+.rg-tsel__box svg { width: 10px; height: 10px; stroke: #fff; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+.rg-tsel__text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rg-tsel__count { flex: 0 0 auto; font-size: 10.5px; color: var(--rg-ts-faint); font-variant-numeric: tabular-nums; }
+.rg-tsel__none { padding: 16px 8px; text-align: center; font-size: 12px; color: var(--rg-ts-faint); }
+
+.rg-tsel__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-top: 1px solid var(--rg-ts-border);
+  font-size: 11px;
+  color: var(--rg-ts-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rg-tsel__clear {
+  padding: 2px 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--rg-ts-muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.rg-tsel__clear:hover:not(:disabled) { color: var(--rg-ts-fg); background: rgba(255, 255, 255, 0.08); }
+.rg-tsel__clear:disabled { opacity: 0.4; cursor: not-allowed; }
+
+[data-theme="light"] .rg-tsel:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rg-ts-bg: rgba(10, 10, 12, 0.015);
+  --rg-ts-border: rgba(10, 10, 12, 0.14);
+  --rg-ts-fg: rgba(18, 18, 22, 0.94);
+  --rg-ts-muted: rgba(18, 18, 22, 0.5);
+  --rg-ts-faint: rgba(18, 18, 22, 0.36);
+}
+
+[data-theme="light"] .rg-tsel:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-tsel__label:hover:not(:disabled) { background: rgba(10, 10, 12, 0.06); }

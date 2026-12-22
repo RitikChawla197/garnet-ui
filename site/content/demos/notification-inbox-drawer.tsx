@@ -17,7 +17,20 @@ export function NotificationInboxDrawerDemo() {
 
   return (
     <div className="demo-center">
-      <div style={{ display: "flex", justifyContent: "flex-end", width: "100%", maxWidth: 380, paddingRight: 8 }}>
+      {/* The trigger belongs at the end of an app bar, so the demo gives it
+          one. On its own it reads as a stray icon pushed to one side —
+          especially in the narrow catalogue card. */}
+      <div
+        style={{
+          display: "flex", alignItems: "center", justifyContent: "space-between",
+          gap: 12, width: "100%", maxWidth: 340, padding: "8px 8px 8px 14px",
+          borderRadius: 12, background: "var(--surface)",
+          boxShadow: "inset 0 0 0 1px var(--line)",
+        }}
+      >
+        <span style={{ fontSize: 13, fontWeight: 600, color: "var(--fg)", letterSpacing: "-0.01em" }}>
+          Workspace
+        </span>
         <NotificationInboxDrawer
           notifications={items}
           onRead={(id) => setItems((xs) => xs.map((x) => (x.id === id ? { ...x, read: true } : x)))}

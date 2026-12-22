@@ -4074,44 +4074,6 @@
       ]
     },
     {
-      "name": "bounce-sidebar",
-      "type": "registry:ui",
-      "title": "Bounce Sidebar",
-      "description": "Vertical nav list with a spring-loaded indicator dot that squashes and stretches as it travels between items. Controlled or uncontrolled, supports heading rows, honours reduced motion. Next.js only — imports next/link.",
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "site/components/ui/bounce-sidebar.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/bounce-sidebar.tsx"
-        }
-      ]
-    },
-    {
-      "name": "hook-sidebar",
-      "type": "registry:ui",
-      "title": "Hook Sidebar",
-      "description": "Vertical nav list with an animated hook-and-rail connector that tracks the active item and follows hover or keyboard focus. Marks the active route from the current pathname. Next.js only — imports next/link and next/navigation.",
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "site/components/ui/hook-sidebar.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/hook-sidebar.tsx"
-        }
-      ]
-    },
-    {
       "name": "nexus-ai-saas-landing",
       "type": "registry:block",
       "title": "Nexus AI SaaS Landing",
@@ -5601,6 +5563,718 @@
           "path": "site/components/templates/culio-coming-soon.css",
           "type": "registry:component",
           "target": "components/templates/culio-coming-soon.css"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "The form label every other field pairs with — htmlFor rather than wrapping, with a required marker and optional hint.",
+      "files": [
+        {
+          "path": "site/components/ui/label.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/label.tsx"
+        },
+        {
+          "path": "site/components/ui/label.css",
+          "type": "registry:ui",
+          "target": "components/ui/label.css"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A checkbox that keeps the real input underneath, so focus, keyboard, forms and autofill come from the browser. Supports indeterminate.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/checkbox.tsx"
+        },
+        {
+          "path": "site/components/ui/checkbox.css",
+          "type": "registry:ui",
+          "target": "components/ui/checkbox.css"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Radios on real inputs sharing a name, with one selected dot that travels between options. Plain and card variants.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/radio-group.tsx"
+        },
+        {
+          "path": "site/components/ui/radio-group.css",
+          "type": "registry:ui",
+          "target": "components/ui/radio-group.css"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A listbox with native select behaviour put back: typeahead, Home/End, Escape, and a hidden input so it still submits.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/select.tsx"
+        },
+        {
+          "path": "site/components/ui/select.css",
+          "type": "registry:ui",
+          "target": "components/ui/select.css"
+        }
+      ]
+    },
+    {
+      "name": "payment-card-input",
+      "type": "registry:ui",
+      "title": "Payment Card Input",
+      "description": "Card entry with per-brand formatting, Luhn validation, brand detection and a flip to the signature strip for the security code.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/payment-card-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/payment-card-input.tsx"
+        },
+        {
+          "path": "site/components/ui/payment-card-input.css",
+          "type": "registry:ui",
+          "target": "components/ui/payment-card-input.css"
+        }
+      ]
+    },
+    {
+      "name": "quantity-stepper",
+      "type": "registry:ui",
+      "title": "Quantity Stepper",
+      "description": "A quantity control with hold-to-repeat acceleration, a real typeable input, clamping feedback and rolling digits.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/quantity-stepper.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/quantity-stepper.tsx"
+        },
+        {
+          "path": "site/components/ui/quantity-stepper.css",
+          "type": "registry:ui",
+          "target": "components/ui/quantity-stepper.css"
+        }
+      ]
+    },
+    {
+      "name": "order-summary",
+      "type": "registry:ui",
+      "title": "Order Summary",
+      "description": "Line items with computed subtotal, discount, shipping and tax, a total that rolls between values and is announced politely.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/order-summary.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/order-summary.tsx"
+        },
+        {
+          "path": "site/components/ui/order-summary.css",
+          "type": "registry:ui",
+          "target": "components/ui/order-summary.css"
+        }
+      ]
+    },
+    {
+      "name": "promo-code-field",
+      "type": "registry:ui",
+      "title": "Promo Code Field",
+      "description": "The full promo state machine — idle, checking, applied and rejected — with a removable chip and stale-response guarding.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/promo-code-field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/promo-code-field.tsx"
+        },
+        {
+          "path": "site/components/ui/promo-code-field.css",
+          "type": "registry:ui",
+          "target": "components/ui/promo-code-field.css"
+        }
+      ]
+    },
+    {
+      "name": "address-form",
+      "type": "registry:ui",
+      "title": "Address Form",
+      "description": "A checkout address whose postal label, validation and region list change with the country, carrying correct autocomplete tokens.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "input-field",
+        "select"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/address-form.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/address-form.tsx"
+        },
+        {
+          "path": "site/components/ui/address-form.css",
+          "type": "registry:ui",
+          "target": "components/ui/address-form.css"
+        }
+      ]
+    },
+    {
+      "name": "parcel-checkout-flow",
+      "type": "registry:block",
+      "title": "Parcel Checkout Flow",
+      "description": "Four-screen checkout: cart with hold-to-repeat quantity stepping and stock caps, promo codes that discount goods or waive carriage, a country-aware delivery address, card entry with brand detection and Luhn, optional separate billing address, and a running order summary that recomputes and announces the total at every step.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://garnet-ui-lime.vercel.app/r/quantity-stepper.json",
+        "https://garnet-ui-lime.vercel.app/r/order-summary.json",
+        "https://garnet-ui-lime.vercel.app/r/promo-code-field.json",
+        "https://garnet-ui-lime.vercel.app/r/address-form.json",
+        "https://garnet-ui-lime.vercel.app/r/payment-card-input.json",
+        "https://garnet-ui-lime.vercel.app/r/radio-group.json",
+        "https://garnet-ui-lime.vercel.app/r/checkbox.json",
+        "https://garnet-ui-lime.vercel.app/r/select.json",
+        "https://garnet-ui-lime.vercel.app/r/input-field.json",
+        "https://garnet-ui-lime.vercel.app/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "site/components/templates/parcel-checkout-flow.tsx",
+          "type": "registry:component",
+          "target": "components/templates/parcel-checkout-flow.tsx"
+        },
+        {
+          "path": "site/components/templates/parcel-checkout-flow.css",
+          "type": "registry:component",
+          "target": "components/templates/parcel-checkout-flow.css"
+        }
+      ]
+    },
+    {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone Input",
+      "description": "Phone entry with a dial-code listbox, per-country national masks and lengths, pasted-international detection, and E.164 output.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "select"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/phone-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/phone-input.tsx"
+        },
+        {
+          "path": "site/components/ui/phone-input.css",
+          "type": "registry:ui",
+          "target": "components/ui/phone-input.css"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag Input",
+      "description": "Multi-value chip entry with delimiter and paste splitting, case-insensitive dedupe, per-tag validation, a max cap, and a two-step backspace delete.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/tag-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tag-input.tsx"
+        },
+        {
+          "path": "site/components/ui/tag-input.css",
+          "type": "registry:ui",
+          "target": "components/ui/tag-input.css"
+        }
+      ]
+    },
+    {
+      "name": "signature-pad",
+      "type": "registry:ui",
+      "title": "Signature Pad",
+      "description": "Canvas signature capture with device-pixel backing store, stroke-data storage that survives resize and undo, pen-pressure line width, midpoint smoothing, and a typed fallback for keyboard users.",
+      "files": [
+        {
+          "path": "site/components/ui/signature-pad.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/signature-pad.tsx"
+        },
+        {
+          "path": "site/components/ui/signature-pad.css",
+          "type": "registry:ui",
+          "target": "components/ui/signature-pad.css"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "HSV colour picker with an arrow-key-navigable saturation field, native range inputs for hue and opacity, draft-held hex entry, preset swatches and EyeDropper support where available.",
+      "files": [
+        {
+          "path": "site/components/ui/color-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/color-picker.tsx"
+        },
+        {
+          "path": "site/components/ui/color-picker.css",
+          "type": "registry:ui",
+          "target": "components/ui/color-picker.css"
+        }
+      ]
+    },
+    {
+      "name": "mention-textarea",
+      "type": "registry:ui",
+      "title": "Mention Textarea",
+      "description": "Textarea with @-mention autocomplete anchored to the real caret position via a mirrored measuring div, word-boundary triggering, full keyboard control and combobox semantics.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/mention-textarea.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/mention-textarea.tsx"
+        },
+        {
+          "path": "site/components/ui/mention-textarea.css",
+          "type": "registry:ui",
+          "target": "components/ui/mention-textarea.css"
+        }
+      ]
+    },
+    {
+      "name": "currency-input",
+      "type": "registry:ui",
+      "title": "Currency Input",
+      "description": "Locale-aware money entry that preserves caret position across live reformatting, reads separators, symbol and symbol placement from Intl, and clamps bounds on blur rather than mid-type.",
+      "files": [
+        {
+          "path": "site/components/ui/currency-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/currency-input.tsx"
+        },
+        {
+          "path": "site/components/ui/currency-input.css",
+          "type": "registry:ui",
+          "target": "components/ui/currency-input.css"
+        }
+      ]
+    },
+    {
+      "name": "rating-input",
+      "type": "registry:ui",
+      "title": "Rating Input",
+      "description": "Star rating that both takes input and displays aggregates: exact fractional fill via a clipped layer, half-step pointer handling, full slider keyboard semantics, and tap-to-clear.",
+      "files": [
+        {
+          "path": "site/components/ui/rating-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/rating-input.tsx"
+        },
+        {
+          "path": "site/components/ui/rating-input.css",
+          "type": "registry:ui",
+          "target": "components/ui/rating-input.css"
+        }
+      ]
+    },
+    {
+      "name": "shortcut-recorder",
+      "type": "registry:ui",
+      "title": "Shortcut Recorder",
+      "description": "Keyboard shortcut capture that preempts browser defaults, collapses Cmd/Ctrl to one token, rejects reserved and already-bound combinations, and renders platform-correct keycaps.",
+      "files": [
+        {
+          "path": "site/components/ui/shortcut-recorder.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/shortcut-recorder.tsx"
+        },
+        {
+          "path": "site/components/ui/shortcut-recorder.css",
+          "type": "registry:ui",
+          "target": "components/ui/shortcut-recorder.css"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "Segmented value selector with roving tabindex, a shared-layout travelling pill, wrap-around arrow navigation that skips disabled options, auto or manual activation, and radiogroup semantics.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/segmented-control.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/segmented-control.tsx"
+        },
+        {
+          "path": "site/components/ui/segmented-control.css",
+          "type": "registry:ui",
+          "target": "components/ui/segmented-control.css"
+        }
+      ]
+    },
+    {
+      "name": "duration-input",
+      "type": "registry:ui",
+      "title": "Duration Input",
+      "description": "Duration entry that parses 1h 30m, 90m, 1:30, bare minutes, decimals and days, echoes its interpretation live, snaps to an interval and clamps on commit. Exports parseDuration and formatDuration.",
+      "files": [
+        {
+          "path": "site/components/ui/duration-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/duration-input.tsx"
+        },
+        {
+          "path": "site/components/ui/duration-input.css",
+          "type": "registry:ui",
+          "target": "components/ui/duration-input.css"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline Edit",
+      "description": "Click-to-edit text with optimistic display held separately from the committed value, revert-and-restore-draft on rejected saves, stale-response guarding, autosizing multiline mode and a keyboard-reachable resting state.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/inline-edit.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/inline-edit.tsx"
+        },
+        {
+          "path": "site/components/ui/inline-edit.css",
+          "type": "registry:ui",
+          "target": "components/ui/inline-edit.css"
+        }
+      ]
+    },
+    {
+      "name": "number-scrubber",
+      "type": "registry:ui",
+      "title": "Number Scrubber",
+      "description": "Drag-to-change numeric control using the Pointer Lock API, with sub-step movement carried over, Shift/Alt precision modifiers, double-click or type-to-enter exact values, and spinbutton keyboard semantics.",
+      "files": [
+        {
+          "path": "site/components/ui/number-scrubber.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/number-scrubber.tsx"
+        },
+        {
+          "path": "site/components/ui/number-scrubber.css",
+          "type": "registry:ui",
+          "target": "components/ui/number-scrubber.css"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time Picker",
+      "description": "Time entry that parses bare hours, four-digit times, colon times and am/pm, with a slot list that scrolls to the nearest match, combobox semantics and exported parseTime/formatTime.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/time-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/time-picker.tsx"
+        },
+        {
+          "path": "site/components/ui/time-picker.css",
+          "type": "registry:ui",
+          "target": "components/ui/time-picker.css"
+        }
+      ]
+    },
+    {
+      "name": "multi-select",
+      "type": "registry:ui",
+      "title": "Multi Select",
+      "description": "Searchable multi-select whose menu stays open while picking, with removable chips plus overflow count, derived grouping, selection-preserving filter, selection cap and multiselectable listbox semantics.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/multi-select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/multi-select.tsx"
+        },
+        {
+          "path": "site/components/ui/multi-select.css",
+          "type": "registry:ui",
+          "target": "components/ui/multi-select.css"
+        }
+      ]
+    },
+    {
+      "name": "slug-input",
+      "type": "registry:ui",
+      "title": "Slug Input",
+      "description": "Slug field that tracks a title until edited by hand, folds diacritics, sanitises on input, debounces availability checks with stale-response guarding, and suggests the next numbered variant when taken.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/slug-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/slug-input.tsx"
+        },
+        {
+          "path": "site/components/ui/slug-input.css",
+          "type": "registry:ui",
+          "target": "components/ui/slug-input.css"
+        }
+      ]
+    },
+    {
+      "name": "masked-input",
+      "type": "registry:ui",
+      "title": "Masked Input",
+      "description": "Pattern-masked text entry with caret preservation across literal insertion, literal-aware backspace, non-matching characters dropped rather than stalling, a ghost slot layer and raw/masked/complete output.",
+      "files": [
+        {
+          "path": "site/components/ui/masked-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/masked-input.tsx"
+        },
+        {
+          "path": "site/components/ui/masked-input.css",
+          "type": "registry:ui",
+          "target": "components/ui/masked-input.css"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "Breadcrumbs",
+      "description": "Breadcrumb trail that measures its real width in a hidden copy and folds exactly as many middle crumbs as needed into an ellipsis menu, re-measuring via ResizeObserver.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/breadcrumbs.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/breadcrumbs.tsx"
+        },
+        {
+          "path": "site/components/ui/breadcrumbs.css",
+          "type": "registry:ui",
+          "target": "components/ui/breadcrumbs.css"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Pagination with a fixed-width slot window so the control never reflows between pages, exported pure pageSlots helper, arrow/Home/End keys, a jump field for large sets and a polite live region.",
+      "files": [
+        {
+          "path": "site/components/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pagination.tsx"
+        },
+        {
+          "path": "site/components/ui/pagination.css",
+          "type": "registry:ui",
+          "target": "components/ui/pagination.css"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Dependency-free collision-aware popover: measures before painting, flips when the preferred side will not fit, slides to stay in the viewport, keeps the arrow on the trigger, and repositions on ancestor scroll.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover.tsx"
+        },
+        {
+          "path": "site/components/ui/popover.css",
+          "type": "registry:ui",
+          "target": "components/ui/popover.css"
+        }
+      ]
+    },
+    {
+      "name": "tree-select",
+      "type": "registry:ui",
+      "title": "Tree Select",
+      "description": "Hierarchical multi-select storing only leaves, with branch on/off/mixed states derived by counting descendants, ancestor-preserving filter, depth-based indentation and full treeitem semantics.",
+      "files": [
+        {
+          "path": "site/components/ui/tree-select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tree-select.tsx"
+        },
+        {
+          "path": "site/components/ui/tree-select.css",
+          "type": "registry:ui",
+          "target": "components/ui/tree-select.css"
+        }
+      ]
+    },
+    {
+      "name": "transfer-list",
+      "type": "registry:ui",
+      "title": "Transfer List",
+      "description": "Dual list box with per-side shift-click range selection that follows the filtered view, Cmd/Ctrl multi-select, double-click move, filter-aware move-all, disabled-item skipping and a stacking narrow layout.",
+      "files": [
+        {
+          "path": "site/components/ui/transfer-list.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/transfer-list.tsx"
+        },
+        {
+          "path": "site/components/ui/transfer-list.css",
+          "type": "registry:ui",
+          "target": "components/ui/transfer-list.css"
+        }
+      ]
+    },
+    {
+      "name": "virtual-list",
+      "type": "registry:ui",
+      "title": "Virtual List",
+      "description": "Dependency-free windowed list: prefix-sum offsets with binary-search lookup, fixed or variable row heights on one code path, overscan, aligned scrollToIndex, latched onEndReached and real setsize/posinset.",
+      "files": [
+        {
+          "path": "site/components/ui/virtual-list.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/virtual-list.tsx"
+        },
+        {
+          "path": "site/components/ui/virtual-list.css",
+          "type": "registry:ui",
+          "target": "components/ui/virtual-list.css"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "Single-date calendar built entirely from local Y/M/D to avoid UTC drift, with locale-ordered typed input, clamping month arithmetic, roving-tabindex grid navigation and per-day disabling.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/date-picker.tsx"
+        },
+        {
+          "path": "site/components/ui/date-picker.css",
+          "type": "registry:ui",
+          "target": "components/ui/date-picker.css"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Right-click menu that flips across the pointer rather than clamping, with delayed submenu opening, full keyboard navigation including typeahead cycling, danger styling and dismissal on scroll or resize.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/context-menu.tsx"
+        },
+        {
+          "path": "site/components/ui/context-menu.css",
+          "type": "registry:ui",
+          "target": "components/ui/context-menu.css"
+        }
+      ]
+    },
+    {
+      "name": "avatar-cropper",
+      "type": "registry:ui",
+      "title": "Avatar Cropper",
+      "description": "Circular avatar crop with drag, wheel and slider zoom, cover-constrained minimum zoom and clamped panning, keyboard nudge and zoom, canvas export that mirrors the on-screen transform, and object-URL cleanup.",
+      "files": [
+        {
+          "path": "site/components/ui/avatar-cropper.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar-cropper.tsx"
+        },
+        {
+          "path": "site/components/ui/avatar-cropper.css",
+          "type": "registry:ui",
+          "target": "components/ui/avatar-cropper.css"
         }
       ]
     }

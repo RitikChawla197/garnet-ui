@@ -20,8 +20,21 @@ export function TemplateCard({ template, index }: { template: TemplateEntry; ind
       style={{ ["--tpl-accent" as string]: template.accent }}
       initial={reduce ? false : { opacity: 0, y: 20, filter: "blur(10px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={reduce ? { duration: 0 } : { duration: 0.5, ease: EASE, delay: index * 0.08 }}
+      /* Trigger a little before the card reaches the viewport, so it has
+         finished arriving by the time it is actually looked at. */
+      viewport={{ once: true, amount: 0.12, margin: "0px 0px 12% 0px" }}
+      transition={
+        reduce
+          ? { duration: 0 }
+          : {
+              duration: 0.45,
+              ease: EASE,
+              // Stagger the first screenful only. Keyed to the global index
+              // this was delay = index * 0.08, so the last of 24 cards sat
+              // blank for 1.84s after scrolling to it.
+              delay: index < 4 ? index * 0.07 : 0,
+            }
+      }
     >
       <Link
         href={`/templates/${template.slug}`}

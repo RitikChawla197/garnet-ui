@@ -1,0 +1,81 @@
+.rg-seg {
+  --rg-sg2-bg: rgba(255, 255, 255, 0.04);
+  --rg-sg2-border: rgba(255, 255, 255, 0.1);
+  --rg-sg2-pill: rgba(255, 255, 255, 0.1);
+  --rg-sg2-fg: rgba(237, 237, 240, 0.95);
+  --rg-sg2-muted: rgba(237, 237, 240, 0.52);
+  --rg-sg2-accent: var(--accent, #be123c);
+
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--rg-sg2-border);
+  border-radius: 10px;
+  background: var(--rg-sg2-bg);
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.rg-seg[data-full] { display: flex; width: 100%; }
+.rg-seg[data-disabled] { opacity: 0.55; }
+
+.rg-seg__item {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--rg-sg2-muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 450;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease;
+  isolation: isolate;
+}
+
+.rg-seg[data-size="sm"] .rg-seg__item { height: 26px; padding: 0 10px; font-size: 11.5px; }
+
+.rg-seg__item:hover:not(:disabled):not([aria-checked="true"]) { color: var(--rg-sg2-fg); }
+.rg-seg__item[aria-checked="true"] { color: var(--rg-sg2-fg); font-weight: 550; }
+.rg-seg__item:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.rg-seg__item:focus-visible {
+  outline: 2px solid var(--rg-sg2-accent);
+  outline-offset: -1px;
+}
+
+/* The sliding pill is a shared layoutId, so it travels between items
+   rather than fading out in one place and in at another. */
+.rg-seg__pill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 7px;
+  background: var(--rg-sg2-pill);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.rg-seg__face { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+
+.rg-seg__icon { display: inline-grid; place-items: center; line-height: 0; }
+.rg-seg__icon svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.6; fill: none; }
+
+[data-theme="light"] .rg-seg:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rg-sg2-bg: rgba(10, 10, 12, 0.04);
+  --rg-sg2-border: rgba(10, 10, 12, 0.1);
+  --rg-sg2-pill: #ffffff;
+  --rg-sg2-fg: rgba(18, 18, 22, 0.94);
+  --rg-sg2-muted: rgba(18, 18, 22, 0.55);
+}
+
+[data-theme="light"] .rg-seg:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-seg__pill {
+  box-shadow: 0 1px 3px rgba(10, 10, 12, 0.14), inset 0 0 0 1px rgba(10, 10, 12, 0.05);
+}

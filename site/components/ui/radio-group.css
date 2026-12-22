@@ -1,0 +1,107 @@
+.rg-radio {
+  --rd-accent: var(--accent, #c01c3c);
+  --rd-fg: #ededf0;
+  --rd-muted: #8a8a96;
+  --rd-bg: rgba(255, 255, 255, 0.04);
+  --rd-line: rgba(255, 255, 255, 0.22);
+  --rd-card-bg: rgba(255, 255, 255, 0.03);
+  --rd-card-line: rgba(255, 255, 255, 0.1);
+  --rd-ring: color-mix(in srgb, var(--rd-accent) 45%, transparent);
+
+  display: flex;
+  gap: 10px;
+  color: var(--rd-fg);
+}
+.rg-radio[data-orientation="vertical"] { flex-direction: column; }
+.rg-radio[data-orientation="horizontal"] { flex-direction: row; flex-wrap: wrap; }
+
+.rg-radio__item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  cursor: pointer;
+  min-width: 0;
+}
+.rg-radio__item--disabled { cursor: not-allowed; opacity: 0.5; }
+
+/* card variant: the whole row is the target */
+.rg-radio[data-variant="card"] .rg-radio__item {
+  align-items: center;
+  padding: 13px 15px;
+  border-radius: 11px;
+  background: var(--rd-card-bg);
+  box-shadow: inset 0 0 0 1px var(--rd-card-line);
+  transition: box-shadow 0.16s ease, background 0.16s ease;
+}
+.rg-radio[data-variant="card"] .rg-radio__item:hover:not(.rg-radio__item--disabled) {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rd-accent) 40%, var(--rd-card-line));
+}
+.rg-radio[data-variant="card"] .rg-radio__item[data-on="true"] {
+  background: color-mix(in srgb, var(--rd-accent) 9%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--rd-accent);
+}
+
+.rg-radio__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.rg-radio__dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 1px;
+  border-radius: 999px;
+  background: var(--rd-bg);
+  box-shadow: inset 0 0 0 1px var(--rd-line);
+  transition: box-shadow 0.16s ease;
+}
+.rg-radio[data-variant="card"] .rg-radio__dot { margin-top: 0; }
+.rg-radio__item[data-on="true"] .rg-radio__dot { box-shadow: inset 0 0 0 1px var(--rd-accent); }
+.rg-radio__input:focus-visible ~ .rg-radio__dot {
+  box-shadow: inset 0 0 0 1px var(--rd-accent), 0 0 0 3px var(--rd-ring);
+}
+
+.rg-radio__fill {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--rd-accent);
+  display: block;
+}
+
+.rg-radio__copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rg-radio__label { font-weight: 500; }
+.rg-radio__desc { font-size: 12.5px; color: var(--rd-muted); }
+.rg-radio__meta {
+  margin-left: auto;
+  padding-left: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-radio[data-variant="card"] .rg-radio__item, .rg-radio__dot { transition: none; }
+}
+
+[data-theme="light"] .rg-radio:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rd-fg: #18181b;
+  --rd-muted: rgba(24, 24, 27, 0.56);
+  --rd-bg: #ffffff;
+  --rd-line: rgba(9, 9, 11, 0.22);
+  --rd-card-bg: #ffffff;
+  --rd-card-line: rgba(9, 9, 11, 0.12);
+}

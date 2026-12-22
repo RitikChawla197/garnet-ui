@@ -1,0 +1,28 @@
+.rg-vl {
+  --rg-vl-bg: rgba(255, 255, 255, 0.025);
+  --rg-vl-border: rgba(255, 255, 255, 0.12);
+  --rg-vl-accent: var(--accent, #be123c);
+
+  position: relative;
+  width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--rg-vl-border);
+  border-radius: 11px;
+  background: var(--rg-vl-bg);
+  outline: none;
+  /* Scrolling a tall virtual list is the one place where letting the
+     browser own the compositing matters. */
+  will-change: transform;
+}
+
+.rg-vl:focus-visible { border-color: var(--rg-vl-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--rg-vl-accent) 18%, transparent); }
+
+.rg-vl__sizer { position: relative; width: 100%; }
+
+.rg-vl__row { display: flex; align-items: center; }
+
+[data-theme="light"] .rg-vl:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rg-vl-bg: rgba(10, 10, 12, 0.015);
+  --rg-vl-border: rgba(10, 10, 12, 0.14);
+}

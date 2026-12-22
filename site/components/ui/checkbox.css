@@ -1,0 +1,83 @@
+.rg-cbx {
+  --cb-size: 18px;
+  --cb-accent: var(--accent, #c01c3c);
+  --cb-fg: #ededf0;
+  --cb-muted: #8a8a96;
+  --cb-bg: rgba(255, 255, 255, 0.04);
+  --cb-line: rgba(255, 255, 255, 0.22);
+  --cb-on-fg: #ffffff;
+  --cb-ring: color-mix(in srgb, var(--cb-accent) 45%, transparent);
+
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--cb-fg);
+}
+
+.rg-cbx__control {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--cb-size);
+  height: var(--cb-size);
+  flex: none;
+  /* nudge so the box aligns with the cap height of the label beside it */
+  margin-top: 1px;
+}
+
+/* the real input stays: focus, keyboard, forms and autofill all keep working */
+.rg-cbx__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.rg-cbx--disabled .rg-cbx__input { cursor: not-allowed; }
+
+.rg-cbx__box {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--cb-bg);
+  box-shadow: inset 0 0 0 1px var(--cb-line);
+  color: var(--cb-on-fg);
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+  pointer-events: none;
+}
+.rg-cbx__box[data-on="true"] {
+  background: var(--cb-accent);
+  box-shadow: inset 0 0 0 1px var(--cb-accent);
+}
+.rg-cbx__input:hover:not(:disabled) + .rg-cbx__box {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cb-accent) 60%, var(--cb-line));
+}
+.rg-cbx__input:focus-visible + .rg-cbx__box {
+  box-shadow: inset 0 0 0 1px var(--cb-accent), 0 0 0 3px var(--cb-ring);
+}
+.rg-cbx--disabled .rg-cbx__box { opacity: 0.45; }
+
+.rg-cbx__mark { width: 100%; height: 100%; display: block; }
+
+.rg-cbx__copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rg-cbx__label { cursor: pointer; font-weight: 500; }
+.rg-cbx--disabled .rg-cbx__label { cursor: not-allowed; opacity: 0.6; }
+.rg-cbx__desc { font-size: 12.5px; color: var(--cb-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-cbx__box { transition: none; }
+}
+
+[data-theme="light"] .rg-cbx:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --cb-fg: #18181b;
+  --cb-muted: rgba(24, 24, 27, 0.56);
+  --cb-bg: #ffffff;
+  --cb-line: rgba(9, 9, 11, 0.22);
+}

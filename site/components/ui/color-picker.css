@@ -1,0 +1,211 @@
+.rg-cp {
+  --rg-cp-bg: rgba(255, 255, 255, 0.025);
+  --rg-cp-border: rgba(255, 255, 255, 0.12);
+  --rg-cp-fg: rgba(237, 237, 240, 0.95);
+  --rg-cp-muted: rgba(237, 237, 240, 0.5);
+  --rg-cp-accent: var(--accent, #be123c);
+  --rg-cp-check: rgba(255, 255, 255, 0.12);
+
+  width: 100%;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.rg-cp[data-disabled] { opacity: 0.55; }
+
+/* --- saturation / brightness field --- */
+.rg-cp__area {
+  position: relative;
+  height: 148px;
+  border-radius: 10px;
+  border: 1px solid var(--rg-cp-border);
+  background:
+    linear-gradient(to top, #000, transparent),
+    linear-gradient(to right, #fff, transparent),
+    var(--rg-cp-hue, #f00);
+  cursor: crosshair;
+  touch-action: none;
+  outline: none;
+}
+
+.rg-cp__area:focus-visible {
+  box-shadow: 0 0 0 2px var(--rg-cp-accent), 0 0 0 5px color-mix(in srgb, var(--rg-cp-accent) 28%, transparent);
+}
+
+.rg-cp__thumb {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 1px 4px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+/* --- tracks --- */
+.rg-cp__tracks { display: flex; align-items: center; gap: 10px; }
+
+.rg-cp__swatch {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--rg-cp-border);
+  overflow: hidden;
+  /* Chequerboard so a translucent colour reads as translucent. */
+  background-image:
+    linear-gradient(45deg, var(--rg-cp-check) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--rg-cp-check) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--rg-cp-check) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--rg-cp-check) 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+}
+
+.rg-cp__swatch > span { display: block; width: 100%; height: 100%; }
+
+.rg-cp__sliders { flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+.rg-cp__hue,
+.rg-cp__alpha {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--rg-cp-border);
+  outline: none;
+  cursor: pointer;
+  margin: 0;
+}
+
+.rg-cp__hue {
+  background: linear-gradient(to right,
+    #f00 0%, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00 100%);
+}
+
+.rg-cp__alpha {
+  background-image:
+    linear-gradient(to right, transparent, var(--rg-cp-solid, #fff)),
+    linear-gradient(45deg, var(--rg-cp-check) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--rg-cp-check) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--rg-cp-check) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--rg-cp-check) 75%);
+  background-size: 100% 100%, 8px 8px, 8px 8px, 8px 8px, 8px 8px;
+  background-position: 0 0, 0 0, 0 4px, 4px -4px, -4px 0;
+}
+
+.rg-cp__hue::-webkit-slider-thumb,
+.rg-cp__alpha::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  cursor: grab;
+}
+
+.rg-cp__hue::-moz-range-thumb,
+.rg-cp__alpha::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  cursor: grab;
+}
+
+.rg-cp__hue:focus-visible,
+.rg-cp__alpha:focus-visible {
+  box-shadow: 0 0 0 2px var(--rg-cp-accent), 0 0 0 5px color-mix(in srgb, var(--rg-cp-accent) 26%, transparent);
+}
+
+/* --- readout --- */
+.rg-cp__row { display: flex; align-items: center; gap: 8px; }
+
+.rg-cp__hex {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid var(--rg-cp-border);
+  border-radius: 8px;
+  background: var(--rg-cp-bg);
+  color: var(--rg-cp-fg);
+  font-family: var(--font-garnet-mono), ui-monospace, monospace;
+  font-size: 12px;
+  text-transform: lowercase;
+  outline: none;
+}
+
+.rg-cp__hex:focus-visible {
+  border-color: var(--rg-cp-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rg-cp-accent) 18%, transparent);
+}
+
+.rg-cp__hex[aria-invalid="true"] { border-color: #f87171; }
+
+.rg-cp__rgb {
+  flex: 0 0 auto;
+  font-family: var(--font-garnet-mono), ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--rg-cp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rg-cp__eye {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--rg-cp-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--rg-cp-muted);
+  cursor: pointer;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.rg-cp__eye svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.3; fill: none; }
+.rg-cp__eye:hover:not(:disabled) { color: var(--rg-cp-fg); border-color: rgba(255, 255, 255, 0.24); }
+.rg-cp__eye:focus-visible { outline: 2px solid var(--rg-cp-accent); outline-offset: 1px; }
+
+/* --- presets --- */
+.rg-cp__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rg-cp__presets button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.13s ease, box-shadow 0.13s ease;
+}
+
+.rg-cp__presets button:hover:not(:disabled) { transform: translateY(-1px); }
+.rg-cp__presets button[data-on] { box-shadow: 0 0 0 2px var(--rg-cp-accent); }
+.rg-cp__presets button:focus-visible { outline: 2px solid var(--rg-cp-accent); outline-offset: 2px; }
+
+[data-theme="light"] .rg-cp:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rg-cp-bg: rgba(10, 10, 12, 0.015);
+  --rg-cp-border: rgba(10, 10, 12, 0.14);
+  --rg-cp-fg: rgba(18, 18, 22, 0.94);
+  --rg-cp-muted: rgba(18, 18, 22, 0.52);
+  --rg-cp-check: rgba(10, 10, 12, 0.12);
+}

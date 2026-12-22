@@ -725,6 +725,29 @@ export const TEMPLATES: TemplateEntry[] = [
     uses: ["hatched-frame", "letter-roll-button", "waitlist-envelope", "number-ticker"],
     accent: "#ff5400",
   },
+  {
+    slug: "parcel",
+    registryName: "parcel-checkout-flow",
+    title: "Parcel",
+    tagline: "Four-screen checkout",
+    why: "Checkout is the flow every UI library charges for and almost none ships whole — you get a styled card field and are left to build the rest. This is all four screens wired to one state: quantities that rewrite the running total, a promo code that waives carriage on every delivery speed, an address form that changes shape with the country, and a pay button that stays disabled until Luhn passes.",
+    preview: "/templates/parcel.jpg",
+    previewAlt: "Parcel checkout — cart screen with quantity steppers beside a running order summary",
+    sections: ["Step rail", "Cart", "Promo code", "Delivery address", "Delivery speed", "Payment", "Billing address", "Confirmation"],
+    uses: [
+      "quantity-stepper",
+      "order-summary",
+      "promo-code-field",
+      "address-form",
+      "payment-card-input",
+      "radio-group",
+      "checkbox",
+      "select",
+      "input-field",
+      "button",
+    ],
+    accent: "#be123c",
+  },
 ]
 
 export const templateCommand = (t: TemplateEntry) =>

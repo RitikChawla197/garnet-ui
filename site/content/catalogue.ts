@@ -43,6 +43,14 @@ export interface Entry {
   contributors?: CreditContributor[]
   props: PropRow[]
   usage: string
+  /**
+   * Catalogue preview height in px. Omitted, the card uses the standard 276.
+   *
+   * Set once here rather than measured at runtime: a stage that resizes when
+   * a component mounts or expands would reflow the whole grid mid-scroll, and
+   * layout shift is a worse outcome than a preview that crops.
+   */
+  stageHeight?: number
 }
 
 export const CATEGORIES = ["AI Kit", "Agent", "Governance", "Interaction", "Motion", "Marketing"] as const
@@ -1177,6 +1185,7 @@ export function Closing() {
   },
   {
     slug: "integration-tile",
+    stageHeight: 330,
     title: "Integration Tile",
     category: "Marketing",
     drop: "12",
@@ -5816,6 +5825,7 @@ export function Usage() {
   },
   {
     slug: "rbac-permission-matrix",
+    stageHeight: 400,
     title: "RBAC Permission Matrix",
     category: "Governance",
     drop: "48",
@@ -6203,6 +6213,7 @@ export function Usage() {
   },
   {
     slug: "notification-inbox-drawer",
+    stageHeight: 430,
     title: "Notification Inbox Drawer",
     category: "Interaction",
     drop: "49",
@@ -6355,65 +6366,7 @@ export function Usage() {
   )
 }`,
   },
-  {
-    slug: "bounce-sidebar",
-    title: "Bounce Sidebar",
-    category: "Interaction",
-    drop: "49",
-    tagline: "The indicator dot squashes as it leaves and stretches as it lands.",
-    why: "Most nav indicators slide at constant velocity, which reads as a tooltip following the cursor rather than an object with weight. Giving the dot a little inertia costs nothing and makes the whole column feel physical.",
-    interaction:
-      "The dot travels between items on an arc easing, scaling along its direction of travel so it compresses at the start and overshoots slightly on arrival. Heading rows are skipped by the indicator and are not focusable. Controlled via value plus onChange, or left uncontrolled with defaultValue. Items can carry an href, in which case the row renders as a link rather than a button. Under prefers-reduced-motion the dot moves without the squash.",
-    dependencies: ["motion"],
-    credits: ["Original Garnet UI component"],
-    props: [
-      { name: "items", type: "BounceSidebarItem[]", desc: "A string, an object with label and optional href, or an object with label and heading: true." },
-      { name: "value", type: "number", desc: "Controlled index of the active item." },
-      { name: "defaultValue", type: "number", desc: "Starting index when uncontrolled. Defaults to 0." },
-      { name: "onChange", type: "(index: number) => void", desc: "Fires when an item is activated." },
-      { name: "dotColor", type: "string", desc: "Any CSS colour for the indicator. Defaults to the theme accent." },
-    ],
-    usage: `<BounceSidebar
-  items={[
-    { label: "Workspace", heading: true },
-    "Overview",
-    "Activity",
-    { label: "Billing", heading: true },
-    "Invoices",
-  ]}
-  value={index}
-  onChange={setIndex}
-/>`,
-  },
-  {
-    slug: "hook-sidebar",
-    title: "Hook Sidebar",
-    category: "Interaction",
-    drop: "49",
-    tagline: "A rail and a hook that reaches out to whichever item you are on.",
-    why: "Docs sidebars need to show two things at once — where you are, and where you are about to go. One indicator cannot do both, so this splits them: the rail holds the active item, the hook follows the pointer.",
-    interaction:
-      "A vertical rail runs the height of the list with a hooked connector that bends out to the active row. Hover or keyboard focus moves the hook ahead of the selection, so the rail keeps showing where you are while the hook previews where you would land; releasing focus returns it. With dashed set, the rail renders as a repeating gradient rather than a solid line. When items carry hrefs the active row is taken from the current pathname, so it stays correct after navigation without being told. Reduced motion drops the bend animation and snaps the hook.",
-    dependencies: ["motion"],
-    credits: ["Original Garnet UI component"],
-    props: [
-      { name: "items", type: "HookSidebarItem[]", desc: "A string, or an object with label and optional href." },
-      { name: "label", type: "string", desc: "Heading rendered above the list." },
-      { name: "value", type: "number", desc: "Controlled index of the active item." },
-      { name: "defaultValue", type: "number", desc: "Starting index when uncontrolled." },
-      { name: "onChange", type: "(index: number) => void", desc: "Fires when an item is activated." },
-      { name: "color", type: "string", desc: "Any CSS colour for the rail and hook. Defaults to the theme accent." },
-      { name: "dashed", type: "boolean", desc: "Draw the rail as a dashed gradient instead of a solid line." },
-    ],
-    usage: `<HookSidebar
-  label="Docs"
-  items={["Getting started", "Installation", "Theming", "Registry"]}
-  value={index}
-  onChange={setIndex}
-  dashed
-/>`,
-  },
-  {
+      {
     slug: "letter-roll-button",
     title: "Letter Roll Button",
     category: "Marketing",
@@ -6731,6 +6684,7 @@ export function Usage() {
   },
   {
     slug: "hatched-frame",
+    stageHeight: 310,
     title: "Hatched Frame",
     category: "Marketing",
     drop: "50",
@@ -6752,6 +6706,834 @@ export function Usage() {
     usage: `<HatchedFrame edges="block">
   <ComingSoonHero />
 </HatchedFrame>`,
+  },
+  {
+    slug: "label",
+    title: "Label",
+    category: "Interaction",
+    drop: "51",
+    tagline: "The form label every other field pairs with.",
+    why: "Wrapping a control in its label breaks the moment the control is a composite widget rather than a single input, so this uses htmlFor instead. It also carries the required marker and an optional hint, which is where inconsistency usually creeps into a form.",
+    interaction:
+      "No motion. The asterisk is decorative and hidden from assistive tech; the word 'required' is announced instead, so the requirement is heard rather than inferred from a symbol.",
+    dependencies: [],
+    props: [
+      { name: "required", type: "boolean", def: "false", desc: "Shows an asterisk and announces 'required'." },
+      { name: "hint", type: "string", desc: "Secondary text after the label, e.g. 'optional'." },
+      { name: "htmlFor", type: "string", desc: "Id of the control this labels." },
+    ],
+    usage: `<Label htmlFor="email" required>Email address</Label>`,
+  },
+  {
+    slug: "checkbox",
+    title: "Checkbox",
+    category: "Interaction",
+    drop: "51",
+    tagline: "A checkbox that keeps the real input underneath.",
+    why: "Most hand-rolled checkboxes replace the native input with a div and then spend the rest of their life re-implementing focus, keyboard, form submission and autofill — usually incompletely. This keeps the input in the DOM and draws over it, so all of that comes from the browser. It also supports the indeterminate state, which is a DOM property and cannot be set in JSX.",
+    interaction:
+      "The tick is drawn along its own path rather than faded in, so it reads as a mark being made. The box springs slightly on press. The indeterminate dash draws from the centre out. Everything collapses to an instant state change under prefers-reduced-motion.",
+    dependencies: ["motion"],
+    props: [
+      { name: "checked", type: "boolean", desc: "Controlled state." },
+      { name: "defaultChecked", type: "boolean", desc: "Uncontrolled initial state." },
+      { name: "indeterminate", type: "boolean", def: "false", desc: "Neither on nor off — a partly-selected parent." },
+      { name: "onCheckedChange", type: "(checked: boolean) => void", desc: "Fires on change." },
+      { name: "label", type: "ReactNode", desc: "Label text beside the box." },
+      { name: "description", type: "ReactNode", desc: "Secondary line, linked via aria-describedby." },
+      { name: "size", type: "number", def: "18", desc: "Box edge in px." },
+    ],
+    usage: `<Checkbox
+  label="Email me order updates"
+  description="Shipping and delivery only"
+  onCheckedChange={setOn}
+/>`,
+  },
+  {
+    slug: "radio-group",
+    title: "Radio Group",
+    category: "Interaction",
+    drop: "51",
+    tagline: "Radios with one dot that travels between them.",
+    why: "Built on real inputs sharing a name, so arrow-key roving and form submission come from the browser rather than from a keydown handler someone has to maintain. The card variant turns the whole row into a target, which is what delivery and plan pickers actually need.",
+    interaction:
+      "The selected dot is a single shared element moved with a layout animation, so changing option reads as one mark travelling rather than two crossfading. Card rows carry the accent as a ring when chosen.",
+    dependencies: ["motion"],
+    props: [
+      { name: "value", type: "string", desc: "Controlled selection." },
+      { name: "defaultValue", type: "string", desc: "Uncontrolled initial selection." },
+      { name: "onValueChange", type: "(value: string) => void", desc: "Fires on change." },
+      { name: "variant", type: '"plain" | "card"', def: '"plain"', desc: "Card makes the whole row a target." },
+      { name: "orientation", type: '"vertical" | "horizontal"', def: '"vertical"', desc: "Layout direction." },
+      { name: "meta", type: "ReactNode", desc: "On an item: right-aligned slot for a price or duration." },
+    ],
+    usage: `<RadioGroup variant="card" defaultValue="express" aria-label="Delivery">
+  <RadioGroupItem value="standard" label="Standard" description="4-6 days" meta="Free" />
+  <RadioGroupItem value="express" label="Express" description="2 days" meta="£6.00" />
+</RadioGroup>`,
+  },
+  {
+    slug: "select",
+    title: "Select",
+    category: "Interaction",
+    drop: "51",
+    tagline: "A listbox that still behaves like a native select.",
+    why: "A native select cannot show two lines per option or be themed consistently across platforms, which is why everyone rebuilds it — and why most rebuilds lose typeahead, Home/End and form submission. This is a listbox with all of those put back, plus a hidden input so it still posts with the form.",
+    interaction:
+      "Arrow keys move through enabled options and skip disabled ones, Home and End jump to the ends, typing jumps to the next option starting with those letters, Escape closes and returns focus to the trigger. Opening lands on the current value rather than the top. The list springs open from its top edge and the caret rotates.",
+    dependencies: ["motion"],
+    props: [
+      { name: "options", type: "SelectOption[]", desc: "Value, label, optional description, disabled and group." },
+      { name: "value", type: "string", desc: "Controlled selection." },
+      { name: "onValueChange", type: "(value: string) => void", desc: "Fires on commit." },
+      { name: "placeholder", type: "string", def: '"Select…"', desc: "Shown when nothing is chosen." },
+      { name: "name", type: "string", desc: "Submits with the surrounding form via a hidden input." },
+      { name: "matchWidth", type: "boolean", def: "true", desc: "Size the list to the trigger." },
+    ],
+    usage: `<Select
+  options={countries}
+  value={country}
+  onValueChange={setCountry}
+  aria-label="Country"
+/>`,
+  },
+  {
+    slug: "payment-card-input",
+    title: "Payment Card Input",
+    category: "Interaction",
+    drop: "51",
+    tagline: "Card entry with brand detection, Luhn and a flip to the CVC.",
+    why: "This is the form every checkout needs and almost every library puts behind a paywall. It formats per brand — Amex is 4-6-5, Diners 4-6-4, everything else 4-4-4-4 — runs a Luhn check to catch transposed digits, sizes the security code to the brand, and rejects expiry dates in the past. Note the file header: for live payments use a processor's hosted fields so the raw number never reaches your origin and you stay out of PCI scope.",
+    interaction:
+      "The brand mark blurs in as soon as the prefix identifies the network. Focusing the security code flips the card on its Y axis to show the signature strip, and blurring flips it back. Errors only appear after a field has been left, so nothing scolds you mid-typing.",
+    dependencies: ["motion"],
+    props: [
+      { name: "onChange", type: "(value: PaymentCardValue) => void", desc: "Number, expiry, cvc, name, brand and a combined valid flag." },
+      { name: "showName", type: "boolean", def: "true", desc: "Hide for processors that do not collect it." },
+      { name: "showCard", type: "boolean", def: "true", desc: "Show the card illustration above the fields." },
+      { name: "disabled", type: "boolean", def: "false", desc: "Dim and block the whole group." },
+    ],
+    usage: `<PaymentCardInput
+  onChange={(v) => setReady(v.valid)}
+/>`,
+  },
+  {
+    slug: "quantity-stepper",
+    title: "Quantity Stepper",
+    category: "Interaction",
+    drop: "52",
+    tagline: "A quantity control you can hold down, type into and clamp.",
+    why: "Almost every stepper in the wild is two buttons and a number, which falls apart the moment someone holds the button, types 12 directly, or hits the stock limit. This one repeats with acceleration while held, keeps a real typeable input underneath for assistive tech and form submission, and says why it stopped when it reaches the maximum rather than just refusing to move.",
+    interaction:
+      "Holding a button steps once, waits, then repeats and accelerates until it hits the bound. Arrow keys step from the input, Enter commits, Escape reverts. The digits roll in the direction of travel. At a bound the control nudges once instead of silently ignoring the press, and an optional notice explains the cap.",
+    dependencies: ["motion"],
+    props: [
+      { name: "value", type: "number", desc: "Controlled quantity; omit for uncontrolled." },
+      { name: "onValueChange", type: "(value: number) => void", desc: "Fires on every committed change." },
+      { name: "min / max", type: "number", def: "1 / 99", desc: "Inclusive bounds; buttons disable at them." },
+      { name: "step", type: "number", def: "1", desc: "Increment per press." },
+      { name: "maxNotice", type: "string", desc: "Shown under the control once pinned to max." },
+      { name: "size", type: '"sm" | "md" | "lg"', def: '"md"', desc: "Control height, 32 / 38 / 46px." },
+      { name: "name", type: "string", desc: "Submits with the surrounding form." },
+    ],
+    usage: `<QuantityStepper
+  value={qty}
+  onValueChange={setQty}
+  max={8}
+  maxNotice="Only 8 left in stock."
+/>`,
+  },
+  {
+    slug: "order-summary",
+    title: "Order Summary",
+    category: "Interaction",
+    drop: "52",
+    tagline: "Line items and running totals that animate as the cart changes.",
+    why: "The totals panel is the part of a checkout people actually read, and it is almost always paywalled or hand-rolled badly — totals that jump without explanation, a discount row that pops in with no transition, no announcement when a quantity change rewrites the number. This computes subtotal, discount, shipping and tax from the lines, rolls the total when it changes, and announces it politely because the thing that changed it was somewhere else on the page.",
+    interaction:
+      "The item list collapses behind a toggle for narrow columns. A discount row expands in rather than appearing, and free shipping is called out instead of printed as zero. The total rolls vertically between values and sits in a polite live region, so a quantity change elsewhere is heard, not just seen.",
+    dependencies: ["motion"],
+    props: [
+      { name: "lines", type: "OrderLine[]", desc: "id, name, optional meta, qty and unitPrice in major units." },
+      { name: "currency", type: "string", def: '"USD"', desc: "ISO 4217 code." },
+      { name: "locale", type: "string", def: '"en-US"', desc: "Fixed so server and client format identically." },
+      { name: "discount", type: "{ label, amount }", desc: "Subtracted and shown as a credit row." },
+      { name: "shipping", type: 'number | "free"', def: "0", desc: '"free" calls the saving out.' },
+      { name: "taxRate", type: "number", desc: "Fraction, not percent — 0.2 is 20%." },
+      { name: "collapsible", type: "boolean", def: "false", desc: "Put the line items behind a toggle." },
+    ],
+    usage: `<OrderSummary
+  lines={lines}
+  discount={{ label: "GARNET20", amount: 37.2 }}
+  shipping="free"
+  taxRate={0.0825}
+  collapsible
+/>`,
+    stageHeight: 380,
+  },
+  {
+    slug: "promo-code-field",
+    title: "Promo Code Field",
+    category: "Interaction",
+    drop: "52",
+    tagline: "The whole code state machine — idle, checking, applied, rejected.",
+    why: "Most promo inputs ship as a text box and a button, leaving every interesting state to the integrator: what shows while the server is deciding, what an applied code looks like, how it is removed, what happens when two applies race. This handles all four states, morphs into a removable chip on success, and ignores a stale response that arrives after a newer one — the bug that silently applies the wrong code.",
+    interaction:
+      "Apply swaps its label for a spinner while the check runs. Success morphs the whole row into a chip with the code, what it earned and a remove button, drawing the tick as it lands. A rejection shakes the row once and focuses the text ready to correct; typing clears the error rather than leaving it to nag.",
+    dependencies: ["motion"],
+    props: [
+      { name: "onApply", type: "(code: string) => Promise<PromoResult> | PromoResult", desc: "Return { ok, label } or { ok: false, message }. Throwing counts as a failure." },
+      { name: "onRemove", type: "(code: string) => void", desc: "Fires when an applied code is removed." },
+      { name: "defaultApplied", type: "{ code, label }", desc: "Restore a code already on the cart." },
+      { name: "placeholder", type: "string", def: '"Enter code"', desc: "Shown in the empty field." },
+    ],
+    usage: `<PromoCodeField
+  onApply={async (code) => {
+    const r = await check(code)
+    return r.ok
+      ? { ok: true, label: r.label }
+      : { ok: false, message: r.reason }
+  }}
+/>`,
+  },
+  {
+    slug: "address-form",
+    title: "Address Form",
+    category: "Interaction",
+    drop: "52",
+    tagline: "A checkout address that changes shape with the country.",
+    why: "Address forms are where checkouts leak, and the paid ones are usually United States only — a ZIP label and fifty states, shown to someone in Kerala. This swaps the postal label and its validation per country, offers the right region list where one exists, and carries the autocomplete tokens browsers actually need. Without those tokens no amount of styling will get a saved address filled in.",
+    interaction:
+      "Changing country rewrites the postal label, its keyboard and its validation, and clears a region that no longer belongs to it. Postal codes are checked on blur, not per keystroke. Autocomplete is scoped to shipping or billing, so two address blocks on one page fill from different records.",
+    dependencies: ["motion"],
+    props: [
+      { name: "value", type: "AddressValue", desc: "name, line1, line2, city, region, postal, country." },
+      { name: "onChange", type: "(value: AddressValue) => void", desc: "Fires on every field edit." },
+      { name: "countries", type: "string[]", desc: "Restrict the country list to the ones you ship to." },
+      { name: "section", type: '"shipping" | "billing"', def: '"shipping"', desc: "Scopes the autocomplete tokens." },
+      { name: "showLine2", type: "boolean", def: "true", desc: "Hide the apartment line." },
+    ],
+    usage: `<AddressForm
+  value={address}
+  onChange={setAddress}
+  countries={["US", "GB", "IN"]}
+/>`,
+    stageHeight: 405,
+  },
+  {
+    slug: "phone-input",
+    title: "Phone Input",
+    category: "Interaction",
+    drop: "53",
+    tagline: "Dial code, national formatting and a length that matches the country.",
+    why: "Phone fields are where sign-up forms quietly lose people: a US mask applied to an Indian number, no dial code in the value, and a paste of +44 7700 900123 landing as digits in the national box. This keeps the dial code in a real listbox, re-lays the digits when the country changes, recognises a pasted international number and switches to it, and emits E.164 alongside what is displayed.",
+    interaction:
+      "Typing fills a per-country mask — (###) ###-#### in the US, ##### ##### in India — and stops at that country's maximum. Changing country keeps the digits and re-punctuates them. Pasting anything starting with + is matched against the longest dial code and moves the country with it. The hint below states the expected length until the number is complete, then shows the full E.164 value.",
+    dependencies: ["motion"],
+    props: [
+      { name: "onChange", type: "(value: PhoneValue) => void", desc: "e164, national, country and a valid flag." },
+      { name: "defaultCountry", type: "string", def: '"US"', desc: "ISO 3166-1 alpha-2." },
+      { name: "countries", type: "string[]", desc: "Restrict the list to where you operate." },
+      { name: "name", type: "string", desc: "Submits the E.164 value with the form." },
+      { name: "disabled", type: "boolean", def: "false", desc: "Dim and block both controls." },
+    ],
+    usage: `<PhoneInput
+  defaultCountry="IN"
+  onChange={(v) => setReady(v.valid)}
+/>`,
+  },
+  {
+    slug: "tag-input",
+    title: "Tag Input",
+    category: "Interaction",
+    drop: "53",
+    tagline: "Chips, paste-splitting, dedupe, and a backspace that warns first.",
+    why: "Every tag field looks the same until you use one: paste fifty comma-separated values and it becomes a single tag, add the same value twice and you get two, press backspace once by accident and the last chip is gone with no undo. This splits a multi-value paste, rejects duplicates case-insensitively, reports the whole batch in one line rather than fifty, and arms the last chip before deleting it.",
+    interaction:
+      "Enter, comma or semicolon commits; Tab commits and still moves on. A paste containing separators is split, filtered and summarised in one line. Backspace on an empty field highlights the last chip in red and only removes it on a second press. Escape clears the draft. Blurring commits whatever was typed rather than discarding it.",
+    dependencies: ["motion"],
+    props: [
+      { name: "value", type: "string[]", desc: "Controlled list; omit for uncontrolled." },
+      { name: "onChange", type: "(tags: string[]) => void", desc: "Fires on add and remove." },
+      { name: "max", type: "number", desc: "Cap; entry disables at the limit." },
+      { name: "validate", type: "(tag: string) => string | null", desc: "Return a message to reject." },
+      { name: "allowDuplicates", type: "boolean", def: "false", desc: "Off by default, compared case-insensitively." },
+      { name: "name", type: "string", desc: "Submits comma-joined with the form." },
+    ],
+    usage: `<TagInput
+  value={tags}
+  onChange={setTags}
+  max={8}
+  validate={(t) =>
+    t.length > 24 ? "Too long." : null
+  }
+/>`,
+  },
+  {
+    slug: "signature-pad",
+    title: "Signature Pad",
+    category: "Interaction",
+    drop: "53",
+    tagline: "Pressure-aware signing that survives a resize — and a typed way in.",
+    why: "Signature pads are sold as premium add-ons and still get the two things that matter wrong. They draw into a canvas sized in CSS pixels, so every line is soft on a retina screen; and they store pixels rather than strokes, so a container resize or an undo wipes the signature. This keeps the backing store in device pixels, holds strokes as normalised point data so a resize simply redraws them, and ships a typed alternative because drawing is not something you can do from a keyboard.",
+    interaction:
+      "Pointer events cover mouse, touch and stylus, with pen pressure widening the line where the device reports it. Midpoint smoothing stops fast strokes looking faceted. Undo pops a stroke rather than a bitmap snapshot. A ResizeObserver re-rasterises on any width change without losing what was drawn. Export composes onto a background copy, so the live canvas is never dirtied.",
+    dependencies: [],
+    props: [
+      { name: "onChange", type: "(value: SignatureValue) => void", desc: "empty, PNG dataUrl, stroke count, and typedName when typed." },
+      { name: "penColor", type: "string", def: '"#ededf0"', desc: "Stroke colour." },
+      { name: "exportBackground", type: "string", desc: "Painted behind the strokes on export; transparent when omitted." },
+      { name: "height", type: "number", def: "170", desc: "Pad height in px." },
+      { name: "typedFallback", type: "boolean", def: "true", desc: "Offer a typed signature. Turning it off excludes keyboard users." },
+    ],
+    usage: `<SignaturePad
+  label="Sign to accept"
+  exportBackground="#ffffff"
+  onChange={(v) => setSigned(!v.empty)}
+/>`,
+    stageHeight: 330,
+  },
+  {
+    slug: "color-picker",
+    title: "Color Picker",
+    category: "Interaction",
+    drop: "53",
+    tagline: "A saturation field you can actually drive from the keyboard.",
+    why: "Nearly every colour picker — free or paid — is a mouse-only rectangle. You can see the colour you want and have no way to reach it without a pointer, and the hex box fights you by committing a half-typed value the moment it happens to parse. Here the field takes arrow keys, hue and opacity are native range inputs so they come with real semantics for free, and the hex box holds a draft until you commit it.",
+    interaction:
+      "Drag or arrow-key the field — arrows move one step, Shift ten, Home and End jump to grey and full saturation. Hue and opacity are real sliders, so they work with a keyboard and announce themselves properly. The hex box keeps what you type until Enter or blur, since #be1 parses as a valid three-digit colour on the way to #be123c. Where the browser provides an EyeDropper, a button appears to sample anything on screen.",
+    dependencies: [],
+    props: [
+      { name: "value", type: "string", desc: "Hex, with or without alpha." },
+      { name: "onChange", type: "(hex: string) => void", desc: "Fires on every adjustment." },
+      { name: "alpha", type: "boolean", def: "false", desc: "Show opacity and emit 8-digit hex." },
+      { name: "presets", type: "string[]", desc: "Swatch row; the active one is ringed." },
+      { name: "name", type: "string", desc: "Submits the hex with the form." },
+    ],
+    usage: `<ColorPicker
+  value={color}
+  onChange={setColor}
+  presets={brand}
+  alpha
+/>`,
+    stageHeight: 360,
+  },
+  {
+    slug: "mention-textarea",
+    title: "Mention Textarea",
+    category: "Interaction",
+    drop: "53",
+    tagline: "@-mentions with the menu anchored to the caret, not the box.",
+    why: "A textarea tells you the caret's index and nothing about where that is on screen, so almost every mention field pins its menu to a corner of the box and hopes. This mirrors the textarea in a hidden div with identical typography, measures a marker at the trigger, and puts the menu exactly under the character you typed — on any line, at any scroll position.",
+    interaction:
+      "Typing the trigger at a word boundary opens a filtered list; an address like name@example.com does not, because the character before it is not whitespace. Arrows move, Enter or Tab inserts and restores the caret after the inserted handle, Escape dismisses. Options commit on mousedown rather than click, since the textarea's blur would otherwise close the menu first. The field carries combobox semantics with aria-activedescendant pointing at the highlighted option.",
+    dependencies: ["motion"],
+    props: [
+      { name: "people", type: "MentionPerson[]", desc: "id, name, handle and optional meta." },
+      { name: "onChange", type: "(text: string, mentionedIds: string[]) => void", desc: "Text plus everyone currently mentioned in it." },
+      { name: "trigger", type: "string", def: '"@"', desc: "Any single character." },
+      { name: "maxLength", type: "number", desc: "Shows a counter that warns near the limit." },
+      { name: "rows", type: "number", def: "4", desc: "Initial height." },
+    ],
+    usage: `<MentionTextarea
+  people={team}
+  value={note}
+  onChange={(t, ids) => {
+    setNote(t)
+    setNotify(ids)
+  }}
+  maxLength={280}
+/>`,
+    stageHeight: 320,
+  },
+  {
+    slug: "currency-input",
+    title: "Currency Input",
+    category: "Interaction",
+    drop: "53",
+    tagline: "Money that reformats as you type without throwing the caret.",
+    why: "Every money field reformats while you type, and almost every one of them sends the caret to the end when it does — try inserting a digit in the middle of 1,250.50 somewhere else and watch. This counts the digits to the left of the caret, reformats, then restores the caret after that many digits, so grouping separators appearing and disappearing never move your place. Separator, symbol and symbol position all come from Intl rather than being hardcoded to dollars.",
+    interaction:
+      "Grouping is applied live and the caret holds its position relative to the digits either side of it. The decimal mark, grouping mark, symbol and whether the symbol leads or trails are read from the locale — en-IN groups by lakh, de-DE puts the euro after the number. Bounds are applied on blur, not mid-type, so a value can pass through a limit on its way somewhere valid.",
+    dependencies: [],
+    props: [
+      { name: "value", type: "number | null", desc: "Major units; null is empty." },
+      { name: "onChange", type: "(value: number | null) => void", desc: "Fires per keystroke." },
+      { name: "currency", type: "string", def: '"USD"', desc: "ISO 4217 code." },
+      { name: "locale", type: "string", def: '"en-US"', desc: "Decides separators, symbol and its position." },
+      { name: "min / max", type: "number", desc: "Clamped on blur, flagged while out of range." },
+      { name: "allowNegative", type: "boolean", def: "false", desc: "Permit a leading minus." },
+    ],
+    usage: `<CurrencyInput
+  value={amount}
+  onChange={setAmount}
+  currency="INR"
+  locale="en-IN"
+/>`,
+    stageHeight: 300,
+  },
+  {
+    slug: "rating-input",
+    title: "Rating Input",
+    category: "Interaction",
+    drop: "53",
+    tagline: "Half stars, whole keyboard, and exact fractional display.",
+    why: "Star ratings split into two jobs that most components only do one of: taking a rating, and showing an average. Taking one usually means a row of buttons with no keyboard path and no way to undo on a touch screen. Showing 4.3 usually means rounding it to 4.5 and hoping. This drives both from one clipped fill layer, so the aggregate is pixel-exact, and exposes slider semantics so arrows, Home, End and number keys all work.",
+    interaction:
+      "Pointing previews without committing; the first half of a star reads as a half, not as a whole rounded down. Tapping the value you already have clears it, which is the only undo a touch screen offers. Arrows move by the step, Home and End jump to the ends, and typing a digit sets that many stars. In read-only mode it drops to an image role with a text alternative, since there is nothing to operate.",
+    dependencies: [],
+    props: [
+      { name: "value", type: "number", desc: "Controlled rating; omit for uncontrolled." },
+      { name: "step", type: "number", def: "1", desc: "1 for whole, 0.5 for halves, 0.1 for aggregates." },
+      { name: "count", type: "number", def: "5", desc: "How many stars." },
+      { name: "readOnly", type: "boolean", def: "false", desc: "Static aggregate — no focus or pointer." },
+      { name: "clearable", type: "boolean", def: "true", desc: "Re-selecting the current value clears it." },
+      { name: "caption", type: "ReactNode", desc: "Shown beside the stars." },
+    ],
+    usage: `<RatingInput
+  value={score}
+  onChange={setScore}
+  step={0.5}
+  caption={score.toFixed(1)}
+/>`,
+  },
+  {
+    slug: "shortcut-recorder",
+    title: "Shortcut Recorder",
+    category: "Interaction",
+    drop: "53",
+    tagline: "Press the keys you want. The browser does not get to keep them.",
+    why: "Letting someone rebind a shortcut means capturing keys the browser has already claimed — press Ctrl+T to record it and you get a new tab instead. This takes the keystroke before the browser can act on it, collapses Cmd and Ctrl into one token so a binding made on a Mac still means the right thing on Windows, refuses combinations already bound elsewhere, and names the ones that can never be captured rather than failing silently.",
+    interaction:
+      "Click to arm, then press. Modifier-only presses are ignored while you reach for the final key. Escape cancels, Backspace clears the binding. Keys the browser will not surrender — Tab, Escape, Enter — are rejected by name. A plain letter is refused unless a modifier is held, and a clash reports what already owns it. Keycaps render as glyphs on macOS and words elsewhere, decided after mount so the first paint matches the server.",
+    dependencies: [],
+    props: [
+      { name: "value", type: "string | null", desc: 'Normalised, e.g. "Mod+Shift+K".' },
+      { name: "onChange", type: "(value: string | null) => void", desc: "Null when cleared." },
+      { name: "taken", type: "Record<string, string>", desc: "Combination to the name that owns it." },
+      { name: "requireModifier", type: "boolean", def: "true", desc: "Refuse bare keys." },
+      { name: "label", type: "string", def: '"Shortcut"', desc: "What is being bound." },
+    ],
+    usage: `<ShortcutRecorder
+  value={combo}
+  onChange={setCombo}
+  taken={{ "Mod+K": "Command palette" }}
+  label="Toggle sidebar"
+/>`,
+  },
+  {
+    slug: "segmented-control",
+    title: "Segmented Control",
+    category: "Interaction",
+    drop: "53",
+    tagline: "One tab stop, a pill that travels, and the right role for the job.",
+    why: "Segmented controls are usually a row of buttons, which means Tab walks through every option instead of past the group, and the indicator fades out in one place and in at another rather than moving. This uses a roving tabindex so the whole control is one stop, a shared layout id so the pill genuinely travels, and radiogroup semantics — because it returns a value and controls no panel, and a tab role without aria-controls is a promise to a screen reader that nothing keeps.",
+    interaction:
+      "Arrows move between options, wrapping and skipping disabled ones; Home and End jump to the ends. Auto activation selects as focus moves, which is right for switching a view; manual waits for Enter or Space, which is right when selecting costs a request. Focus and selection are tracked separately, so the ring can move without committing.",
+    dependencies: ["motion"],
+    props: [
+      { name: "options", type: "SegmentedOption[]", desc: "value, label, optional icon, disabled, srLabel." },
+      { name: "value", type: "string", desc: "Controlled selection." },
+      { name: "activation", type: '"auto" | "manual"', def: '"auto"', desc: "Select on focus, or on Enter/Space." },
+      { name: "size", type: '"sm" | "md"', def: '"md"', desc: "26px or 30px tall." },
+      { name: "fullWidth", type: "boolean", def: "false", desc: "Stretch and share width evenly." },
+    ],
+    usage: `<SegmentedControl
+  options={views}
+  value={view}
+  onValueChange={setView}
+  aria-label="Range"
+/>`,
+  },
+  {
+    slug: "duration-input",
+    title: "Duration Input",
+    category: "Interaction",
+    drop: "53",
+    tagline: "Type it however you think of it — 1h 30m, 90m, 1:30, or just 90.",
+    why: "Duration fields usually demand one notation and reject the other three, or split into two number boxes you have to tab between. People do not think in a fixed format: some type 1h 30m, some type 90, some type 1:30. This accepts all of them, including decimals and days, echoes back how it read your input so a loose parser stays trustworthy, and reverts rather than quietly becoming zero when it truly cannot parse.",
+    interaction:
+      "Parses as you type and shows the interpretation beneath — both the tidy form and the raw minutes. On commit it normalises, optionally snaps to an interval like 15 minutes for calendar slots, and clamps to range. Enter commits, Escape reverts. The parser and formatter are exported, so the same rules can be reused server-side.",
+    dependencies: [],
+    props: [
+      { name: "value", type: "number | null", desc: "Minutes; null is empty." },
+      { name: "onChange", type: "(minutes: number | null) => void", desc: "Fires on commit, not per keystroke." },
+      { name: "snap", type: "number", desc: "Round to this many minutes — 15 for calendar slots." },
+      { name: "min / max", type: "number", desc: "Clamped on commit, flagged while out of range." },
+      { name: "label", type: "string", desc: "Rendered as a real label element." },
+    ],
+    usage: `<DurationInput
+  value={minutes}
+  onChange={setMinutes}
+  label="Session length"
+  snap={15}
+  max={480}
+/>`,
+  },
+  {
+    slug: "inline-edit",
+    title: "Inline Edit",
+    category: "Interaction",
+    drop: "53",
+    tagline: "Click to edit, with a save that can actually fail.",
+    why: "Click-to-edit is easy right up to the moment the save fails. Most versions update optimistically and then leave the new text sitting there as though it saved, or throw the user's typing away and show the old value with no explanation. This holds the optimistic value separately from the real one, puts the old text back when the server says no, hands the typing back so nothing is lost, and ignores a stale response that lands after a newer edit.",
+    interaction:
+      "The resting state is a button, so it is reachable by keyboard and announces its current value. Entering edit focuses and places the caret at the end. Enter saves — Cmd or Ctrl plus Enter when multiline, since plain Enter has to make a new line — and Escape reverts. Blur saves rather than discarding. A rejected save restores the previous text, keeps the draft and says so.",
+    dependencies: ["motion"],
+    props: [
+      { name: "value", type: "string", desc: "The committed value." },
+      { name: "onSave", type: "(next: string) => boolean | void | Promise<boolean | void>", desc: "Return false to reject; throwing counts as rejection." },
+      { name: "validate", type: "(next: string) => string | null", desc: "Blocks the save before it is attempted." },
+      { name: "multiline", type: "boolean", def: "false", desc: "Autosizing textarea; Enter makes a line." },
+      { name: "emptyText", type: "string", def: '"Empty"', desc: "Shown when the value is blank." },
+    ],
+    usage: `<InlineEdit
+  value={title}
+  label="Document title"
+  onSave={async (next) => {
+    const res = await save(next)
+    return res.ok
+  }}
+/>`,
+  },
+  {
+    slug: "number-scrubber",
+    title: "Number Scrubber",
+    category: "Interaction",
+    drop: "53",
+    tagline: "Drag the number, the way a design tool does it.",
+    why: "Design and 3D tools let you drag a value left and right, and everyone who has used one misses it everywhere else. The reason it is rare on the web is pointer lock: without it the cursor hits the edge of the screen and the drag dies halfway through. This locks the pointer, banks sub-step movement so a slow drag still moves, and falls back cleanly where lock is unavailable.",
+    interaction:
+      "Drag horizontally to change the value; Shift makes it fine, Alt coarse. Movement smaller than one step is carried over rather than discarded, so nothing feels dead. Double-click or start typing a digit to enter an exact value, Enter to commit, Escape to abandon. Arrows step, with the same modifiers, and Home and End jump to the bounds when there are any.",
+    dependencies: [],
+    props: [
+      { name: "value", type: "number", desc: "Controlled value." },
+      { name: "step", type: "number", def: "1", desc: "Also decides decimal places unless precision is set." },
+      { name: "sensitivity", type: "number", def: "4", desc: "Pixels of travel per step; larger feels heavier." },
+      { name: "min / max", type: "number", desc: "Optional bounds; Home and End jump to them." },
+      { name: "suffix", type: "string", desc: 'Unit shown after the number, e.g. "px".' },
+    ],
+    usage: `<NumberScrubber
+  value={width}
+  onValueChange={setWidth}
+  label="Width"
+  suffix="px"
+  min={40}
+  max={600}
+/>`,
+    stageHeight: 330,
+  },
+  {
+    slug: "time-picker",
+    title: "Time Picker",
+    category: "Interaction",
+    drop: "54",
+    tagline: "Type 9, 930 or 9:30pm — all three mean the same thing.",
+    why: "Time fields usually insist on one notation and silently discard the rest, or force two dropdowns for something that is faster to type. This takes a bare hour, a four-digit time, a colon time and any of them with am or pm, and it reads a bare morning hour in a 12-hour field as working hours — because \"9\" on a booking form has never once meant nine at night. A slot list is still there for people who would rather point.",
+    interaction:
+      "Typing filters nothing and parses everything; the interpretation is echoed beneath so a loose parser stays trustworthy. The list scrolls to the nearest slot as you type rather than sitting at midnight. Arrows open it and move through it, Enter commits, Escape closes without discarding what was typed, and blur commits. Bounds clamp on commit. The parser and formatter are exported for reuse.",
+    dependencies: ["motion"],
+    props: [
+      { name: "value", type: "number | null", desc: "Minutes from midnight, 0–1439." },
+      { name: "onChange", type: "(minutes: number | null) => void", desc: "Fires on commit." },
+      { name: "step", type: "number", def: "30", desc: "Interval between suggested slots." },
+      { name: "hour12", type: "boolean", def: "true", desc: "12-hour display and parsing." },
+      { name: "min / max", type: "number", def: "0 / 1439", desc: "Bounds the slots and clamps typed input." },
+    ],
+    usage: `<TimePicker
+  value={start}
+  onChange={setStart}
+  label="Start"
+  step={30}
+  min={7 * 60}
+  max={21 * 60}
+/>`,
+    stageHeight: 300,
+  },
+  {
+    slug: "multi-select",
+    title: "Multi Select",
+    category: "Interaction",
+    drop: "54",
+    tagline: "Pick several without the menu slamming shut every time.",
+    why: "The standard failure of a multi-select is that it behaves like a single select: choose one and the menu closes, so picking five means opening it five times. The second failure is the trigger — once four things are chosen it either wraps to six lines or truncates to nothing useful. This keeps the menu open while you pick, shows the first few as removable chips with a count for the rest, and filters without ever dropping what is already selected.",
+    interaction:
+      "Opening focuses the filter. Typing narrows the list and never disturbs the selection. Arrows move, Enter toggles, and the menu stays put. Backspace on an empty filter removes the last chip. A chip's own remove button stops the click reaching the trigger, so taking something off does not also close the menu. A cap disables further options rather than silently ignoring the click.",
+    dependencies: ["motion"],
+    props: [
+      { name: "options", type: "MultiSelectOption[]", desc: "value, label, description, group, disabled." },
+      { name: "value", type: "string[]", desc: "Controlled selection." },
+      { name: "maxVisible", type: "number", def: "3", desc: 'Chips before collapsing to "+n more".' },
+      { name: "max", type: "number", desc: "Cap; further options go disabled at the limit." },
+      { name: "searchable", type: "boolean", def: "true", desc: "Show the filter field." },
+    ],
+    usage: `<MultiSelect
+  options={teams}
+  value={picked}
+  onChange={setPicked}
+  max={5}
+  aria-label="Share with"
+/>`,
+    stageHeight: 340,
+  },
+  {
+    slug: "slug-input",
+    title: "Slug Input",
+    category: "Interaction",
+    drop: "54",
+    tagline: "Follows the title until you take it over — then it stops.",
+    why: "Slug fields get one thing wrong and it is always the same thing: they keep regenerating from the title, so the moment someone fixes a typo in a headline the carefully chosen URL is silently rewritten. This tracks the title only until the field is edited by hand, then stops and says so, with a way back. Accents are folded rather than dropped, so Café São Paulo becomes cafe-sao-paulo and not caf-so-paulo.",
+    interaction:
+      "Typing sanitises on the way in, so the field can never hold something that is not a valid slug. Availability is checked after a pause rather than per keystroke, and a stale answer never overwrites a newer one. A taken slug offers the next numbered variant as a one-click fix, incrementing an existing suffix rather than stacking another on top.",
+    dependencies: ["motion"],
+    props: [
+      { name: "source", type: "string", desc: "The title to derive from while still tracking." },
+      { name: "value", type: "string", desc: "Controlled slug." },
+      { name: "checkAvailability", type: "(slug: string) => Promise<boolean>", desc: "Debounced; stale answers are discarded." },
+      { name: "prefix", type: "string", desc: 'Shown before the slug, e.g. "acme.com/".' },
+      { name: "maxLength", type: "number", def: "80", desc: "Truncated without leaving a trailing hyphen." },
+    ],
+    usage: `<SlugInput
+  source={title}
+  value={slug}
+  onChange={setSlug}
+  prefix="acme.com/"
+  checkAvailability={isFree}
+/>`,
+    stageHeight: 300,
+  },
+  {
+    slug: "masked-input",
+    title: "Masked Input",
+    category: "Interaction",
+    drop: "54",
+    tagline: "One mask string, and a caret that stays where you put it.",
+    why: "Masked fields fail in two predictable ways: the caret jumps to the end whenever a separator is inserted, and backspacing onto a dash deletes nothing because the dash is regenerated instantly. This counts the real characters either side of the caret rather than the raw string offset, so separators appearing and disappearing never move your place, and a backspace landing on a literal removes the character behind it instead.",
+    interaction:
+      "Characters that do not fit the next slot are dropped rather than stalling the field, so pasting a formatted value works. The unfilled slots show as a ghost underneath, aligned because both layers share monospace metrics. The keyboard switches to numeric when every slot is a digit. onChange reports the masked text, the raw characters and whether every slot is filled.",
+    dependencies: [],
+    props: [
+      { name: "mask", type: "string", desc: "# digit, A letter, * alphanumeric; anything else is literal." },
+      { name: "onChange", type: "(v: { masked, raw, complete }) => void", desc: "Displayed text, raw characters, and completeness." },
+      { name: "placeholderChar", type: "string", def: '"_"', desc: "Ghost character for empty slots; empty string hides it." },
+      { name: "value", type: "string", desc: "Controlled; re-masked on the way in." },
+      { name: "name", type: "string", desc: "Submits the raw characters, not the mask." },
+    ],
+    usage: `<MaskedInput
+  mask="####-####-####-####"
+  label="Account"
+  onChange={({ raw, complete }) =>
+    complete && submit(raw)
+  }
+/>`,
+    stageHeight: 300,
+  },
+  {
+    slug: "breadcrumbs",
+    title: "Breadcrumbs",
+    category: "Interaction",
+    drop: "54",
+    tagline: "Folds at the width it actually runs out, not at a guessed breakpoint.",
+    why: "Breadcrumbs collapse in one of two unsatisfying ways: they wrap onto a second line and shove the page down, or they fold at a media query chosen for one set of labels and wrong for every other. This measures the real trail in a hidden copy, works out precisely how many crumbs fit, and folds exactly that many into a menu — so \"Platform / Billing service\" and \"QA / Web\" behave correctly at the same width.",
+    interaction:
+      "A ResizeObserver re-measures on any width change, including inside a resizable panel rather than only on window resize. The first crumb and the last always survive; everything between folds into an ellipsis menu that reports how many levels it holds. The current page is marked rather than linked, and the measuring copy is hidden from assistive tech so the trail is never read twice.",
+    dependencies: ["motion"],
+    props: [
+      { name: "items", type: "Crumb[]", desc: "label plus href or onSelect; the last is the current page." },
+      { name: "keepLast", type: "number", def: "1", desc: "Trailing crumbs always kept beside the first." },
+      { name: "separator", type: "ReactNode", def: '"/"', desc: "Anything; it is measured too." },
+    ],
+    usage: `<Breadcrumbs
+  items={trail}
+  keepLast={1}
+/>`,
+    stageHeight: 300,
+  },
+  {
+    slug: "pagination",
+    title: "Pagination",
+    category: "Interaction",
+    drop: "54",
+    tagline: "The row keeps its width, so Next never slides out from under you.",
+    why: "Most pagination strips are built by concatenating page numbers and ellipses as needed, which means the control changes width as you move through it — the Next button shifts sideways exactly as you reach for it, and a mis-click sends you two pages on. This always renders the same number of slots, so the geometry is fixed from page one to the last. The slot function is exported and pure, which makes it straightforward to test.",
+    interaction:
+      "First and last are always reachable, with the current page and its siblings between them. Arrow keys move a page, Home and End jump to the ends. Past a threshold a jump-to field appears, because clicking towards page 400 one at a time is nobody's idea of navigation. The current page is marked, and the position is announced politely so a change is heard as well as seen.",
+    dependencies: [],
+    props: [
+      { name: "page / pageCount", type: "number", desc: "One-based current page and total." },
+      { name: "onPageChange", type: "(page: number) => void", desc: "Clamped to range before it fires." },
+      { name: "siblings", type: "number", def: "1", desc: "Pages either side of the current one." },
+      { name: "jumpAfter", type: "number", def: "20", desc: "Show the jump field past this many pages." },
+    ],
+    usage: `<Pagination
+  page={page}
+  pageCount={48}
+  onPageChange={setPage}
+/>`,
+  },
+  {
+    slug: "popover",
+    title: "Popover",
+    category: "Interaction",
+    drop: "54",
+    tagline: "Flips, slides and keeps its arrow pointed at the trigger.",
+    why: "Positioning is the reason most teams reach for a library here, and the reason hand-rolled popovers look broken near a window edge: they render at the asked-for side whether or not it fits. This measures first, flips to the opposite side when the room is not there, slides along the cross axis to stay on screen, and keeps the arrow tracking the trigger's centre rather than the panel's — so it still points at the right thing after sliding.",
+    interaction:
+      "Positioned with fixed coordinates so an ancestor with hidden overflow cannot clip it, and recalculated on scroll in any ancestor, not just the window, by listening in the capture phase. The panel stays hidden until it has been measured, so the first frame is never in the wrong place. Escape closes and returns focus to the trigger; a click outside closes without stealing focus.",
+    dependencies: ["motion"],
+    props: [
+      { name: "trigger", type: "ReactNode", desc: "Contents of the trigger button." },
+      { name: "side", type: '"top" | "bottom" | "left" | "right"', def: '"bottom"', desc: "Preferred side; flipped if it will not fit." },
+      { name: "align", type: '"start" | "center" | "end"', def: '"center"', desc: "Alignment along the cross axis." },
+      { name: "collision", type: "boolean", def: "true", desc: "Flip and slide to stay in the viewport." },
+      { name: "offset", type: "number", def: "8", desc: "Gap between trigger and panel." },
+    ],
+    usage: `<Popover trigger="Details" side="top">
+  <strong>Heads up</strong>
+  <p>Anything can live in here.</p>
+</Popover>`,
+  },
+  {
+    slug: "tree-select",
+    title: "Tree Select",
+    category: "Interaction",
+    drop: "54",
+    tagline: "Parents that genuinely know what their children are doing.",
+    why: "Hierarchical pickers drift. Store a checked flag per node and within a few interactions a parent claims to be selected while two of its children are not, because two sources of truth were kept in step by hand. Here only leaves are ever stored; a branch derives its state by counting the leaves beneath it, so on, off and mixed are always correct by construction and cannot fall out of sync.",
+    interaction:
+      "Toggling a branch applies to every selectable leaf under it, skipping disabled ones, and the ancestors above recompute on their own. Filtering keeps the ancestors of a match, so a hit three levels down stays reachable, and expands the path to it. Rows carry treeitem semantics with level, expansion and a mixed checked state, and indentation comes from the node's own depth rather than nested lists.",
+    dependencies: [],
+    props: [
+      { name: "nodes", type: "TreeNode[]", desc: "id, label, optional children and disabled." },
+      { name: "value", type: "string[]", desc: "Selected leaf ids; branches are derived." },
+      { name: "onChange", type: "(ids: string[]) => void", desc: "Every selected leaf." },
+      { name: "searchable", type: "boolean", def: "true", desc: "Filter that keeps ancestors of matches." },
+      { name: "defaultExpanded", type: "string[]", desc: "Initially open branches; roots by default." },
+    ],
+    usage: `<TreeSelect
+  nodes={teams}
+  value={picked}
+  onChange={setPicked}
+  aria-label="Teams"
+/>`,
+    stageHeight: 340,
+  },
+  {
+    slug: "transfer-list",
+    title: "Transfer List",
+    category: "Interaction",
+    drop: "54",
+    tagline: "Shift-click ranges, because moving forty items one at a time is not a feature.",
+    why: "Dual list boxes are sold as enterprise components and still ship without range selection, which is the only thing that makes them bearable at scale. Here each side keeps its own anchor, so shift extends a range within the list you are actually looking at — including after a filter, where the range follows what is visible rather than the underlying order. Double-click moves an item, because that is what everyone tries first.",
+    interaction:
+      "Click selects, Cmd or Ctrl adds, Shift extends from the anchor across the filtered view. Both sides filter independently and the counts always report the real totals, not the filtered ones. Move-all respects the current filter, so it moves what you can see rather than silently taking everything. Disabled items are skipped by both range selection and move-all. Below 520px the panes stack and the arrows rotate.",
+    dependencies: [],
+    props: [
+      { name: "items", type: "TransferItem[]", desc: "id, label, optional meta and disabled." },
+      { name: "value", type: "string[]", desc: "Ids on the right-hand side." },
+      { name: "onChange", type: "(selected: string[]) => void", desc: "Kept in the original item order." },
+      { name: "titles", type: "[string, string]", def: '["Available", "Selected"]', desc: "Pane headings." },
+      { name: "height", type: "number", def: "210", desc: "List height in px." },
+    ],
+    usage: `<TransferList
+  items={permissions}
+  value={granted}
+  onChange={setGranted}
+  titles={["All", "Granted"]}
+/>`,
+    stageHeight: 340,
+  },
+  {
+    slug: "virtual-list",
+    title: "Virtual List",
+    category: "Interaction",
+    drop: "54",
+    tagline: "Nine thousand rows, a dozen in the DOM.",
+    why: "Windowing is the usual reason a project takes on react-window, and the usual reason it then fights the library over row heights and scroll restoration. This is the whole idea in one file: a prefix sum of row offsets, a binary search to find the first visible row, and absolute positioning inside a sized spacer. Variable heights cost one pass rather than a separate code path, and the accessible row count stays the real one rather than the rendered handful.",
+    interaction:
+      "Only the visible window plus an overscan margin is mounted, so scrolling nine thousand rows costs the same as ninety. scrollToIndex takes start, center or end alignment through an imperative handle. onEndReached is latched, so a burst of scroll events fires one page load instead of one per frame. Rows carry setsize and posinset so a screen reader knows where it is in the real list.",
+    dependencies: [],
+    props: [
+      { name: "items", type: "T[]", desc: "Any array; the component is generic." },
+      { name: "itemHeight", type: "number | (i, item) => number", desc: "Fixed px, or per-row for variable heights." },
+      { name: "renderItem", type: "(item, index) => ReactNode", desc: "Row contents." },
+      { name: "overscan", type: "number", def: "4", desc: "Rows kept mounted beyond the viewport." },
+      { name: "onEndReached", type: "() => void", desc: "Latched; fires once per approach to the end." },
+    ],
+    usage: `<VirtualList
+  ref={listRef}
+  items={rows}
+  itemHeight={34}
+  height={190}
+  renderItem={(r) => <Row {...r} />}
+/>`,
+    stageHeight: 320,
+  },
+  {
+    slug: "date-picker",
+    title: "Date Picker",
+    category: "Interaction",
+    drop: "54",
+    tagline: "Local dates, locale field order, and a grid you can drive blind.",
+    why: "Date pickers go wrong in two places that are easy to miss until someone files a bug from another timezone. Dates built from a parsed string land in UTC, so the first of the month shows as the last of the month before; and typed input is assumed to be month-first, which is wrong almost everywhere. Here every date is constructed from local year, month and day, and typed input follows the order the locale actually uses, asked of Intl rather than guessed.",
+    interaction:
+      "Arrows move a day, Page moves a month, Shift and Page moves a year, Home and End reach the ends of the week, Enter selects and Escape closes with focus returned. The grid has one tab stop with a roving cell, so the keyboard reaches the calendar and leaves it again cleanly. Month arithmetic clamps, so a month after 31 January is 28 February rather than spilling into March.",
+    dependencies: ["motion"],
+    props: [
+      { name: "value", type: "Date | null", desc: "Local calendar date; time is ignored." },
+      { name: "onChange", type: "(date: Date | null) => void", desc: "Null when cleared." },
+      { name: "min / max", type: "Date", desc: "Outside the range is disabled, not just rejected." },
+      { name: "isDisabled", type: "(date: Date) => boolean", desc: "Block individual days — weekends, holidays." },
+      { name: "weekStartsOn", type: "0 | 1", def: "1", desc: "Sunday or Monday." },
+    ],
+    usage: `<DatePicker
+  value={date}
+  onChange={setDate}
+  label="Ship date"
+  isDisabled={(d) => d.getDay() === 0}
+/>`,
+    stageHeight: 380,
+  },
+  {
+    slug: "context-menu",
+    title: "Context Menu",
+    category: "Interaction",
+    drop: "54",
+    tagline: "Opens at the pointer, flips rather than covering what you clicked.",
+    why: "A right-click menu that runs off the edge of the window is the usual outcome of positioning at the pointer and hoping. Clamping is the common fix and it is the wrong one: the menu then sits on top of the thing that was right-clicked. This flips back across the pointer instead, so the target stays visible. Submenus open on a short delay, which is what stops one flashing open as the pointer travels diagonally past the row.",
+    interaction:
+      "Arrows move and skip disabled rows, Right opens a submenu and Left closes it, Enter chooses, Escape dismisses, Home and End reach the ends. Typing a letter jumps to the next item starting with it, from the current position, so pressing it again cycles. Scrolling or resizing closes the menu rather than leaving it stranded where the content used to be.",
+    dependencies: ["motion"],
+    props: [
+      { name: "items", type: "MenuItem[]", desc: "label, icon, shortcut, disabled, danger, separator, nested items." },
+      { name: "children", type: "ReactNode", desc: "The area that responds to right-click." },
+    ],
+    usage: `<ContextMenu items={items}>
+  <FileTile {...file} />
+</ContextMenu>`,
+    stageHeight: 320,
+  },
+  {
+    slug: "avatar-cropper",
+    title: "Avatar Cropper",
+    category: "Interaction",
+    drop: "54",
+    tagline: "Frame it on screen, get exactly that out of the canvas.",
+    why: "Cropping is where avatar uploads usually stop being free. The hard part is not the circle, it is making the exported image match what was framed — most attempts re-derive the maths for export and end up a few pixels off, or let the picture pull away from the edge of the circle leaving a transparent wedge. Here the export is the on-screen transform multiplied by one scale factor, and the pan is clamped so the image always covers the crop.",
+    interaction:
+      "Drop or browse, then drag to reposition, wheel or the slider to zoom. The minimum zoom is whatever covers the circle, so there is no way to frame empty space. Arrow keys nudge, Shift nudges further, plus and minus zoom, and the crop area takes focus so none of it needs a pointer. Object URLs are revoked on replace and unmount, because each one pins a decoded bitmap until it is released.",
+    dependencies: [],
+    props: [
+      { name: "size", type: "number", def: "256", desc: "Edge of the exported square, in px." },
+      { name: "viewport", type: "number", def: "180", desc: "Diameter of the on-screen crop circle." },
+      { name: "maxBytes", type: "number", def: "8 MB", desc: "Rejected above this, with a message." },
+      { name: "onChange", type: "(r: { dataUrl, blob } | null) => void", desc: "Both forms; null when removed." },
+    ],
+    usage: `<AvatarCropper
+  size={256}
+  onChange={(r) => upload(r?.blob)}
+/>`,
+    stageHeight: 360,
   },
 ]
 

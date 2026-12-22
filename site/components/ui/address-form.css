@@ -1,0 +1,49 @@
+.rg-addr {
+  --rg-addr-muted: rgba(237, 237, 240, 0.62);
+
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.rg-addr__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rg-addr__label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--rg-addr-muted);
+}
+
+.rg-addr__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.rg-addr__postal { min-width: 0; }
+
+/* InputField caps itself at 360px, which leaves the text fields narrower
+   than the country select above them. Overridden here rather than in the
+   component, so nothing else that uses InputField changes. */
+.rg-addr .rg-inp { max-width: 100%; }
+
+/* City and postcode side by side stop fitting well before the form does. */
+@container (max-width: 360px) {
+  .rg-addr__row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 420px) {
+  .rg-addr__row { grid-template-columns: 1fr; }
+}
+
+[data-theme="light"] .rg-addr:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rg-addr-muted: rgba(18, 18, 22, 0.62);
+}
