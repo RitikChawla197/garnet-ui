@@ -1,0 +1,18 @@
+# Line endings are normalised to LF in the repository and in the working
+# tree. Without this, a Windows checkout rewrote 140 committed files from
+# LF to CRLF with no content change, which buried real edits in noise and
+# would conflict with anyone working on Linux or macOS.
+* text=auto eol=lf
+
+# Binary assets must never be touched by line-ending conversion.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.webp binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.pdf   binary

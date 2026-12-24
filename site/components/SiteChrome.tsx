@@ -1,25 +1,24 @@
-"use client"
-
 import * as React from "react"
-import { usePathname } from "next/navigation"
 import { GarnetNav } from "@/components/GarnetNav"
 
 /**
- * Site chrome — the hatched frame, shell and nav.
+ * Site chrome - the hatched frame, shell and nav.
  *
- * A template detail route (/templates/<slug>) is a full-page showcase: the
- * whole point is to see it exactly as it would look deployed, so it gets no
- * chrome at all. The /templates index is an ordinary site page and keeps it.
+ * This used to decide for itself whether to render, by reading
+ * usePathname and returning a bare fragment on a template showcase
+ * route. That produced a different element tree depending on the route,
+ * and with cacheComponents a prerender cannot know which one it will
+ * be - so Next deferred the whole subtree into a hidden div and swapped
+ * it in at hydration. React compared the two trees and reported a
+ * mismatch on every page of the site.
  *
- * usePathname resolves during SSR too, so the server and client agree and
- * this introduces no hydration mismatch.
+ * The decision is structural, not conditional: a route either sits
+ * under a layout that renders chrome or it does not. So the layouts own
+ * it now and this component just wraps. A template showcase route
+ * (/templates/<slug>) has no such layout above it and therefore gets no
+ * chrome, which is the same behaviour without the runtime branch.
  */
 export function SiteChrome({ children }: { children: React.ReactNode }) {
-  const path = usePathname() ?? ""
-  const isTemplateShowcase = /^\/templates\/[^/]+/.test(path)
-
-  if (isTemplateShowcase) return <>{children}</>
-
   return (
     <div className="gx-frame">
       <div className="gx-shell">

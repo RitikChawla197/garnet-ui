@@ -383,17 +383,17 @@ html.light .hero__pill-callout{color:#18181b;background:linear-gradient(180deg,#
 .bento__card:not(.bento__card--feature) .bento__fit{max-width:320px}
 .bento__card:not(.bento__card--feature) .rg-otp,.card .rg-otp{--ot-size:38px;--ot-gap:6px;--ot-radius:10px}
 .bento__card:not(.bento__card--feature) .rg-otp__char,.card .rg-otp__char{font-size:17px}
-.card .rg-fb{zoom:.72}
+.card .rg-fb,.rg-fbn{zoom:.72}
 .card .rg-org{zoom:.74}
 .card .rg-ilm{zoom:.84}
 .card .rg-bfs{zoom:.78}
 .card .rg-drp{zoom:.86}
-.card .demo-center:has(.rg-inp){zoom:.88;gap:8px}
+.card .demo-center:has(.rg-inp,.rg-adri){zoom:.88;gap:8px}
 .card .rg-pt{zoom:.86}
 .card .rg-hs{zoom:.88}
 .card .rg-cud{zoom:.92}
 .card .demo-center:has(.rg-tool){zoom:.72;gap:10px}
-.card .demo-center:has(.rg-tl){zoom:.79;gap:10px}
+.card .demo-center:has(.rg-tl,.rg-tfl){zoom:.79;gap:10px}
 .card .demo-center:has(.rg-gate){zoom:.88;gap:10px}
 .card .demo-center:has(.rg-perm){zoom:.88;gap:10px}
 .card .rg-rbb{zoom:.84}
@@ -811,17 +811,17 @@ html.light .canvas__icon-btn:hover{background:#fafafa;color:#18181b;border-color
 /* Expand container-based components to fill the fullscreen canvas rather than staying capped at 420-480px card widths */
 .canvas--full .canvas__inner :is(
   .rg-dg,.rg-knb,.rg-gnt,.rg-pvt,.rg-org,.rg-rte,.rg-pt,.rg-ppm,.rg-hs,.rg-ihs,
-  .rg-fc,.rg-fb,.rg-cud,.rg-mcs,.rg-rsi,.rg-evl,.rg-cbt,.rg-arr,.rg-lbw,.rg-pvh,
-  .rg-faq,.rg-bento,.rg-bfs,.rg-ilm,.rg-dwm,.rg-glb,.rg-acd,.rg-ccs,.rg-igp,
-  .rg-itr,.rg-ghv,.rg-mgc,.rg-scs,.rg-phs,.rg-sdi,.rg-plx,.rg-svs,.rg-set,
+  .rg-fc,.rg-fb,.rg-fbn,.rg-cud,.rg-mcs,.rg-rsi,.rg-evl,.rg-cbt,.rg-arr,.rg-lbw,.rg-pvh,
+  .rg-faq,.rg-faqs,.rg-bento,.rg-bfs,.rg-ilm,.rg-dwm,.rg-glb,.rg-acd,.rg-ccs,.rg-igp,
+  .rg-itr,.rg-ghv,.rg-mgc,.rg-scs,.rg-phs,.rg-sdi,.rg-plx,.rg-svs,.rg-set,.rg-sxt,
   .rg-flp,.rg-mpc,.rg-mso,.rg-mdg,.rg-scd,.rg-mlc,.rg-amw
 ){max-width:min(1040px,100%)}
 .canvas--full .canvas__inner :is(
-  .rg-acc,.rg-ag,.rg-audit,.rg-ca,.rg-cb,.rg-ccm,.rg-cmdp,.rg-conf,.rg-drl,.rg-drp,
-  .rg-fup,.rg-fw,.rg-inp,.rg-lvp,.rg-mdl,.rg-meter,.rg-ouf,.rg-perm,.rg-pii,
+  .rg-acc,.rg-ag,.rg-audit,.rg-ca,.rg-cb,.rg-cdb,.rg-ccm,.rg-cmdp,.rg-conf,.rg-drl,.rg-drp,
+  .rg-fup,.rg-fw,.rg-inp,.rg-adri,.rg-lvp,.rg-mdl,.rg-meter,.rg-ouf,.rg-perm,.rg-pii,
   .rg-policy,.rg-pw,.rg-qrl,.rg-rbb,.rg-roe,.rg-scmd,.rg-scm,.rg-sfd,.rg-shc,
-  .rg-skl,.rg-sld,.rg-spot,.rg-stp,.rg-tl,.rg-tool,.rg-tst,.rg-tv,.rg-car,.rg-ddm,
-  .rg-sig
+  .rg-skl,.rg-sld,.rg-spot,.rg-stp,.rg-tl,.rg-tfl,.rg-tool,.rg-tst,.rg-tv,.rg-car,.rg-ddm,
+  .rg-sig,.rg-sgp
 ){max-width:min(740px,100%)}
 .canvas--full .rg-amw{height:clamp(320px,50dvh,460px)}
 .canvas--full .canvas__inner .rg-sdh{max-width:min(820px,100%)}
@@ -833,7 +833,7 @@ html.light .canvas__icon-btn:hover{background:#fafafa;color:#18181b;border-color
 .canvas--full .rg-phs__panel{width:clamp(240px,28vw,340px);padding:20px 22px}
 .canvas--full .rg-glb{max-width:min(620px,74dvh)}
 .canvas--full .rg-ccs__pane{font-size:13px;padding:18px 20px}
-.canvas--full .rg-set__detail{min-height:clamp(240px,38dvh,420px);padding:22px 24px}
+.canvas--full .rg-sxt__detail{min-height:clamp(240px,38dvh,420px);padding:22px 24px}
 .canvas__source{background:var(--code-bg);max-height:440px;overflow:auto}
 .canvas__source pre{margin:0;padding:16px 18px}
 .canvas__source code{font-family:var(--mono);font-size:12px;line-height:1.65;color:var(--code-fg);white-space:pre}
@@ -1186,19 +1186,19 @@ html.light .catalog__tab .tab__pill{background:#ffffff;
 :root .rg-bento{--bt-accent:var(--accent);--bt-accent-hi:var(--accent-hi)}
 :root .rg-tw{--tw-accent:var(--accent)}
 :root .rg-fc{--fc-accent:var(--accent)}
-:root .rg-fb{--fb-accent:var(--accent)}
+:root .rg-fb,.rg-fbn{--fb-accent:var(--accent)}
 :root .rg-dg{--dg-accent:var(--accent)}
 :root .rg-btn{--bn-accent:var(--accent)}
 :root .rg-drp{--drp-accent:var(--accent)}
 :root .rg-tv{--tv-accent:var(--accent)}
-:root .rg-cb{--cb-accent:var(--accent)}
+:root .rg-cb,.rg-cdb{--cb-accent:var(--accent)}
 :root .rg-cmdp{--cmdp-accent:var(--accent)}
 :root .rg-fup{--fup-accent:var(--accent)}
 :root .rg-fw{--fw-accent:var(--accent)}
 :root .rg-pt{--pt-accent:var(--accent)}
 :root .rg-hs{--hs-accent:var(--accent)}
-:root .rg-faq{--faq-accent:var(--accent)}
-:root .rg-inp{--inp-accent:var(--accent)}
+:root .rg-faq,.rg-faqs{--faq-accent:var(--accent)}
+:root .rg-inp,.rg-adri{--inp-accent:var(--accent)}
 :root .rg-mdl{--mdl-accent:var(--accent)}
 :root .rg-tst{--tst-accent:var(--accent)}
 :root .rg-acc{--acc-accent:var(--accent)}
@@ -1388,7 +1388,7 @@ html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-tv__check{box-shadow:inse
 html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-tv__sel-pill{color:var(--tv-accent)}
 
 /* ---- light theme for drop 13 core ui workflows ---- */
-html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cb{
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cb,.rg-cdb{
   --cb-shell:#ffffff; --cb-recess:#f4f4f9; --cb-raise:#f4f4f9; --cb-fg:#18181b; --cb-muted:#6c6b78;
   --cb-shadow:0 0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
 html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-cb__chip{box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
@@ -1439,7 +1439,7 @@ html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-hs__aside,
 html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-hs__btn--ghost{box-shadow:inset 0 0 0 1px rgba(0,0,0,.07)}
 
 /* ---- light theme for drop 17 marketing & core components ---- */
-html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-faq{
+html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-faq,.rg-faqs{
   --faq-shell:#ffffff; --faq-recess:#f4f4f9; --faq-raise:#ffffff; --faq-fg:#18181b; --faq-muted:#6c6b78;
   --faq-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.05),0 8px 20px -8px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.95)}
 html.light :is(.hstage,.canvas__stage,.comp__demo) .rg-faq__search,

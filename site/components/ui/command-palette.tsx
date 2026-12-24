@@ -168,6 +168,7 @@ export function CommandPalette({
           className="rg-cmdp__input"
           value={query}
           placeholder={placeholder}
+          aria-label={placeholder}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={onInputKeyDown}
         />

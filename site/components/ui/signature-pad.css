@@ -1,4 +1,4 @@
-.rg-sig {
+.rg-sgp {
   --rg-sg-bg: rgba(255, 255, 255, 0.025);
   --rg-sg-border: rgba(255, 255, 255, 0.12);
   --rg-sg-fg: rgba(237, 237, 240, 0.95);
@@ -14,18 +14,18 @@
   font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
 }
 
-.rg-sig[data-disabled] { opacity: 0.55; }
+.rg-sgp[data-disabled] { opacity: 0.55; }
 
-.rg-sig__head {
+.rg-sgp__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-.rg-sig__label { font-size: 12px; font-weight: 500; color: var(--rg-sg-muted); }
+.rg-sgp__label { font-size: 12px; font-weight: 500; color: var(--rg-sg-muted); }
 
-.rg-sig__modes {
+.rg-sgp__modes {
   display: inline-flex;
   padding: 2px;
   gap: 2px;
@@ -33,7 +33,7 @@
   border-radius: 8px;
 }
 
-.rg-sig__mode {
+.rg-sgp__mode {
   padding: 3px 10px;
   border: 0;
   border-radius: 6px;
@@ -45,14 +45,14 @@
   transition: color 0.14s ease, background-color 0.14s ease;
 }
 
-.rg-sig__mode[aria-pressed="true"] {
+.rg-sgp__mode[aria-pressed="true"] {
   background: rgba(255, 255, 255, 0.09);
   color: var(--rg-sg-fg);
 }
 
-.rg-sig__mode:focus-visible { outline: 2px solid var(--rg-sg-accent); outline-offset: 1px; }
+.rg-sgp__mode:focus-visible { outline: 2px solid var(--rg-sg-accent); outline-offset: 1px; }
 
-.rg-sig__pad {
+.rg-sgp__pad {
   position: relative;
   border: 1px solid var(--rg-sg-border);
   border-radius: 11px;
@@ -60,16 +60,16 @@
   overflow: hidden;
 }
 
-.rg-sig__canvas {
+.rg-sgp__canvas {
   display: block;
   width: 100%;
   height: 100%;
   cursor: crosshair;
 }
 
-.rg-sig[data-disabled] .rg-sig__canvas { cursor: not-allowed; }
+.rg-sgp[data-disabled] .rg-sgp__canvas { cursor: not-allowed; }
 
-.rg-sig__ghost {
+.rg-sgp__ghost {
   position: absolute;
   inset: 0;
   display: grid;
@@ -82,7 +82,7 @@
 }
 
 /* The baseline people expect to sign on. */
-.rg-sig__rule {
+.rg-sgp__rule {
   position: absolute;
   left: 22px;
   right: 22px;
@@ -92,9 +92,9 @@
   pointer-events: none;
 }
 
-.rg-sig__actions { display: flex; align-items: center; gap: 8px; }
+.rg-sgp__actions { display: flex; align-items: center; gap: 8px; }
 
-.rg-sig__btn {
+.rg-sgp__btn {
   padding: 5px 11px;
   border: 1px solid var(--rg-sg-border);
   border-radius: 7px;
@@ -106,11 +106,11 @@
   transition: color 0.14s ease, border-color 0.14s ease;
 }
 
-.rg-sig__btn:hover:not(:disabled) { color: var(--rg-sg-fg); border-color: rgba(255, 255, 255, 0.24); }
-.rg-sig__btn:focus-visible { outline: 2px solid var(--rg-sg-accent); outline-offset: 1px; }
-.rg-sig__btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.rg-sgp__btn:hover:not(:disabled) { color: var(--rg-sg-fg); border-color: rgba(255, 255, 255, 0.24); }
+.rg-sgp__btn:focus-visible { outline: 2px solid var(--rg-sg-accent); outline-offset: 1px; }
+.rg-sgp__btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-.rg-sig__count {
+.rg-sgp__count {
   margin-left: auto;
   font-size: 11px;
   color: var(--rg-sg-faint);
@@ -118,9 +118,9 @@
 }
 
 /* --- typed fallback --- */
-.rg-sig__typed { display: flex; flex-direction: column; gap: 8px; }
+.rg-sgp__typed { display: flex; flex-direction: column; gap: 8px; }
 
-.rg-sig__type-input {
+.rg-sgp__type-input {
   height: 38px;
   padding: 0 11px;
   border: 1px solid var(--rg-sg-border);
@@ -132,14 +132,14 @@
   outline: none;
 }
 
-.rg-sig__type-input::placeholder { color: var(--rg-sg-muted); }
+.rg-sgp__type-input::placeholder { color: var(--rg-sg-muted); }
 
-.rg-sig__type-input:focus-visible {
+.rg-sgp__type-input:focus-visible {
   border-color: var(--rg-sg-accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--rg-sg-accent) 18%, transparent);
 }
 
-.rg-sig__preview {
+.rg-sgp__preview {
   margin: 0;
   padding: 14px 18px 18px;
   border: 1px solid var(--rg-sg-border);
@@ -156,7 +156,7 @@
   white-space: nowrap;
 }
 
-[data-theme="light"] .rg-sig:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+[data-theme="light"] .rg-sgp:not(.dark *):not(.card__stage *):not(.bento__stage *) {
   --rg-sg-bg: rgba(10, 10, 12, 0.015);
   --rg-sg-border: rgba(10, 10, 12, 0.14);
   --rg-sg-fg: rgba(18, 18, 22, 0.94);
@@ -164,6 +164,6 @@
   --rg-sg-faint: rgba(18, 18, 22, 0.32);
 }
 
-[data-theme="light"] .rg-sig:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-sig__mode[aria-pressed="true"] {
+[data-theme="light"] .rg-sgp:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-sgp__mode[aria-pressed="true"] {
   background: rgba(10, 10, 12, 0.07);
 }

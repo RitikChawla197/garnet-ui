@@ -149,6 +149,7 @@ export function SlashCommand({
           className="rg-scmd__input"
           value={text}
           placeholder={placeholder}
+          aria-label={placeholder}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={handleKeyDown}
         />

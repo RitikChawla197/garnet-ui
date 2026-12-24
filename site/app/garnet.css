@@ -782,7 +782,7 @@ html .gx-shell .catalog__tab[aria-selected="true"] .catalog__tab-count {
    these mirror those rules for the plate so nothing runs past the edge. */
 .gx-plate__fit .rg-otp { --ot-size: 34px; --ot-gap: 5px; --ot-radius: 9px; }
 .gx-plate__fit .rg-otp__char { font-size: 15px; }
-.gx-plate__fit .rg-fb { zoom: 0.72; }
+.gx-plate__fit .rg-fb,.rg-fbn { zoom: 0.72; }
 .gx-plate__fit .rg-org { zoom: 0.74; }
 .gx-plate__fit .rg-ilm { zoom: 0.84; }
 .gx-plate__fit .rg-bfs { zoom: 0.78; }
@@ -792,9 +792,9 @@ html .gx-shell .catalog__tab[aria-selected="true"] .catalog__tab-count {
 .gx-plate__fit .rg-cud { zoom: 0.92; }
 .gx-plate__fit .rg-rbb { zoom: 0.84; }
 .gx-plate__fit .rg-ccm { zoom: 0.80; }
-.gx-plate__fit .demo-center:has(.rg-inp) { zoom: 0.88; gap: 8px; }
+.gx-plate__fit .demo-center:has(.rg-inp,.rg-adri) { zoom: 0.88; gap: 8px; }
 .gx-plate__fit .demo-center:has(.rg-tool) { zoom: 0.68; gap: 9px; }
-.gx-plate__fit .demo-center:has(.rg-tl) { zoom: 0.74; gap: 9px; }
+.gx-plate__fit .demo-center:has(.rg-tl,.rg-tfl) { zoom: 0.74; gap: 9px; }
 .gx-plate__fit .demo-center:has(.rg-reason) { zoom: 0.86; gap: 9px; }
 .gx-plate__fit .demo-center:has(.rg-gate) { zoom: 0.86; gap: 9px; }
 .gx-plate__fit .demo-center:has(.rg-perm) { zoom: 0.86; gap: 9px; }

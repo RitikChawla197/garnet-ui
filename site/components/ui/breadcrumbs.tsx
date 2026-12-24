@@ -91,24 +91,24 @@ export function Breadcrumbs({
 
   function crumbNode(c: Crumb, last: boolean, key: React.Key) {
     const content = last ? (
-      <span className="rg-bc__current" aria-current="page">
+      <span className="rg-bcr__current" aria-current="page">
         {c.label}
       </span>
     ) : c.href ? (
-      <a className="rg-bc__link" href={c.href}>
+      <a className="rg-bcr__link" href={c.href}>
         {c.label}
       </a>
     ) : (
-      <button type="button" className="rg-bc__link" onClick={c.onSelect}>
+      <button type="button" className="rg-bcr__link" onClick={c.onSelect}>
         {c.label}
       </button>
     )
 
     return (
-      <li key={key} className="rg-bc__item">
+      <li key={key} className="rg-bcr__item">
         {content}
         {last ? null : (
-          <span className="rg-bc__sep" aria-hidden="true">
+          <span className="rg-bcr__sep" aria-hidden="true">
             {separator}
           </span>
         )}
@@ -117,18 +117,18 @@ export function Breadcrumbs({
   }
 
   return (
-    <nav ref={rootRef} className={["rg-bc", className].filter(Boolean).join(" ")} aria-label={ariaLabel}>
+    <nav ref={rootRef} className={["rg-bcr", className].filter(Boolean).join(" ")} aria-label={ariaLabel}>
       {/* Measuring copy: never shown, never read out. */}
-      <ul ref={ghostRef} className="rg-bc__ghost" aria-hidden="true">
+      <ul ref={ghostRef} className="rg-bcr__ghost" aria-hidden="true">
         {items.map((c, i) => (
-          <li key={`g${i}`} className="rg-bc__item">
-            <span className="rg-bc__link">{c.label}</span>
-            {i < items.length - 1 ? <span className="rg-bc__sep">{separator}</span> : null}
+          <li key={`g${i}`} className="rg-bcr__item">
+            <span className="rg-bcr__link">{c.label}</span>
+            {i < items.length - 1 ? <span className="rg-bcr__sep">{separator}</span> : null}
           </li>
         ))}
       </ul>
 
-      <ol className="rg-bc__list">
+      <ol className="rg-bcr__list">
         {shown.map((c, i) => {
           const isFirst = i === 0
           const last = i === shown.length - 1
@@ -136,24 +136,24 @@ export function Breadcrumbs({
             <React.Fragment key={c.label + i}>
               {crumbNode(c, last, c.label + i)}
               {isFirst && hidden > 0 ? (
-                <li className="rg-bc__item rg-bc__folded">
+                <li className="rg-bcr__item rg-bcr__folded">
                   <button
                     type="button"
-                    className="rg-bc__more"
+                    className="rg-bcr__more"
                     aria-expanded={open}
                     aria-label={`Show ${hidden} hidden ${hidden === 1 ? "level" : "levels"}`}
                     onClick={() => setOpen((o) => !o)}
                   >
                     …
                   </button>
-                  <span className="rg-bc__sep" aria-hidden="true">
+                  <span className="rg-bcr__sep" aria-hidden="true">
                     {separator}
                   </span>
 
                   <AnimatePresence>
                     {open ? (
                       <motion.ul
-                        className="rg-bc__menu"
+                        className="rg-bcr__menu"
                         initial={reduce ? false : { opacity: 0, y: -4 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}

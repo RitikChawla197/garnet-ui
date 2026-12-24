@@ -1,5 +1,5 @@
 /* shared-element-transition — card-to-detail layoutId morph with full-viewport portal overlay. */
-.rg-set {
+.rg-sxt {
   --set-shell: #141416;
   --set-recess: #0d0d10;
   --set-raise: #242429;
@@ -21,12 +21,12 @@
   font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-.rg-set__grid {
+.rg-sxt__grid {
   display: grid;
   gap: 8px;
 }
 
-.rg-set__card {
+.rg-sxt__card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -43,16 +43,16 @@
   transition: background 0.16s ease;
 }
 
-.rg-set__card:hover {
+.rg-sxt__card:hover {
   background: #1b1b1f;
 }
 
-.rg-set__card:focus-visible {
+.rg-sxt__card:focus-visible {
   outline: 2px solid var(--set-accent);
   outline-offset: 1px;
 }
 
-.rg-set__card-top {
+.rg-sxt__card-top {
   width: 100%;
   display: flex;
   align-items: center;
@@ -60,7 +60,7 @@
   gap: 6px;
 }
 
-.rg-set__tag {
+.rg-sxt__tag {
   font-size: 10px;
   font-weight: 600;
   color: var(--set-accent);
@@ -69,27 +69,27 @@
   border-radius: 999px;
 }
 
-.rg-set__metric {
+.rg-sxt__metric {
   font-family: var(--mono, ui-monospace, monospace);
   font-size: 10.5px;
   color: var(--set-muted);
   font-variant-numeric: tabular-nums;
 }
 
-.rg-set__title {
+.rg-sxt__title {
   font-size: 13px;
   font-weight: 620;
   letter-spacing: -0.02em;
   color: var(--set-fg);
 }
 
-.rg-set__sub {
+.rg-sxt__sub {
   font-size: 11.5px;
   color: var(--set-muted);
   line-height: 1.35;
 }
 
-.rg-set__overlay {
+.rg-sxt__overlay {
   --set-shell: #16161a;
   --set-recess: #0f0f12;
   --set-raise: #242429;
@@ -108,7 +108,7 @@
   font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-.rg-set__overlay[data-contained="on"] {
+.rg-sxt__overlay[data-contained="on"] {
   position: absolute;
   inset: 10px;
   z-index: 10;
@@ -120,7 +120,7 @@
   justify-content: stretch;
 }
 
-.rg-set__detail {
+.rg-sxt__detail {
   width: 100%;
   max-width: 540px;
   display: flex;
@@ -136,27 +136,27 @@
     0 24px 60px -16px rgba(0, 0, 0, 0.85);
 }
 
-.rg-set__detail[data-contained="on"] {
+.rg-sxt__detail[data-contained="on"] {
   max-width: none;
   justify-content: space-between;
   gap: 8px;
   padding: 14px 16px;
 }
 
-.rg-set__detail-head {
+.rg-sxt__detail-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
-.rg-set__detail-badges {
+.rg-sxt__detail-badges {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
-.rg-set__close {
+.rg-sxt__close {
   width: 28px;
   height: 28px;
   display: inline-grid;
@@ -169,12 +169,12 @@
   cursor: pointer;
 }
 
-.rg-set__close:focus-visible {
+.rg-sxt__close:focus-visible {
   outline: 2px solid var(--set-accent);
   outline-offset: 2px;
 }
 
-.rg-set__detail-title {
+.rg-sxt__detail-title {
   margin: 0;
   font-size: 18px;
   font-weight: 650;
@@ -182,33 +182,33 @@
   color: var(--set-fg);
 }
 
-.rg-set__detail-body {
+.rg-sxt__detail-body {
   margin: 0;
   font-size: 13.5px;
   line-height: 1.55;
   color: var(--set-muted);
 }
 
-.rg-set__specs {
+.rg-sxt__specs {
   margin: 2px 0 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 
-.rg-set__spec {
+.rg-sxt__spec {
   padding: 10px 12px;
   border-radius: 10px;
   background: var(--set-recess);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
-.rg-set__spec dt {
+.rg-sxt__spec dt {
   font-size: 11px;
   color: var(--set-muted);
 }
 
-.rg-set__spec dd {
+.rg-sxt__spec dd {
   margin: 3px 0 0;
   font-family: var(--mono, ui-monospace, monospace);
   font-size: 13px;
@@ -217,8 +217,8 @@
 }
 
 /* Light theme support */
-.light .rg-set:not(.dark *),
-[data-theme="light"] .rg-set:not(.dark *) {
+.light .rg-sxt:not(.dark *),
+[data-theme="light"] .rg-sxt:not(.dark *) {
   --set-shell: #ffffff;
   --set-recess: #f4f4f5;
   --set-raise: #e4e4e7;
@@ -228,13 +228,13 @@
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07);
 }
 
-.light .rg-set:not(.dark *) .rg-set__card:hover,
-[data-theme="light"] .rg-set:not(.dark *) .rg-set__card:hover {
+.light .rg-sxt:not(.dark *) .rg-sxt__card:hover,
+[data-theme="light"] .rg-sxt:not(.dark *) .rg-sxt__card:hover {
   background: #fafafa;
 }
 
-html.light .rg-set__overlay:not(.dark *),
-[data-theme="light"] .rg-set__overlay:not(.dark *) {
+html.light .rg-sxt__overlay:not(.dark *),
+[data-theme="light"] .rg-sxt__overlay:not(.dark *) {
   --set-shell: #ffffff;
   --set-recess: #f4f4f5;
   --set-raise: #e4e4e7;
@@ -243,12 +243,12 @@ html.light .rg-set__overlay:not(.dark *),
   background: rgba(9, 9, 11, 0.34);
 }
 
-html.light .rg-set__overlay:not(.dark *) .rg-set__detail,
-[data-theme="light"] .rg-set__overlay:not(.dark *) .rg-set__detail {
+html.light .rg-sxt__overlay:not(.dark *) .rg-sxt__detail,
+[data-theme="light"] .rg-sxt__overlay:not(.dark *) .rg-sxt__detail {
   box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.07);
 }
 
-html.light .rg-set__overlay:not(.dark *) .rg-set__spec,
-[data-theme="light"] .rg-set__overlay:not(.dark *) .rg-set__spec {
+html.light .rg-sxt__overlay:not(.dark *) .rg-sxt__spec,
+[data-theme="light"] .rg-sxt__overlay:not(.dark *) .rg-sxt__spec {
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.065);
 }

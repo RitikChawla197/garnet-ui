@@ -40,13 +40,13 @@ export function TestimonialGrid({
 }: TestimonialGridProps) {
   const reduce = useReducedMotion()
   return (
-    <section className={["rg-tg", className].filter(Boolean).join(" ")}>
-      <h2 className="rg-tg__title">{title}</h2>
-      <div className="rg-tg__grid">
+    <section className={["rg-tmg", className].filter(Boolean).join(" ")}>
+      <h2 className="rg-tmg__title">{title}</h2>
+      <div className="rg-tmg__grid">
         {items.map((t, i) => (
           <motion.figure
             key={t.quote}
-            className="rg-tg__card"
+            className="rg-tmg__card"
             initial={reduce ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25, margin: "0px 0px 8% 0px" }}
@@ -57,8 +57,8 @@ export function TestimonialGrid({
                 so only if the elements admit it. */}
             <blockquote>{t.quote}</blockquote>
             <figcaption>
-              <span className="rg-tg__role">{t.role}</span>
-              {t.org ? <span className="rg-tg__org">{t.org}</span> : null}
+              <span className="rg-tmg__role">{t.role}</span>
+              {t.org ? <span className="rg-tmg__org">{t.org}</span> : null}
             </figcaption>
           </motion.figure>
         ))}

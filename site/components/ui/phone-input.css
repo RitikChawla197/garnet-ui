@@ -20,7 +20,7 @@
 /* The country control is a Select; it only needs to carry a code and a
    dial prefix, so it is pinned narrow instead of sharing the row evenly. */
 .rg-phone__country { flex: 0 0 112px; }
-.rg-phone__country .rg-sel__trigger { width: 100%; height: 38px; }
+.rg-phone__country .rg-phn__trigger { width: 100%; height: 38px; }
 
 .rg-phone__input {
   flex: 1 1 auto;

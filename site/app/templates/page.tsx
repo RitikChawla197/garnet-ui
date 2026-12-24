@@ -3,6 +3,7 @@ import { TemplateCard } from "@/components/TemplateCard"
 import { GarnetFooter } from "@/components/GarnetFooter"
 import { TEMPLATES } from "@/content/templates"
 import { ENTRIES } from "@/content/catalogue"
+import { SiteChrome } from "@/components/SiteChrome"
 
 export const metadata: Metadata = {
   title: "Templates — Garnet UI",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
     "Full pages assembled from Garnet components. Install one with the shadcn CLI and own every file.",
 }
 
-export default function TemplatesIndex() {
+function TemplatesIndexContent() {
   return (
     <>
       <main className="catalog">
@@ -40,5 +41,13 @@ export default function TemplatesIndex() {
       </main>
       <GarnetFooter />
     </>
+  )
+}
+
+export default function TemplatesIndex() {
+  return (
+    <SiteChrome>
+      <TemplatesIndexContent />
+    </SiteChrome>
   )
 }

@@ -47,12 +47,12 @@ export function CodeBlock({
   }, [code, maxHeight])
 
   return (
-    <figure className={["rg-cb", className].filter(Boolean).join(" ")} data-numbered={showLineNumbers || undefined}>
-      <div className="rg-cb__bar">
-        <span className="rg-cb__name">{filename ?? language}</span>
+    <figure className={["rg-cdb", className].filter(Boolean).join(" ")} data-numbered={showLineNumbers || undefined}>
+      <div className="rg-cdb__bar">
+        <span className="rg-cdb__name">{filename ?? language}</span>
         <button
           type="button"
-          className="rg-cb__copy"
+          className="rg-cdb__copy"
           onClick={() => copy(code)}
           /* The label changes, so it is read on press rather than the
              user having to go looking for a toast somewhere else. */
@@ -74,7 +74,7 @@ export function CodeBlock({
 
       <pre
         ref={preRef}
-        className="rg-cb__pre"
+        className="rg-cdb__pre"
         style={{ maxHeight }}
         tabIndex={scrolls ? 0 : undefined}
         role={scrolls ? "region" : undefined}
@@ -82,7 +82,7 @@ export function CodeBlock({
       >
         <code className={`language-${language}`}>
           {lines.map((line, i) => (
-            <span key={i} className="rg-cb__line" data-marked={marked.has(i + 1) || undefined}>
+            <span key={i} className="rg-cdb__line" data-marked={marked.has(i + 1) || undefined}>
               {/*
                 The number is drawn by CSS from a counter, not written into
                 the markup. A number inside a span is part of the text, so

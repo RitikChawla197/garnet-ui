@@ -101,7 +101,7 @@ export function SharedElementTransition({
       {activeItem ? (
         <motion.div
           key={activeItem.id}
-          className="rg-set__overlay"
+          className="rg-sxt__overlay"
           data-contained={contained ? "on" : undefined}
           initial={reduced ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -115,17 +115,17 @@ export function SharedElementTransition({
             aria-label={activeItem.title}
             layoutId={reduced ? undefined : `${instanceId}-card-${activeItem.id}`}
             transition={layoutTransition}
-            className="rg-set__detail"
+            className="rg-sxt__detail"
             data-contained={contained ? "on" : undefined}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="rg-set__detail-head">
-              <div className="rg-set__detail-badges">
+            <div className="rg-sxt__detail-head">
+              <div className="rg-sxt__detail-badges">
                 {activeItem.tag ? (
                   <motion.span
                     layoutId={reduced ? undefined : `${instanceId}-tag-${activeItem.id}`}
                     transition={layoutTransition}
-                    className="rg-set__tag"
+                    className="rg-sxt__tag"
                   >
                     {activeItem.tag}
                   </motion.span>
@@ -134,7 +134,7 @@ export function SharedElementTransition({
                   <motion.span
                     layoutId={reduced ? undefined : `${instanceId}-metric-${activeItem.id}`}
                     transition={layoutTransition}
-                    className="rg-set__metric"
+                    className="rg-sxt__metric"
                   >
                     {activeItem.metric}
                   </motion.span>
@@ -143,7 +143,7 @@ export function SharedElementTransition({
               <motion.button
                 type="button"
                 aria-label="Close detail view"
-                className="rg-set__close"
+                className="rg-sxt__close"
                 whileTap={reduced ? undefined : { scale: 0.92 }}
                 transition={PRESS_SPRING}
                 onClick={() => select(null)}
@@ -158,13 +158,13 @@ export function SharedElementTransition({
             <motion.h3
               layoutId={reduced ? undefined : `${instanceId}-title-${activeItem.id}`}
               transition={layoutTransition}
-              className="rg-set__detail-title"
+              className="rg-sxt__detail-title"
             >
               {activeItem.title}
             </motion.h3>
 
             <motion.p
-              className="rg-set__detail-body"
+              className="rg-sxt__detail-body"
               initial={reduced ? false : { opacity: 0, y: 6, filter: "blur(4px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               exit={reduced ? undefined : { opacity: 0, y: -4, filter: "blur(4px)" }}
@@ -175,13 +175,13 @@ export function SharedElementTransition({
 
             {activeItem.specs?.length ? (
               <motion.dl
-                className="rg-set__specs"
+                className="rg-sxt__specs"
                 initial={reduced ? false : { opacity: 0, y: 6, filter: "blur(4px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={reduced ? INSTANT : { duration: 0.22, delay: 0.1 }}
               >
                 {activeItem.specs.map((spec) => (
-                  <div key={spec.label} className="rg-set__spec">
+                  <div key={spec.label} className="rg-sxt__spec">
                     <dt>{spec.label}</dt>
                     <dd>{spec.value}</dd>
                   </div>
@@ -195,10 +195,10 @@ export function SharedElementTransition({
   )
 
   return (
-    <LayoutGroup id={`rg-set-${instanceId}`}>
-      <div className={`rg-set ${className}`.trim()} data-open={activeItem ? "on" : undefined}>
+    <LayoutGroup id={`rg-sxt-${instanceId}`}>
+      <div className={`rg-sxt ${className}`.trim()} data-open={activeItem ? "on" : undefined}>
         <div
-          className="rg-set__grid"
+          className="rg-sxt__grid"
           style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
           aria-hidden={Boolean(activeItem)}
         >
@@ -214,17 +214,17 @@ export function SharedElementTransition({
                 layoutId={reduced ? undefined : `${instanceId}-card-${item.id}`}
                 transition={layoutTransition}
                 whileTap={reduced ? undefined : { scale: 0.97 }}
-                className="rg-set__card"
+                className="rg-sxt__card"
                 tabIndex={activeItem ? -1 : 0}
                 onClick={() => select(item.id)}
                 style={{ opacity: isSelected ? 0 : 1 }}
               >
-                <div className="rg-set__card-top">
+                <div className="rg-sxt__card-top">
                   {item.tag ? (
                     <motion.span
                       layoutId={reduced ? undefined : `${instanceId}-tag-${item.id}`}
                       transition={layoutTransition}
-                      className="rg-set__tag"
+                      className="rg-sxt__tag"
                     >
                       {item.tag}
                     </motion.span>
@@ -233,7 +233,7 @@ export function SharedElementTransition({
                     <motion.span
                       layoutId={reduced ? undefined : `${instanceId}-metric-${item.id}`}
                       transition={layoutTransition}
-                      className="rg-set__metric"
+                      className="rg-sxt__metric"
                     >
                       {item.metric}
                     </motion.span>
@@ -242,11 +242,11 @@ export function SharedElementTransition({
                 <motion.span
                   layoutId={reduced ? undefined : `${instanceId}-title-${item.id}`}
                   transition={layoutTransition}
-                  className="rg-set__title"
+                  className="rg-sxt__title"
                 >
                   {item.title}
                 </motion.span>
-                <span className="rg-set__sub">{item.subtitle}</span>
+                <span className="rg-sxt__sub">{item.subtitle}</span>
               </motion.button>
             )
           })}

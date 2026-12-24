@@ -12,6 +12,7 @@ import { CHARTS } from "@/content/charts"
 import { SHELF } from "@/content/utils"
 import { ILLUSTRATIONS } from "@/content/illustrations"
 import { BACKGROUNDS } from "@/content/backgrounds"
+import { SiteChrome } from "@/components/SiteChrome"
 
 const SHELVES = [
   { href: "/blocks", name: "Blocks", count: BLOCKS.length, blurb: "The missing middle: a pricing table, a hero, a sign-in card." },
@@ -74,7 +75,7 @@ const NOTES = [
   },
 ]
 
-export default function Home() {
+function HomeContent() {
   const featured = FEATURED.map((s) => ENTRIES.find((e) => e.slug === s)).filter(
     (e): e is NonNullable<typeof e> => Boolean(e),
   )
@@ -212,5 +213,13 @@ export default function Home() {
 
       <GarnetFooter />
     </>
+  )
+}
+
+export default function Home() {
+  return (
+    <SiteChrome>
+      <HomeContent />
+    </SiteChrome>
   )
 }

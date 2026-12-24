@@ -210,6 +210,7 @@ export function Combobox({
             aria-autocomplete="list"
             value={query}
             placeholder={selected.length === 0 || (multiple && selected.length > 0) ? placeholder : ""}
+            aria-label={placeholder}
             onFocus={() => setOpen(true)}
             onChange={(e) => {
               setQuery(e.target.value)

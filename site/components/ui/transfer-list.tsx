@@ -125,15 +125,15 @@ export function TransferList({
     const list = shown(side)
     const title = side === "left" ? titles[0] : titles[1]
     return (
-      <div className="rg-tl__pane">
-        <div className="rg-tl__head">
-          <span className="rg-tl__title">{title}</span>
-          <span className="rg-tl__count">{sides[side].length}</span>
+      <div className="rg-tfl__pane">
+        <div className="rg-tfl__head">
+          <span className="rg-tfl__title">{title}</span>
+          <span className="rg-tfl__count">{sides[side].length}</span>
         </div>
 
         {searchable ? (
           <input
-            className="rg-tl__search"
+            className="rg-tfl__search"
             type="text"
             autoComplete="off"
             placeholder="Filter"
@@ -145,7 +145,7 @@ export function TransferList({
         ) : null}
 
         <ul
-          className="rg-tl__list"
+          className="rg-tfl__list"
           role="listbox"
           aria-multiselectable="true"
           aria-label={title}
@@ -181,7 +181,7 @@ export function TransferList({
           }}
         >
           {list.length === 0 ? (
-            <li className="rg-tl__none">{query[side] ? "No matches" : "Nothing here"}</li>
+            <li className="rg-tfl__none">{query[side] ? "No matches" : "Nothing here"}</li>
           ) : (
             list.map((item) => (
               <li
@@ -189,15 +189,15 @@ export function TransferList({
                 role="option"
                 aria-selected={marked[side].has(item.id)}
                 aria-disabled={item.disabled || undefined}
-                className="rg-tl__item"
+                className="rg-tfl__item"
                 data-on={marked[side].has(item.id) ? "" : undefined}
                 tabIndex={
                   item.disabled ? -1 : marked[side].has(item.id) || list.indexOf(item) === 0 ? 0 : -1
                 }
                 onClick={(e) => click(side, item, e)}
               >
-                <span className="rg-tl__label">{item.label}</span>
-                {item.meta ? <span className="rg-tl__meta">{item.meta}</span> : null}
+                <span className="rg-tfl__label">{item.label}</span>
+                {item.meta ? <span className="rg-tfl__meta">{item.meta}</span> : null}
               </li>
             ))
           )}
@@ -210,10 +210,10 @@ export function TransferList({
   const canLeft = marked.right.size > 0
 
   return (
-    <div className={["rg-tl", className].filter(Boolean).join(" ")} data-disabled={disabled || undefined}>
+    <div className={["rg-tfl", className].filter(Boolean).join(" ")} data-disabled={disabled || undefined}>
       {pane("left")}
 
-      <div className="rg-tl__controls">
+      <div className="rg-tfl__controls">
         <button type="button" disabled={disabled || sides.left.length === 0} aria-label={`Move all to ${titles[1]}`} onClick={() => move("right", true)}>
           <svg viewBox="0 0 16 16"><path d="M3 4l4 4-4 4M9 4l4 4-4 4" /></svg>
         </button>

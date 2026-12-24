@@ -1,4 +1,4 @@
-.rg-faq {
+.rg-faqs {
   --rg-f-accent: var(--accent, #be123c);
   --rg-f-fg: var(--fg, #ededf0);
   --rg-f-muted: var(--muted, #8a8a96);
@@ -12,16 +12,26 @@
   font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
   color: var(--rg-f-fg);
 }
-.rg-faq__title {
+.rg-faqs__title {
   margin: 0 0 32px;
   font-size: clamp(1.7rem, 3.4vw, 2.3rem);
   font-weight: 680;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
-.rg-faq__row { border-bottom: 1px solid var(--rg-f-line); }
-.rg-faq__row h3 { margin: 0; font-size: inherit; font-weight: inherit; }
-.rg-faq__row button {
+/* Was relying on the rg-faq__list rule in faq-accordion, which only applied
+   because both components used the same class name and the accordion's
+   stylesheet happened to be loaded alongside. Installed on its own this
+   list had no styling at all. */
+.rg-faqs__list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rg-faqs__row { border-bottom: 1px solid var(--rg-f-line); }
+.rg-faqs__row h3 { margin: 0; font-size: inherit; font-weight: inherit; }
+.rg-faqs__row button {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -40,14 +50,14 @@
   text-align: left;
   cursor: pointer;
 }
-.rg-faq__row button:hover { color: var(--rg-f-accent); }
-.rg-faq__chev {
+.rg-faqs__row button:hover { color: var(--rg-f-accent); }
+.rg-faqs__chev {
   width: 17px; height: 17px; flex: none;
   stroke: currentColor;
   transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.rg-faq__row[data-open] .rg-faq__chev { transform: rotate(180deg); }
-.rg-faq__a {
+.rg-faqs__row[data-open] .rg-faqs__chev { transform: rotate(180deg); }
+.rg-faqs__a {
   padding: 0 2px 20px;
   max-width: 62ch;
   font-size: 14.5px;
@@ -55,4 +65,4 @@
   color: var(--rg-f-muted);
   text-wrap: pretty;
 }
-@media (max-width: 560px) { .rg-faq { padding: 48px 18px; } }
+@media (max-width: 560px) { .rg-faqs { padding: 48px 18px; } }

@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { Archivo, Inter, JetBrains_Mono } from "next/font/google"
 import "./globals.css"
 import "./garnet.css"
-import { SiteChrome } from "@/components/SiteChrome"
 import { MotionProvider } from "@/components/Motion"
 
 const fontDisplay = Archivo({
@@ -116,7 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <MotionProvider>
-          <SiteChrome>{children}</SiteChrome>
+          {children}
         </MotionProvider>
       </body>
     </html>

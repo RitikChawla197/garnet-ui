@@ -7821,6 +7821,11 @@
           "path": "site/components/ui/waterfall-chart.css",
           "type": "registry:ui",
           "target": "components/ui/waterfall-chart.css"
+        },
+        {
+          "path": "site/lib/waterfall.ts",
+          "type": "registry:lib",
+          "target": "lib/waterfall.ts"
         }
       ]
     },
@@ -7878,6 +7883,11 @@
           "path": "site/components/ui/maintenance-page.css",
           "type": "registry:block",
           "target": "components/ui/maintenance-page.css"
+        },
+        {
+          "path": "site/lib/maintenance.ts",
+          "type": "registry:lib",
+          "target": "lib/maintenance.ts"
         }
       ]
     },

@@ -280,6 +280,7 @@ export function FilterBuilder({
                   type={type === "number" ? "number" : type === "date" ? "date" : "text"}
                   value={draft.value}
                   placeholder="value"
+                  aria-label={`${field} value`}
                   autoFocus
                   onChange={(e) => setDraft({ ...draft, value: e.target.value })}
                   onKeyDown={(e) => {

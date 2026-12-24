@@ -177,6 +177,7 @@ export function ApprovalGate({
                 type="text"
                 className="rg-gate__input"
                 placeholder="Reason for rejection (logged to audit)..."
+                aria-label="Reason for rejection"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 autoFocus

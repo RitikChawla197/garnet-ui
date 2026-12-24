@@ -1,18 +1,18 @@
-.rg-fb {
-  --rg-fb-accent: var(--accent, #be123c);
-  --rg-fb-fg: var(--fg, #ededf0);
-  --rg-fb-muted: var(--muted, #8a8a96);
-  --rg-fb-line: var(--line, rgba(255, 255, 255, 0.1));
-  --rg-fb-surface: var(--surface, #17171c);
+.rg-fbn {
+  --rg-fbn-accent: var(--accent, #be123c);
+  --rg-fbn-fg: var(--fg, #ededf0);
+  --rg-fbn-muted: var(--muted, #8a8a96);
+  --rg-fbn-line: var(--line, rgba(255, 255, 255, 0.1));
+  --rg-fbn-surface: var(--surface, #17171c);
 
   display: block;
   width: 100%;
   padding: 72px 24px;
   font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
-  color: var(--rg-fb-fg);
+  color: var(--rg-fbn-fg);
 }
-.rg-fb__title { max-width: 1080px; margin: 0 auto 32px; font-size: clamp(1.8rem, 3.6vw, 2.4rem); font-weight: 680; letter-spacing: -0.032em; text-wrap: balance; }
-.rg-fb__grid {
+.rg-fbn__title { max-width: 1080px; margin: 0 auto 32px; font-size: clamp(1.8rem, 3.6vw, 2.4rem); font-weight: 680; letter-spacing: -0.032em; text-wrap: balance; }
+.rg-fbn__grid {
   display: grid;
   gap: 14px;
   max-width: 1080px;
@@ -22,29 +22,29 @@
      than clipping - the usual way a bento layout fails. */
   grid-auto-rows: minmax(150px, auto);
 }
-.rg-fb__cell {
+.rg-fbn__cell {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   padding: 22px;
-  border: 1px solid var(--rg-fb-line);
+  border: 1px solid var(--rg-fbn-line);
   border-radius: 15px;
-  background: color-mix(in srgb, var(--rg-fb-surface) 55%, transparent);
+  background: color-mix(in srgb, var(--rg-fbn-surface) 55%, transparent);
 }
-.rg-fb__cell[data-span="wide"] { grid-column: span 2; }
-.rg-fb__cell[data-span="tall"] { grid-row: span 2; }
-.rg-fb__media { margin-bottom: auto; padding-bottom: 16px; }
-.rg-fb__cell h3 { margin: 0 0 7px; font-size: 15.5px; font-weight: 600; letter-spacing: -0.016em; }
-.rg-fb__cell p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--rg-fb-muted); text-wrap: pretty; }
+.rg-fbn__cell[data-span="wide"] { grid-column: span 2; }
+.rg-fbn__cell[data-span="tall"] { grid-row: span 2; }
+.rg-fbn__media { margin-bottom: auto; padding-bottom: 16px; }
+.rg-fbn__cell h3 { margin: 0 0 7px; font-size: 15.5px; font-weight: 600; letter-spacing: -0.016em; }
+.rg-fbn__cell p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--rg-fbn-muted); text-wrap: pretty; }
 
 /* Spans are dropped before the grid narrows enough for a two-column cell to
    squeeze its neighbour into a sliver. */
 @media (max-width: 860px) {
-  .rg-fb__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rg-fb__cell[data-span="tall"] { grid-row: span 1; }
+  .rg-fbn__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rg-fbn__cell[data-span="tall"] { grid-row: span 1; }
 }
 @media (max-width: 560px) {
-  .rg-fb { padding: 48px 18px; }
-  .rg-fb__grid { grid-template-columns: 1fr; }
-  .rg-fb__cell[data-span="wide"] { grid-column: span 1; }
+  .rg-fbn { padding: 48px 18px; }
+  .rg-fbn__grid { grid-template-columns: 1fr; }
+  .rg-fbn__cell[data-span="wide"] { grid-column: span 1; }
 }

@@ -127,6 +127,7 @@ export function PolicyViolation({
               type="text"
               className="rg-policy__input"
               placeholder="Explain why an exception is needed..."
+              aria-label="Why an exception is needed"
               value={note}
               onChange={(e) => setNote(e.target.value)}
               autoFocus

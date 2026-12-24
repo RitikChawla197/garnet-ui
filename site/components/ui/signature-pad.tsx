@@ -218,16 +218,16 @@ export function SignaturePad({
   }
 
   return (
-    <div className={["rg-sig", className].filter(Boolean).join(" ")} data-disabled={disabled || undefined}>
-      <div className="rg-sig__head">
-        <span className="rg-sig__label">{label}</span>
+    <div className={["rg-sgp", className].filter(Boolean).join(" ")} data-disabled={disabled || undefined}>
+      <div className="rg-sgp__head">
+        <span className="rg-sgp__label">{label}</span>
         {typedFallback ? (
-          <div className="rg-sig__modes" role="group" aria-label="Signature method">
+          <div className="rg-sgp__modes" role="group" aria-label="Signature method">
             {(["draw", "type"] as const).map((m) => (
               <button
                 key={m}
                 type="button"
-                className="rg-sig__mode"
+                className="rg-sgp__mode"
                 aria-pressed={mode === m}
                 disabled={disabled}
                 onClick={() => setMode(m)}
@@ -241,10 +241,10 @@ export function SignaturePad({
 
       {mode === "draw" ? (
         <>
-          <div className="rg-sig__pad" ref={wrapRef} style={{ height }}>
+          <div className="rg-sgp__pad" ref={wrapRef} style={{ height }}>
             <canvas
               ref={canvasRef}
-              className="rg-sig__canvas"
+              className="rg-sgp__canvas"
               onPointerDown={down}
               onPointerMove={move}
               onPointerUp={up}
@@ -256,27 +256,27 @@ export function SignaturePad({
               role="img"
             />
             {count === 0 ? (
-              <span className="rg-sig__ghost" aria-hidden="true">
+              <span className="rg-sgp__ghost" aria-hidden="true">
                 Sign here
               </span>
             ) : null}
-            <span className="rg-sig__rule" aria-hidden="true" />
+            <span className="rg-sgp__rule" aria-hidden="true" />
           </div>
 
-          <div className="rg-sig__actions">
-            <button type="button" className="rg-sig__btn" onClick={undo} disabled={disabled || count === 0}>
+          <div className="rg-sgp__actions">
+            <button type="button" className="rg-sgp__btn" onClick={undo} disabled={disabled || count === 0}>
               Undo
             </button>
-            <button type="button" className="rg-sig__btn" onClick={clear} disabled={disabled || count === 0}>
+            <button type="button" className="rg-sgp__btn" onClick={clear} disabled={disabled || count === 0}>
               Clear
             </button>
-            <span className="rg-sig__count">{count === 0 ? "Empty" : `${count} stroke${count === 1 ? "" : "s"}`}</span>
+            <span className="rg-sgp__count">{count === 0 ? "Empty" : `${count} stroke${count === 1 ? "" : "s"}`}</span>
           </div>
         </>
       ) : (
-        <div className="rg-sig__typed">
+        <div className="rg-sgp__typed">
           <input
-            className="rg-sig__type-input"
+            className="rg-sgp__type-input"
             type="text"
             autoComplete="name"
             placeholder="Type your full name"
@@ -288,7 +288,7 @@ export function SignaturePad({
               emit(e.target.value)
             }}
           />
-          <p className="rg-sig__preview" aria-hidden="true">
+          <p className="rg-sgp__preview" aria-hidden="true">
             {typed || "Your name"}
           </p>
         </div>

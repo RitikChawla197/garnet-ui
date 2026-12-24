@@ -49,16 +49,16 @@ export function FaqSection({
     )
 
   return (
-    <section className={["rg-faq", className].filter(Boolean).join(" ")}>
-      <h2 className="rg-faq__title">{title}</h2>
+    <section className={["rg-faqs", className].filter(Boolean).join(" ")}>
+      <h2 className="rg-faqs__title">{title}</h2>
 
-      <div className="rg-faq__list">
+      <div className="rg-faqs__list">
         {items.map((item, i) => {
           const isOpen = open.includes(i)
           const btnId = `${baseId}-b${i}`
           const panelId = `${baseId}-p${i}`
           return (
-            <div key={item.q} className="rg-faq__row" data-open={isOpen || undefined}>
+            <div key={item.q} className="rg-faqs__row" data-open={isOpen || undefined}>
               {/**
                * A real button with aria-expanded and aria-controls. The
                * common version of this is a div with an onClick, which is
@@ -75,7 +75,7 @@ export function FaqSection({
                   onClick={() => toggle(i)}
                 >
                   <span>{item.q}</span>
-                  <svg viewBox="0 0 16 16" aria-hidden="true" className="rg-faq__chev">
+                  <svg viewBox="0 0 16 16" aria-hidden="true" className="rg-faqs__chev">
                     <path d="M4 6.5 L8 10.5 L12 6.5" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </button>
@@ -94,7 +94,7 @@ export function FaqSection({
                     transition={reduce ? { duration: 0 } : { duration: 0.26, ease: [0.4, 0, 0.2, 1] }}
                     style={{ overflow: "hidden" }}
                   >
-                    <div className="rg-faq__a">{item.a}</div>
+                    <div className="rg-faqs__a">{item.a}</div>
                   </motion.div>
                 ) : null}
               </AnimatePresence>

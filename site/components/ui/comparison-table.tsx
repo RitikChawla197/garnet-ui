@@ -32,7 +32,7 @@ const ROWS: CompareRow[] = [
 function Mark({ on }: { on: boolean }) {
   return (
     <>
-      <svg viewBox="0 0 16 16" aria-hidden="true" className={on ? "rg-ct__yes" : "rg-ct__no"}>
+      <svg viewBox="0 0 16 16" aria-hidden="true" className={on ? "rg-cmp__yes" : "rg-cmp__no"}>
         {on ? (
           <path d="M3.5 8.5 L6.5 11.5 L12.5 4.5" fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         ) : (
@@ -53,10 +53,10 @@ export function ComparisonTable({
   className,
 }: ComparisonTableProps) {
   return (
-    <section className={["rg-ct", className].filter(Boolean).join(" ")}>
-      <h2 className="rg-ct__title">{title}</h2>
+    <section className={["rg-cmp", className].filter(Boolean).join(" ")}>
+      <h2 className="rg-cmp__title">{title}</h2>
 
-      <div className="rg-ct__scroll">
+      <div className="rg-cmp__scroll">
         {/**
          * A real table. The common version of this section is a grid of
          * divs, which leaves a screen reader with no way to say which
