@@ -1,0 +1,62 @@
+.rg-chg {
+  --rg-chg-accent: var(--accent, #be123c);
+  --rg-chg-fg: var(--fg, #ededf0);
+  --rg-chg-muted: var(--muted, #8a8a96);
+  --rg-chg-line: var(--line, rgba(255, 255, 255, 0.1));
+  --rg-chg-added: #3fb27f;
+  --rg-chg-fixed: #d99a2b;
+  --rg-chg-changed: #4b8bd6;
+  --rg-chg-removed: #d9534f;
+
+  /* Height of whatever sticks to the top of the page. Everything below
+     depends on it being right. */
+  --rg-chg-sticky: 64px;
+
+  display: block; width: 100%; padding: 64px 24px;
+  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--rg-chg-fg);
+}
+.rg-chg__title { margin: 0 0 24px; font-size: clamp(22px, 3vw, 30px); font-weight: 660; letter-spacing: -0.032em; }
+.rg-chg__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 30px; }
+
+.rg-chg__release {
+  /* Without this, following #v2-4-0 scrolls the heading to y=0 and the
+     sticky header sits on top of it. The anchor lands on the right
+     element and the reader sees the wrong one - which looks like a
+     broken link and is really a missing line of CSS. */
+  scroll-margin-top: calc(var(--rg-chg-sticky) + 16px);
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--rg-chg-line);
+}
+.rg-chg__list li:last-child .rg-chg__release { border-bottom: 0; padding-bottom: 0; }
+
+.rg-chg__head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.rg-chg__head h3 { margin: 0; display: inline-flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 660; letter-spacing: -0.025em; }
+.rg-chg__head h3 a { color: inherit; text-decoration: none; }
+.rg-chg__head h3 a:hover { color: var(--rg-chg-accent); }
+.rg-chg__head h3 a:focus-visible { outline: 2px solid var(--rg-chg-accent); outline-offset: 3px; border-radius: 4px; }
+.rg-chg__head time { font-size: 12.5px; color: var(--rg-chg-muted); font-variant-numeric: tabular-nums; }
+.rg-chg__latest {
+  font-style: normal; font-size: 10.5px; font-weight: 620;
+  letter-spacing: 0.09em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 99px;
+  color: color-mix(in srgb, var(--rg-chg-accent) 55%, var(--rg-chg-fg));
+  background: color-mix(in srgb, var(--rg-chg-accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--rg-chg-accent) 32%, transparent);
+}
+.rg-chg__sub { margin: 7px 0 0; font-size: 14px; color: var(--rg-chg-muted); }
+
+.rg-chg__changes { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 9px; }
+.rg-chg__changes li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: start; }
+@media (max-width: 560px) {
+  .rg-chg__changes li { grid-template-columns: 1fr; gap: 3px; }
+}
+.rg-chg__kind {
+  font-size: 10.5px; font-weight: 620; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 0 0; justify-self: start;
+}
+li[data-kind="added"]   .rg-chg__kind { color: color-mix(in srgb, var(--rg-chg-added) 72%, var(--rg-chg-fg)); }
+li[data-kind="fixed"]   .rg-chg__kind { color: color-mix(in srgb, var(--rg-chg-fixed) 72%, var(--rg-chg-fg)); }
+li[data-kind="changed"] .rg-chg__kind { color: color-mix(in srgb, var(--rg-chg-changed) 72%, var(--rg-chg-fg)); }
+li[data-kind="removed"] .rg-chg__kind { color: color-mix(in srgb, var(--rg-chg-removed) 72%, var(--rg-chg-fg)); }
+.rg-chg__text { font-size: 13.5px; line-height: 1.6; color: var(--rg-chg-fg); }

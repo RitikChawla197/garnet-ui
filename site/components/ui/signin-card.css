@@ -1,0 +1,86 @@
+.rg-si {
+  --rg-s-accent: var(--accent, #be123c);
+  --rg-s-fg: var(--fg, #ededf0);
+  --rg-s-muted: var(--muted, #8a8a96);
+  --rg-s-line: var(--line, rgba(255, 255, 255, 0.11));
+  --rg-s-surface: var(--surface, #17171c);
+  --rg-s-danger: #f0595b;
+
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 64px 24px;
+  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--rg-s-fg);
+}
+.rg-si__card {
+  width: 100%;
+  max-width: 380px;
+  padding: 30px 28px 26px;
+  border: 1px solid var(--rg-s-line);
+  border-radius: 17px;
+  background: color-mix(in srgb, var(--rg-s-surface) 70%, transparent);
+}
+.rg-si__title { margin: 0 0 5px; font-size: 22px; font-weight: 660; letter-spacing: -0.025em; }
+.rg-si__sub { margin: 0 0 22px; font-size: 13.5px; color: var(--rg-s-muted); }
+
+.rg-si__providers { display: grid; gap: 8px; }
+.rg-si__providers button {
+  min-height: 42px;
+  border: 1px solid var(--rg-s-line);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.rg-si__providers button:hover { border-color: var(--rg-s-accent); background: color-mix(in srgb, var(--rg-s-accent) 10%, transparent); }
+
+.rg-si__or { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--rg-s-muted); font-size: 11.5px; }
+.rg-si__or::before, .rg-si__or::after { content: ""; flex: 1; height: 1px; background: var(--rg-s-line); }
+
+.rg-si__label { display: block; margin: 0 0 6px; font-size: 12.5px; color: var(--rg-s-muted); }
+.rg-si__row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 14px; }
+.rg-si__forgot { font-size: 12px; color: var(--rg-s-accent); text-decoration: none; }
+.rg-si__forgot:hover { text-decoration: underline; }
+
+.rg-si input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid var(--rg-s-line);
+  border-radius: 10px;
+  background: color-mix(in srgb, #000 16%, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
+.rg-si input:focus-visible { outline: none; border-color: var(--rg-s-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--rg-s-accent) 26%, transparent); }
+.rg-si input[aria-invalid] { border-color: var(--rg-s-danger); }
+
+/* Reserves its line whether or not there is an error, so the form does not
+   jump the moment one appears. */
+.rg-si__err { min-height: 18px; margin: 9px 0 0; font-size: 12.5px; color: var(--rg-s-danger); }
+
+.rg-si__submit {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--rg-s-accent);
+  color: var(--accent-ink, #fff);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 560;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+.rg-si__submit:hover:not(:disabled) { background: color-mix(in srgb, var(--rg-s-accent) 86%, #000); }
+.rg-si__submit:disabled { opacity: 0.62; cursor: progress; }
+
+.rg-si__foot { margin: 16px 0 0; text-align: center; font-size: 12.5px; color: var(--rg-s-muted); }
+.rg-si__foot a { color: var(--rg-s-accent); text-decoration: none; }
+.rg-si__foot a:hover { text-decoration: underline; }

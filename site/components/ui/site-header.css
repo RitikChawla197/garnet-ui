@@ -1,0 +1,179 @@
+.rg-hd {
+  --rg-hd-accent: var(--accent, #be123c);
+  --rg-hd-fg: var(--fg, #ededf0);
+  --rg-hd-muted: var(--muted, #8a8a96);
+  --rg-hd-line: var(--line, rgba(255, 255, 255, 0.1));
+  --rg-hd-surface: var(--surface, #17171c);
+  /* Published so anchors elsewhere can clear a sticky header with
+     scroll-margin-top instead of landing underneath it. */
+  --rg-hd-height: 56px;
+
+  position: relative;
+  display: block;
+  width: 100%;
+  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--rg-hd-fg);
+  border-bottom: 1px solid var(--rg-hd-line);
+  background: color-mix(in srgb, var(--rg-hd-surface) 72%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.rg-hd__skip {
+  position: absolute; left: 10px; top: 10px; z-index: 30;
+  transform: translateY(-180%);
+  padding: 8px 12px; border-radius: 8px;
+  background: var(--rg-hd-accent);
+  color: var(--accent-ink, #fff);
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  transition: transform 0.14s ease;
+}
+.rg-hd__skip:focus, .rg-hd__skip:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--rg-hd-fg); outline-offset: 2px;
+}
+
+.rg-hd__bar {
+  display: flex; align-items: center; gap: 16px;
+  height: var(--rg-hd-height);
+  padding: 0 16px;
+}
+
+.rg-hd__brand {
+  display: flex; align-items: center; gap: 8px;
+  text-decoration: none; color: var(--rg-hd-fg); flex: none;
+}
+.rg-hd__brand:focus-visible { outline: 2px solid var(--rg-hd-accent); outline-offset: 3px; border-radius: 6px; }
+.rg-hd__mark {
+  width: 19px; height: 19px; border-radius: 6px;
+  background: linear-gradient(135deg, var(--rg-hd-accent), color-mix(in srgb, var(--rg-hd-accent) 42%, #000));
+}
+.rg-hd__brandName { font-size: 14px; font-weight: 680; letter-spacing: -0.02em; }
+
+.rg-hd__nav { display: flex; align-items: center; gap: 2px; flex: 1; min-width: 0; }
+
+.rg-hd__link, .rg-hd__menuBtn {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 30px; padding: 0 10px;
+  border: 0; border-radius: 7px;
+  background: none; color: var(--rg-hd-muted);
+  font: inherit; font-size: 13px; font-weight: 500;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background 0.13s ease, color 0.13s ease;
+}
+.rg-hd__link:hover, .rg-hd__menuBtn:hover {
+  background: color-mix(in srgb, var(--rg-hd-fg) 6%, transparent);
+  color: var(--rg-hd-fg);
+}
+.rg-hd__link:focus-visible, .rg-hd__menuBtn:focus-visible {
+  outline: 2px solid var(--rg-hd-accent); outline-offset: -1px;
+}
+
+/* Styled from aria-current, so the announced state and the visible one
+   are the same attribute and cannot drift. */
+.rg-hd__link { position: relative; }
+.rg-hd__link[aria-current="page"] { color: var(--rg-hd-fg); font-weight: 620; }
+.rg-hd__link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 10px; right: 10px; bottom: 2px;
+  height: 2px; border-radius: 1px;
+  background: var(--rg-hd-accent);
+}
+
+.rg-hd__menuWrap { position: relative; }
+.rg-hd__chev { width: 13px; height: 13px; transition: transform 0.16s ease; }
+.rg-hd__menuBtn[aria-expanded="true"] { color: var(--rg-hd-fg); }
+.rg-hd__menuBtn[aria-expanded="true"] .rg-hd__chev { transform: rotate(180deg); }
+
+/* display:grid would otherwise beat the hidden attribute's UA
+   display:none, so the closed menu would stay visible. */
+.rg-hd__menu[hidden] { display: none; }
+.rg-hd__menu {
+  position: absolute; top: calc(100% + 7px); left: 0; z-index: 20;
+  min-width: 268px;
+  display: grid; gap: 1px;
+  padding: 6px;
+  border: 1px solid var(--rg-hd-line); border-radius: 12px;
+  background: var(--rg-hd-surface);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+}
+.rg-hd__menuItem {
+  display: grid; gap: 2px;
+  padding: 8px 10px; border-radius: 8px;
+  text-decoration: none; color: var(--rg-hd-fg);
+}
+.rg-hd__menuItem:hover { background: color-mix(in srgb, var(--rg-hd-fg) 7%, transparent); }
+.rg-hd__menuItem:focus-visible { outline: 2px solid var(--rg-hd-accent); outline-offset: -2px; }
+.rg-hd__menuLabel { font-size: 13px; font-weight: 560; }
+.rg-hd__menuDesc { font-size: 11.5px; color: var(--rg-hd-muted); line-height: 1.4; }
+
+.rg-hd__right { display: flex; align-items: center; gap: 8px; flex: none; }
+.rg-hd__cta {
+  display: inline-flex; align-items: center; height: 31px; padding: 0 13px;
+  border-radius: 8px;
+  background: var(--rg-hd-accent);
+  color: var(--accent-ink, #fff);
+  font-size: 12.5px; font-weight: 620; text-decoration: none; white-space: nowrap;
+}
+.rg-hd__cta:hover { background: color-mix(in srgb, var(--rg-hd-accent) 86%, #000); }
+.rg-hd__cta:focus-visible { outline: 2px solid var(--rg-hd-accent); outline-offset: 2px; }
+
+.rg-hd__burger {
+  display: none;
+  width: 31px; height: 31px; padding: 0;
+  flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  border: 1px solid var(--rg-hd-line); border-radius: 8px;
+  background: none; cursor: pointer;
+}
+.rg-hd__burger span { display: block; width: 13px; height: 1.5px; background: var(--rg-hd-fg); border-radius: 1px; }
+.rg-hd__burger:focus-visible { outline: 2px solid var(--rg-hd-accent); outline-offset: 2px; }
+
+.rg-hd__drawer {
+  padding: 0; border: 0; max-width: none; max-height: none;
+  width: 100%; height: 100%;
+  background: transparent; color: var(--rg-hd-fg);
+}
+.rg-hd__drawer::backdrop { background: rgba(0, 0, 0, 0.55); }
+.rg-hd__drawerInner {
+  margin-left: auto;
+  width: min(80vw, 280px); height: 100%;
+  display: flex; flex-direction: column;
+  padding: 14px;
+  background: var(--rg-hd-surface);
+  border-left: 1px solid var(--rg-hd-line);
+}
+.rg-hd__drawerInner nav { flex: 1; min-height: 0; overflow-y: auto; }
+.rg-hd__drawerGroup {
+  margin: 12px 0 5px;
+  font-size: 10px; font-weight: 650; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--rg-hd-muted);
+}
+.rg-hd__drawerLink {
+  display: block; padding: 9px 8px; border-radius: 8px;
+  text-decoration: none; color: var(--rg-hd-fg); font-size: 14px;
+}
+.rg-hd__drawerLink[aria-current="page"] {
+  background: color-mix(in srgb, var(--rg-hd-accent) 16%, transparent);
+  font-weight: 600;
+}
+.rg-hd__drawerLink:focus-visible { outline: 2px solid var(--rg-hd-accent); outline-offset: -2px; }
+.rg-hd__drawerClose {
+  flex: none; height: 40px; margin-top: 10px;
+  border: 1px solid var(--rg-hd-line); border-radius: 9px;
+  background: none; color: var(--rg-hd-fg);
+  font: inherit; font-size: 13px; cursor: pointer;
+}
+.rg-hd__drawerClose:focus-visible { outline: 2px solid var(--rg-hd-accent); outline-offset: 2px; }
+
+.rg-hd__anchor { position: absolute; bottom: 0; height: 0; outline: none; }
+
+@media (max-width: 720px) {
+  .rg-hd__nav { display: none; }
+  .rg-hd__burger { display: flex; }
+  .rg-hd__bar { gap: 10px; }
+  .rg-hd__nav + .rg-hd__right { margin-left: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-hd__skip, .rg-hd__chev, .rg-hd__link, .rg-hd__menuBtn { transition: none; }
+}

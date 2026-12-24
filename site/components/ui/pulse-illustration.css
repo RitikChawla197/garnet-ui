@@ -1,0 +1,115 @@
+/**
+ * Self-contained, like the other Garnet illustration sets. Unlike them this
+ * one has no JavaScript animation: every loop below is a CSS keyframe, which
+ * the compositor runs without the main thread and which the browser pauses
+ * on its own for anyone who asks for less motion.
+ */
+.rg-puls {
+  --rg-pu-base: var(--accent, #be123c);
+  --rg-pu-core: var(--rg-pu-base);
+  --rg-pu-light: color-mix(in srgb, var(--rg-pu-base) 66%, #ffffff 34%);
+  --rg-pu-pale: color-mix(in srgb, var(--rg-pu-base) 30%, #ffffff 70%);
+  --rg-pu-deep: color-mix(in srgb, var(--rg-pu-base) 74%, #000000 26%);
+  --rg-pu-hi: color-mix(in srgb, var(--rg-pu-base) 7%, #ffffff 93%);
+
+  display: block;
+  overflow: visible;
+}
+
+.rg-pu-core { fill: var(--rg-pu-core); }
+.rg-pu-light { fill: var(--rg-pu-light); }
+.rg-pu-pale { fill: var(--rg-pu-pale); }
+.rg-pu-deep { fill: var(--rg-pu-deep); }
+.rg-pu-hi { fill: var(--rg-pu-hi); }
+
+.rg-pu-stroke-core { stroke: var(--rg-pu-core); }
+.rg-pu-stroke-light { stroke: var(--rg-pu-light); }
+.rg-pu-stroke-pale { stroke: var(--rg-pu-pale); }
+
+/* Nothing runs until the component says so, which is how play and the
+   off-screen gate are expressed without re-rendering anything. */
+.rg-puls:not([data-run]) * { animation-play-state: paused; }
+
+/* Turning about the canvas centre, not each shape's own box. */
+.rg-pu-spin,
+.rg-pu-sweep {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+}
+.rg-pu-spin { animation: rg-pu-turn 1.15s linear infinite; }
+.rg-pu-sweep { opacity: 0.38; animation: rg-pu-turn 2.6s linear infinite; }
+
+@keyframes rg-pu-turn { to { transform: rotate(360deg); } }
+
+.rg-pu-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rg-pu-ripple 1.8s ease-out infinite;
+}
+@keyframes rg-pu-ripple {
+  from { transform: scale(1); opacity: 0.75; }
+  to { transform: scale(2.7); opacity: 0; }
+}
+
+.rg-pu-blip { animation: rg-pu-ping 2.6s ease-out infinite; }
+@keyframes rg-pu-ping {
+  0% { opacity: 0; }
+  6% { opacity: 1; }
+  45% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* Bars grow off the baseline, so the origin is the bottom edge. */
+.rg-pu-bar {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation-name: rg-pu-eq;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+@keyframes rg-pu-eq {
+  from { transform: scaleY(0.2); }
+  to { transform: scaleY(1); }
+}
+
+.rg-pu-breathe,
+.rg-pu-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.rg-pu-breathe { animation: rg-pu-swell 3.4s ease-in-out infinite alternate; }
+@keyframes rg-pu-swell {
+  from { transform: scale(0.88); }
+  to { transform: scale(1.07); }
+}
+.rg-pu-halo { animation: rg-pu-glow 3.4s ease-in-out infinite; }
+@keyframes rg-pu-glow {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.28); opacity: 0; }
+}
+
+.rg-pu-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rg-pu-bob 1.05s ease-in-out infinite;
+}
+@keyframes rg-pu-bob {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-9px); }
+}
+
+/* On paper the pale tones are mostly white, so pull the mixes back toward
+   the accent to keep the tonal steps. */
+[data-theme="light"] .rg-puls:not(.dark *):not(.card__stage *):not(.bento__stage *),
+html.light .rg-puls {
+  --rg-pu-light: color-mix(in srgb, var(--rg-pu-base) 74%, #ffffff 26%);
+  --rg-pu-pale: color-mix(in srgb, var(--rg-pu-base) 44%, #ffffff 56%);
+  --rg-pu-hi: color-mix(in srgb, var(--rg-pu-base) 10%, #ffffff 90%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-puls * { animation: none !important; }
+  /* Without its sweep the radar wedge is a solid pie slice, so soften it. */
+  .rg-pu-sweep { opacity: 0.22; }
+}

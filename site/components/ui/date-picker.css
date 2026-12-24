@@ -133,7 +133,7 @@
 .rg-dp__day:focus-visible { outline: 2px solid var(--rg-dp-accent); outline-offset: -1px; }
 .rg-dp__day[data-outside] { color: var(--rg-dp-faint); }
 .rg-dp__day[data-today]:not([data-on]) { border-color: color-mix(in srgb, var(--rg-dp-accent) 55%, transparent); }
-.rg-dp__day[data-on] { background: var(--rg-dp-accent); color: #fff; font-weight: 600; }
+.rg-dp__day[data-on] { background: var(--rg-dp-accent); color: var(--accent-ink, #fff); font-weight: 600; }
 .rg-dp__day:disabled { opacity: 0.28; cursor: not-allowed; }
 
 .rg-dp__foot {

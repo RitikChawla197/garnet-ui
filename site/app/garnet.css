@@ -89,10 +89,10 @@ body { background: var(--gx-bg); color: var(--gx-ink); }
   border-bottom: 1px solid var(--gx-rule);
 }
 .gx-nav__in {
-  max-width: 1120px; margin: 0 auto; padding: 0 30px;
-  height: 60px; display: flex; align-items: center; gap: 20px;
+  max-width: 1120px; margin: 0 auto; padding: 0 28px;
+  height: 52px; display: flex; align-items: center; gap: 14px;
 }
-@media (max-width: 760px) { .gx-nav__in { padding: 0 18px; height: 54px; gap: 12px; } }
+@media (max-width: 760px) { .gx-nav__in { padding: 0 16px; height: 48px; gap: 10px; } }
 
 .gx-nav__brand {
   display: flex; align-items: center; gap: 9px; text-decoration: none;
@@ -100,12 +100,12 @@ body { background: var(--gx-bg); color: var(--gx-ink); }
 }
 .gx-nav__word {
   font-family: var(--font-garnet-display), system-ui, sans-serif;
-  font-size: 16px; font-weight: 700; letter-spacing: -0.035em; line-height: 1;
+  font-size: 15px; font-weight: 700; letter-spacing: -0.035em; line-height: 1;
 }
-.gx-nav__links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.gx-nav__links { display: flex; align-items: center; gap: 1px; margin-left: auto; }
 .gx-nav__link {
-  position: relative; font-size: 13px; font-weight: 500; color: var(--gx-ink-2);
-  text-decoration: none; padding: 7px 13px; transition: color 0.15s ease;
+  position: relative; font-size: 12.5px; font-weight: 500; color: var(--gx-ink-2);
+  text-decoration: none; padding: 6px 9px; transition: color 0.15s ease;
 }
 .gx-nav__link:hover { color: var(--gx-ink); }
 .gx-nav__link[aria-current="page"] { color: var(--gx-ink); }
@@ -115,9 +115,9 @@ body { background: var(--gx-bg); color: var(--gx-ink); }
   margin-left: -2.5px; background: var(--gx-garnet);
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
 }
-.gx-nav__sep { width: 1px; height: 17px; background: var(--gx-rule); margin: 0 5px; flex: none; }
+.gx-nav__sep { width: 1px; height: 15px; background: var(--gx-rule); margin: 0 4px; flex: none; }
 .gx-nav__icon {
-  display: inline-grid; place-items: center; width: 31px; height: 31px;
+  display: inline-grid; place-items: center; width: 28px; height: 28px;
   color: var(--gx-muted); background: transparent; border: 0; cursor: pointer;
   transition: color 0.15s ease;
 }
@@ -443,11 +443,12 @@ html.light .gx-notes .rg-spot {
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: min(56svh, 31rem);
+  /* Content-driven. A min-height here forced the footer to over half the
+     viewport on every page whatever it actually contained. */
   overflow: visible;
   margin-top: 0;
   border-top: 1px solid var(--gx-rule);
-  padding: 58px 0 38px;
+  padding: 32px 0 18px;
   background: transparent;
   color: var(--gx-ink);
 }
@@ -457,7 +458,7 @@ html.light .gx-notes .rg-spot {
   left: 0;
   right: 0;
   bottom: 0;
-  top: -210px;
+  top: -150px;
   overflow: clip;
   pointer-events: none;
   z-index: -1;
@@ -477,10 +478,10 @@ html.light .gx-notes .rg-spot {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 72px;
+  gap: 24px;
 }
 .gx-foot .gfoot__fade {
-  height: 110px;
+  height: 76px;
   background: linear-gradient(180deg, var(--gx-bg) 0%, transparent 100%);
   z-index: 1;
 }
@@ -501,17 +502,20 @@ html.light .gx-foot .gfoot__fallback {
   );
 }
 .gx-foot .gfoot__mark {
-  right: -36px;
-  bottom: -64px;
-  width: min(46vw, 480px);
+  right: -30px;
+  bottom: -46px;
+  width: min(32vw, 310px);
   z-index: 1;
 }
 html.light .gx-foot .gfoot__mark {
   color: color-mix(in srgb, var(--gx-garnet) 13%, transparent);
 }
 .gx-foot__grid {
-  display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
-  gap: 30px; padding-bottom: 28px; border-bottom: 1px solid var(--gx-rule);
+  display: grid; grid-template-columns: minmax(0, 1.15fr) repeat(4, minmax(0, 1fr));
+  gap: 22px 20px; padding-bottom: 18px; border-bottom: 1px solid var(--gx-rule);
+}
+@media (max-width: 900px) {
+  .gx-foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
   .gx-foot__grid {
@@ -530,7 +534,7 @@ html.light .gx-foot .gfoot__mark {
   align-items: flex-start;
   gap: 2px;
 }
-.gx-foot__col h4 { margin: 0 0 10px; }
+.gx-foot__col h4 { margin: 0 0 7px; }
 .gx-foot__col a {
   display: inline-flex;
   align-items: center;
@@ -538,7 +542,7 @@ html.light .gx-foot .gfoot__mark {
   font-size: 13px;
   color: var(--gx-ink-2);
   text-decoration: none;
-  padding: 4px 10px;
+  padding: 2.5px 10px;
   margin-left: -10px;
   border-radius: 999px;
   border: 1px solid transparent;
@@ -554,7 +558,7 @@ html.light .gx-foot .gfoot__mark {
   outline: none;
 }
 .gx-foot__bar {
-  display: flex; align-items: center; justify-content: flex-start; gap: 10px; flex-wrap: wrap; padding-top: 12px;
+  display: flex; align-items: center; justify-content: flex-start; gap: 10px; flex-wrap: wrap; padding-top: 8px;
   color: var(--gx-ink); font-size: 13px;
 }
 .gx-foot__bar-left {
@@ -602,6 +606,55 @@ html.light .gx-foot__bar a:focus-visible {
   color: #000000;
   background: rgba(255, 255, 255, 0.68);
   border-color: rgba(18, 16, 17, 0.24);
+}
+
+/**
+ * The WebGL plume behind this footer blends up to 58% white at its core, so
+ * it is the brightest surface on the site — brighter still once the accent
+ * is a light hue like orange. The muted tokens were picked for a near-black
+ * page and land as grey-on-bright, which is why the columns wash out. Light
+ * mode already force-sets its own ink here; dark mode never got the pair to
+ * it. Full-strength ink plus a soft dark halo holds the text over the
+ * brightest part of the glow without dimming the glow itself.
+ */
+html:not(.light) .gx-foot__col a,
+html:not(.light) .gx-foot__bar,
+html:not(.light) .gx-foot__bar a {
+  color: #ffffff;
+  opacity: 1;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5), 0 0 2px rgba(0, 0, 0, 0.45);
+}
+/* The labels stay a step quieter than the links they head, but only a
+   step — they were the least readable thing in the footer. */
+html:not(.light) .gx-foot__col h4 {
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5), 0 0 2px rgba(0, 0, 0, 0.45);
+}
+html:not(.light) .gx-foot .gx-nav__word {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5), 0 0 2px rgba(0, 0, 0, 0.45);
+}
+
+/**
+ * A halo is perceptual; it earns nothing from a contrast checker. The plume
+ * peaks at the footer's bottom edge, exactly where the copyright bar sits,
+ * and white there measured about 2.3:1 against roughly #f49664 - well under
+ * the 4.5:1 that body text needs. This scrim rides above the canvas and
+ * below the content, so it darkens only the hottest band and leaves the
+ * upper plume, which is most of what anyone looks at, untouched.
+ */
+html:not(.light) .gx-foot__bleed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    transparent 48%,
+    rgba(24, 10, 4, 0.22) 68%,
+    rgba(24, 10, 4, 0.44) 86%,
+    rgba(24, 10, 4, 0.48) 100%
+  );
 }
 @media (max-width: 640px) {
   .gx-foot {
@@ -935,3 +988,442 @@ html .gx-shell .catalog__tab[aria-selected="true"] .catalog__tab-count {
 @media (prefers-reduced-motion: reduce) {
   .catalog__view, .catalog__more-btn { transition: none; }
 }
+
+/* ---------------- illustrations gallery ------------------------------- */
+/* A shelf of its own: artwork, not interface, so it gets a gallery layout
+   rather than the catalogue's component cards. */
+.ill-set { padding: 4px 0 52px; }
+.ill-set__head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 18px; flex-wrap: wrap;
+  padding-bottom: 16px; margin-bottom: 22px;
+  border-bottom: 1px solid var(--gx-rule);
+}
+.ill-set__title { margin: 0; font-size: 22px; letter-spacing: -0.025em; font-weight: 640; }
+.ill-set__title a { color: var(--gx-ink); text-decoration: none; }
+.ill-set__title a:hover { color: var(--ill-accent, var(--accent)); }
+.ill-set__tag { margin: 5px 0 0; font-size: 13.5px; color: var(--gx-ink-2); }
+.ill-set__more { font-size: 12.5px; color: var(--gx-ink-2); text-decoration: none; white-space: nowrap; }
+.ill-set__more:hover { color: var(--ill-accent, var(--accent)); }
+
+.ill-gal {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 14px;
+}
+.ill-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--gx-rule);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.015);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.ill-card:hover {
+  border-color: color-mix(in srgb, var(--ill-accent, var(--accent)) 46%, transparent);
+  transform: translateY(-2px);
+}
+.ill-card__stage {
+  display: grid;
+  place-items: center;
+  min-height: 170px;
+  padding: 18px;
+  /* The wash reads as light falling on the art, and keys off the same
+     accent the illustration derives its own tones from. */
+  background: radial-gradient(
+    125% 100% at 50% 0%,
+    color-mix(in srgb, var(--ill-accent, var(--accent)) 11%, transparent) 0%,
+    transparent 72%
+  );
+}
+.ill-card__cap { padding: 13px 15px 15px; border-top: 1px solid var(--gx-rule); }
+.ill-card__cap h3 { margin: 0 0 5px; font-size: 14px; font-weight: 600; letter-spacing: -0.015em; color: var(--gx-ink); }
+.ill-card__cap p { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--gx-ink-2); }
+
+.ill-doc__note {
+  margin: 0 0 26px;
+  padding: 15px 17px;
+  border: 1px solid var(--gx-rule);
+  border-left: 2px solid var(--ill-accent, var(--accent));
+  border-radius: 0 12px 12px 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--gx-ink-2);
+}
+.ill-doc__cmd {
+  display: block;
+  margin: 0 0 30px;
+  padding: 13px 16px;
+  border: 1px solid var(--gx-rule);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--font-garnet-mono), ui-monospace, monospace;
+  font-size: 12.5px;
+  color: var(--gx-ink);
+  overflow-x: auto;
+}
+
+html.light .ill-card { background: rgba(18, 16, 17, 0.015); }
+html.light .ill-doc__cmd { background: rgba(18, 16, 17, 0.03); }
+
+@media (max-width: 640px) {
+  .ill-gal { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 10px; }
+  .ill-card__stage { min-height: 136px; padding: 12px; }
+}
+
+/* ---- clickable illustration tiles -------------------------------------- */
+/* The whole tile is the hit target, not just the heading. */
+.ill-card__link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+.ill-card:has(.ill-card__link) { cursor: pointer; }
+.ill-card__link:focus-visible { outline: none; }
+/* The ring goes on the card, not the link, so it traces the rounded corner
+   rather than a square inside it. */
+.ill-card:has(.ill-card__link:focus-visible) {
+  border-color: var(--ill-accent, var(--accent));
+  outline: 2px solid color-mix(in srgb, var(--ill-accent, var(--accent)) 55%, transparent);
+  outline-offset: 2px;
+}
+.ill-crumb { color: inherit; text-decoration: none; }
+.ill-crumb:hover { color: var(--ill-accent, var(--accent)); }
+
+/* ---- single-scene stage ------------------------------------------------ */
+.ill-stage { margin-top: 8px; }
+.ill-stage__art {
+  display: grid;
+  place-items: center;
+  min-height: 340px;
+  padding: 28px;
+  border: 1px solid var(--gx-rule);
+  border-radius: 18px;
+  background: radial-gradient(
+    110% 90% at 50% 0%,
+    color-mix(in srgb, var(--ill-accent, var(--accent)) 12%, transparent) 0%,
+    transparent 70%
+  );
+}
+.ill-stage__ctl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 14px;
+}
+.ill-stage__ctl button {
+  padding: 4px 11px;
+  font-size: 11.5px;
+  border-radius: 999px;
+  border: 1px solid var(--gx-rule);
+  background: transparent;
+  color: var(--gx-ink-2);
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+.ill-stage__ctl button:hover { color: var(--gx-ink); border-color: var(--gx-ink-2); }
+.ill-stage__ctl button[data-on] {
+  color: var(--gx-ink);
+  border-color: color-mix(in srgb, var(--ill-accent, var(--accent)) 60%, transparent);
+  background: color-mix(in srgb, var(--ill-accent, var(--accent)) 14%, transparent);
+}
+
+/* ---- prev / next between scenes ---------------------------------------- */
+.ill-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 36px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--gx-rule);
+}
+.ill-nav a {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gx-ink);
+  text-decoration: none;
+}
+.ill-nav a span {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--gx-muted);
+}
+.ill-nav a:hover { color: var(--ill-accent, var(--accent)); }
+
+/* ---------------- backgrounds gallery ---------------------------------- */
+.bg-gal {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 16px;
+  padding-bottom: 40px;
+}
+.bg-card {
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--gx-rule);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.bg-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.bg-card__link { display: flex; flex: 1; flex-direction: column; color: inherit; text-decoration: none; }
+.bg-card__link:focus-visible { outline: none; }
+.bg-card:has(.bg-card__link:focus-visible) {
+  border-color: var(--accent);
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+/* The positioned, clipped ancestor an absolute Backdrop fills. */
+.bg-card__stage {
+  position: relative;
+  overflow: hidden;
+  height: 210px;
+  /* Darker than the page so a backdrop reads as a surface of its own, the
+     way it will when it is actually behind a whole page. */
+  background: color-mix(in srgb, var(--gx-bg) 82%, #000 18%);
+}
+.bg-card__stage[data-tall] { height: 420px; border-radius: 16px; }
+.bg-card__cap { padding: 14px 16px 16px; border-top: 1px solid var(--gx-rule); }
+.bg-card__cap h3 { margin: 0 0 5px; font-size: 14.5px; font-weight: 600; letter-spacing: -0.015em; color: var(--gx-ink); }
+.bg-card__cap p { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--gx-ink-2); }
+
+@media (max-width: 640px) {
+  .bg-card__stage { height: 160px; }
+  .bg-card__stage[data-tall] { height: 260px; }
+}
+
+/* ---------------- blocks gallery --------------------------------------- */
+.blk-gal {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: 18px;
+  padding-bottom: 40px;
+  /* Each card keeps the height its own preview needs. A hero really is
+     shorter than a pricing table, and stretching them to match is what
+     created the dead space in the first place. */
+  align-items: start;
+}
+.blk-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--gx-rule);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.blk-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.blk-card[data-full] { border: 1px solid var(--gx-rule); }
+.blk-card[data-full]:hover { transform: none; border-color: var(--gx-rule); }
+/**
+ * The whole tile is the target without the whole tile being inside an
+ * anchor: the link sits in the caption and its ::after spreads over the
+ * card. Wrapping the preview instead nested the hero's own anchors inside
+ * this one, which is invalid HTML and broke hydration.
+ */
+.blk-card { position: relative; }
+.blk-card__overlay { color: inherit; text-decoration: none; }
+.blk-card__overlay::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.blk-card__overlay:focus-visible { outline: none; }
+.blk-card:has(.blk-card__overlay:focus-visible) {
+  border-color: var(--accent);
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+/* The preview must never swallow the overlay's clicks. */
+.blk-card__stage:not([data-full]) { pointer-events: none; }
+.blk-card__stage { position: relative; overflow: hidden; background: var(--gx-bg); }
+
+.blk-card__stage[data-full] { height: auto !important; overflow: visible; }
+/* A block taller than the cap is cropped, and the fade is what makes that
+   read as a deliberate crop rather than as content that fell off. */
+.blk-card__stage[data-cropped]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--gx-bg));
+}
+/**
+ * Fixed logical width then scaled, rather than letting the section reflow
+ * into a narrow card - a reflowed preview shows the mobile layout, which is
+ * not the thing anyone is choosing from a gallery.
+ */
+/* Width and scale are both set inline from the measurement in the card. */
+.blk-card__fit {
+  position: absolute;
+  /* Offset directly, not via padding on the stage: an absolutely
+     positioned element resolves top/left against its ancestor's PADDING
+     BOX, which includes the padding - so padding there moves it not at
+     all. This gutter is what keeps a scaled preview clear of the card's
+     fixed 16px corner radius, and it does not scale with the preview. */
+  top: 12px;
+  left: 12px;
+  transform-origin: top left;
+  pointer-events: none;
+}
+.blk-card__cap { padding: 14px 16px 16px; border-top: 1px solid var(--gx-rule); }
+.blk-card__cap h3 { margin: 0 0 5px; font-size: 14.5px; font-weight: 600; letter-spacing: -0.015em; color: var(--gx-ink); }
+.blk-card__cap p { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--gx-ink-2); }
+
+.blk-fixes { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.blk-fixes li { font-size: 14px; line-height: 1.65; color: var(--gx-ink-2); }
+.blk-fixes li::marker { color: var(--accent); }
+
+
+
+/* ---------------- charts gallery --------------------------------------- */
+.cht-gal {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 18px;
+  padding-bottom: 40px;
+  align-items: start;
+}
+.cht-card {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--gx-rule);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.18s ease;
+}
+.cht-card:hover { border-color: var(--accent); }
+.cht-card[data-full] { border: 0; overflow: visible; }
+.cht-card__stage { padding: 22px 20px 10px; }
+.cht-card__cap { padding: 12px 18px 16px; border-top: 1px solid var(--gx-rule); }
+.cht-card__cap h3 { margin: 0 0 5px; font-size: 14.5px; font-weight: 600; letter-spacing: -0.015em; color: var(--gx-ink); }
+.cht-card__cap p { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--gx-ink-2); }
+/* The chart stays hoverable, so the link spreads from the caption rather
+   than wrapping the interactive SVG. */
+.cht-card__overlay { color: inherit; text-decoration: none; }
+.cht-card__overlay::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; z-index: 2; }
+.cht-card__overlay:focus-visible { outline: none; }
+.cht-card:has(.cht-card__overlay:focus-visible) {
+  border-color: var(--accent);
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+.cht-stage { padding: 26px 24px; border: 1px solid var(--gx-rule); border-radius: 18px; }
+
+/* ---------------- utils shelf ------------------------------------------ */
+.utl-gal {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+  padding-bottom: 40px;
+  align-items: start;
+}
+.utl-card {
+  position: relative;
+  padding: 22px 22px 18px;
+  border: 1px solid var(--gx-rule);
+  border-radius: 15px;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.utl-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.utl-card h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 620; letter-spacing: -0.018em; }
+.utl-card__overlay { color: var(--gx-ink); text-decoration: none; }
+.utl-card__overlay::after { content: ""; position: absolute; inset: 0; }
+.utl-card__overlay:focus-visible { outline: none; }
+.utl-card:has(.utl-card__overlay:focus-visible) {
+  border-color: var(--accent);
+  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+.utl-card__tag { margin: 0 0 16px; font-size: 13px; line-height: 1.55; color: var(--gx-ink-2); }
+.utl-card__exports { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--gx-rule); display: grid; gap: 8px; }
+.utl-card__exports li { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; font-size: 12px; }
+.utl-card__exports code { font-family: var(--font-garnet-mono), ui-monospace, monospace; color: var(--accent); }
+.utl-card__exports span { font-family: var(--font-garnet-mono), ui-monospace, monospace; font-size: 11.5px; color: var(--gx-muted); }
+
+.utl-api { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.utl-api li { padding: 15px 17px; border: 1px solid var(--gx-rule); border-radius: 12px; }
+.utl-api__name { font-family: var(--font-garnet-mono), ui-monospace, monospace; font-size: 13.5px; color: var(--accent); margin-right: 10px; }
+.utl-api__sig { font-family: var(--font-garnet-mono), ui-monospace, monospace; font-size: 12.5px; color: var(--gx-ink-2); }
+.utl-api li p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--gx-ink-2); }
+
+.utl-ex { width: 100%; border-collapse: collapse; border: 1px solid var(--gx-rule); border-radius: 12px; overflow: hidden; }
+.utl-ex th, .utl-ex td { padding: 10px 15px; text-align: left; border-bottom: 1px solid var(--gx-rule); font-size: 13px; }
+.utl-ex tbody tr:last-child td { border-bottom: 0; }
+.utl-ex th { font-size: 11.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gx-muted); }
+.utl-ex code { font-family: var(--font-garnet-mono), ui-monospace, monospace; font-size: 12.5px; }
+.utl-ex tbody td:last-child code { color: var(--accent); }
+.utl-sec {
+  display: flex; align-items: baseline; gap: 10px;
+  margin: 0 0 16px; font-size: 13px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--gx-muted);
+}
+.utl-sec--next { margin-top: 34px; }
+.utl-sec span {
+  font-size: 11px; letter-spacing: 0; padding: 2px 7px; border-radius: 99px;
+  border: 1px solid var(--gx-rule); color: var(--gx-ink-2);
+}
+.utl-usage {
+  margin: 0; padding: 16px 18px; overflow-x: auto;
+  border: 1px solid var(--gx-rule); border-radius: 12px;
+  background: color-mix(in srgb, var(--gx-ink) 4%, transparent);
+}
+.utl-usage code {
+  font-family: var(--font-garnet-mono), ui-monospace, monospace;
+  font-size: 12.5px; line-height: 1.75; color: var(--gx-ink-2);
+  white-space: pre;
+}
+
+.rg-spdemo { display: grid; gap: 14px; width: 100%; max-width: 420px; margin: 0 auto; }
+.rg-spdemo__row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 16px; }
+.rg-spdemo__k { font-size: 13px; color: var(--gx-ink-2); }
+.rg-spdemo__v { font-size: 14px; font-weight: 620; font-variant-numeric: tabular-nums; min-width: 54px; text-align: right; }
+
+.rg-rgdemo { display: flex; align-items: flex-start; justify-content: center; gap: 22px; flex-wrap: wrap; }
+.rg-rgdemo > * { width: 136px !important; }
+.rg-rgdemo .rg-rg__wrap { height: 136px !important; }
+.rg-rgdemo .rg-rg__num { font-size: 23px; }
+.utl-tested { margin: 0 0 10px; font-size: 13.5px; line-height: 1.6; color: var(--gx-ink-2); max-width: 64ch; }
+.utl-tested code { font-family: var(--font-garnet-mono), ui-monospace, monospace; font-size: 12.5px; color: var(--accent); }
+
+/* ---- homepage shelf grid ---------------------------------------------- */
+.gx-shelves {
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  /* Narrow enough that all five fit on one row at full width - at 208px
+     the fifth wrapped and sat alone, which reads as an afterthought
+     rather than a shelf. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 186px), 1fr));
+  gap: 12px;
+}
+.gx-shelf {
+  display: grid; gap: 4px; align-content: start;
+  padding: 20px 18px 18px; height: 100%;
+  border: 1px solid var(--gx-rule); text-decoration: none; color: var(--gx-ink);
+  transition: border-color 0.18s ease, transform 0.18s cubic-bezier(0.22,1,0.36,1), background 0.18s ease;
+}
+.gx-shelf:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+.gx-shelf:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gx-shelf__n {
+  font-family: var(--font-garnet-display), system-ui, sans-serif;
+  font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -0.04em;
+  color: var(--accent); font-variant-numeric: tabular-nums;
+}
+.gx-shelf__name { font-size: 14.5px; font-weight: 640; letter-spacing: -0.018em; margin-top: 7px; }
+.gx-shelf__blurb { font-size: 12.5px; line-height: 1.5; color: var(--gx-ink-2); }

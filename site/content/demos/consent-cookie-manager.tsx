@@ -18,13 +18,11 @@ export function ConsentCookieManagerDemo() {
             id: "analytics",
             label: "Analytics",
             description: "Privacy-safe route timing and usage counts.",
-            defaultEnabled: true,
           },
           {
             id: "personalization",
             label: "Personalization",
             description: "Remembers workspace accent and layout density.",
-            defaultEnabled: false,
           },
         ]}
       />

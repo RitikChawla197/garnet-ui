@@ -51,7 +51,16 @@ export function ScratchCardReveal({
     const canvas = canvasRef.current
     const wrap = wrapRef.current
     if (!canvas || !wrap) return
-    const { width, height } = wrap.getBoundingClientRect()
+    /**
+     * clientWidth, not getBoundingClientRect. The catalogue's compact view
+     * renders this inside `zoom: 0.62`, and a rect is measured in visual
+     * pixels while the element's own box - and anything written back to
+     * canvas.style - is in unzoomed CSS pixels. Measuring one and assigning
+     * it as the other applies the zoom twice, which left the foil covering
+     * about 62% of the card from its top-left corner instead of all of it.
+     */
+    const width = wrap.clientWidth
+    const height = wrap.clientHeight
     if (width < 2 || height < 2) return
 
     const dpr = Math.min(2, window.devicePixelRatio || 1)
@@ -151,9 +160,18 @@ export function ScratchCardReveal({
   )
 
   const pointFrom = (e: React.PointerEvent) => {
-    const rect = wrapRef.current?.getBoundingClientRect()
-    if (!rect) return null
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top }
+    const wrap = wrapRef.current
+    if (!wrap) return null
+    const rect = wrap.getBoundingClientRect()
+    if (rect.width < 1) return null
+    /* Same two coordinate spaces as above: the pointer arrives in visual
+       pixels, the canvas draws in the element's own. Under zoom they differ,
+       so convert - otherwise the scratch lands away from the finger. */
+    const scale = wrap.clientWidth / rect.width
+    return {
+      x: (e.clientX - rect.left) * scale,
+      y: (e.clientY - rect.top) * scale,
+    }
   }
 
   const onDown = (e: React.PointerEvent) => {

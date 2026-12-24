@@ -1,0 +1,62 @@
+.rg-ct {
+  --rg-ct-accent: var(--accent, #be123c);
+  --rg-ct-fg: var(--fg, #ededf0);
+  --rg-ct-muted: var(--muted, #8a8a96);
+  --rg-ct-line: var(--line, rgba(255, 255, 255, 0.1));
+  --rg-ct-surface: var(--surface, #17171c);
+
+  display: block; width: 100%;
+  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--rg-ct-fg);
+  padding: 64px 24px;
+}
+.rg-ct__grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 34px; align-items: start; }
+@media (max-width: 760px) { .rg-ct__grid { grid-template-columns: 1fr; gap: 24px; } }
+
+.rg-ct__aside h2 { margin: 0; font-size: clamp(21px, 3vw, 28px); font-weight: 650; letter-spacing: -0.03em; }
+.rg-ct__intro { margin: 9px 0 0; font-size: 14px; line-height: 1.62; color: var(--rg-ct-muted); max-width: 40ch; }
+.rg-ct__channels { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 15px; }
+.rg-ct__channels li { display: grid; gap: 2px; }
+.rg-ct__clabel { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rg-ct-muted); }
+.rg-ct__channels a, .rg-ct__cvalue { font-size: 14px; color: var(--rg-ct-fg); text-decoration: none; }
+.rg-ct__channels a:hover { color: var(--rg-ct-accent); }
+.rg-ct__channels small { font-size: 12px; color: var(--rg-ct-muted); }
+
+.rg-ct__form { display: grid; gap: 13px; padding: 20px; border: 1px solid var(--rg-ct-line); border-radius: 15px; background: color-mix(in srgb, var(--rg-ct-surface) 55%, transparent); }
+.rg-ct__row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+@media (max-width: 520px) { .rg-ct__row { grid-template-columns: 1fr; } }
+.rg-ct__field { display: grid; gap: 5px; }
+.rg-ct__field label { font-size: 12.5px; font-weight: 540; }
+.rg-ct__field label span { font-weight: 400; color: var(--rg-ct-muted); font-size: 11.5px; }
+.rg-ct__field input, .rg-ct__field textarea {
+  width: 100%; padding: 9px 11px; font: inherit; font-size: 13.5px; color: var(--rg-ct-fg);
+  background: color-mix(in srgb, var(--rg-ct-surface) 80%, transparent);
+  border: 1px solid var(--rg-ct-line); border-radius: 9px; outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.rg-ct__field textarea { resize: vertical; min-height: 88px; }
+.rg-ct__field input:focus-visible, .rg-ct__field textarea:focus-visible {
+  border-color: var(--rg-ct-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rg-ct-accent) 22%, transparent);
+}
+
+/* Off the canvas rather than display:none - see the component. */
+.rg-ct__trap {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px; height: 1px; overflow: hidden;
+}
+
+.rg-ct__foot { display: flex; align-items: center; gap: 13px; flex-wrap: wrap; margin-top: 3px; }
+.rg-ct__foot button {
+  padding: 10px 18px; font: inherit; font-size: 13.5px; font-weight: 560;
+  color: var(--accent-ink, #fff); background: var(--rg-ct-accent); border: 0; border-radius: 9px; cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+/* Mixing toward white on hover lowered contrast against the white label;
+   it goes toward black instead, which also reads as a press. */
+.rg-ct__foot button:hover:not(:disabled) { background: color-mix(in srgb, var(--rg-ct-accent) 80%, #000); }
+.rg-ct__foot button:disabled { opacity: 0.5; cursor: not-allowed; }
+.rg-ct__foot button:focus-visible { outline: 2px solid var(--rg-ct-accent); outline-offset: 2px; }
+.rg-ct__status { margin: 0; font-size: 12.5px; color: var(--rg-ct-muted); }
+.rg-ct__status[data-state="sent"] { color: color-mix(in srgb, var(--rg-ct-accent) 70%, var(--rg-ct-fg)); }

@@ -1,0 +1,75 @@
+.rg-scp {
+  --rg-scp-accent: var(--accent, #be123c);
+  --rg-scp-fg: var(--fg, #ededf0);
+  --rg-scp-muted: var(--muted, #8a8a96);
+  --rg-scp-line: var(--line, rgba(255, 255, 255, 0.1));
+
+  display: block;
+  width: 100%;
+  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--rg-scp-fg);
+}
+
+.rg-scp__top {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap; margin-bottom: 8px;
+}
+.rg-scp__title { margin: 0; font-size: 13px; font-weight: 620; letter-spacing: -0.01em; }
+
+.rg-scp__legend { display: flex; gap: 14px; flex-wrap: wrap; }
+.rg-scp__key { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--rg-scp-muted); }
+.rg-scp__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rg-scp-accent); }
+/* The second series is derived from the accent rather than a new hue, so
+   the chart matches the product instead of arriving with its own palette. */
+.rg-scp__key[data-i="1"] .rg-scp__dot { background: color-mix(in srgb, var(--rg-scp-accent) 42%, var(--rg-scp-fg)); }
+
+.rg-scp__svg { display: block; width: 100%; height: auto; touch-action: none; }
+
+.rg-scp__grid { stroke: var(--rg-scp-line); stroke-width: 1; }
+.rg-scp__tick {
+  fill: var(--rg-scp-muted); font-size: 10px; text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+}
+.rg-scp__tick--y { text-anchor: end; dominant-baseline: middle; }
+.rg-scp__axis { fill: var(--rg-scp-muted); font-size: 10.5px; text-anchor: middle; }
+
+.rg-scp__pt {
+  fill: color-mix(in srgb, var(--rg-scp-accent) 76%, transparent);
+  stroke: var(--rg-scp-accent);
+  stroke-width: 1;
+}
+/* Semi-transparent fills so overlapping points read as denser rather than
+   hiding each other - the whole failure mode of a scatter plot. */
+.rg-scp__pt[data-i="1"] {
+  fill: color-mix(in srgb, var(--rg-scp-fg) 34%, transparent);
+  stroke: color-mix(in srgb, var(--rg-scp-accent) 42%, var(--rg-scp-fg));
+}
+.rg-scp__pt[data-on] {
+  fill: var(--rg-scp-accent);
+  stroke: var(--rg-scp-fg);
+  stroke-width: 1.5;
+}
+
+.rg-scp__crosshair { stroke: var(--rg-scp-line); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.rg-scp__value {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  color: var(--rg-scp-muted);
+  min-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hidden start only where motion is welcome, so a reduced-motion reader
+   gets the finished chart rather than an empty one. */
+@media (prefers-reduced-motion: no-preference) {
+  .rg-scp__pt { opacity: 0; transform: scale(0.4); transform-origin: center; transform-box: fill-box; }
+  .rg-scp[data-shown] .rg-scp__pt {
+    opacity: 1; transform: scale(1);
+    transition: opacity 0.34s ease, transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--rg-scp-d, 0ms);
+  }
+}
+
+/* Defined here too, so installing this chart alone still works. */
+.rg-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

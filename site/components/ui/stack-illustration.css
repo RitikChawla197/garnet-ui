@@ -1,0 +1,43 @@
+/**
+ * Self-contained by design: someone installing only this set from the
+ * registry should not need another component's stylesheet. Same five-tone
+ * derivation as the other Garnet illustration sets, under its own prefix.
+ */
+.rg-still {
+  --rg-st-base: var(--accent, #be123c);
+  --rg-st-core: var(--rg-st-base);
+  --rg-st-light: color-mix(in srgb, var(--rg-st-base) 66%, #ffffff 34%);
+  --rg-st-pale: color-mix(in srgb, var(--rg-st-base) 34%, #ffffff 66%);
+  --rg-st-deep: color-mix(in srgb, var(--rg-st-base) 74%, #000000 26%);
+  --rg-st-hi: color-mix(in srgb, var(--rg-st-base) 7%, #ffffff 93%);
+
+  display: block;
+  overflow: visible;
+}
+
+.rg-st-core { fill: var(--rg-st-core); }
+.rg-st-light { fill: var(--rg-st-light); }
+.rg-st-pale { fill: var(--rg-st-pale); }
+.rg-st-deep { fill: var(--rg-st-deep); }
+.rg-st-hi { fill: var(--rg-st-hi); }
+
+.rg-st-stroke-core { stroke: var(--rg-st-core); }
+.rg-st-stroke-light { stroke: var(--rg-st-light); }
+.rg-st-stroke-deep { stroke: var(--rg-st-deep); }
+.rg-st-stroke-hi { stroke: var(--rg-st-hi); }
+
+/* Origins are NOT set here. Motion writes transform-origin and transform-box
+   inline on every SVG element it animates, and inline wins, so a rule in this
+   file would look correct and do nothing. See ORIGIN in the component. */
+
+/* On paper the pale tones are mostly white, so pull the mixes back toward
+   the accent to keep the tonal steps. */
+[data-theme="light"] .rg-still:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rg-st-light: color-mix(in srgb, var(--rg-st-base) 74%, #ffffff 26%);
+  --rg-st-pale: color-mix(in srgb, var(--rg-st-base) 46%, #ffffff 54%);
+  --rg-st-hi: color-mix(in srgb, var(--rg-st-base) 10%, #ffffff 90%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-still * { animation: none !important; transition: none !important; }
+}

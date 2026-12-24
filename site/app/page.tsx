@@ -7,6 +7,19 @@ import { SpotlightCard } from "@/components/ui/spotlight-card"
 import { DemoSlot } from "@/components/DemoSlot"
 import { ENTRIES } from "@/content/catalogue"
 import { TEMPLATES } from "@/content/templates"
+import { BLOCKS } from "@/content/blocks"
+import { CHARTS } from "@/content/charts"
+import { SHELF } from "@/content/utils"
+import { ILLUSTRATIONS } from "@/content/illustrations"
+import { BACKGROUNDS } from "@/content/backgrounds"
+
+const SHELVES = [
+  { href: "/blocks", name: "Blocks", count: BLOCKS.length, blurb: "The missing middle: a pricing table, a hero, a sign-in card." },
+  { href: "/charts", name: "Charts", count: CHARTS.length, blurb: "Plain SVG, no charting dependency, readable without seeing." },
+  { href: "/utils", name: "Utils", count: SHELF.length, blurb: "The pure code the components were hiding. Most ship tests." },
+  { href: "/illustrations", name: "Illustrations", count: ILLUSTRATIONS.reduce((n: number, set) => n + set.scenes.length, 0), blurb: "Animated scenes for empty states and error pages." },
+  { href: "/backgrounds", name: "Backgrounds", count: BACKGROUNDS.length, blurb: "Gradient and canvas backdrops that answer the pointer." },
+]
 
 const FEATURED = [
   "tool-call",
@@ -53,8 +66,9 @@ const NOTES = [
     title: "Motion that behaves",
     body: (
       <>
-        Everything honours <code>prefers-reduced-motion</code> and is fully keyboard
-        operable. The animation is never the only way to use it.
+        The animation is never the only way to use it — with motion reduced,
+        every component still shows all of its content. Substantial motion sits
+        behind <code>prefers-reduced-motion</code>.
       </>
     ),
   },
@@ -108,6 +122,32 @@ export default function Home() {
                 </svg>
               </Link>
             </p>
+          </div>
+        </section>
+
+        <section className="gx-sec" id="shelves">
+          <div className="gx-wrap">
+            <header className="gx-sec__head">
+              <h2 className="gx-sec__title">
+                And the parts nobody <b>gives away</b>
+              </h2>
+              <p className="gx-sec__aside">
+                Page sections, charts, the pure code underneath. The things
+                other libraries put behind a pro tier. There is no pro tier.
+              </p>
+            </header>
+
+            <ul className="gx-shelves">
+              {SHELVES.map((sh) => (
+                <li key={sh.href}>
+                  <Link href={sh.href} className="gx-shelf gx-cut">
+                    <span className="gx-shelf__n">{sh.count}</span>
+                    <span className="gx-shelf__name">{sh.name}</span>
+                    <span className="gx-shelf__blurb">{sh.blurb}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

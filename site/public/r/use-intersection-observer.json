@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-intersection-observer",
+  "type": "registry:hook",
+  "title": "useIntersectionObserver",
+  "description": "On-screen state that serialises the threshold array so the observer is rebuilt only when values change rather than on every render, with a freezeOnceVisible option that disconnects after the first appearance for reveal-on-scroll.",
+  "files": [
+    {
+      "path": "site/hooks/use-intersection-observer.ts",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nexport interface IntersectionOptions {\n  root?: Element | null\n  rootMargin?: string\n  threshold?: number | number[]\n  /** Stop observing after the first time it becomes visible. */\n  freezeOnceVisible?: boolean\n}\n\n/**\n * Observes an element and reports whether it is on screen.\n *\n * The thing that usually goes wrong is the dependency array: passing\n * `threshold: [0, 0.5, 1]` inline creates a new array every render, so the\n * effect tears the observer down and builds a new one on every render. The\n * array is serialised here so the observer is rebuilt only when the values\n * actually change.\n *\n * `freezeOnceVisible` is for reveal-on-scroll, where continuing to observe\n * after the element has appeared is pure cost - most implementations leave\n * the observer running for the life of the page.\n */\nexport function useIntersectionObserver<T extends Element = HTMLDivElement>(\n  options: IntersectionOptions = {},\n): [React.RefObject<T | null>, boolean, IntersectionObserverEntry | null] {\n  const { root = null, rootMargin = \"0px\", threshold = 0, freezeOnceVisible = false } = options\n\n  const ref = React.useRef<T | null>(null)\n  const [entry, setEntry] = React.useState<IntersectionObserverEntry | null>(null)\n  const frozen = React.useRef(false)\n\n  const thresholdKey = Array.isArray(threshold) ? threshold.join(\",\") : String(threshold)\n\n  React.useEffect(() => {\n    const el = ref.current\n    if (!el) return\n    if (freezeOnceVisible && frozen.current) return\n    if (typeof IntersectionObserver === \"undefined\") return\n\n    const observer = new IntersectionObserver(\n      (entries) => {\n        const next = entries[entries.length - 1]\n        if (!next) return\n        setEntry(next)\n        if (freezeOnceVisible && next.isIntersecting) {\n          frozen.current = true\n          observer.disconnect()\n        }\n      },\n      {\n        root,\n        rootMargin,\n        threshold: thresholdKey.includes(\",\")\n          ? thresholdKey.split(\",\").map(Number)\n          : Number(thresholdKey),\n      },\n    )\n\n    observer.observe(el)\n    return () => observer.disconnect()\n  }, [root, rootMargin, thresholdKey, freezeOnceVisible])\n\n  return [ref, entry?.isIntersecting ?? false, entry]\n}\n",
+      "type": "registry:hook",
+      "target": "hooks/use-intersection-observer.ts"
+    }
+  ]
+}

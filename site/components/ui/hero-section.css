@@ -1,0 +1,99 @@
+.rg-hero {
+  --rg-h-accent: var(--accent, #be123c);
+  --rg-h-fg: var(--fg, #ededf0);
+  --rg-h-muted: var(--muted, #8a8a96);
+  --rg-h-line: var(--line, rgba(255, 255, 255, 0.1));
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 560px;
+  padding: 96px 24px;
+  overflow: hidden;
+  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--rg-h-fg);
+}
+/* The slot a Backdrop drops into. It is the positioned, clipped ancestor an
+   anchor="absolute" backdrop needs, and the content above carries z-index. */
+.rg-hero__bg { position: absolute; inset: 0; }
+.rg-hero__in { position: relative; z-index: 1; max-width: 780px; text-align: center; }
+
+.rg-hero__eyebrow {
+  display: inline-block;
+  margin: 0 0 20px;
+  padding: 5px 13px;
+  border: 1px solid var(--rg-h-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--rg-h-accent) 12%, transparent);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--rg-h-fg);
+}
+.rg-hero__h1 {
+  margin: 0 0 20px;
+  font-family: var(--font-garnet-display, inherit);
+  font-size: clamp(2.3rem, 6vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.042em;
+  /* Stops the orphaned last word that makes a hero look broken at widths
+     nobody tested. */
+  text-wrap: balance;
+}
+.rg-hero__h1 em { font-style: normal; color: var(--rg-h-accent); }
+.rg-hero__sub {
+  margin: 0 auto 32px;
+  max-width: 54ch;
+  font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+  line-height: 1.6;
+  color: var(--rg-h-muted);
+  text-wrap: pretty;
+}
+
+.rg-hero__cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.rg-hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 11px;
+  border: 1px solid var(--rg-h-line);
+  background: transparent;
+  color: var(--rg-h-fg);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+.rg-hero__btn[data-kind="primary"] {
+  background: var(--rg-h-accent);
+  border-color: var(--rg-h-accent);
+  color: var(--accent-ink, #fff);
+}
+.rg-hero__btn[data-kind="primary"]:hover { background: color-mix(in srgb, var(--rg-h-accent) 86%, #000); transform: translateY(-1px); }
+.rg-hero__btn[data-kind="secondary"]:hover { border-color: var(--rg-h-accent); background: color-mix(in srgb, var(--rg-h-accent) 10%, transparent); }
+
+.rg-hero__proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  justify-content: center;
+  list-style: none;
+  margin: 34px 0 0;
+  padding: 0;
+  font-size: 12.5px;
+  color: var(--rg-h-muted);
+}
+.rg-hero__proof li { display: flex; align-items: center; gap: 22px; }
+.rg-hero__proof li + li::before {
+  content: "";
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+}
+@media (max-width: 560px) { .rg-hero { min-height: 440px; padding: 64px 18px; } }

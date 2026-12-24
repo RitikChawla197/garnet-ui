@@ -1728,6 +1728,76 @@ export function QuickCommands() {
 }`,
   },
   {
+    slug: "event-calendar",
+    title: "Event Calendar",
+    category: "Interaction",
+    drop: "59",
+    tagline: "Month grid with multi-day event bars, lane packing, overflow, and full keyboard navigation.",
+    why: "A month calendar is the single most common thing component libraries put behind a paid tier, and the free ones get the hard parts wrong: multi-day events rendered once per day instead of as one bar, a grid that changes height as you page through the year, and date maths that loses a day at a daylight-saving boundary.",
+    interaction:
+      "Multi-day events are packed into lanes so each one draws as a single unbroken bar across the days it covers; events past the lane cap collapse behind a +N more control that expands that week in place rather than opening a dialog. Arrow keys move between days, PageUp and PageDown change month, and stepping off either edge pages the month and follows the date.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI month calendar primitive"],
+    props: [
+      { name: "events", type: "CalendarEvent[]", def: "[]", desc: "Entries of { id, title, start, end?, tone? }. Dates are \"YYYY-MM-DD\" and end is inclusive." },
+      { name: "defaultMonth", type: "string", desc: "Month shown on first render, \"YYYY-MM\". Defaults to the current month." },
+      { name: "weekStartsOn", type: "number", def: "0", desc: "0 for Sunday, 1 for Monday." },
+      { name: "maxLanes", type: "number", def: "4", desc: "Event rows per week before the rest collapse. One lane is spent on the +N more control." },
+      { name: "locale", type: "string", desc: "BCP-47 tag for month, weekday and day-of-month names. Defaults to the browser's." },
+      { name: "onSelectDay", type: "(date: string) => void", desc: "Fired when a day is clicked or activated with Enter." },
+      { name: "onSelectEvent", type: "(event: CalendarEvent) => void", desc: "Fired when an event bar is clicked." },
+    ],
+    usage: `import { EventCalendar } from "@/components/ui/event-calendar"
+
+export function TeamMonth() {
+  return (
+    <EventCalendar
+      weekStartsOn={1}
+      events={[
+        // end is inclusive: this covers four days, the 4th to the 7th.
+        { id: "launch", title: "Launch week", start: "2026-03-04", end: "2026-03-07" },
+        { id: "retro", title: "Retro", start: "2026-03-11" },
+      ]}
+      onSelectDay={(date) => console.log(date)}
+    />
+  )
+}`,
+  },
+  {
+    slug: "gantt-chart",
+    title: "Gantt Chart",
+    category: "Interaction",
+    drop: "59",
+    tagline: "Date-based project Gantt with dependency ordering, critical path, and conflict detection.",
+    why: "Critical-path analysis is the thing project tools charge for and component libraries never ship. Most free Gantt components take an abstract day index, allow one dependency per task, and draw whatever you hand them - so a circular dependency hangs the render and a task scheduled before the one it waits on looks perfectly fine.",
+    interaction:
+      "Tasks are sorted into dependency order, the longest dependency chain is measured and marked with a stripe and a cap rather than colour alone, and tasks whose dates contradict their dependencies are flagged instead of being silently rescheduled. A circular dependency is reported and the rest of the chart still draws. The whole chart is mirrored as a visually hidden table, because a position on a timeline is not something a screen reader can convey. Reach for this when tasks have real dates and depend on each other; for a resource-row strip driven by day offsets, use Gantt Scheduler instead.",
+    dependencies: ["motion"],
+    credits: ["Original Garnet UI critical-path Gantt primitive"],
+    props: [
+      { name: "tasks", type: "GanttTask[]", desc: "Entries of { id, name, start, end?, deps?, progress?, tone? }. Dates are \"YYYY-MM-DD\" and end is inclusive." },
+      { name: "padDays", type: "number", def: "1", desc: "Blank days kept either side of the work." },
+      { name: "dayWidth", type: "number", def: "26", desc: "Width of one day in pixels." },
+      { name: "highlightCritical", type: "boolean", def: "true", desc: "Dim everything that is not on the longest dependency chain." },
+      { name: "locale", type: "string", desc: "BCP-47 tag for the date labels. Defaults to the browser's." },
+      { name: "onSelectTask", type: "(task: GanttTask) => void", desc: "Fired when a bar is clicked." },
+    ],
+    usage: `import { GanttChart } from "@/components/ui/gantt-chart"
+
+export function ReleasePlan() {
+  return (
+    <GanttChart
+      tasks={[
+        { id: "spec", name: "Spec", start: "2026-03-02", end: "2026-03-06" },
+        // end is inclusive, so API build runs twelve days.
+        { id: "api", name: "API build", start: "2026-03-09", end: "2026-03-20", deps: ["spec"] },
+        { id: "qa", name: "QA", start: "2026-03-23", end: "2026-03-27", deps: ["api"] },
+      ]}
+    />
+  )
+}`,
+  },
+  {
     slug: "file-upload-dropzone",
     title: "File Upload Dropzone",
     category: "Interaction",
@@ -2199,7 +2269,7 @@ export function HelpSection() {
       {"label":"Rare UI","href":"https://rareui.com","note":"Tactile switch row & segmented view switcher aesthetic inspired by"},
     ],
     props: [
-      { name: "categories", type: "ConsentCategory[]", desc: "Consent categories with required and defaultEnabled flags." },
+      { name: "categories", type: "ConsentCategory[]", desc: "Consent categories. Only required ones start on \u2014 a pre-ticked optional box is not consent." },
       { name: "policyVersion", type: "string", def: '"v2.4"', desc: "Policy revision tag stamped into each audit record." },
       { name: "storageKey", type: "string", desc: "Optional localStorage key for persisting preferences and audit log." },
       { name: "onSave", type: "(consent, entry) => void", desc: "Callback triggered with updated map and audit receipt." },
@@ -2211,7 +2281,7 @@ export function PrivacyCenter() {
     <ConsentCookieManager
       categories={[
         { id: "necessary", label: "Strictly Necessary", description: "Session security & auth", required: true },
-        { id: "analytics", label: "Analytics", description: "Aggregated usage telemetry", defaultEnabled: true },
+        { id: "analytics", label: "Analytics", description: "Aggregated usage telemetry" },
       ]}
     />
   )
@@ -7534,6 +7604,247 @@ export function Usage() {
   onChange={(r) => upload(r?.blob)}
 />`,
     stageHeight: 360,
+  },
+  {
+    slug: "data-table",
+    title: "Data Table",
+    category: "Interaction",
+    drop: "55",
+    tagline: "Resize the columns, stack the sorts, keep the header.",
+    why: "The data table is the component every library puts behind the paywall, and the three things people actually want from it are the three that are fiddly rather than hard: columns you can drag, sorts that stack, and a header that stays put. Resizing needs a fixed table layout or the browser's auto algorithm fights every drag; stacked sorts need an ordered list rather than a single key; and the sort must copy the array, because sorting the caller's rows in place surfaces later as a stale render somewhere unrelated.",
+    interaction:
+      "Clicking a header cycles ascending, descending, off. Shift-clicking adds a secondary sort and numbers the badges in priority order. Grips are eleven pixels wide with a hairline drawn inside, so the target is reachable without looking thick, and they take arrow keys too — Shift for bigger steps. Selection supports shift-ranges across the current sort order, and the header checkbox reports a mixed state rather than guessing.",
+    dependencies: [],
+    props: [
+      { name: "columns", type: "Column<T>[]", desc: "key, header, width, minWidth, sortable, align, render, sortValue." },
+      { name: "rows", type: "T[]", desc: "Never mutated; sorting works on a copy." },
+      { name: "rowKey", type: "(row: T) => string", desc: "Stable identity for selection." },
+      { name: "selectable", type: "boolean", def: "false", desc: "Checkbox column with shift-range support." },
+      { name: "height", type: "number", def: "320", desc: "Scroll height; the header sticks within it." },
+    ],
+    usage: `<DataTable
+  columns={columns}
+  rows={services}
+  rowKey={(r) => r.id}
+  selectable
+  onSelectionChange={setSelected}
+/>`,
+    stageHeight: 340,
+  },
+  {
+    slug: "file-dropzone",
+    title: "File Dropzone",
+    category: "Interaction",
+    drop: "56",
+    tagline: "A highlight that does not flicker, and a rule that applies to drops.",
+    why: "Upload is the component where the bugs are all in the event model rather than the markup. dragenter and dragleave both fire as the pointer crosses any child element, so the usual boolean flag turns the highlight on and off the whole time the pointer is inside the zone \u2014 counting enters against leaves is the only thing that actually tracks whether the pointer is in it. The accept attribute filters the picker dialog and nothing else, so a file that arrives by drop never passed the rule the dialog enforced unless the component checks it again itself.",
+    interaction:
+      "Drop a file, or use the zone as a button \u2014 it is a real file input behind a real label, not a div with a click handler, so it takes focus, opens on Enter and announces itself. Rejected files stay in the list with the reason rather than vanishing, since a file that silently disappears reads as a broken control. Image previews are object URLs and are revoked both on removal and on unmount.",
+    dependencies: [],
+    props: [
+      { name: "accept", type: "string", desc: "Input syntax: \".png,.jpg,image/*\". Applied to drops as well as the picker." },
+      { name: "maxSize", type: "number", desc: "Bytes. Oversize files are listed with the reason." },
+      { name: "maxFiles", type: "number", def: "10", desc: "Ignored when multiple is false." },
+      { name: "multiple", type: "boolean", def: "true", desc: "Single mode replaces rather than appends." },
+      { name: "onChange", type: "(files: File[]) => void", desc: "Accepted files only; rejects never reach it." },
+    ],
+    usage: `<FileDropzone
+  accept="image/*,.pdf"
+  maxSize={2 * 1024 * 1024}
+  maxFiles={4}
+  onChange={setFiles}
+/>`,
+    stageHeight: 340,
+  },
+  {
+    slug: "multi-step-form",
+    title: "Multi Step Form",
+    category: "Interaction",
+    drop: "57",
+    tagline: "Enter advances, focus follows, and nothing is lost on the way back.",
+    why: "A wizard is four easy things and two that almost everyone gets wrong. The first is focus: when a step unmounts, the element that had focus goes with it and the browser drops focus to the body \u2014 which sends a keyboard user to the very top of the page and tells a screen reader that nothing happened. The second is the form element itself. Pressing Enter in a text input submits the form it sits in, so a wizard built as one real form submits on step one, and a wizard built without a form gets no autofill and no password manager. One form, with Enter routed to advance and submit reached only on the last step, is the way to have both.",
+    interaction:
+      "Each step moves focus to its own heading, which carries tabIndex -1 so it can take focus without becoming a tab stop that does nothing. Validation runs per step rather than at the end, and a failure focuses the field that failed instead of announcing the problem somewhere the user is not. Errors clear as soon as you start fixing them. Values live in one object above the steps, so going back and forward again finds everything where you left it.",
+    dependencies: [],
+    props: [
+      { name: "steps", type: "FormStep[]", desc: "id, title, description and the fields for each step." },
+      { name: "onSubmit", type: "(values) => void | Promise<void>", desc: "Awaited; the button shows a working state." },
+      { name: "submitLabel", type: "string", def: "\"Submit\"", desc: "Label on the final step only." },
+    ],
+    usage: `<MultiStepForm
+  steps={steps}
+  submitLabel="Create account"
+  onSubmit={async (values) => save(values)}
+/>`,
+    stageHeight: 400,
+  },
+  {
+    slug: "keyboard-shortcuts-dialog",
+    title: "Keyboard Shortcuts Dialog",
+    category: "Interaction",
+    drop: "58",
+    tagline: "A real dialog element, so the hard parts are free.",
+    why: "Every product with shortcuts needs the sheet that lists them, and almost every one is built as a div. That choice is why so many modals are subtly broken: a div has to reimplement the focus trap, Escape, making the rest of the page inert, and escaping any ancestor with overflow, a transform or a z-index of its own. The focus trap is the one that is hardest to get right and the one nobody tests. A dialog element opened with showModal gets all four from the platform.",
+    interaction:
+      "Opens on ? \u2014 and not while you are typing in a field, which is what makes a single-character shortcut usable at all. Escape closes it, focus moves into the dialog and returns to the trigger when it shuts, and a click on the backdrop dismisses it: a backdrop click lands on the dialog element itself and never on its contents, which is how the two are told apart without wrapping everything in another div. Keys render for the platform, so a Mac sees the command glyph and everything else sees Ctrl.",
+    dependencies: [],
+    props: [
+      { name: "groups", type: "ShortcutGroup[]", desc: "Sections, each a title and a list of combos." },
+      { name: "openWith", type: "string", def: "\"?\"", desc: "Combo that opens it, in the hook's syntax." },
+      { name: "title", type: "string", def: "\"Keyboard shortcuts\"", desc: "Dialog heading." },
+    ],
+    usage: `<KeyboardShortcutsDialog
+  openWith="?"
+  groups={[{ title: "General", items: [
+    { keys: "mod+k", label: "Command palette" },
+  ]}]}
+/>`,
+    stageHeight: 300,
+  },
+  {
+    slug: "image-comparison",
+    title: "Image Comparison",
+    category: "Interaction",
+    drop: "58",
+    tagline: "A real range input, so arrow keys work.",
+    why: "Before and after, wiped by a divider you drag. Almost every version is a div with a pointer handler, which makes it drag-only \u2014 a keyboard user cannot move it at all, and the pointer maths has to be redone by hand in a way that drifts under page zoom. A real range input, stretched invisibly over the frame, is the whole fix: it is the control, so there is no pointer maths, and arrow keys, Home, End and Page Up or Down all arrive from the platform.",
+    interaction:
+      "Drag it, or tab to it and use the arrows \u2014 Home and End jump to either extreme. The value is announced as a percentage of the after image rather than a bare number, since \"62\" on its own means nothing. Only the control sets touch-action, so the page still scrolls normally everywhere else in the component.",
+    dependencies: [],
+    props: [
+      { name: "before", type: "ReactNode", desc: "Any content: an img, a figure, a panel. A CSS demo scene if omitted." },
+      { name: "after", type: "ReactNode", desc: "The same, revealed from the divider rightwards." },
+      { name: "defaultValue", type: "number", def: "50", desc: "Opening position, 0 to 100." },
+      { name: "aspect", type: "number", def: "16 / 9", desc: "Reserves the box before anything decodes." },
+    ],
+    usage: `<ImageComparison
+  before={<img src="/raw.jpg" alt="Ungraded" />}
+  after={<img src="/graded.jpg" alt="Graded" />}
+  beforeLabel="Original"
+  afterLabel="Graded"
+/>`,
+    stageHeight: 330,
+  },
+  {
+    slug: "code-block",
+    title: "Code Block",
+    category: "Interaction",
+    drop: "58",
+    tagline: "Line numbers that stay out of your clipboard.",
+    why: "Every docs site has one, and most have the same two defects. Line numbers written into the markup are part of the text, so selecting the block and copying it hands you \"1 2 3 4\" interleaved with the code \u2014 the single most irritating thing a code block can do. And a pre that scrolls is a scrollable region with no way to reach it from a keyboard, which is a plain WCAG failure that nobody notices because everyone testing it has a mouse.",
+    interaction:
+      "Numbers are drawn by a CSS counter, so they are generated content and the clipboard never sees them. The pre takes tabIndex only when it actually overflows \u2014 an unnecessary tab stop is its own problem \u2014 and is labelled as a region when it does. The copy button changes its own accessible name on success rather than relying on a toast somewhere else on the page, and falls back to execCommand where the clipboard API is unavailable, which is every page not served over HTTPS.",
+    dependencies: [],
+    props: [
+      { name: "code", type: "string", desc: "The source. Trailing newline is trimmed." },
+      { name: "language", type: "string", def: "\"tsx\"", desc: "Sets the code element's class and the header label." },
+      { name: "showLineNumbers", type: "boolean", def: "true", desc: "Counter-drawn, never copied." },
+      { name: "highlightLines", type: "number[]", desc: "1-based lines to mark." },
+      { name: "maxHeight", type: "number", def: "360", desc: "Scrolls past this." },
+    ],
+    usage: `<CodeBlock
+  code={source}
+  language="tsx"
+  filename="use-media-query.ts"
+  highlightLines={[13, 14, 15]}
+/>`,
+    stageHeight: 360,
+  },
+  {
+    slug: "scrollspy-toc",
+    title: "Scrollspy TOC",
+    category: "Interaction",
+    drop: "55",
+    tagline: "Lights up the last section too, and follows whatever actually scrolls.",
+    why: "Two bugs show up in nearly every scrollspy. The last heading never activates, because once you are at the bottom it can no longer reach the line that decides what is current — so the marker sticks on the second-to-last entry forever. And the listener is bound to the window, so in a docs layout where a pane scrolls rather than the page, nothing moves at all. This checks for the bottom explicitly and walks up from the first heading to find the element that is really scrolling.",
+    interaction:
+      "Headings are collected after mount, since they live in the page rather than in props. Scroll reads are coalesced to one per frame with rAF, because scroll fires far more often than anything needs to be recalculated. Clicking scrolls the right container, respects reduced motion, and rewrites the hash with replaceState so the link is shareable without adding a history entry per click.",
+    dependencies: ["motion"],
+    props: [
+      { name: "selector", type: "string", def: '"h2, h3"', desc: "Which headings to track; they need ids." },
+      { name: "rootId", type: "string", desc: "Search within this element rather than the document." },
+      { name: "offset", type: "number", def: "90", desc: "Distance from the top that counts as current." },
+      { name: "title", type: "string", def: '"On this page"', desc: "Heading above the list." },
+    ],
+    usage: `<ScrollspyToc
+  selector="h2, h3"
+  offset={90}
+/>`,
+    stageHeight: 300,
+  },
+  {
+    slug: "form-field",
+    title: "Form Field",
+    category: "Interaction",
+    drop: "55",
+    tagline: "The aria wiring, done once, for whatever control you put in it.",
+    why: "Almost every form in the wild gets describedby wrong. The description and the error each get their own id and then only one of them is referenced, or they are joined in the wrong order, or the error is announced politely and missed entirely. This generates the ids, chains them description-then-error so the correction is heard last, marks the control invalid and required, and announces failures assertively — because the next thing someone does after an error appears is press submit.",
+    interaction:
+      "Pass a render function to receive the wiring, or a single element and it is cloned. Cloning only fills gaps: anything the control already sets wins, so a component with its own describedby is never silently overwritten. A counter turns red past its limit and stays out of the accessibility tree, since the same information is already in the field. The invalid state reaches the control through CSS, so inputs that know nothing about the wrapper still look wrong when they are.",
+    dependencies: ["motion"],
+    props: [
+      { name: "label", type: "string", desc: "Always rendered; hideLabel keeps it for assistive tech only." },
+      { name: "children", type: "ReactNode | (parts) => ReactNode", desc: "Cloned, or called with the wiring." },
+      { name: "description / error", type: "ReactNode / string", desc: "Chained into describedby in that order." },
+      { name: "required / optional", type: "boolean", desc: "Mark one or the other, not both." },
+      { name: "count", type: "{ value, max }", desc: "Counter that warns past the limit." },
+    ],
+    usage: `<FormField
+  label="Work email"
+  required
+  description="Used for receipts."
+  error={bad ? "Check that address." : undefined}
+>
+  <input value={email} onChange={onChange} />
+</FormField>`,
+    stageHeight: 300,
+  },
+  {
+    slug: "alert",
+    title: "Alert",
+    category: "Interaction",
+    drop: "55",
+    tagline: "Severity decides whether it interrupts, not the component's mood.",
+    why: "Inline alerts are everywhere and almost all of them announce the same way — usually politely, which means a payment failure waits behind whatever the page is already saying. Politeness here follows severity: warnings and errors interrupt and take role=alert, information and confirmations wait and take role=status. It is one line of logic that nobody writes, and it is the difference between an error being heard and being missed.",
+    interaction:
+      "Four tones drive every colour from one hue variable, so a custom tone is a single value rather than a new stylesheet. Dismissing collapses the height rather than vanishing, so the layout settles instead of jumping. Actions are styled through the wrapper, which keeps a link and a button looking the same without either needing to know about the alert.",
+    dependencies: ["motion"],
+    props: [
+      { name: "tone", type: '"info" | "success" | "warning" | "danger"', def: '"info"', desc: "Also sets politeness." },
+      { name: "title / children", type: "ReactNode", desc: "Heading and body." },
+      { name: "action", type: "ReactNode", desc: "One link or button, styled by the wrapper." },
+      { name: "dismissible", type: "boolean", def: "false", desc: "Adds a close button and collapses on exit." },
+      { name: "live", type: '"assertive" | "polite" | "off"', desc: "Override the severity default." },
+    ],
+    usage: `<Alert tone="danger" title="Payment failed">
+  <p>The card ending 4417 was declined.</p>
+</Alert>`,
+    stageHeight: 300,
+  },
+  {
+    slug: "empty-state",
+    title: "Empty State",
+    category: "Interaction",
+    drop: "55",
+    tagline: "Three different nothings, because they need three different answers.",
+    why: "\"No data\" is the least useful sentence in software, and it is what most empty states say for three unrelated situations. Nothing exists yet, so the answer is to create something. Things exist but nothing matched, so the answer is to change the query. Something broke, so the answer is to retry. Each needs a different illustration, a different sentence and a different button, and collapsing them into one generic panel is why empty states so rarely help.",
+    interaction:
+      "The search variant quotes the failed term back, because people retype rather than reread, and offers to clear filters rather than to create. The error variant tints its mark and leads with retry. It announces as a status rather than an alert — an empty list is a state of the page, not an event, and interrupting for it is noise. A compact mode fits the same structure inside a panel or a card.",
+    dependencies: [],
+    props: [
+      { name: "kind", type: '"first" | "search" | "error"', def: '"first"', desc: "Chooses the mark and the framing." },
+      { name: "title / description", type: "string / ReactNode", desc: "What happened and what to do." },
+      { name: "query", type: "string", desc: "Quoted back on a search empty." },
+      { name: "primary / secondary", type: "ReactNode", desc: "Styled by the wrapper, so links and buttons match." },
+      { name: "compact", type: "boolean", def: "false", desc: "Tighter padding for use inside a panel." },
+    ],
+    usage: `<EmptyState
+  kind="search"
+  title="No matches"
+  query={term}
+  secondary={<button>Clear filters</button>}
+/>`,
+    stageHeight: 320,
   },
 ]
 

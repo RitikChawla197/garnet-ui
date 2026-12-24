@@ -1,0 +1,56 @@
+.rg-nl {
+  --rg-nl-accent: var(--accent, #be123c);
+  --rg-nl-fg: var(--fg, #ededf0);
+  --rg-nl-muted: var(--muted, #8a8a96);
+  --rg-nl-line: var(--line, rgba(255, 255, 255, 0.11));
+  --rg-nl-danger: #f0595b;
+
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 72px 24px;
+  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--rg-nl-fg);
+  text-align: center;
+}
+.rg-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.rg-nl__in { max-width: 520px; width: 100%; }
+.rg-nl__in h2 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.4vw, 2.2rem); font-weight: 680; letter-spacing: -0.03em; text-wrap: balance; }
+.rg-nl__sub { margin: 0 0 26px; font-size: 14.5px; line-height: 1.6; color: var(--rg-nl-muted); text-wrap: pretty; }
+.rg-nl__row { display: flex; gap: 8px; }
+.rg-nl input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 15px;
+  border: 1px solid var(--rg-nl-line);
+  border-radius: 11px;
+  background: color-mix(in srgb, #000 16%, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 14.5px;
+}
+.rg-nl input:focus-visible { outline: none; border-color: var(--rg-nl-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--rg-nl-accent) 26%, transparent); }
+.rg-nl input[aria-invalid] { border-color: var(--rg-nl-danger); }
+/* Off-screen rather than display:none, because some bots skip hidden
+   fields but fill anything that is in the DOM and focusable-looking. */
+.rg-nl__trap { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0; }
+.rg-nl button {
+  flex: none;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--rg-nl-accent);
+  color: var(--accent-ink, #fff);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 560;
+  cursor: pointer;
+}
+.rg-nl button:hover:not(:disabled) { background: color-mix(in srgb, var(--rg-nl-accent) 86%, #000); }
+.rg-nl button:disabled { opacity: 0.62; cursor: progress; }
+/* Holds its line, so submitting does not shunt the page down. */
+.rg-nl__err { min-height: 18px; margin: 10px 0 0; font-size: 12.5px; color: var(--rg-nl-danger); }
+.rg-nl__done { margin: 0; padding: 15px 18px; border: 1px solid color-mix(in srgb, var(--rg-nl-accent) 40%, transparent); border-radius: 11px; background: color-mix(in srgb, var(--rg-nl-accent) 10%, transparent); font-size: 14px; }
+@media (max-width: 480px) { .rg-nl__row { flex-direction: column; } .rg-nl { padding: 48px 18px; } }

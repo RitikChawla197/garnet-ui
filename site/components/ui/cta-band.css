@@ -1,0 +1,50 @@
+.rg-cta {
+  --rg-c-accent: var(--accent, #be123c);
+  --rg-c-fg: var(--fg, #ededf0);
+  --rg-c-muted: var(--muted, #8a8a96);
+  --rg-c-line: var(--line, rgba(255, 255, 255, 0.1));
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 76px 24px;
+  overflow: hidden;
+  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--rg-c-fg);
+  text-align: center;
+}
+.rg-cta__bg { position: absolute; inset: 0; }
+.rg-cta__in { position: relative; z-index: 1; max-width: 620px; }
+.rg-cta__in h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-garnet-display, inherit);
+  font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -0.036em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.rg-cta__in p { margin: 0 0 28px; font-size: 15px; line-height: 1.6; color: var(--rg-c-muted); text-wrap: pretty; }
+.rg-cta__row { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: center; }
+.rg-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--rg-c-accent);
+  color: var(--accent-ink, #fff);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 560;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.16s ease;
+}
+.rg-cta__btn:hover { background: color-mix(in srgb, var(--rg-c-accent) 86%, #000); transform: translateY(-1px); }
+.rg-cta__aside { font-size: 13.5px; color: var(--rg-c-muted); text-decoration: none; border-bottom: 1px solid var(--rg-c-line); padding-bottom: 2px; }
+.rg-cta__aside:hover { color: var(--rg-c-fg); border-color: currentColor; }
+@media (max-width: 560px) { .rg-cta { padding: 56px 18px; } }

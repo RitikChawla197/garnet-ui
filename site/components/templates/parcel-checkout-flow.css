@@ -111,7 +111,7 @@
 .pc__step[data-state="done"] .pc__step-dot {
   border-color: var(--pc-accent);
   background: var(--pc-accent);
-  color: #fff;
+  color: var(--accent-ink, #fff);
 }
 
 .pc__step[data-state="current"] .pc__step-dot { border-color: var(--pc-accent); color: var(--pc-accent); }

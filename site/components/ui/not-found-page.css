@@ -1,0 +1,184 @@
+.rg-nf {
+  --rg-nf-accent: var(--accent, #be123c);
+  --rg-nf-fg: var(--fg, #ededf0);
+  --rg-nf-muted: var(--muted, #8a8a96);
+  --rg-nf-line: var(--line, rgba(255, 255, 255, 0.1));
+  --rg-nf-surface: var(--surface, #17171c);
+
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 72px 24px;
+  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--rg-nf-fg);
+}
+
+.rg-nf__inner { width: 100%; max-width: 560px; }
+.rg-nf__head { text-align: center; }
+
+/* Large but quiet. The number reassures you that you reached a real page;
+   it is not the message, so it sits far below the heading in contrast. */
+.rg-nf__code {
+  margin: 0;
+  font-size: clamp(56px, 12vw, 84px);
+  line-height: 1;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: color-mix(in srgb, var(--rg-nf-fg) 13%, transparent);
+  user-select: none;
+}
+
+.rg-nf__title {
+  margin: 6px 0 0;
+  font-size: clamp(19px, 2.4vw, 23px);
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+/* Focused on mount so the message is what a screen reader reaches first.
+   Chrome counts that programmatic focus as :focus-visible, so a ring here
+   would draw an outline nobody asked for on every visit. A heading is a
+   landing place, not a control, so it gets none. */
+.rg-nf__title:focus,
+.rg-nf__title:focus-visible { outline: none; }
+
+.rg-nf__msg {
+  margin: 9px auto 0;
+  max-width: 46ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--rg-nf-muted);
+}
+
+.rg-nf__actions {
+  margin-top: 22px;
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+}
+
+.rg-nf__btn {
+  appearance: none;
+  display: inline-flex; align-items: center;
+  height: 36px; padding: 0 14px;
+  border-radius: 9px;
+  border: 1px solid var(--rg-nf-line);
+  background: color-mix(in srgb, var(--rg-nf-surface) 55%, transparent);
+  color: var(--rg-nf-fg);
+  font: inherit; font-size: 13px; font-weight: 520;
+  cursor: pointer; text-decoration: none;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.rg-nf__btn:hover { border-color: color-mix(in srgb, var(--rg-nf-accent) 55%, transparent); }
+
+/* The label colour is derived from the accent rather than assumed white,
+   so a light accent cannot make this button unreadable. */
+.rg-nf__btn--primary {
+  background: var(--rg-nf-accent);
+  border-color: transparent;
+  color: var(--accent-ink, #fff);
+}
+.rg-nf__btn--primary:hover {
+  background: color-mix(in srgb, var(--rg-nf-accent) 86%, #000);
+  border-color: transparent;
+}
+
+.rg-nf__btn:focus-visible {
+  outline: 2px solid var(--rg-nf-accent);
+  outline-offset: 2px;
+}
+
+.rg-nf__search { margin-top: 32px; }
+
+.rg-nf__label {
+  display: block;
+  font-size: 10.5px; font-weight: 650;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--rg-nf-muted);
+  margin-bottom: 7px;
+}
+
+.rg-nf__input {
+  width: 100%; height: 40px; padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--rg-nf-line);
+  background: color-mix(in srgb, var(--rg-nf-surface) 55%, transparent);
+  color: var(--rg-nf-fg);
+  font: inherit; font-size: 14px;
+}
+.rg-nf__input::placeholder { color: color-mix(in srgb, var(--rg-nf-muted) 85%, transparent); }
+.rg-nf__input:focus-visible {
+  outline: 2px solid var(--rg-nf-accent);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.rg-nf__list {
+  list-style: none; margin: 16px 0 0; padding: 0;
+  border-top: 1px solid var(--rg-nf-line);
+}
+.rg-nf__item { border-bottom: 1px solid var(--rg-nf-line); }
+
+.rg-nf__link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 6px;
+  text-decoration: none; color: var(--rg-nf-fg);
+}
+.rg-nf__link:hover .rg-nf__linkLabel {
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.rg-nf__link:focus-visible {
+  outline: 2px solid var(--rg-nf-accent);
+  outline-offset: -2px; border-radius: 8px;
+}
+
+.rg-nf__linkLabel { font-size: 14px; font-weight: 550; }
+
+.rg-nf__hint {
+  flex: 1; min-width: 0;
+  font-size: 12.5px; color: var(--rg-nf-muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.rg-nf__arrow {
+  width: 15px; height: 15px; flex: none;
+  color: color-mix(in srgb, var(--rg-nf-fg) 40%, transparent);
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+.rg-nf__link:hover .rg-nf__arrow {
+  transform: translateX(2px);
+  color: var(--rg-nf-accent);
+}
+
+.rg-nf__empty {
+  margin: 24px 0 0;
+  font-size: 13.5px; line-height: 1.6;
+  color: var(--rg-nf-muted);
+}
+.rg-nf__empty strong { color: var(--rg-nf-fg); font-weight: 600; }
+
+.rg-nf__clear {
+  appearance: none; border: 0; background: none; padding: 0;
+  font: inherit; font-size: inherit;
+  color: var(--rg-nf-fg);
+  text-decoration: underline; text-underline-offset: 3px;
+  cursor: pointer;
+}
+.rg-nf__clear:focus-visible { outline: 2px solid var(--rg-nf-accent); outline-offset: 2px; border-radius: 3px; }
+
+.rg-nf__report {
+  margin: 24px 0 0;
+  font-size: 12.5px; color: var(--rg-nf-muted);
+}
+.rg-nf__report a { color: var(--rg-nf-fg); }
+
+@media (max-width: 520px) {
+  .rg-nf { padding: 56px 20px; }
+  .rg-nf__hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-nf__arrow, .rg-nf__btn { transition: none; }
+}
+
+/* Defined here too, so installing this block alone still works. */
+.rg-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

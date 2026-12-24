@@ -57,7 +57,19 @@ var m=location.pathname.match(/^\\/templates\\/([^\\/?#]+)/);
 if(m){ (${JSON.stringify(LIGHT_TEMPLATES)}.indexOf(m[1])>-1?setLight:setDark)(); }
 else { var t=localStorage.getItem('garnet-theme'); (t!=='dark'?setLight:setDark)();
   var a=localStorage.getItem('garnet-accent');
-  if(a&&/^#[0-9a-fA-F]{6}$/.test(a)){d.style.setProperty('--accent',a);} }
+  if(a&&/^#[0-9a-fA-F]{6}$/.test(a)){d.style.setProperty('--accent',a);
+    /* Same choice as lib/contrast readableInk, inlined because this runs
+       before any bundle loads. A themed button whose label is unreadable
+       for one paint is still a flash of unreadable text. */
+    var lum=function(h){var c=[1,3,5].map(function(i){var v=parseInt(h.substr(i,2),16)/255;
+      return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});
+      return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];};
+    var bg=lum(a), ink='#09090b';
+    var cand=['#ffffff','#15151a','#09090b'];
+    for(var i=0;i<cand.length;i++){var cl=lum(cand[i]);
+      var hi=Math.max(bg,cl), lo=Math.min(bg,cl);
+      if((hi+0.05)/(lo+0.05)>=4.5){ink=cand[i];break;}}
+    d.style.setProperty('--accent-ink',ink);} }
 }catch(e){}})();`
 
 export const metadata: Metadata = {

@@ -106,3 +106,7 @@
 [data-theme="light"] .rg-pg:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-pg__arrow:hover:not(:disabled) {
   background: rgba(10, 10, 12, 0.06);
 }
+
+/* Defined here too, so installing this component alone still works.
+   Without it the visually hidden text renders on screen. */
+.rg-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

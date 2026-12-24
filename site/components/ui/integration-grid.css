@@ -1,0 +1,84 @@
+.rg-ig {
+  --rg-ig-accent: var(--accent, #be123c);
+  --rg-ig-fg: var(--fg, #ededf0);
+  --rg-ig-muted: var(--muted, #8a8a96);
+  --rg-ig-line: var(--line, rgba(255, 255, 255, 0.1));
+  --rg-ig-surface: var(--surface, #17171c);
+  --rg-ig-on: #3fb27f;
+
+  display: block; width: 100%; padding: 64px 24px;
+  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--rg-ig-fg);
+}
+.rg-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+.rg-ig__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+.rg-ig__head h2 { margin: 0; font-size: clamp(21px, 3vw, 28px); font-weight: 660; letter-spacing: -0.03em; }
+
+.rg-ig__search { position: relative; display: flex; align-items: center; }
+.rg-ig__search svg { position: absolute; left: 10px; width: 15px; height: 15px; color: var(--rg-ig-muted); pointer-events: none; }
+.rg-ig__search input {
+  width: 232px; padding: 8px 11px 8px 32px; font: inherit; font-size: 13px;
+  color: var(--rg-ig-fg);
+  background: color-mix(in srgb, var(--rg-ig-surface) 75%, transparent);
+  border: 1px solid var(--rg-ig-line); border-radius: 9px; outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.rg-ig__search input:focus-visible {
+  border-color: var(--rg-ig-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--rg-ig-accent) 22%, transparent);
+}
+
+.rg-ig__grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 268px), 1fr)); gap: 12px;
+}
+.rg-ig__card {
+  position: relative;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 13px; align-items: start;
+  padding: 15px; border: 1px solid var(--rg-ig-line); border-radius: 13px;
+  background: color-mix(in srgb, var(--rg-ig-surface) 50%, transparent);
+  transition: border-color 0.16s ease, transform 0.16s cubic-bezier(0.22,1,0.36,1);
+}
+.rg-ig__card:hover { border-color: color-mix(in srgb, var(--rg-ig-accent) 50%, transparent); transform: translateY(-2px); }
+
+.rg-ig__mark {
+  width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+  font-size: 13px; font-weight: 660; letter-spacing: -0.01em;
+  color: color-mix(in srgb, var(--rg-ig-fg) 86%, transparent);
+  background: linear-gradient(145deg,
+    hsl(var(--rg-ig-h, 0) 56% 50% / 0.34),
+    hsl(calc(var(--rg-ig-h, 0) + 38) 50% 42% / 0.14));
+  border: 1px solid var(--rg-ig-line);
+}
+
+.rg-ig__body h3 { margin: 0; font-size: 14px; font-weight: 620; letter-spacing: -0.015em; }
+.rg-ig__overlay { color: inherit; text-decoration: none; }
+.rg-ig__overlay::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.rg-ig__card:has(.rg-ig__overlay:focus-visible) { outline: 2px solid var(--rg-ig-accent); outline-offset: 2px; }
+.rg-ig__cat { margin: 1px 0 0; font-size: 11px; font-weight: 520; letter-spacing: 0.07em; text-transform: uppercase; color: var(--rg-ig-muted); }
+.rg-ig__desc { margin: 6px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--rg-ig-muted); }
+
+.rg-ig__on {
+  position: absolute; top: 13px; right: 13px;
+  font-size: 10px; font-weight: 620; letter-spacing: 0.07em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 99px;
+  color: color-mix(in srgb, var(--rg-ig-on) 70%, var(--rg-ig-fg));
+  background: color-mix(in srgb, var(--rg-ig-on) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--rg-ig-on) 32%, transparent);
+}
+
+.rg-ig__empty {
+  display: grid; justify-items: center; gap: 11px;
+  padding: 44px 20px; text-align: center;
+  border: 1px dashed var(--rg-ig-line); border-radius: 13px;
+}
+.rg-ig__empty p { margin: 0; font-size: 13.5px; color: var(--rg-ig-muted); }
+.rg-ig__empty strong { color: var(--rg-ig-fg); font-weight: 600; }
+.rg-ig__empty button {
+  padding: 7px 14px; font: inherit; font-size: 12.5px; font-weight: 560;
+  color: var(--rg-ig-fg); background: transparent;
+  border: 1px solid var(--rg-ig-line); border-radius: 8px; cursor: pointer;
+}
+.rg-ig__empty button:hover { border-color: var(--rg-ig-accent); }
+.rg-ig__empty button:focus-visible { outline: 2px solid var(--rg-ig-accent); outline-offset: 2px; }

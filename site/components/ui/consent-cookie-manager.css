@@ -283,6 +283,22 @@
   background: #2b2b30;
 }
 
+/* Accept and reject are the same button, styled once. Guidance on valid
+   consent asks for the refusal to be as easy and as prominent as the
+   acceptance; giving one of them the filled treatment and the other an
+   outline is the dark pattern that makes a banner unlawful, and it is
+   what almost every cookie component ships. */
+.rg-ccm__btn--equal {
+  border: 1px solid transparent;
+  background: var(--ccm-cta-bg);
+  color: var(--ccm-cta-fg);
+  font-weight: 600;
+}
+
+.rg-ccm__btn--equal:hover {
+  background: #dcdce0;
+}
+
 .rg-ccm__btn--primary {
   border: 1px solid transparent;
   background: var(--ccm-cta-bg);
@@ -334,6 +350,8 @@
   background: #e4e4e7;
 }
 
+.light .rg-ccm:not(.dark *) .rg-ccm__btn--equal:hover,
+[data-theme="light"] .rg-ccm:not(.dark *) .rg-ccm__btn--equal:hover,
 .light .rg-ccm:not(.dark *) .rg-ccm__btn--primary:hover,
 [data-theme="light"] .rg-ccm:not(.dark *) .rg-ccm__btn--primary:hover {
   background: #27272a;

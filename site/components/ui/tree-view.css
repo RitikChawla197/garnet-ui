@@ -226,3 +226,13 @@
     animation-duration: 2s;
   }
 }
+
+/* The treeitem is focusable now (roving tabindex), so it needs a visible
+   focus ring - a focus target with no ring is only half a keyboard path. */
+.rg-tv__branch:focus { outline: none; }
+.rg-tv__branch:focus-visible { outline: none; }
+.rg-tv__branch:focus-visible > .rg-tv__row {
+  outline: 2px solid var(--tv-accent, var(--accent, #be123c));
+  outline-offset: -2px;
+  border-radius: 7px;
+}

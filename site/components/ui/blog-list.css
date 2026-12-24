@@ -1,0 +1,64 @@
+.rg-bl {
+  --rg-bl-accent: var(--accent, #be123c);
+  --rg-bl-fg: var(--fg, #ededf0);
+  --rg-bl-muted: var(--muted, #8a8a96);
+  --rg-bl-line: var(--line, rgba(255, 255, 255, 0.1));
+
+  display: block; width: 100%; padding: 64px 24px;
+  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--rg-bl-fg);
+}
+.rg-bl__title { margin: 0 0 22px; font-size: clamp(22px, 3vw, 30px); font-weight: 660; letter-spacing: -0.032em; }
+.rg-bl__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+
+.rg-bl__card {
+  position: relative;
+  padding: 20px 18px;
+  border-radius: 13px;
+  border: 1px solid transparent;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+.rg-bl__card:hover { background: color-mix(in srgb, var(--rg-bl-line) 42%, transparent); border-color: var(--rg-bl-line); }
+
+.rg-bl__h { margin: 0; font-size: 16.5px; font-weight: 640; letter-spacing: -0.022em; line-height: 1.35; }
+.rg-bl__overlay { color: inherit; text-decoration: none; }
+/* The card-wide target. A wrapper <a> would nest links, which is invalid
+   and hydrates into something nobody asked for. */
+.rg-bl__overlay::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.rg-bl__overlay:focus-visible { outline: none; }
+.rg-bl__card:has(.rg-bl__overlay:focus-visible) {
+  outline: 2px solid var(--rg-bl-accent);
+  outline-offset: 2px;
+  border-color: var(--rg-bl-line);
+}
+
+.rg-bl__meta {
+  margin: 7px 0 0; display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  font-size: 12.5px; color: var(--rg-bl-muted);
+}
+.rg-bl__meta time { font-variant-numeric: tabular-nums; }
+.rg-bl__excerpt { margin: 9px 0 0; font-size: 13.5px; line-height: 1.62; color: var(--rg-bl-muted); max-width: 72ch; }
+
+.rg-bl__tags { list-style: none; margin: 11px 0 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+
+/*
+  The overlay covers the whole card, so anything else interactive inside it
+  is underneath and unclickable. Lifting these out of the stacking order
+  the overlay occupies is the other half of the pattern, and the half that
+  is usually missing - a card where the tag links silently do nothing.
+*/
+.rg-bl__inline {
+  position: relative;
+  z-index: 1;
+  color: var(--rg-bl-muted);
+  text-decoration: none;
+}
+.rg-bl__tags .rg-bl__inline {
+  display: inline-flex; align-items: center;
+  padding: 3px 9px; border-radius: 99px;
+  border: 1px solid var(--rg-bl-line);
+  font-size: 11.5px;
+}
+.rg-bl__inline:hover { color: color-mix(in srgb, var(--rg-bl-accent) 70%, var(--rg-bl-fg)); }
+.rg-bl__tags .rg-bl__inline:hover { border-color: color-mix(in srgb, var(--rg-bl-accent) 50%, transparent); }
+.rg-bl__inline:focus-visible { outline: 2px solid var(--rg-bl-accent); outline-offset: 2px; border-radius: 99px; }

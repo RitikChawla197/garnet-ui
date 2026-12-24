@@ -1,0 +1,125 @@
+.rg-tml {
+  --rg-tml-accent: var(--accent, #be123c);
+  --rg-tml-fg: var(--fg, #ededf0);
+  --rg-tml-muted: var(--muted, #8a8a96);
+  --rg-tml-line: var(--line, rgba(255, 255, 255, 0.1));
+  --rg-tml-surface: var(--surface, #17171c);
+
+  /* Geometry lives here so the rail can be computed from it rather than
+     guessed. Change any of these and the segments still land on the dots. */
+  --rg-tml-gap: 2px;
+  --rg-tml-pad-y: 17px;
+  --rg-tml-date-w: 152px;
+  --rg-tml-rail-w: 40px;
+  --rg-tml-dot: 13px;
+  --rg-tml-dot-y: 20px;
+  --rg-tml-cx: calc(var(--rg-tml-date-w) + var(--rg-tml-rail-w) / 2);
+
+  display: block; width: 100%;
+  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--rg-tml-fg);
+  padding: 64px 24px;
+}
+
+.rg-tml__head { margin: 0 0 22px; }
+.rg-tml__head h2 { margin: 0; font-size: clamp(22px, 3.1vw, 30px); font-weight: 660; letter-spacing: -0.032em; }
+.rg-tml__head p { margin: 9px 0 0; max-width: 56ch; font-size: 14px; line-height: 1.62; color: var(--rg-tml-muted); }
+
+.rg-tml__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--rg-tml-gap); }
+
+/* Three columns: the date gets its own, right-aligned against the rail,
+   and the body takes the rest of the width. A timeline in one narrow
+   column leaves most of a section empty and reads as a bulleted list. */
+.rg-tml__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rg-tml-date-w) var(--rg-tml-rail-w) minmax(0, 1fr);
+  align-items: start;
+  padding: var(--rg-tml-pad-y) 14px var(--rg-tml-pad-y) 0;
+  border-radius: 12px;
+  transition: background 0.16s ease;
+}
+.rg-tml__item:hover { background: color-mix(in srgb, var(--rg-tml-line) 42%, transparent); }
+
+/* Rail: dot bottom to the next dot's top, computed from the dot geometry.
+   Overshooting past the first and last dot is the usual bug; stopping
+   short of the next dot is the same bug, just quieter. */
+.rg-tml__item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--rg-tml-cx) - 0.5px);
+  top: calc(var(--rg-tml-dot-y) + var(--rg-tml-dot));
+  bottom: calc(-1 * (var(--rg-tml-gap) + var(--rg-tml-dot-y)));
+  width: 1px;
+  background: var(--rg-tml-line);
+}
+/* The run into something that has not happened yet is dashed. */
+.rg-tml__item:has(+ .rg-tml__item[data-state="planned"])::before {
+  background: none;
+  border-left: 1px dashed var(--rg-tml-line);
+}
+
+.rg-tml__date {
+  grid-column: 1;
+  padding-top: calc(var(--rg-tml-dot-y) - 5px);
+  text-align: right;
+  font-size: 12px; font-weight: 520;
+  letter-spacing: 0.085em; text-transform: uppercase;
+  color: var(--rg-tml-muted);
+  font-variant-numeric: tabular-nums;
+}
+.rg-tml__item[data-state="current"] .rg-tml__date { color: color-mix(in srgb, var(--rg-tml-accent) 70%, var(--rg-tml-fg)); }
+
+.rg-tml__dot {
+  position: absolute;
+  left: calc(var(--rg-tml-cx) - var(--rg-tml-dot) / 2);
+  top: var(--rg-tml-dot-y);
+  width: var(--rg-tml-dot); height: var(--rg-tml-dot);
+  border-radius: 50%;
+  background: var(--rg-tml-accent);
+  box-shadow: 0 0 0 4px var(--gx-bg, var(--surface, #0b0809));
+}
+/* Not yet happened: a ring, not a disc. */
+.rg-tml__item[data-state="planned"] .rg-tml__dot {
+  background: var(--gx-bg, var(--surface, #0b0809));
+  border: 1.5px dashed var(--rg-tml-muted);
+}
+.rg-tml__item[data-state="current"] .rg-tml__dot {
+  box-shadow:
+    0 0 0 4px var(--gx-bg, var(--surface, #0b0809)),
+    0 0 0 7px color-mix(in srgb, var(--rg-tml-accent) 26%, transparent);
+}
+
+.rg-tml__body { grid-column: 3; }
+.rg-tml__body h3 {
+  margin: 0; display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+  font-size: 16px; font-weight: 640; letter-spacing: -0.022em; line-height: 1.3;
+}
+.rg-tml__item[data-state="planned"] .rg-tml__body h3 { color: var(--rg-tml-muted); }
+.rg-tml__now {
+  font-style: normal; font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 99px;
+  /* Mixed further toward the ink than the other accent text, because this
+     one sits on a tinted background of its own - the tint lifts the
+     effective background and eats the margin. */
+  color: color-mix(in srgb, var(--rg-tml-accent) 55%, var(--rg-tml-fg));
+  background: color-mix(in srgb, var(--rg-tml-accent) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--rg-tml-accent) 34%, transparent);
+}
+.rg-tml__body p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.62; color: var(--rg-tml-muted); max-width: 62ch; }
+
+/* One column on narrow screens: the date sits above the title and the rail
+   moves to the left edge, because a 152px date column leaves nothing for
+   the body on a phone. */
+@media (max-width: 640px) {
+  .rg-tml {
+    --rg-tml-date-w: 0px;
+    --rg-tml-rail-w: 26px;
+    --rg-tml-dot-y: 17px;
+  }
+  .rg-tml__item { grid-template-columns: var(--rg-tml-rail-w) minmax(0, 1fr); padding-right: 4px; }
+  .rg-tml__date { grid-column: 2; grid-row: 1; text-align: left; padding-top: calc(var(--rg-tml-dot-y) - 6px); }
+  .rg-tml__body { grid-column: 2; grid-row: 2; }
+  .rg-tml__body h3 { margin-top: 3px; }
+}

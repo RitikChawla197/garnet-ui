@@ -910,6 +910,63 @@
       ]
     },
     {
+      "name": "event-calendar",
+      "type": "registry:ui",
+      "title": "Event Calendar",
+      "description": "Month grid with multi-day event bars, lane packing, overflow, and full keyboard navigation.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/event-calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/event-calendar.tsx"
+        },
+        {
+          "path": "site/components/ui/event-calendar.css",
+          "type": "registry:ui",
+          "target": "components/ui/event-calendar.css"
+        },
+        {
+          "path": "site/lib/calendar-month.ts",
+          "type": "registry:lib",
+          "target": "lib/calendar-month.ts"
+        }
+      ]
+    },
+    {
+      "name": "gantt-chart",
+      "type": "registry:ui",
+      "title": "Gantt Chart",
+      "description": "Date-based project Gantt with dependency ordering, critical path, and conflict detection.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/gantt-chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/gantt-chart.tsx"
+        },
+        {
+          "path": "site/components/ui/gantt-chart.css",
+          "type": "registry:ui",
+          "target": "components/ui/gantt-chart.css"
+        },
+        {
+          "path": "site/lib/gantt.ts",
+          "type": "registry:lib",
+          "target": "lib/gantt.ts"
+        },
+        {
+          "path": "site/lib/calendar-month.ts",
+          "type": "registry:lib",
+          "target": "lib/calendar-month.ts"
+        }
+      ]
+    },
+    {
       "name": "file-upload-dropzone",
       "type": "registry:ui",
       "title": "File Upload Dropzone",
@@ -5570,7 +5627,7 @@
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
-      "description": "The form label every other field pairs with — htmlFor rather than wrapping, with a required marker and optional hint.",
+      "description": "The form label every other field pairs with \u2014 htmlFor rather than wrapping, with a required marker and optional hint.",
       "files": [
         {
           "path": "site/components/ui/label.tsx",
@@ -5714,7 +5771,7 @@
       "name": "promo-code-field",
       "type": "registry:ui",
       "title": "Promo Code Field",
-      "description": "The full promo state machine — idle, checking, applied and rejected — with a removable chip and stale-response guarding.",
+      "description": "The full promo state machine \u2014 idle, checking, applied and rejected \u2014 with a removable chip and stale-response guarding.",
       "dependencies": [
         "motion"
       ],
@@ -6275,6 +6332,1586 @@
           "path": "site/components/ui/avatar-cropper.css",
           "type": "registry:ui",
           "target": "components/ui/avatar-cropper.css"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "Sortable, column-resizable table with sticky header, stacked multi-sort with priority badges, pointer and keyboard resize grips, shift-range row selection and a mixed-state header checkbox. Never mutates the rows passed in.",
+      "files": [
+        {
+          "path": "site/components/ui/data-table.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/data-table.tsx"
+        },
+        {
+          "path": "site/components/ui/data-table.css",
+          "type": "registry:ui",
+          "target": "components/ui/data-table.css"
+        }
+      ]
+    },
+    {
+      "name": "scrollspy-toc",
+      "type": "registry:ui",
+      "title": "Scrollspy TOC",
+      "description": "Table of contents that tracks the real scroll container rather than assuming the window, activates the final heading at the bottom of the scroll, coalesces reads to one per frame and moves its marker with a shared layout id.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/scrollspy-toc.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scrollspy-toc.tsx"
+        },
+        {
+          "path": "site/components/ui/scrollspy-toc.css",
+          "type": "registry:ui",
+          "target": "components/ui/scrollspy-toc.css"
+        }
+      ]
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui",
+      "title": "Form Field",
+      "description": "Field wrapper that generates ids and chains aria-describedby description-then-error, marks required and invalid, announces errors assertively, supports render-prop or gap-filling clone, and warns on a character counter.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/form-field.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/form-field.tsx"
+        },
+        {
+          "path": "site/components/ui/form-field.css",
+          "type": "registry:ui",
+          "target": "components/ui/form-field.css"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Inline alert whose live-region politeness follows severity (warning and danger interrupt, info and success wait), with four tones driven from a single hue variable, height-collapsing dismissal and a wrapper-styled action slot.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/alert.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/alert.tsx"
+        },
+        {
+          "path": "site/components/ui/alert.css",
+          "type": "registry:ui",
+          "target": "components/ui/alert.css"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "description": "Empty state that distinguishes nothing-yet, no-matches and error, quoting the failed search term back, tinting the error mark, announcing politely as a status, with wrapper-styled actions and a compact mode.",
+      "files": [
+        {
+          "path": "site/components/ui/empty-state.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/empty-state.tsx"
+        },
+        {
+          "path": "site/components/ui/empty-state.css",
+          "type": "registry:ui",
+          "target": "components/ui/empty-state.css"
+        }
+      ]
+    },
+    {
+      "name": "spring-illustration",
+      "type": "registry:ui",
+      "title": "Spring Illustration",
+      "description": "Six springy illustrated scenes - deploy, build, sync, secure, analyze, automate - sharing one overshoot-and-settle spring, with all five tones derived from the theme accent via color-mix, fill-box anchored scaling, hydration-safe hover detection that falls back to one in-view pass on touch, and a resolved still frame under reduced motion.",
+      "files": [
+        {
+          "path": "site/components/ui/spring-illustration.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/spring-illustration.tsx"
+        },
+        {
+          "path": "site/components/ui/spring-illustration.css",
+          "type": "registry:ui",
+          "target": "components/ui/spring-illustration.css"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "empty-illustration",
+      "type": "registry:ui",
+      "title": "Empty Illustration",
+      "description": "Six animated empty-state scenes - nothing yet, no matches, offline, error, all done, not found - sharing one deliberately slow near-critically-damped drift so an empty state settles rather than bounces, with all five tones derived from the theme accent via color-mix and a resolved still frame under reduced motion.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/empty-illustration.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/empty-illustration.tsx"
+        },
+        {
+          "path": "site/components/ui/empty-illustration.css",
+          "type": "registry:ui",
+          "target": "components/ui/empty-illustration.css"
+        }
+      ]
+    },
+    {
+      "name": "flow-illustration",
+      "type": "registry:ui",
+      "title": "Flow Illustration",
+      "description": "Six animated scenes that draw themselves - upload, connect, route, chart, branch, signature - using pathLength on a timed ease rather than a spring, since a spring would make a drawing stroke's tip overshoot, with endpoints springing in on arrival, all five tones derived from the theme accent via color-mix, and the fully drawn frame under reduced motion.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/flow-illustration.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/flow-illustration.tsx"
+        },
+        {
+          "path": "site/components/ui/flow-illustration.css",
+          "type": "registry:ui",
+          "target": "components/ui/flow-illustration.css"
+        }
+      ]
+    },
+    {
+      "name": "stack-illustration",
+      "type": "registry:ui",
+      "title": "Stack Illustration",
+      "description": "Six animated exploded-view scenes - layers, database, server, browser, cards, cloud - whose stacks pull apart and close on one moderately damped spring, staggered bottom-up with a faster close than open, all five tones derived from the theme accent via color-mix, and the exploded frame under reduced motion since a closed stack is just a rectangle.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/stack-illustration.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/stack-illustration.tsx"
+        },
+        {
+          "path": "site/components/ui/stack-illustration.css",
+          "type": "registry:ui",
+          "target": "components/ui/stack-illustration.css"
+        }
+      ]
+    },
+    {
+      "name": "field-illustration",
+      "type": "registry:ui",
+      "title": "Field Illustration",
+      "description": "Pointer-reactive tile fields in eight shapes - bolt, arrow, disc, block, ring, hex, star, heart - sampled from a per-shape predicate rather than drawn, where every tile within reach of the cursor pushes away, grows, turns and brightens on its own spring. Transforms are written straight to the DOM in one animation frame, the loop parks when settled, and the tile colour comes from the theme accent. No motion dependency.",
+      "files": [
+        {
+          "path": "site/components/ui/field-illustration.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/field-illustration.tsx"
+        },
+        {
+          "path": "site/components/ui/field-illustration.css",
+          "type": "registry:ui",
+          "target": "components/ui/field-illustration.css"
+        }
+      ]
+    },
+    {
+      "name": "pulse-illustration",
+      "type": "registry:ui",
+      "title": "Pulse Illustration",
+      "description": "Six always-on ambient scenes - spinner, ripple, radar, equalizer, breathe, typing - animated entirely in CSS keyframes rather than JavaScript, so they run on the compositor and pause for reduced motion by themselves. Play state and the off-screen gate are one attribute on the root, and all five tones derive from the theme accent. No motion dependency.",
+      "files": [
+        {
+          "path": "site/components/ui/pulse-illustration.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pulse-illustration.tsx"
+        },
+        {
+          "path": "site/components/ui/pulse-illustration.css",
+          "type": "registry:ui",
+          "target": "components/ui/pulse-illustration.css"
+        }
+      ]
+    },
+    {
+      "name": "reel-illustration",
+      "type": "registry:ui",
+      "title": "Reel Illustration",
+      "description": "Four short animated SVG films in four acts each - ship, sign-up, incident, sync - on a 16:10 canvas with a progress bar and an act caption. Acts drive spring targets so transitions bend rather than cut, the incident chart tweens its own path, reduced motion holds the final act, and the loop pauses off screen. Tones derive from the theme accent.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/reel-illustration.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/reel-illustration.tsx"
+        },
+        {
+          "path": "site/components/ui/reel-illustration.css",
+          "type": "registry:ui",
+          "target": "components/ui/reel-illustration.css"
+        }
+      ]
+    },
+    {
+      "name": "wave-illustration",
+      "type": "registry:ui",
+      "title": "Wave Illustration",
+      "description": "Pointer-trail ripple lattices in four arrangements - pond, weave, rings, bars - where moving the cursor drops expanding wave fronts that decay with age and distance and superpose, up to eight at once, so a drag leaves a wake rather than a highlight. Ripples are thrown by distance travelled rather than on a timer, the loop parks when the last one dies, and tones derive from the theme accent. No motion dependency.",
+      "files": [
+        {
+          "path": "site/components/ui/wave-illustration.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/wave-illustration.tsx"
+        },
+        {
+          "path": "site/components/ui/wave-illustration.css",
+          "type": "registry:ui",
+          "target": "components/ui/wave-illustration.css"
+        }
+      ]
+    },
+    {
+      "name": "backdrop",
+      "type": "registry:ui",
+      "title": "Backdrop",
+      "description": "Six full-page animated backgrounds - aurora, mesh, rays, grid, dots, beams - built entirely from layered gradients moved by transform, with no canvas, shader or blur filter, so the compositor runs them without the main thread. Softness comes from wide gradient stops rather than filter blur, each variant can anchor to the viewport or a single section, intensity is one variable, and every tone derives from the theme accent.",
+      "files": [
+        {
+          "path": "site/components/ui/backdrop.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/backdrop.tsx"
+        },
+        {
+          "path": "site/components/ui/backdrop.css",
+          "type": "registry:ui",
+          "target": "components/ui/backdrop.css"
+        }
+      ]
+    },
+    {
+      "name": "live-backdrop",
+      "type": "registry:ui",
+      "title": "Live Backdrop",
+      "description": "Four cursor-reactive full-page backgrounds - tiles, halftone, contours, ripple - drawn on a single canvas rather than as DOM elements, so the grid can be thousands of cells dense without thousands of style writes a frame. The pointer is tracked on the window because a background never receives events itself, ripple fronts persist after the cursor leaves, the loop pauses off screen, and both tones derive from the theme accent.",
+      "files": [
+        {
+          "path": "site/components/ui/live-backdrop.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/live-backdrop.tsx"
+        },
+        {
+          "path": "site/components/ui/live-backdrop.css",
+          "type": "registry:ui",
+          "target": "components/ui/live-backdrop.css"
+        }
+      ]
+    },
+    {
+      "name": "pricing-section",
+      "type": "registry:block",
+      "title": "Pricing Section",
+      "description": "A three-tier pricing section whose yearly saving is computed from the tier data rather than hardcoded on the badge, which states what the annual plan actually bills, renders every feature on every tier so rows line up for sideways comparison, announces the popular tier in its heading as well as its accent, and sets prices in tabular figures so the number does not shift when the digit count changes.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/pricing-section.tsx",
+          "type": "registry:block",
+          "target": "components/ui/pricing-section.tsx"
+        },
+        {
+          "path": "site/components/ui/pricing-section.css",
+          "type": "registry:block",
+          "target": "components/ui/pricing-section.css"
+        }
+      ]
+    },
+    {
+      "name": "hero-section",
+      "type": "registry:block",
+      "title": "Hero Section",
+      "description": "A hero whose headline uses text-wrap balance so it cannot orphan its last word, whose actions render as a link or a button depending on whether href or onClick was given so middle-click and open-in-new-tab work, which takes its backdrop as a slot rather than baking one in, and whose calls to action clear 44px of target.",
+      "files": [
+        {
+          "path": "site/components/ui/hero-section.tsx",
+          "type": "registry:block",
+          "target": "components/ui/hero-section.tsx"
+        },
+        {
+          "path": "site/components/ui/hero-section.css",
+          "type": "registry:block",
+          "target": "components/ui/hero-section.css"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "feature-grid",
+      "type": "registry:block",
+      "title": "Feature Grid",
+      "description": "A benefit grid whose cards stretch to the tallest in their row so no short card floats, whose optional artwork is aria-hidden because it carries nothing the heading does not, whose reveal fires once so scrolling back up does not replay it, and whose stagger is keyed to the column rather than the global index.",
+      "files": [
+        {
+          "path": "site/components/ui/feature-grid.tsx",
+          "type": "registry:block",
+          "target": "components/ui/feature-grid.tsx"
+        },
+        {
+          "path": "site/components/ui/feature-grid.css",
+          "type": "registry:block",
+          "target": "components/ui/feature-grid.css"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "signin-card",
+      "type": "registry:block",
+      "title": "Sign-in Card",
+      "description": "A sign-in form with name and autocomplete on both fields so password managers can fill it, errors tied to inputs via aria-describedby and announced with role=alert, an error line that holds its space so the form never jumps, a submit that disables and relabels while in flight, and provider buttons that name the provider in text.",
+      "files": [
+        {
+          "path": "site/components/ui/signin-card.tsx",
+          "type": "registry:block",
+          "target": "components/ui/signin-card.tsx"
+        },
+        {
+          "path": "site/components/ui/signin-card.css",
+          "type": "registry:block",
+          "target": "components/ui/signin-card.css"
+        }
+      ]
+    },
+    {
+      "name": "faq-section",
+      "type": "registry:block",
+      "title": "FAQ Section",
+      "description": "An accordion built from real buttons carrying aria-expanded and aria-controls with each answer a region labelled by its trigger, 60px trigger targets, height animated from measured content rather than a guessed max-height, and single or multiple open as a prop.",
+      "files": [
+        {
+          "path": "site/components/ui/faq-section.tsx",
+          "type": "registry:block",
+          "target": "components/ui/faq-section.tsx"
+        },
+        {
+          "path": "site/components/ui/faq-section.css",
+          "type": "registry:block",
+          "target": "components/ui/faq-section.css"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "stats-band",
+      "type": "registry:block",
+      "title": "Stats Band",
+      "description": "A metrics row whose count-up reads a timestamp from the animation frame rather than incrementing per frame, so it lands on the exact value at any frame rate, with tabular figures so the row does not twitch, an ease-out so numbers decelerate into place, the final value shown immediately under reduced motion, and the count firing once on first view.",
+      "files": [
+        {
+          "path": "site/components/ui/stats-band.tsx",
+          "type": "registry:block",
+          "target": "components/ui/stats-band.tsx"
+        },
+        {
+          "path": "site/components/ui/stats-band.css",
+          "type": "registry:block",
+          "target": "components/ui/stats-band.css"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "testimonial-grid",
+      "type": "registry:block",
+      "title": "Testimonial Grid",
+      "description": "A quote grid marked up with blockquote and figcaption so attributions are related markup rather than loose divs, with attribution pinned to the bottom of each card so names line up across a row, quotes never truncated, and sample content that attributes by role and ships no invented people or photographs.",
+      "files": [
+        {
+          "path": "site/components/ui/testimonial-grid.tsx",
+          "type": "registry:block",
+          "target": "components/ui/testimonial-grid.tsx"
+        },
+        {
+          "path": "site/components/ui/testimonial-grid.css",
+          "type": "registry:block",
+          "target": "components/ui/testimonial-grid.css"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "cta-band",
+      "type": "registry:block",
+      "title": "CTA Band",
+      "description": "A closing call-to-action with exactly one button and a link as the escape hatch, so the two do not split the click, a supporting line that states what pressing it does rather than repeating the hero, a backdrop slot, and a 46px target.",
+      "files": [
+        {
+          "path": "site/components/ui/cta-band.tsx",
+          "type": "registry:block",
+          "target": "components/ui/cta-band.tsx"
+        },
+        {
+          "path": "site/components/ui/cta-band.css",
+          "type": "registry:block",
+          "target": "components/ui/cta-band.css"
+        }
+      ]
+    },
+    {
+      "name": "site-footer",
+      "type": "registry:block",
+      "title": "Site Footer",
+      "description": "A site footer whose copyright year is a prop rather than new Date, which would make the route dynamic and disagree between server and client at the year boundary, with one labelled nav per column so a screen reader can jump between groups, real headings so the footer joins the document outline, and the legal row as a list.",
+      "files": [
+        {
+          "path": "site/components/ui/site-footer.tsx",
+          "type": "registry:block",
+          "target": "components/ui/site-footer.tsx"
+        },
+        {
+          "path": "site/components/ui/site-footer.css",
+          "type": "registry:block",
+          "target": "components/ui/site-footer.css"
+        }
+      ]
+    },
+    {
+      "name": "comparison-table",
+      "type": "registry:block",
+      "title": "Comparison Table",
+      "description": "A real table with scope on both column and row headers so every cell is announced with its feature and column, tick and cross marks paired with visually hidden words, the highlighted column named in hidden text as well as colour, and horizontal scroll rather than reflowing into stacked cards.",
+      "files": [
+        {
+          "path": "site/components/ui/comparison-table.tsx",
+          "type": "registry:block",
+          "target": "components/ui/comparison-table.tsx"
+        },
+        {
+          "path": "site/components/ui/comparison-table.css",
+          "type": "registry:block",
+          "target": "components/ui/comparison-table.css"
+        }
+      ]
+    },
+    {
+      "name": "steps-section",
+      "type": "registry:block",
+      "title": "Steps Section",
+      "description": "A how-it-works section built as an ordered list so sequence is conveyed by the markup, with the decorative numeral hidden from assistive tech, and a connector line drawn by every item except the last so it never runs past the final step.",
+      "files": [
+        {
+          "path": "site/components/ui/steps-section.tsx",
+          "type": "registry:block",
+          "target": "components/ui/steps-section.tsx"
+        },
+        {
+          "path": "site/components/ui/steps-section.css",
+          "type": "registry:block",
+          "target": "components/ui/steps-section.css"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "newsletter-form",
+      "type": "registry:block",
+      "title": "Newsletter Form",
+      "description": "An email capture whose success state replaces the form rather than sitting beneath it, which uses an off-screen honeypot rather than a puzzle because some bots skip display:none fields, with an error line that holds its space and autocomplete=email for one-tap fill.",
+      "files": [
+        {
+          "path": "site/components/ui/newsletter-form.tsx",
+          "type": "registry:block",
+          "target": "components/ui/newsletter-form.tsx"
+        },
+        {
+          "path": "site/components/ui/newsletter-form.css",
+          "type": "registry:block",
+          "target": "components/ui/newsletter-form.css"
+        }
+      ]
+    },
+    {
+      "name": "feature-bento",
+      "type": "registry:block",
+      "title": "Feature Bento",
+      "description": "An asymmetric feature grid whose rows are a minimum height rather than fixed so cells grow instead of clipping, which drops its spans at 860px before a two-column cell can squeeze its neighbour into a sliver, and bottom-aligns content so titles share a common line.",
+      "files": [
+        {
+          "path": "site/components/ui/feature-bento.tsx",
+          "type": "registry:block",
+          "target": "components/ui/feature-bento.tsx"
+        },
+        {
+          "path": "site/components/ui/feature-bento.css",
+          "type": "registry:block",
+          "target": "components/ui/feature-bento.css"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:ui",
+      "title": "Line Chart",
+      "description": "A multi-series line chart in plain SVG with no charting dependency, whose axis steps round to 1, 2, 2.5 or 5 times a power of ten, which repeats itself as a visually hidden data table because a chart is otherwise unreadable to a screen reader, whose hover readout is deliberately not a live region, and whose pointer mapping survives page zoom.",
+      "files": [
+        {
+          "path": "site/components/ui/line-chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/line-chart.tsx"
+        },
+        {
+          "path": "site/components/ui/line-chart.css",
+          "type": "registry:ui",
+          "target": "components/ui/line-chart.css"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:ui",
+      "title": "Bar Chart",
+      "description": "A grouped or stacked bar chart in plain SVG with a full-height invisible hit target per group so hovering works where a bar is one pixel tall, bars sized as a fraction of their slot so adding a category narrows rather than overflows, dimming of other groups rather than enlarging the hovered one, stack offsets accumulated so stacks close exactly, and a visually hidden data table.",
+      "files": [
+        {
+          "path": "site/components/ui/bar-chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bar-chart.tsx"
+        },
+        {
+          "path": "site/components/ui/bar-chart.css",
+          "type": "registry:ui",
+          "target": "components/ui/bar-chart.css"
+        }
+      ]
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:ui",
+      "title": "Donut Chart",
+      "description": "A part-to-whole donut in plain SVG whose arc offsets accumulate from a running total rather than each slice rounding its own percentage, which is what causes the hairline gap in hand-rolled donuts, rotated to start at twelve o'clock, with a centre that answers the hover, legend and arc hover linked, and a visually hidden data table including each share.",
+      "files": [
+        {
+          "path": "site/components/ui/donut-chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/donut-chart.tsx"
+        },
+        {
+          "path": "site/components/ui/donut-chart.css",
+          "type": "registry:ui",
+          "target": "components/ui/donut-chart.css"
+        }
+      ]
+    },
+    {
+      "name": "duration",
+      "type": "registry:lib",
+      "title": "Duration",
+      "description": "Parse and format human durations in minutes. Accepts 1h 30m, 1:30, 1.5h, 2 days and a bare number; returns null rather than 0 on failure so callers can tell a zero duration from an error; rejects partially understood input rather than silently keeping the parts it recognised; and formats without trailing zero units.",
+      "files": [
+        {
+          "path": "site/lib/duration.ts",
+          "type": "registry:lib",
+          "target": "lib/duration.ts"
+        },
+        {
+          "path": "site/lib/__tests__/duration.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/duration.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "page-slots",
+      "type": "registry:lib",
+      "title": "Page Slots",
+      "description": "Computes which page numbers and ellipses a pagination control should show, returning the same number of slots on every page so the buttons never shift under the cursor between clicks, widening the visible run near an edge where the sibling window would otherwise collapse, and only drawing a gap when it hides more than one page.",
+      "files": [
+        {
+          "path": "site/lib/pagination.ts",
+          "type": "registry:lib",
+          "target": "lib/pagination.ts"
+        },
+        {
+          "path": "site/lib/__tests__/pagination.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/pagination.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "card-number",
+      "type": "registry:lib",
+      "title": "Card Number",
+      "description": "Payment card formatting, brand detection and the Luhn checksum. Groups Amex as 4-6-5 rather than forcing every brand into 4-4-4-4, orders brand rules so Diners is not swallowed by Amex, groups partial numbers as they are typed, and checks length against the detected brand as well as the checksum.",
+      "files": [
+        {
+          "path": "site/lib/card-number.ts",
+          "type": "registry:lib",
+          "target": "lib/card-number.ts"
+        },
+        {
+          "path": "site/lib/__tests__/card-number.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/card-number.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "slug",
+      "type": "registry:lib",
+      "title": "Slug",
+      "description": "URL slugs that decompose accents with NFD and strip combining marks rather than carrying a lookup table, so unfamiliar scripts are handled without an entry per character, with explicit handling for the characters that do not decompose, truncation that never cuts mid-word, and a uniqueSlug helper.",
+      "files": [
+        {
+          "path": "site/lib/slug.ts",
+          "type": "registry:lib",
+          "target": "lib/slug.ts"
+        },
+        {
+          "path": "site/lib/__tests__/slug.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/slug.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-media-query",
+      "type": "registry:hook",
+      "title": "useMediaQuery",
+      "description": "A media query as React state via useSyncExternalStore, with an explicit server snapshot so there is no hydration mismatch and no first-frame flash of the wrong layout; keeps the Safari 14 addListener spelling and returns the default where matchMedia is unavailable.",
+      "files": [
+        {
+          "path": "site/hooks/use-media-query.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-media-query.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-local-storage",
+      "type": "registry:hook",
+      "title": "useLocalStorage",
+      "description": "State persisted to localStorage that renders on the server, falls back instead of crashing when the stored JSON will not parse, and stays in step across tabs and across components in the same tab via a module-level emitter, since the storage event only fires in other tabs.",
+      "files": [
+        {
+          "path": "site/hooks/use-local-storage.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-local-storage.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-click-outside",
+      "type": "registry:hook",
+      "title": "useClickOutside",
+      "description": "Dismiss-on-outside-press using pointerdown rather than click, accepting several refs so portalled menus are not treated as outside, ignoring targets already detached from the document, and listening in the capture phase so stopPropagation cannot disable dismissal.",
+      "files": [
+        {
+          "path": "site/hooks/use-click-outside.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-click-outside.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-copy-to-clipboard",
+      "type": "registry:hook",
+      "title": "useCopyToClipboard",
+      "description": "Clipboard copy with a self-resetting copied flag that falls back to a hidden textarea and execCommand in an insecure context, where navigator.clipboard is undefined; restores the user's prior selection and clears its timer on unmount.",
+      "files": [
+        {
+          "path": "site/hooks/use-copy-to-clipboard.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-copy-to-clipboard.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-intersection-observer",
+      "type": "registry:hook",
+      "title": "useIntersectionObserver",
+      "description": "On-screen state that serialises the threshold array so the observer is rebuilt only when values change rather than on every render, with a freezeOnceVisible option that disconnects after the first appearance for reveal-on-scroll.",
+      "files": [
+        {
+          "path": "site/hooks/use-intersection-observer.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-intersection-observer.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-keyboard-shortcut",
+      "type": "registry:hook",
+      "title": "useKeyboardShortcut",
+      "description": "Keyboard shortcuts where mod resolves to Command on Apple platforms and Control elsewhere, that refuse to fire while the user is typing, fall back to event.code for non-Latin layouts, and ignore IME composition; exports a pure matchesShortcut matcher for testing.",
+      "files": [
+        {
+          "path": "site/hooks/use-keyboard-shortcut.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-keyboard-shortcut.ts"
+        },
+        {
+          "path": "site/hooks/__tests__/use-keyboard-shortcut.test.ts",
+          "type": "registry:hook",
+          "target": "hooks/__tests__/use-keyboard-shortcut.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "area-chart",
+      "type": "registry:ui",
+      "title": "Area Chart",
+      "description": "Stacked or overlapping area chart in plain SVG with no charting dependency. Gradient ids are scoped per instance with useId and sanitised of the colons React includes, which are legal in an id but break a url() reference and make a second chart on the page silently reuse the first's gradient. Stacked baselines accumulate from a running total so bands close exactly on the total, fills are opaque gradients painted back to front rather than translucent layers, and the whole chart repeats as a visually hidden data table.",
+      "files": [
+        {
+          "path": "site/components/ui/area-chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/area-chart.tsx"
+        },
+        {
+          "path": "site/components/ui/area-chart.css",
+          "type": "registry:ui",
+          "target": "components/ui/area-chart.css"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:ui",
+      "title": "Sparkline",
+      "description": "Inline sparkline for a table cell or a sentence, in plain SVG. Uses vector-effect non-scaling-stroke so the line stays a constant width when the viewBox is stretched to the element's box, which otherwise draws a line thick horizontally and hairline vertically. Handles a flat series without dividing by zero, insets geometry so extremes are not clipped, marks the minimum and maximum, and requires an accessible label because a sparkline is usually the only representation of its numbers.",
+      "files": [
+        {
+          "path": "site/components/ui/sparkline.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sparkline.tsx"
+        },
+        {
+          "path": "site/components/ui/sparkline.css",
+          "type": "registry:ui",
+          "target": "components/ui/sparkline.css"
+        }
+      ]
+    },
+    {
+      "name": "radial-gauge",
+      "type": "registry:ui",
+      "title": "Radial Gauge",
+      "description": "A single value against a range, drawn as an SVG arc path rather than a full circle masked with stroke-dasharray, so there is no circumference arithmetic to get wrong on a partial sweep. Skips drawing at exactly zero, where a zero-length path with a round cap renders a stray dot in some browsers; clamps out-of-range values; carries role=meter with value, min and max; and drops its transition under prefers-reduced-motion.",
+      "files": [
+        {
+          "path": "site/components/ui/radial-gauge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/radial-gauge.tsx"
+        },
+        {
+          "path": "site/components/ui/radial-gauge.css",
+          "type": "registry:ui",
+          "target": "components/ui/radial-gauge.css"
+        }
+      ]
+    },
+    {
+      "name": "calendar-heatmap",
+      "type": "registry:ui",
+      "title": "Calendar Heatmap",
+      "description": "A year of daily values as a grid. Parses YYYY-MM-DD with the numeric Date constructor rather than new Date(string), which is specified to parse as UTC midnight and lands every cell a day early west of Greenwich, and writes keys back the same way instead of via toISOString. Pads the first column to the start of its week so rows are a single weekday, treats zero as its own level, attributes each column to the month holding its midweek day so a straddling column cannot be mislabelled, and offers a by-month summary table rather than 365 rows.",
+      "files": [
+        {
+          "path": "site/components/ui/calendar-heatmap.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/calendar-heatmap.tsx"
+        },
+        {
+          "path": "site/components/ui/calendar-heatmap.css",
+          "type": "registry:ui",
+          "target": "components/ui/calendar-heatmap.css"
+        }
+      ]
+    },
+    {
+      "name": "file-dropzone",
+      "type": "registry:ui",
+      "title": "File Dropzone",
+      "description": "Drag-and-drop file upload that tracks hover with an enter/leave counter rather than a boolean, since dragenter and dragleave both fire as the pointer crosses child elements and a flag flickers the highlight the whole time the pointer is inside. Re-applies the accept rule to dropped files, which the accept attribute never covers because it only filters the picker dialog; calls preventDefault on dragover so the browser does not navigate to the file; keeps rejected files listed with the reason; uses a real labelled file input so it is keyboard and screen-reader operable; and revokes preview object URLs on removal and unmount.",
+      "files": [
+        {
+          "path": "site/components/ui/file-dropzone.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/file-dropzone.tsx"
+        },
+        {
+          "path": "site/components/ui/file-dropzone.css",
+          "type": "registry:ui",
+          "target": "components/ui/file-dropzone.css"
+        }
+      ]
+    },
+    {
+      "name": "multi-step-form",
+      "type": "registry:ui",
+      "title": "Multi Step Form",
+      "description": "A wizard built as one real form so autofill and password managers see a coherent form, with submit intercepted so Enter advances a step instead of submitting on step one. Moves focus to each new step's heading, which carries tabIndex -1 so it can take focus without becoming a dead tab stop - without this the browser drops focus to the body when a step unmounts and sends keyboard users to the top of the page. Validates per step, focuses the field that failed, clears errors as the user corrects them, and keeps values in one object so going back and forward loses nothing.",
+      "files": [
+        {
+          "path": "site/components/ui/multi-step-form.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/multi-step-form.tsx"
+        },
+        {
+          "path": "site/components/ui/multi-step-form.css",
+          "type": "registry:ui",
+          "target": "components/ui/multi-step-form.css"
+        }
+      ]
+    },
+    {
+      "name": "logo-cloud",
+      "type": "registry:block",
+      "title": "Logo Cloud",
+      "description": "A customer logo row where marks are scaled to equal optical AREA rather than equal height, since a 5:1 wordmark set to the same height as a 1:1 monogram carries five times the ink and unbalances the row - h = sqrt(area / aspect). Keeps a height-matched mode so the difference is visible, renders marks at full colour with partial opacity instead of greyscale-until-hover, and labels every mark with role=img and its name. Ships invented marks, not real trademarks.",
+      "files": [
+        {
+          "path": "site/components/ui/logo-cloud.tsx",
+          "type": "registry:block",
+          "target": "components/ui/logo-cloud.tsx"
+        },
+        {
+          "path": "site/components/ui/logo-cloud.css",
+          "type": "registry:block",
+          "target": "components/ui/logo-cloud.css"
+        }
+      ]
+    },
+    {
+      "name": "team-grid",
+      "type": "registry:block",
+      "title": "Team Grid",
+      "description": "A team section whose portrait slot carries aspect-ratio whether or not an image is set, so cards hold their full height before anything decodes and the page does not jump as each portrait lands. Icon links carry the person's name in their accessible label rather than six identical 'Repository' links, the bio area absorbs spare height so icon rows align across cards of different bio lengths, and portraits are optional - without one it draws initials over a hue derived deterministically from the name, so nothing differs between server and client.",
+      "files": [
+        {
+          "path": "site/components/ui/team-grid.tsx",
+          "type": "registry:block",
+          "target": "components/ui/team-grid.tsx"
+        },
+        {
+          "path": "site/components/ui/team-grid.css",
+          "type": "registry:block",
+          "target": "components/ui/team-grid.css"
+        }
+      ]
+    },
+    {
+      "name": "contact-section",
+      "type": "registry:block",
+      "title": "Contact Section",
+      "description": "A contact form carrying the autocomplete tokens browsers and password managers need - name, email, organization - which is the omission that makes most contact forms the one form nothing autofills. Sets inputMode alongside type=email so mobile keyboards show an @, hides its honeypot off-canvas rather than with display:none (a hidden input is trivially skipped, one merely out of view gets filled), marks that trap aria-hidden with tabIndex -1, announces the result in a polite live region, and uses real labels tied to ids rather than placeholders.",
+      "files": [
+        {
+          "path": "site/components/ui/contact-section.tsx",
+          "type": "registry:block",
+          "target": "components/ui/contact-section.tsx"
+        },
+        {
+          "path": "site/components/ui/contact-section.css",
+          "type": "registry:block",
+          "target": "components/ui/contact-section.css"
+        }
+      ]
+    },
+    {
+      "name": "timeline-section",
+      "type": "registry:block",
+      "title": "Timeline Section",
+      "description": "A dated timeline whose connecting rail is drawn per item, from each dot down to the next, with the last drawing none - so it cannot overshoot the way a single container-level border-left or full-height pseudo-element does, sticking out above the first dot and below the last. The gap is a custom property the segments reach across, it is marked up as an ordered list since the order is the content, dates carry machine-readable dateTime, and done/current/planned states let one component serve as both history and roadmap.",
+      "files": [
+        {
+          "path": "site/components/ui/timeline-section.tsx",
+          "type": "registry:block",
+          "target": "components/ui/timeline-section.tsx"
+        },
+        {
+          "path": "site/components/ui/timeline-section.css",
+          "type": "registry:block",
+          "target": "components/ui/timeline-section.css"
+        }
+      ]
+    },
+    {
+      "name": "keyboard-shortcuts-dialog",
+      "type": "registry:ui",
+      "title": "Keyboard Shortcuts Dialog",
+      "description": "A shortcuts sheet built on the native dialog element opened with showModal, so the focus trap, Escape handling, inert background and top-layer stacking come from the platform rather than being reimplemented - the four things a div-based modal has to rebuild, with the focus trap the one most often wrong. Opens on a configurable combo that does not fire while typing, dismisses on a backdrop click by testing whether the click landed on the dialog element itself, and renders keys per platform so Apple sees the command glyph and everything else sees Ctrl.",
+      "registryDependencies": [
+        "ritikchawla197/garnet-ui/use-keyboard-shortcut"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/keyboard-shortcuts-dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/keyboard-shortcuts-dialog.tsx"
+        },
+        {
+          "path": "site/components/ui/keyboard-shortcuts-dialog.css",
+          "type": "registry:ui",
+          "target": "components/ui/keyboard-shortcuts-dialog.css"
+        }
+      ]
+    },
+    {
+      "name": "image-comparison",
+      "type": "registry:ui",
+      "title": "Image Comparison",
+      "description": "A before/after wipe driven by a real range input stretched invisibly over the frame rather than a div with a pointer handler. That makes it keyboard operable - arrow keys, Home, End, Page Up and Down - which drag-only implementations are not, and removes the hand-rolled pointer maths that drifts under page zoom. Clips against the frame's own width so images of differing intrinsic sizes still meet at the seam, reserves its box with aspect-ratio so nothing jumps as content decodes, announces the position as a percentage, and scopes touch-action to the control so the page still scrolls.",
+      "files": [
+        {
+          "path": "site/components/ui/image-comparison.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/image-comparison.tsx"
+        },
+        {
+          "path": "site/components/ui/image-comparison.css",
+          "type": "registry:ui",
+          "target": "components/ui/image-comparison.css"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "A code display whose line numbers are drawn by a CSS counter rather than written into the markup, so selecting the block and copying it yields only the code - numbers inside a span are part of the text and end up interleaved in the clipboard. The pre element takes tabIndex and a region label only when it actually overflows, since a scrollable area unreachable by keyboard is a WCAG failure but an unnecessary tab stop is its own problem. Copy changes the button's accessible name on success and falls back to execCommand off HTTPS.",
+      "registryDependencies": [
+        "ritikchawla197/garnet-ui/use-copy-to-clipboard"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/code-block.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/code-block.tsx"
+        },
+        {
+          "path": "site/components/ui/code-block.css",
+          "type": "registry:ui",
+          "target": "components/ui/code-block.css"
+        }
+      ]
+    },
+    {
+      "name": "relative-time",
+      "type": "registry:lib",
+      "title": "Relative Time",
+      "description": "Human relative times built on Intl.RelativeTimeFormat so every supported locale's grammar is correct, including plural rules that are not one-versus-many. Chooses the day unit by calendar DATE rather than elapsed hours, so six o'clock yesterday evening reads as yesterday at noon instead of '18 hours ago', and a 23- or 25-hour daylight-saving day does not shift the count. Something minutes old that crossed midnight still reads in hours, and months are counted in calendar fields so 31 January to 1 March is last month.",
+      "files": [
+        {
+          "path": "site/lib/relative-time.ts",
+          "type": "registry:lib",
+          "target": "lib/relative-time.ts"
+        },
+        {
+          "path": "site/lib/__tests__/relative-time.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/relative-time.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "format-bytes",
+      "type": "registry:lib",
+      "title": "Format Bytes",
+      "description": "Byte formatting that labels its units honestly: 1024-based values are KiB and MiB, 1000-based are kB and MB, rather than the near-universal error of dividing by 1024 and writing KB. Promotes the unit when rounding would print 1024.0 KiB, carries the sign separately so negative deltas work where a logarithm would give NaN, drops decimals for whole bytes, and runs the number through toLocaleString so the decimal separator is the reader's.",
+      "files": [
+        {
+          "path": "site/lib/format-bytes.ts",
+          "type": "registry:lib",
+          "target": "lib/format-bytes.ts"
+        },
+        {
+          "path": "site/lib/__tests__/format-bytes.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/format-bytes.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-debounced-value",
+      "type": "registry:hook",
+      "title": "useDebouncedValue",
+      "description": "Debounces a value rather than a callback, which makes the stale-closure bug unreachable instead of merely avoided: a debounced function captures the props and state present when it was created and fires later with values that have moved on, while a debounced value has nothing to capture. Offers maxWait so continuous typing still settles rather than pushing the timer back forever, skips the first render, exposes a pending flag for a typing hint, and clears every timer on unmount including the maxWait one left running between changes.",
+      "files": [
+        {
+          "path": "site/hooks/use-debounced-value.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-debounced-value.ts"
+        }
+      ]
+    },
+    {
+      "name": "contrast",
+      "type": "registry:lib",
+      "title": "Contrast",
+      "description": "WCAG contrast with the colour parsing it depends on. Handles color(srgb r g b / a), whose components run 0 to 1 rather than 0 to 255 - reading them as bytes turns white into black and reports 1.65 for legible text, and browsers emit that syntax from getComputedStyle whenever color-mix is involved. Composites a translucent foreground onto its background before taking the ratio, so 50% black on white scores 3.98 rather than 21, accepts hex, comma and space rgb, hsl and keywords, and returns null for anything unrecognised instead of guessing.",
+      "files": [
+        {
+          "path": "site/lib/contrast.ts",
+          "type": "registry:lib",
+          "target": "lib/contrast.ts"
+        },
+        {
+          "path": "site/lib/__tests__/contrast.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/contrast.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "truncate",
+      "type": "registry:lib",
+      "title": "Truncate",
+      "description": "Grapheme-aware truncation via Intl.Segmenter. String.length counts UTF-16 code units, so slicing an emoji leaves a lone surrogate, and counting code points is still wrong because a family emoji is seven of them joined by zero-width joiners. Counts and cuts by the unit a reader perceives, keeps the ellipsis within the requested limit, always leaves at least one grapheme, only applies a word boundary when something would remain, and offers middle truncation for paths and hashes.",
+      "files": [
+        {
+          "path": "site/lib/truncate.ts",
+          "type": "registry:lib",
+          "target": "lib/truncate.ts"
+        },
+        {
+          "path": "site/lib/__tests__/truncate.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/truncate.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "changelog-section",
+      "type": "registry:block",
+      "title": "Changelog Section",
+      "description": "Versioned release notes where each release carries scroll-margin-top, so following a deep link clears a sticky header instead of scrolling the heading underneath it - the anchor lands on the right element and the reader sees the wrong one, which looks like a broken link and is one missing line of CSS. The kind of each change is a word rather than only a coloured dot, those colours are mixed toward the foreground so 10.5px labels still pass contrast in either theme, dates carry machine-readable dateTime, and every version heading is a link with its own accessible name.",
+      "files": [
+        {
+          "path": "site/components/ui/changelog-section.tsx",
+          "type": "registry:block",
+          "target": "components/ui/changelog-section.tsx"
+        },
+        {
+          "path": "site/components/ui/changelog-section.css",
+          "type": "registry:block",
+          "target": "components/ui/changelog-section.css"
+        }
+      ]
+    },
+    {
+      "name": "use-resize-observer",
+      "type": "registry:hook",
+      "title": "useResizeObserver",
+      "description": "Element size as React state without the 'ResizeObserver loop completed with undelivered notifications' console error. That error means the callback changed layout, producing another resize, and setting React state from inside the callback is exactly that pattern - so the update is deferred to the next animation frame, where it cannot feed back into the same delivery. Reads borderBoxSize rather than contentRect, which reports the content box only and omits padding and borders, falls back where the boxSize arrays are absent, and offers a threshold to skip sub-pixel churn.",
+      "files": [
+        {
+          "path": "site/hooks/use-resize-observer.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-resize-observer.ts"
+        }
+      ]
+    },
+    {
+      "name": "blog-list",
+      "type": "registry:block",
+      "title": "Blog List",
+      "description": "An article index whose whole card is clickable via an ::after overlay spread from the title link rather than a wrapping anchor, since a link inside a link is invalid HTML and hydrates into a tree nobody intended. Lifts the tag and author links above that overlay with position and z-index - without it they sit underneath and silently do nothing, which is the half of the pattern usually missing - keeps the focus ring on the card rather than the invisible overlay, and marks dates with machine-readable dateTime.",
+      "files": [
+        {
+          "path": "site/components/ui/blog-list.tsx",
+          "type": "registry:block",
+          "target": "components/ui/blog-list.tsx"
+        },
+        {
+          "path": "site/components/ui/blog-list.css",
+          "type": "registry:block",
+          "target": "components/ui/blog-list.css"
+        }
+      ]
+    },
+    {
+      "name": "settings-panel",
+      "type": "registry:block",
+      "title": "Settings Panel",
+      "description": "Grouped preferences where every description is tied to its control with aria-describedby rather than merely sitting beneath it - proximity is not association, and a screen reader never reads an unassociated explanation, so the user is asked to flip a switch whose consequence they were not told. Groups are real fieldsets with legends so the group name is announced with each control, and switches are checkboxes carrying role=switch, announced as on and off rather than checked and unchecked, kept focusable by clipping the input rather than hiding it.",
+      "files": [
+        {
+          "path": "site/components/ui/settings-panel.tsx",
+          "type": "registry:block",
+          "target": "components/ui/settings-panel.tsx"
+        },
+        {
+          "path": "site/components/ui/settings-panel.css",
+          "type": "registry:block",
+          "target": "components/ui/settings-panel.css"
+        }
+      ]
+    },
+    {
+      "name": "integration-grid",
+      "type": "registry:block",
+      "title": "Integration Grid",
+      "description": "A filterable grid of connected services whose result count goes into a polite live region, so filtering announces '4 of 9 shown' instead of rewriting the list in silence - without it a screen reader user types and is told nothing at all. The announcement waits for the debounce to settle so a fast typist does not flood it, filtering is debounced by value rather than callback so it cannot run against a stale closure, the empty state names the query and offers a way out, connected status is a word rather than a green dot, and cards use an overlay link rather than a wrapping anchor.",
+      "registryDependencies": [
+        "ritikchawla197/garnet-ui/use-debounced-value"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/integration-grid.tsx",
+          "type": "registry:block",
+          "target": "components/ui/integration-grid.tsx"
+        },
+        {
+          "path": "site/components/ui/integration-grid.css",
+          "type": "registry:block",
+          "target": "components/ui/integration-grid.css"
+        }
+      ]
+    },
+    {
+      "name": "plural",
+      "type": "registry:lib",
+      "title": "Plural",
+      "description": "Plural form selection via Intl.PluralRules rather than n === 1, which assumes two forms and is wrong in most languages - Polish has three, Russian three, Arabic six, and Russian takes the singular at 21 and the few form at 22. Falls back to the other category when a locale selects one the caller did not supply, so a missing form renders a word rather than the string undefined, allows the displayed count to be substituted separately for cases like 1.2k, and includes an ordinal helper.",
+      "files": [
+        {
+          "path": "site/lib/plural.ts",
+          "type": "registry:lib",
+          "target": "lib/plural.ts"
+        },
+        {
+          "path": "site/lib/__tests__/plural.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/plural.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "natural-sort",
+      "type": "registry:lib",
+      "title": "Natural Sort",
+      "description": "Sorting that reads the way people do, using Intl.Collator with numeric comparison so digit runs compare as numbers and file10 follows file9 rather than preceding file2. Accents and case follow the reader's locale instead of code points, so an accented letter sorts beside its base letter rather than after z. Returns a new array because Array.prototype.sort reorders in place and would rearrange a caller's prop behind its back, caches collators per locale, and documents that base sensitivity ties case.",
+      "files": [
+        {
+          "path": "site/lib/natural-sort.ts",
+          "type": "registry:lib",
+          "target": "lib/natural-sort.ts"
+        },
+        {
+          "path": "site/lib/__tests__/natural-sort.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/natural-sort.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-event-listener",
+      "type": "registry:hook",
+      "title": "useEventListener",
+      "description": "Attaches a DOM event listener for the life of the component. The handler is held in a ref so an inline arrow function does not detach and reattach the listener on every render, which beyond the cost would re-arm a once listener and drop any event firing in the gap. Add and remove are built from one options function so a mismatched capture flag cannot leak the listener past unmount, passive stays unset unless asked for, a ref target that is still null on first render resolves inside the effect, and overloads type the event argument from the event name.",
+      "files": [
+        {
+          "path": "site/hooks/use-event-listener.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-event-listener.ts"
+        },
+        {
+          "path": "site/hooks/__tests__/use-event-listener.test.ts",
+          "type": "registry:hook",
+          "target": "hooks/__tests__/use-event-listener.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "not-found-page",
+      "type": "registry:block",
+      "title": "Not found page",
+      "description": "A 404 page built to get the visitor moving again rather than decorate the dead end. The digits are decorative and aria-hidden with the status written in the heading, focus moves to that heading on mount, the Back button appears only when there is history behind it, a search filters real destinations with accents folded, the result count is announced in a live region, and the empty state echoes the failed term and offers to clear it.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/not-found-page.tsx",
+          "type": "registry:block",
+          "target": "components/ui/not-found-page.tsx"
+        },
+        {
+          "path": "site/components/ui/not-found-page.css",
+          "type": "registry:block",
+          "target": "components/ui/not-found-page.css"
+        }
+      ]
+    },
+    {
+      "name": "dashboard-shell",
+      "type": "registry:block",
+      "title": "Dashboard shell",
+      "description": "Sidebar, top bar and content area with the two things free shells get wrong fixed: the skip-link target carries tabIndex -1 so the link actually moves focus rather than only scrolling, and the mobile drawer is a real dialog opened with showModal, giving a focus trap, Escape, the top layer and an inert background. The active item is driven by aria-current so the announced and visible states cannot drift, collapsing keeps labels in the accessible name, and the persisted collapsed state is read after mount to avoid a hydration mismatch.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/dashboard-shell.tsx",
+          "type": "registry:block",
+          "target": "components/ui/dashboard-shell.tsx"
+        },
+        {
+          "path": "site/components/ui/dashboard-shell.css",
+          "type": "registry:block",
+          "target": "components/ui/dashboard-shell.css"
+        }
+      ]
+    },
+    {
+      "name": "compact-number",
+      "type": "registry:lib",
+      "title": "formatCompact",
+      "description": "Compact number formatting that chooses the unit after rounding, so 999,999 is 1M rather than the 1000.0K every hand-rolled version prints, and that goes through Intl so a Japanese reader gets 1.2\u4e07 where no K/M/B suffix table could. Negatives compact on magnitude, a threshold keeps small numbers written out in full, non-finite input returns a dash, and compactWithExact builds the compact and exact strings through one locale so a tooltip cannot disagree with its label.",
+      "files": [
+        {
+          "path": "site/lib/compact-number.ts",
+          "type": "registry:lib",
+          "target": "lib/compact-number.ts"
+        },
+        {
+          "path": "site/lib/__tests__/compact-number.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/compact-number.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-interval",
+      "type": "registry:hook",
+      "title": "useInterval",
+      "description": "setInterval as a hook, with the callback held in a ref so the timer is created once per delay and still calls the latest function - avoiding both the stale closure of an empty dependency array and the broken cadence of putting the callback in it. delay null stops it while 0 stays a real delay, pauseWhenHidden sidesteps the browser clamping background intervals to roughly a second, and onCatchUp reports how many ticks an absence covered so a clock can jump rather than crawl. Exports a pure missedTicks for testing without timers.",
+      "files": [
+        {
+          "path": "site/hooks/use-interval.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-interval.ts"
+        },
+        {
+          "path": "site/hooks/__tests__/use-interval.test.ts",
+          "type": "registry:hook",
+          "target": "hooks/__tests__/use-interval.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "funnel-chart",
+      "type": "registry:ui",
+      "title": "Funnel chart",
+      "description": "A conversion funnel that names what each percentage divides by, giving both the share of the previous stage and the share of the entry stage rather than one ambiguous number per row. Stages are rectangles with width proportional to value, not tapering trapezoids whose area misreads the drop; percentages keep a decimal only where rounding would distort a small rate; an empty funnel prints a dash rather than NaN; and the whole chart repeats as a visually hidden table with both rates as columns. Plain SVG-free markup, no charting dependency.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/funnel-chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/funnel-chart.tsx"
+        },
+        {
+          "path": "site/components/ui/funnel-chart.css",
+          "type": "registry:ui",
+          "target": "components/ui/funnel-chart.css"
+        }
+      ]
+    },
+    {
+      "name": "format-currency",
+      "type": "registry:lib",
+      "title": "formatCurrency",
+      "description": "Money formatting that knows not every currency has two decimal places. The minor-unit exponent is resolved through Intl, so converting a payment API amount gives \u00a51,000 rather than \u00a510 and 1 Bahraini dinar rather than 10; toMinorUnits rounds so 19.99 does not become 1998 through binary floating point; locale and currency stay separate arguments so a German reader sees a dollar price with German grouping; and an unknown code or non-finite amount degrades to a fallback instead of throwing in a checkout.",
+      "files": [
+        {
+          "path": "site/lib/format-currency.ts",
+          "type": "registry:lib",
+          "target": "lib/format-currency.ts"
+        },
+        {
+          "path": "site/lib/__tests__/format-currency.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/format-currency.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "safe-json",
+      "type": "registry:lib",
+      "title": "safeParse",
+      "description": "JSON.parse that neither throws nor lets parsed data reach Object.prototype. A reviver drops __proto__, constructor and prototype keys, closing CWE-1321 prototype pollution at the parse rather than at every merge site, while keys that merely look alarming are left intact. Bad, empty and nullish input return a fallback, and safeStringify survives circular references and BigInt, both of which throw in JSON.stringify and both of which appear in the catch blocks where it is most used.",
+      "files": [
+        {
+          "path": "site/lib/safe-json.ts",
+          "type": "registry:lib",
+          "target": "lib/safe-json.ts"
+        },
+        {
+          "path": "site/lib/__tests__/safe-json.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/safe-json.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "site-header",
+      "type": "registry:block",
+      "title": "Site header",
+      "description": "A site header whose dropdown opens on click, Enter, Space and Arrow Down rather than hover - which no keyboard and no touchscreen can use - and whose mobile menu returns focus to the button that opened it instead of dropping a keyboard user at the document root. Arrow, Home and End keys move between menu items, Escape closes and restores focus, the mobile menu is a real dialog so the page behind it is inert, the brand link carries its own accessible name, and the header publishes its height as a custom property so anchors can clear it.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/site-header.tsx",
+          "type": "registry:block",
+          "target": "components/ui/site-header.tsx"
+        },
+        {
+          "path": "site/components/ui/site-header.css",
+          "type": "registry:block",
+          "target": "components/ui/site-header.css"
+        }
+      ]
+    },
+    {
+      "name": "signup-card",
+      "type": "registry:block",
+      "title": "Sign-up",
+      "description": "A sign-up form that works with password managers rather than against them: autocomplete=new-password so a manager offers to generate rather than fill, paste left unblocked, and a strength meter that advises without ever blocking submission. Length is weighted above character classes so a passphrase outscores a short string of symbols, strength is announced only when the band changes rather than on every keystroke, email validation is left to the browser instead of a regex that rejects valid addresses, the minimum length is stated before you type, and the terms box is never pre-checked.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/signup-card.tsx",
+          "type": "registry:block",
+          "target": "components/ui/signup-card.tsx"
+        },
+        {
+          "path": "site/components/ui/signup-card.css",
+          "type": "registry:block",
+          "target": "components/ui/signup-card.css"
+        }
+      ]
+    },
+    {
+      "name": "scatter-plot",
+      "type": "registry:ui",
+      "title": "Scatter plot",
+      "description": "A scatter plot whose readout finds the nearest point in screen space within a 26px radius rather than requiring a hover on a five-pixel dot, measured in screen space because the two axes carry different units at different scales. Dots are semi-transparent so overlap reads as density instead of concealment, axis steps round to values a person would choose, zero-basing is an explicit prop rather than an accident, pointer mapping survives page zoom, and the whole chart repeats as a hidden table with the point count and both ranges in the image label. Plain SVG, no charting dependency.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "site/components/ui/scatter-plot.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scatter-plot.tsx"
+        },
+        {
+          "path": "site/components/ui/scatter-plot.css",
+          "type": "registry:ui",
+          "target": "components/ui/scatter-plot.css"
+        }
+      ]
+    },
+    {
+      "name": "format-list",
+      "type": "registry:lib",
+      "title": "formatList",
+      "description": "Joins a list the way the reader's language does, through Intl.ListFormat rather than a join plus a hand-placed \"and\" - so Spanish gets y, German und, and the Oxford comma follows the locale's convention instead of your opinion. Zero, one and two items are handled as what they are, an optional max summarises the tail through the same locale rules, the overflow phrase is supplied rather than guessed in English, blank entries are dropped, and a missing Intl.ListFormat degrades to a plain join rather than throwing mid-sentence.",
+      "files": [
+        {
+          "path": "site/lib/format-list.ts",
+          "type": "registry:lib",
+          "target": "lib/format-list.ts"
+        },
+        {
+          "path": "site/lib/__tests__/format-list.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/format-list.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-idle",
+      "type": "registry:hook",
+      "title": "useIdle",
+      "description": "Reports when interaction has stopped, without re-rendering while it continues: the activity timestamp lives in a ref and only the idle boolean is state, so a moving mouse costs one ref write rather than sixty renders a second. The throttle guards the state update but never the timer, so nobody goes idle mid-interaction; listeners are passive and capture-phase; a hidden tab counting as idle is a prop rather than a baked-in decision; and the pure isIdle boundary is tested without fake timers, including that a zero timeout means already idle and a clock skew into the future reports active.",
+      "files": [
+        {
+          "path": "site/hooks/use-idle.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-idle.ts"
+        },
+        {
+          "path": "site/hooks/__tests__/use-idle.test.ts",
+          "type": "registry:hook",
+          "target": "hooks/__tests__/use-idle.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "waterfall-layout",
+      "type": "registry:lib",
+      "title": "layoutWaterfall",
+      "description": "Computes where each bar of a waterfall starts and ends, and reports whether a stated total actually reconciles with the steps above it - the one error in a waterfall that no amount of looking at the chart will reveal, since every bar is drawn at a plausible height either way. An opening total is treated as a baseline rather than a failed reconciliation, the comparison uses an epsilon so floating-point noise is not flagged, and a stated total carries forward so the chart shows the figure it was given.",
+      "files": [
+        {
+          "path": "site/lib/waterfall.ts",
+          "type": "registry:lib",
+          "target": "lib/waterfall.ts"
+        },
+        {
+          "path": "site/lib/__tests__/waterfall.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/waterfall.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "waterfall-chart",
+      "type": "registry:ui",
+      "title": "Waterfall chart",
+      "description": "A waterfall that checks its own arithmetic: the stated total is compared with the running sum and any discrepancy is surfaced rather than drawn over, which is the one failure mode that makes the chart worthless and that cannot be seen by eye. Direction is carried by the sign, the label and a hatch rather than hue alone, an opening total is a baseline rather than a failed reconciliation, and the layout is a separately tested pure function.",
+      "registryDependencies": [
+        "ritikchawla197/garnet-ui/waterfall-layout"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/waterfall-chart.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/waterfall-chart.tsx"
+        },
+        {
+          "path": "site/components/ui/waterfall-chart.css",
+          "type": "registry:ui",
+          "target": "components/ui/waterfall-chart.css"
+        }
+      ]
+    },
+    {
+      "name": "use-controllable-state",
+      "type": "registry:hook",
+      "title": "useControllableState",
+      "description": "One state value that behaves correctly whether or not a parent controls it. While controlled the internal copy is never written, so the component cannot flick to a new value and snap back; updater functions resolve against the current value read through a ref; setting the value it already holds does nothing at all, which removes the usual cause of a controlled parent's render loop; equality uses Object.is so NaN to NaN is a no-op; null counts as controlled and only undefined does not; and the setter keeps a stable identity. The decision is a pure exported function the hook itself calls, so the tests cover the shipping code.",
+      "files": [
+        {
+          "path": "site/hooks/use-controllable-state.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-controllable-state.ts"
+        },
+        {
+          "path": "site/hooks/__tests__/use-controllable-state.test.ts",
+          "type": "registry:hook",
+          "target": "hooks/__tests__/use-controllable-state.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "maintenance-countdown",
+      "type": "registry:lib",
+      "title": "minutesUntil",
+      "description": "The countdown and backoff arithmetic behind a maintenance page. Minutes remaining round up so 90 seconds reads as 2 rather than showing 1 and looking stuck, and clamp at zero so a passed deadline never announces a negative number. Backoff doubles from a base with the cap applied after the doubling, so an absurd attempt count returns the ceiling rather than NaN, and a negative or non-finite attempt falls back to the base.",
+      "files": [
+        {
+          "path": "site/lib/maintenance.ts",
+          "type": "registry:lib",
+          "target": "lib/maintenance.ts"
+        },
+        {
+          "path": "site/lib/__tests__/maintenance.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/maintenance.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "maintenance-page",
+      "type": "registry:block",
+      "title": "Maintenance page",
+      "description": "The page people see when everything else is down. The countdown clamps at zero and changes copy rather than reporting a negative time, minutes round up so it never looks stuck, retries use capped exponential backoff instead of hammering a host that is already struggling, the clock is read after mount so server and client agree, the remaining time is announced only when the minute changes, and the single animation sits inside prefers-reduced-motion. Pair it with a 503 and Retry-After so search engines do not index the notice as the page.",
+      "registryDependencies": [
+        "ritikchawla197/garnet-ui/maintenance-countdown"
+      ],
+      "files": [
+        {
+          "path": "site/components/ui/maintenance-page.tsx",
+          "type": "registry:block",
+          "target": "components/ui/maintenance-page.tsx"
+        },
+        {
+          "path": "site/components/ui/maintenance-page.css",
+          "type": "registry:block",
+          "target": "components/ui/maintenance-page.css"
+        }
+      ]
+    },
+    {
+      "name": "async-state",
+      "type": "registry:lib",
+      "title": "asyncReducer",
+      "description": "A pure state machine for async work whose point is the out-of-order race: fire request A then B, and when the slower A resolves last its answer is discarded rather than overwriting B's. Late rejections from superseded runs are dropped too, previous data stays visible while refetching so lists do not flash empty, a failed refresh keeps what was on screen, cancelling settles the status instead of leaving a spinner that never stops, and resolving with undefined is still a success.",
+      "files": [
+        {
+          "path": "site/lib/async-state.ts",
+          "type": "registry:lib",
+          "target": "lib/async-state.ts"
+        },
+        {
+          "path": "site/lib/__tests__/async-state.test.ts",
+          "type": "registry:lib",
+          "target": "lib/__tests__/async-state.test.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-async",
+      "type": "registry:hook",
+      "title": "useAsync",
+      "description": "Runs an async function and keeps its result, aborting each superseded request and refusing its answer if it lands anyway - because a request already past the network still resolves, so an AbortController alone does not prevent the stale response. Aborts are not reported as errors, nothing is written after unmount, the function receives an AbortSignal as its first argument, and the state machine is a separately tested pure reducer.",
+      "registryDependencies": [
+        "ritikchawla197/garnet-ui/async-state"
+      ],
+      "files": [
+        {
+          "path": "site/hooks/use-async.ts",
+          "type": "registry:hook",
+          "target": "hooks/use-async.ts"
         }
       ]
     }

@@ -11,12 +11,15 @@
   --frm-dim: #6b6b78;
   --frm-line: rgba(244, 244, 247, 0.1);
   --frm-line-soft: rgba(244, 244, 247, 0.055);
-  --frm-accent: #7b61ff;
+  /* Was #7b61ff, which gives white button text 4.20:1 - under AA. Ten
+     percent toward black reads 5.02:1 and is the same colour to look at. */
+  --frm-accent: #6f57e6;
   --frm-ok: #3dd68c;
   --frm-warn: #f5a524;
 
   /* composed Garnet components read this */
   --accent: #7b61ff;
+  --accent-ink: #09090b;
 
   --frm-display: var(--display, ui-sans-serif, system-ui, -apple-system, sans-serif);
   --frm-sans: var(--sans, ui-sans-serif, system-ui, -apple-system, sans-serif);

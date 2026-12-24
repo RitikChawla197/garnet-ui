@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-click-outside",
+  "type": "registry:hook",
+  "title": "useClickOutside",
+  "description": "Dismiss-on-outside-press using pointerdown rather than click, accepting several refs so portalled menus are not treated as outside, ignoring targets already detached from the document, and listening in the capture phase so stopPropagation cannot disable dismissal.",
+  "files": [
+    {
+      "path": "site/hooks/use-click-outside.ts",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\ntype AnyRef = React.RefObject<HTMLElement | null>\n\n/**\n * Calls back when a pointer goes down outside every ref you pass.\n *\n * Listens on pointerdown rather than click. A click only lands once the\n * button is released over the same element, so a press that starts outside\n * and drifts in - or content that reflows mid-press - either fires late or\n * not at all. pointerdown also covers mouse, touch and pen in one listener\n * instead of the usual mousedown + touchstart pair.\n *\n * Accepts several refs because a dropdown rendered through a portal is\n * visually inside the menu but a DOM sibling of it, so a single ref would\n * treat clicking your own menu as clicking away.\n */\nexport function useClickOutside(\n  refs: AnyRef | AnyRef[],\n  handler: (event: PointerEvent) => void,\n  enabled = true,\n) {\n  const handlerRef = React.useRef(handler)\n  handlerRef.current = handler\n\n  const list = React.useMemo(() => (Array.isArray(refs) ? refs : [refs]), [refs])\n\n  React.useEffect(() => {\n    if (!enabled) return\n\n    const onPointerDown = (event: PointerEvent) => {\n      const target = event.target as Node | null\n      if (!target) return\n\n      /* An element removed from the DOM by this very interaction is not\n         \"outside\" - it was inside until a moment ago. Treating it as\n         outside closes menus on their own item clicks. */\n      if (target instanceof Element && !target.isConnected) return\n\n      for (const ref of list) {\n        const el = ref.current\n        if (el && (el === target || el.contains(target))) return\n      }\n      handlerRef.current(event)\n    }\n\n    /* Capture phase, so a stopPropagation() inside the tree cannot silently\n       disable dismissal. */\n    document.addEventListener(\"pointerdown\", onPointerDown, true)\n    return () => document.removeEventListener(\"pointerdown\", onPointerDown, true)\n  }, [list, enabled])\n}\n",
+      "type": "registry:hook",
+      "target": "hooks/use-click-outside.ts"
+    }
+  ]
+}

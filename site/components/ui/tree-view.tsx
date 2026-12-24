@@ -127,6 +127,104 @@ export function TreeView({
     onNodesChange?.(next)
   }
 
+  /**
+   * The visible rows, in the order a reader moves through them.
+   *
+   * role="tree" promises arrow-key navigation; without it the tree is
+   * announced as a tree and then cannot be entered, which is worse than
+   * not claiming the role at all.
+   */
+  const visible = React.useMemo(() => {
+    const out: { node: TreeNode; depth: number; hasBranch: boolean }[] = []
+    const walk = (list: TreeNode[], depth: number) => {
+      for (const node of list) {
+        const hasBranch = Boolean(node.children?.length || node.lazy)
+        out.push({ node, depth, hasBranch })
+        if (hasBranch && expanded.has(node.id) && node.children) walk(node.children, depth + 1)
+      }
+    }
+    walk(tree, 0)
+    return out
+  }, [tree, expanded])
+
+  /* Roving tabindex: exactly one row is in the tab order, so Tab enters
+     and leaves the tree rather than walking every node in it. */
+  const [focusId, setFocusId] = React.useState<string | null>(null)
+  const activeId = focusId && visible.some((v) => v.node.id === focusId)
+    ? focusId
+    : visible[0]?.node.id ?? null
+  const rowRefs = React.useRef(new Map<string, HTMLDivElement | null>())
+
+  const focusRow = React.useCallback((id: string | null) => {
+    if (!id) return
+    setFocusId(id)
+    rowRefs.current.get(id)?.focus()
+  }, [])
+
+  const onTreeKeyDown = (e: React.KeyboardEvent) => {
+    /* Read the focused row from the DOM, not from state. A row focused
+       in this same tick has not re-rendered yet, so the state copy is a
+       render behind - and the first keypress after Tab would act on the
+       wrong node. */
+    const el = (e.target as HTMLElement)?.closest?.('[role="treeitem"]') as HTMLElement | null
+    const current_id =
+      [...rowRefs.current.entries()].find(([, node]) => node === el)?.[0] ?? activeId
+    if (!current_id) return
+    const i = visible.findIndex((v) => v.node.id === current_id)
+    if (i < 0) return
+    const current = visible[i]
+    const isOpen = expanded.has(current.node.id)
+
+    switch (e.key) {
+      case "ArrowDown":
+        e.preventDefault()
+        focusRow(visible[Math.min(i + 1, visible.length - 1)]?.node.id ?? null)
+        break
+      case "ArrowUp":
+        e.preventDefault()
+        focusRow(visible[Math.max(i - 1, 0)]?.node.id ?? null)
+        break
+      case "Home":
+        e.preventDefault()
+        focusRow(visible[0]?.node.id ?? null)
+        break
+      case "End":
+        e.preventDefault()
+        focusRow(visible[visible.length - 1]?.node.id ?? null)
+        break
+      case "ArrowRight":
+        e.preventDefault()
+        /* Closed branch opens; open branch steps into its first child.
+           That second half is the part usually missing. */
+        if (current.hasBranch && !isOpen) void toggleExpand(current.node)
+        else if (current.hasBranch && isOpen) focusRow(visible[i + 1]?.node.id ?? null)
+        break
+      case "ArrowLeft": {
+        e.preventDefault()
+        if (current.hasBranch && isOpen) {
+          void toggleExpand(current.node)
+          break
+        }
+        /* Otherwise move to the parent, which is the nearest row above
+           at a shallower depth. */
+        for (let j = i - 1; j >= 0; j--) {
+          if (visible[j].depth < current.depth) {
+            focusRow(visible[j].node.id)
+            break
+          }
+        }
+        break
+      }
+      case "Enter":
+      case " ":
+        e.preventDefault()
+        toggleSelect(current.node.id, true)
+        break
+      default:
+        break
+    }
+  }
+
   const toggleSelect = (id: string, additive: boolean) => {
     const next = new Set(additive ? selectedSet : selectedSet)
     if (next.has(id)) next.delete(id)
@@ -190,7 +288,21 @@ export function TreeView({
       const activeDrop = dropTarget?.id === node.id ? dropTarget.zone : null
 
       return (
-        <div key={node.id} className="rg-tv__branch" role="treeitem" aria-expanded={hasBranch ? isOpen : undefined} aria-selected={isChecked}>
+        <div
+          key={node.id}
+          className="rg-tv__branch"
+          role="treeitem"
+          aria-expanded={hasBranch ? isOpen : undefined}
+          aria-selected={isChecked}
+          aria-level={depth + 1}
+          tabIndex={node.id === activeId ? 0 : -1}
+          ref={(el) => {
+            rowRefs.current.set(node.id, el)
+          }}
+          onFocus={(e) => {
+            if (e.target === e.currentTarget) setFocusId(node.id)
+          }}
+        >
           <div
             className="rg-tv__row"
             style={{ paddingLeft: 8 + depth * 16 }}
@@ -330,7 +442,7 @@ export function TreeView({
         </div>
       </div>
 
-      <div className="rg-tv__well" role="tree" aria-multiselectable="true">
+      <div className="rg-tv__well" role="tree" aria-multiselectable="true" onKeyDown={onTreeKeyDown}>
         {renderNodes(tree, 0)}
       </div>
     </div>

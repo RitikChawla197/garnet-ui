@@ -12,6 +12,8 @@
 
   --accent: #ff3040;
 
+  --accent-ink: #15151a;
+
   --sph-sans: var(--sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
   --sph-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
 

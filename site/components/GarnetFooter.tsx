@@ -255,7 +255,16 @@ export function GarnetFooter() {
           <div className="gx-foot__col">
             <h4 className="gx-label">Catalogue</h4>
             <Link href="/components">All components</Link>
+            <Link href="/blocks">All blocks</Link>
+            <Link href="/charts">All charts</Link>
+            <Link href="/utils">All utils</Link>
+          </div>
+
+          <div className="gx-foot__col">
+            <h4 className="gx-label">More</h4>
             <Link href="/templates">All templates</Link>
+            <Link href="/illustrations">All illustrations</Link>
+            <Link href="/backgrounds">All backgrounds</Link>
             <Link href="/components">Getting started</Link>
           </div>
 

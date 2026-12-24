@@ -1,0 +1,62 @@
+.rg-cb {
+  --rg-cb-accent: var(--accent, #be123c);
+  --rg-cb-fg: var(--fg, #ededf0);
+  --rg-cb-muted: var(--muted, #8a8a96);
+  --rg-cb-line: var(--line, rgba(255, 255, 255, 0.1));
+  --rg-cb-surface: var(--surface, #17171c);
+
+  display: block; margin: 0; width: 100%;
+  border: 1px solid var(--rg-cb-line); border-radius: 13px; overflow: hidden;
+  background: color-mix(in srgb, var(--rg-cb-surface) 72%, transparent);
+  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--rg-cb-fg);
+}
+.rg-cb__bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 10px 8px 14px; border-bottom: 1px solid var(--rg-cb-line);
+}
+.rg-cb__name {
+  font-family: var(--font-garnet-mono, ui-monospace, monospace);
+  font-size: 11.5px; color: var(--rg-cb-muted);
+}
+.rg-cb__copy {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 9px; font: inherit; font-size: 11.5px; font-weight: 540;
+  color: var(--rg-cb-muted); background: transparent;
+  border: 1px solid transparent; border-radius: 7px; cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.rg-cb__copy:hover { color: var(--rg-cb-fg); background: color-mix(in srgb, var(--rg-cb-line) 80%, transparent); }
+.rg-cb__copy:focus-visible { outline: 2px solid var(--rg-cb-accent); outline-offset: 2px; }
+.rg-cb__copy svg { width: 13px; height: 13px; }
+
+.rg-cb__pre {
+  margin: 0; padding: 12px 14px; overflow: auto;
+  font-family: var(--font-garnet-mono, ui-monospace, monospace);
+  font-size: 12.5px; line-height: 1.65;
+  tab-size: 2;
+}
+.rg-cb__pre:focus-visible { outline: 2px solid var(--rg-cb-accent); outline-offset: -2px; }
+.rg-cb__pre code { display: block; counter-reset: rg-cb-ln; }
+
+.rg-cb__line { display: block; white-space: pre; position: relative; }
+.rg-cb[data-numbered] .rg-cb__line { padding-left: 3.1em; }
+
+/* The number comes from a counter, so it is generated content and the
+   clipboard never sees it. Put it in a span and copying the block hands
+   you the line numbers interleaved with the code. */
+.rg-cb[data-numbered] .rg-cb__line::before {
+  counter-increment: rg-cb-ln;
+  content: counter(rg-cb-ln);
+  position: absolute; left: 0; width: 2.2em;
+  text-align: right;
+  color: color-mix(in srgb, var(--rg-cb-muted) 70%, transparent);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rg-cb__line[data-marked] {
+  background: color-mix(in srgb, var(--rg-cb-accent) 13%, transparent);
+  box-shadow: inset 2px 0 0 var(--rg-cb-accent);
+}
+.rg-cb__line[data-marked]::before { color: var(--rg-cb-accent); }

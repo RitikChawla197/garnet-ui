@@ -137,3 +137,11 @@
 }
 
 [data-theme="light"] .rg-tl:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-tl__item:hover { background: rgba(10, 10, 12, 0.05); }
+
+/* The options are focusable now, so they need a ring: a focus target
+   with no visible focus is only half a keyboard path. */
+.rg-tl__item:focus { outline: none; }
+.rg-tl__item:focus-visible {
+  outline: 2px solid var(--tl-accent, var(--accent, #be123c));
+  outline-offset: -2px;
+}

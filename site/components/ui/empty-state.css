@@ -1,0 +1,106 @@
+.rg-empty {
+  --rg-em-fg: rgba(237, 237, 240, 0.95);
+  --rg-em-muted: rgba(237, 237, 240, 0.52);
+  --rg-em-faint: rgba(237, 237, 240, 0.26);
+  --rg-em-accent: var(--accent, #be123c);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 34px 22px;
+  text-align: center;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.rg-empty[data-compact] { padding: 20px 16px; gap: 6px; }
+
+.rg-empty__art {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 2px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--rg-em-faint);
+}
+
+.rg-empty[data-compact] .rg-empty__art { width: 36px; height: 36px; }
+.rg-empty[data-kind="error"] .rg-empty__art { color: color-mix(in srgb, #f87171 70%, transparent); }
+
+.rg-empty__art svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.rg-empty[data-compact] .rg-empty__art svg { width: 19px; height: 19px; }
+
+.rg-empty__title { margin: 0; font-size: 14px; font-weight: 600; color: var(--rg-em-fg); }
+.rg-empty[data-compact] .rg-empty__title { font-size: 12.5px; }
+
+.rg-empty__desc {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--rg-em-muted);
+}
+
+.rg-empty[data-compact] .rg-empty__desc { font-size: 11.5px; }
+
+/* The failed term, quoted back — people retype rather than reread. */
+.rg-empty__q { color: var(--rg-em-fg); font-weight: 600; }
+
+.rg-empty__actions { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; justify-content: center; }
+
+.rg-empty__primary :is(button, a) {
+  padding: 6px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--rg-em-accent);
+  color: var(--accent-ink, #fff);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rg-empty__primary :is(button, a):hover { filter: brightness(1.1); }
+
+.rg-empty__secondary :is(button, a) {
+  padding: 6px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--rg-em-muted);
+  font: inherit;
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rg-empty__secondary :is(button, a):hover { color: var(--rg-em-fg); border-color: rgba(255, 255, 255, 0.26); }
+
+[data-theme="light"] .rg-empty:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rg-em-fg: rgba(18, 18, 22, 0.94);
+  --rg-em-muted: rgba(18, 18, 22, 0.56);
+  --rg-em-faint: rgba(18, 18, 22, 0.3);
+}
+
+[data-theme="light"] .rg-empty:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-empty__art {
+  border-color: rgba(10, 10, 12, 0.12);
+  background: rgba(10, 10, 12, 0.025);
+}
+
+[data-theme="light"] .rg-empty:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-empty__secondary :is(button, a) {
+  border-color: rgba(10, 10, 12, 0.16);
+}

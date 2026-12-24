@@ -9,6 +9,12 @@ export interface ConsentCategory {
   label: string
   description: string
   required?: boolean
+  /**
+   * @deprecated Ignored, on purpose. A pre-ticked box is not consent:
+   * CJEU C-673/17 (Planet49) held that consent must be a positive act,
+   * so an optional category always starts off. Kept in the type so
+   * existing call sites still compile.
+   */
   defaultEnabled?: boolean
 }
 
@@ -55,7 +61,9 @@ export function ConsentCookieManager({
   const buildInitialMap = React.useCallback(() => {
     const next: Record<string, boolean> = {}
     for (const c of categories) {
-      next[c.id] = Boolean(c.required || c.defaultEnabled)
+      /* required only - see the note on defaultEnabled. Anything the
+         user has not actively turned on starts off. */
+      next[c.id] = Boolean(c.required)
     }
     return next
   }, [categories])
@@ -69,7 +77,7 @@ export function ConsentCookieManager({
         timestamp: "09:14:02",
         policyVersion,
         action: "Initial seed",
-        granted: categories.filter((c) => c.required || c.defaultEnabled).map((c) => c.id),
+        granted: categories.filter((c) => c.required).map((c) => c.id),
       },
     ],
   )
@@ -127,7 +135,7 @@ export function ConsentCookieManager({
   const rejectOptional = () => {
     const next: Record<string, boolean> = {}
     for (const c of categories) next[c.id] = Boolean(c.required)
-    commit(next, "Essential only")
+    commit(next, "Rejected optional")
   }
 
   return (
@@ -253,12 +261,12 @@ export function ConsentCookieManager({
         <div className="rg-ccm__actions">
           <motion.button
             type="button"
-            className="rg-ccm__btn rg-ccm__btn--ghost"
+            className="rg-ccm__btn rg-ccm__btn--equal"
             onClick={rejectOptional}
             whileTap={reduce ? undefined : { scale: 0.96 }}
             transition={PRESS}
           >
-            Essential
+            Reject optional
           </motion.button>
           <motion.button
             type="button"
@@ -271,7 +279,7 @@ export function ConsentCookieManager({
           </motion.button>
           <motion.button
             type="button"
-            className="rg-ccm__btn rg-ccm__btn--primary"
+            className="rg-ccm__btn rg-ccm__btn--equal"
             onClick={acceptAll}
             whileTap={reduce ? undefined : { scale: 0.96 }}
             transition={PRESS}

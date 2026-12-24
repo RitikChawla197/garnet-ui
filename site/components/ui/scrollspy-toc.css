@@ -1,0 +1,63 @@
+.rg-toc {
+  --rg-toc-fg: rgba(237, 237, 240, 0.95);
+  --rg-toc-muted: rgba(237, 237, 240, 0.48);
+  --rg-toc-rule: rgba(255, 255, 255, 0.12);
+  --rg-toc-accent: var(--accent, #be123c);
+
+  width: 100%;
+  max-width: 230px;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+.rg-toc__title {
+  margin: 0 0 8px;
+  padding-left: 13px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rg-toc-muted);
+}
+
+.rg-toc__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--rg-toc-rule);
+}
+
+.rg-toc__list li { padding-left: calc(var(--rg-toc-indent, 0) * 12px); }
+
+.rg-toc__link {
+  position: relative;
+  display: block;
+  padding: 5px 10px 5px 13px;
+  color: var(--rg-toc-muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 0.14s ease;
+}
+
+.rg-toc__link:hover { color: var(--rg-toc-fg); }
+.rg-toc__link[data-on] { color: var(--rg-toc-fg); font-weight: 550; }
+.rg-toc__link:focus-visible { outline: 2px solid var(--rg-toc-accent); outline-offset: -2px; border-radius: 4px; }
+
+/* Sits on the rule, travelling between entries via a shared layout id. */
+.rg-toc__marker {
+  position: absolute;
+  left: -1px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--rg-toc-accent);
+}
+
+.rg-toc__text { display: block; overflow: hidden; text-overflow: ellipsis; }
+
+[data-theme="light"] .rg-toc:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rg-toc-fg: rgba(18, 18, 22, 0.94);
+  --rg-toc-muted: rgba(18, 18, 22, 0.55);
+  --rg-toc-rule: rgba(10, 10, 12, 0.14);
+}

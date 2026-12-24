@@ -14,6 +14,8 @@
 
   --accent: #22c55e;
 
+  --accent-ink: #15151a;
+
   --pls-sans: var(--sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
   --pls-display: var(--display, ui-sans-serif, system-ui, sans-serif);
   --pls-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);

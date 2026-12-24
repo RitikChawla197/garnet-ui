@@ -13,6 +13,7 @@
 
   /* Re-scoped so composed components adopt the blue without a prop. */
   --accent: #0058f2;
+  --accent-ink: #ffffff;
 
   --rfm-sans: var(--sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
   --rfm-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);

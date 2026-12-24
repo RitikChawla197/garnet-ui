@@ -13,7 +13,12 @@ import { GITHUB } from "@/content/catalogue"
 const LINKS = [
   { href: "/", label: "Home" },
   { href: "/components", label: "Components" },
+  { href: "/blocks", label: "Blocks" },
+  { href: "/charts", label: "Charts" },
+  { href: "/utils", label: "Utils" },
   { href: "/templates", label: "Templates" },
+  { href: "/illustrations", label: "Illustrations" },
+  { href: "/backgrounds", label: "Backgrounds" },
 ]
 
 export function GarnetNav() {

@@ -1,0 +1,191 @@
+/**
+ * Self-contained. Every tone derives from one accent, like the rest of
+ * Garnet, so a backdrop matches whatever the page is themed to.
+ */
+.rg-bd {
+  --rg-bd-base: var(--accent, #be123c);
+  --rg-bd-i: 1;
+
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* layout paint style, deliberately not strict: strict adds size
+     containment, and this element takes its size from inset rather than
+     from its contents. */
+  contain: content;
+}
+
+/**
+ * Anchored to a section rather than the page, the backdrop must NOT go
+ * behind its own stacking context - a z-index of -1 paints it underneath
+ * the section's own background and it vanishes entirely. It sits at 0
+ * instead, which means the section's content needs position: relative to
+ * stay above it.
+ */
+.rg-bd[data-anchor="absolute"] {
+  position: absolute;
+  z-index: 0;
+}
+
+.rg-bd > span {
+  position: absolute;
+  display: block;
+  will-change: transform;
+}
+
+/* ---------------- aurora: slow drifting ribbons ----------------------- */
+.rg-bd[data-v="aurora"] > span {
+  width: 85%;
+  height: 80%;
+  border-radius: 50%;
+  /* A wide, soft stop instead of filter: blur - same softness, none of the
+     cost of blurring a full viewport every frame. */
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--rg-bd-base) 72%, transparent) 0%,
+    color-mix(in srgb, var(--rg-bd-base) 20%, transparent) 38%,
+    transparent 70%
+  );
+  opacity: calc(0.78 * var(--rg-bd-i));
+}
+.rg-bd[data-v="aurora"] > span:nth-child(1) { top: -28%; left: -18%; animation: rg-bd-dr1 26s ease-in-out infinite alternate; }
+.rg-bd[data-v="aurora"] > span:nth-child(2) { bottom: -34%; right: -14%; animation: rg-bd-dr2 31s ease-in-out infinite alternate; opacity: calc(0.62 * var(--rg-bd-i)); }
+.rg-bd[data-v="aurora"] > span:nth-child(3) { top: 18%; right: 12%; width: 60%; height: 60%; animation: rg-bd-dr3 23s ease-in-out infinite alternate; opacity: calc(0.5 * var(--rg-bd-i)); }
+
+@keyframes rg-bd-dr1 { to { transform: translate3d(14%, 10%, 0) scale(1.18); } }
+@keyframes rg-bd-dr2 { to { transform: translate3d(-16%, -8%, 0) scale(1.22); } }
+@keyframes rg-bd-dr3 { to { transform: translate3d(-10%, 16%, 0) scale(0.84); } }
+
+/* ---------------- mesh: four corners, barely moving ------------------- */
+.rg-bd[data-v="mesh"] > span {
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--rg-bd-base) 62%, transparent) 0%,
+    transparent 66%
+  );
+  opacity: calc(0.6 * var(--rg-bd-i));
+}
+.rg-bd[data-v="mesh"] > span:nth-child(1) { top: -22%; left: -16%; animation: rg-bd-dr1 34s ease-in-out infinite alternate; }
+.rg-bd[data-v="mesh"] > span:nth-child(2) { top: -18%; right: -20%; animation: rg-bd-dr3 29s ease-in-out infinite alternate; }
+.rg-bd[data-v="mesh"] > span:nth-child(3) { bottom: -24%; left: -14%; animation: rg-bd-dr2 37s ease-in-out infinite alternate; }
+.rg-bd[data-v="mesh"] > span:nth-child(4) { bottom: -20%; right: -18%; animation: rg-bd-dr1 41s ease-in-out infinite alternate reverse; }
+
+/* ---------------- rays: a slow conic sweep ---------------------------- */
+.rg-bd[data-v="rays"] > span {
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: repeating-conic-gradient(
+    from 0deg at 50% 50%,
+    color-mix(in srgb, var(--rg-bd-base) 40%, transparent) 0deg 4deg,
+    transparent 4deg 16deg
+  );
+  /* Without the mask the rays converge into a hard star at the centre. */
+  mask-image: radial-gradient(circle at 50% 50%, transparent 8%, #000 34%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 8%, #000 34%, transparent 72%);
+  opacity: calc(0.78 * var(--rg-bd-i));
+  animation: rg-bd-turn 110s linear infinite;
+}
+.rg-bd[data-v="rays"] > span:nth-child(2) {
+  opacity: calc(0.42 * var(--rg-bd-i));
+  animation-duration: 170s;
+  animation-direction: reverse;
+}
+@keyframes rg-bd-turn { to { transform: rotate(360deg); } }
+
+/* ---------------- grid: ruled lines with a glow passing --------------- */
+.rg-bd[data-v="grid"] > span:nth-child(1) {
+  inset: 0;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--rg-bd-base) 34%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--rg-bd-base) 34%, transparent) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 0%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 0%, transparent 100%);
+  opacity: calc(0.7 * var(--rg-bd-i));
+  will-change: auto;
+}
+.rg-bd[data-v="grid"] > span:nth-child(2) {
+  left: 0;
+  right: 0;
+  top: -40%;
+  height: 55%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--rg-bd-base) 28%, transparent) 55%,
+    transparent
+  );
+  opacity: calc(0.6 * var(--rg-bd-i));
+  animation: rg-bd-sweep 14s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes rg-bd-sweep { to { transform: translate3d(0, 260%, 0); } }
+
+/* ---------------- dots: a matrix with a wandering light --------------- */
+.rg-bd[data-v="dots"] > span:nth-child(1) {
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--rg-bd-base) 58%, transparent) 1.4px,
+    transparent 1.4px
+  );
+  background-size: 24px 24px;
+  opacity: calc(0.75 * var(--rg-bd-i));
+  will-change: auto;
+}
+.rg-bd[data-v="dots"] > span:nth-child(2) {
+  width: 90%;
+  height: 90%;
+  top: 5%;
+  left: 5%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--rg-bd-base) 40%, transparent) 0%,
+    transparent 60%
+  );
+  opacity: calc(0.66 * var(--rg-bd-i));
+  animation: rg-bd-dr2 24s ease-in-out infinite alternate;
+}
+
+/* ---------------- beams: diagonal light passing ----------------------- */
+.rg-bd[data-v="beams"] > span {
+  top: -30%;
+  height: 160%;
+  width: 24%;
+  transform: rotate(14deg);
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--rg-bd-base) 44%, transparent) 50%,
+    transparent
+  );
+  opacity: calc(0.66 * var(--rg-bd-i));
+}
+.rg-bd[data-v="beams"] > span:nth-child(1) { left: -10%; animation: rg-bd-slide 19s ease-in-out infinite alternate; }
+.rg-bd[data-v="beams"] > span:nth-child(2) { left: 28%; width: 14%; opacity: calc(0.5 * var(--rg-bd-i)); animation: rg-bd-slide 27s ease-in-out infinite alternate-reverse; }
+.rg-bd[data-v="beams"] > span:nth-child(3) { left: 62%; width: 30%; opacity: calc(0.36 * var(--rg-bd-i)); animation: rg-bd-slide 23s ease-in-out infinite alternate; }
+
+/* Rotation is in the base rule, so the keyframe has to restate it or the
+   beams snap upright the moment the animation takes over. */
+@keyframes rg-bd-slide {
+  from { transform: translate3d(0, 0, 0) rotate(14deg); }
+  to { transform: translate3d(34%, 0, 0) rotate(14deg); }
+}
+
+/* On paper the same alphas read as grey smudge, so every layer is pulled
+   back toward the accent and lightened. */
+[data-theme="light"] .rg-bd:not(.dark *),
+html.light .rg-bd {
+  --rg-bd-i: 0.62;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-bd > span { animation: none !important; }
+}

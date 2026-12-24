@@ -1,0 +1,57 @@
+.rg-sp {
+  --rg-sp-accent: var(--accent, #be123c);
+  --rg-sp-muted: var(--muted, #8a8a96);
+  --rg-sp-surface: var(--surface, #17171c);
+
+  display: inline-block;
+  position: relative;
+  width: 104px;
+  height: 30px;
+  vertical-align: middle;
+}
+.rg-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.rg-sp__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* The one line that makes a sparkline work. With preserveAspectRatio="none"
+   the viewBox is stretched to the element's box, and a plain stroke is
+   stretched with it - a wide, short sparkline ends up with a line that is
+   thick horizontally and hairline vertically. non-scaling-stroke keeps the
+   width in screen pixels whatever the box does to the geometry. */
+.rg-sp__line,
+.rg-sp__dot {
+  vector-effect: non-scaling-stroke;
+}
+
+.rg-sp__line {
+  fill: none;
+  stroke: var(--rg-sp-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rg-sp__area { stroke: none; }
+.rg-sp__stop0 { stop-color: color-mix(in srgb, var(--rg-sp-accent) 34%, transparent); }
+.rg-sp__stop1 { stop-color: color-mix(in srgb, var(--rg-sp-accent) 2%, transparent); }
+
+.rg-sp__dot { stroke-width: 1.5; stroke: var(--rg-sp-surface); }
+.rg-sp__dot[data-kind="max"] { fill: var(--rg-sp-accent); }
+.rg-sp__dot[data-kind="min"] { fill: var(--rg-sp-muted); }
+
+/* ---- entrance --------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .rg-sp__line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .rg-sp[data-shown] .rg-sp__line { animation: rg-sp-draw 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .rg-sp__area { opacity: 0; }
+  .rg-sp[data-shown] .rg-sp__area { animation: rg-sp-fade 700ms ease 220ms forwards; }
+  .rg-sp__dot { opacity: 0; transform: scale(0.4); transform-box: fill-box; transform-origin: center; }
+  .rg-sp[data-shown] .rg-sp__dot { animation: rg-sp-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 640ms forwards; }
+}
+@keyframes rg-sp-draw { to { stroke-dashoffset: 0; } }
+@keyframes rg-sp-fade { to { opacity: 1; } }
+@keyframes rg-sp-pop { to { opacity: 1; transform: scale(1); } }
+
+/* Interactive: the whole sparkline lifts its line on hover of its row. */
+.rg-sp__line { transition: stroke-width 0.18s ease; }
+.rg-sp:hover .rg-sp__line { stroke-width: 2.1; }
+.rg-sp__dot { transition: r 0.18s ease; }
+.rg-sp:hover .rg-sp__dot { r: 3.1; }

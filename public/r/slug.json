@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slug",
+  "type": "registry:lib",
+  "title": "Slug",
+  "description": "URL slugs that decompose accents with NFD and strip combining marks rather than carrying a lookup table, so unfamiliar scripts are handled without an entry per character, with explicit handling for the characters that do not decompose, truncation that never cuts mid-word, and a uniqueSlug helper.",
+  "files": [
+    {
+      "path": "site/lib/slug.ts",
+      "content": "/**\n * URL slugs from arbitrary text.\n *\n * Accents are decomposed rather than mapped from a table, so \"Zürich\"\n * becomes \"zurich\" without needing an entry per character - and any script\n * that decomposes gets the same treatment for free.\n */\n\nexport interface SlugOptions {\n  /** Separator between words. */\n  sep?: string\n  /** Cut to this many characters, never mid-word. */\n  maxLength?: number\n  /** Keep case instead of lowercasing. */\n  preserveCase?: boolean\n}\n\n/* German, Scandinavian and a few others do not decompose into a base letter\n   plus a mark, so they need naming explicitly. */\nconst SPECIAL: Record<string, string> = {\n  ß: \"ss\", æ: \"ae\", Æ: \"ae\", ø: \"o\", Ø: \"o\", å: \"a\", Å: \"a\",\n  đ: \"d\", Đ: \"d\", ð: \"d\", Ð: \"d\", þ: \"th\", Þ: \"th\", ł: \"l\", Ł: \"l\",\n}\n\nexport function slugify(input: string, opts: SlugOptions = {}): string {\n  const { sep = \"-\", maxLength, preserveCase = false } = opts\n\n  let s = input.trim()\n  s = s.replace(/[\\u00df\\u00e6\\u00c6\\u00f8\\u00d8\\u00e5\\u00c5\\u0111\\u0110\\u00f0\\u00d0\\u00fe\\u00de\\u0142\\u0141]/g, (c) => SPECIAL[c] ?? c)\n  // NFD splits a letter from its accent; stripping the combining marks then\n  // leaves the base letter behind.\n  s = s.normalize(\"NFD\").replace(/[\\u0300-\\u036f]/g, \"\")\n  if (!preserveCase) s = s.toLowerCase()\n  s = s.replace(/[^a-zA-Z0-9]+/g, sep)\n  // Collapse runs and trim the separator off both ends.\n  const esc = sep.replace(/[.*+?^${}()|[\\]\\\\]/g, \"\\\\$&\")\n  s = s.replace(new RegExp(`${esc}{2,}`, \"g\"), sep)\n  s = s.replace(new RegExp(`^${esc}|${esc}$`, \"g\"), \"\")\n\n  if (maxLength && s.length > maxLength) {\n    s = s.slice(0, maxLength)\n    // Never end mid-word: drop back to the last separator if there is one.\n    const cut = s.lastIndexOf(sep)\n    if (cut > 0) s = s.slice(0, cut)\n    s = s.replace(new RegExp(`${esc}$`), \"\")\n  }\n  return s\n}\n\n/** Appends -2, -3 and so on until the slug is not in `taken`. */\nexport function uniqueSlug(base: string, taken: Iterable<string>, opts: SlugOptions = {}): string {\n  const sep = opts.sep ?? \"-\"\n  const set = new Set(taken)\n  const root = slugify(base, opts)\n  if (!set.has(root)) return root\n  let n = 2\n  while (set.has(`${root}${sep}${n}`)) n++\n  return `${root}${sep}${n}`\n}\n",
+      "type": "registry:lib",
+      "target": "lib/slug.ts"
+    },
+    {
+      "path": "site/lib/__tests__/slug.test.ts",
+      "content": "import { test } from \"node:test\"\nimport assert from \"node:assert/strict\"\nimport { slugify, uniqueSlug } from \"../slug.ts\"\n\ntest(\"decomposes accents rather than mapping them\", () => {\n  // NFD plus stripping combining marks handles scripts nobody listed.\n  assert.equal(slugify(\"Zürich Café\"), \"zurich-cafe\")\n  assert.equal(slugify(\"Łódź\"), \"lodz\")\n})\n\ntest(\"names the characters that do not decompose\", () => {\n  // ß, æ, ø have no base letter to fall back to.\n  assert.equal(slugify(\"Straße\"), \"strasse\")\n  assert.equal(slugify(\"Ærø Øst\"), \"aero-ost\")\n})\n\ntest(\"collapses and trims separators\", () => {\n  assert.equal(slugify(\"a   ---  b\"), \"a-b\")\n  assert.equal(slugify(\"--hi--\"), \"hi\")\n  assert.equal(slugify(\"Hello, World!\"), \"hello-world\")\n  assert.equal(slugify(\"a b c\", { sep: \"_\" }), \"a_b_c\")\n})\n\ntest(\"truncation never cuts mid-word\", () => {\n  assert.equal(slugify(\"the quick brown fox\", { maxLength: 13 }), \"the-quick\")\n})\n\ntest(\"uniqueSlug skips what is taken\", () => {\n  assert.equal(uniqueSlug(\"post\", [\"post\"]), \"post-2\")\n  assert.equal(uniqueSlug(\"post\", [\"post\", \"post-2\"]), \"post-3\")\n})\n",
+      "type": "registry:lib",
+      "target": "lib/__tests__/slug.test.ts"
+    }
+  ]
+}

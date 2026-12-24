@@ -1,0 +1,171 @@
+.rg-dt {
+  --rg-dt-bg: rgba(255, 255, 255, 0.02);
+  --rg-dt-head: #15151a;
+  --rg-dt-border: rgba(255, 255, 255, 0.1);
+  --rg-dt-fg: rgba(237, 237, 240, 0.95);
+  --rg-dt-muted: rgba(237, 237, 240, 0.5);
+  --rg-dt-faint: rgba(237, 237, 240, 0.32);
+  --rg-dt-accent: var(--accent, #be123c);
+
+  width: 100%;
+  border: 1px solid var(--rg-dt-border);
+  border-radius: 11px;
+  background: var(--rg-dt-bg);
+  overflow: hidden;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+
+/* Set on body while dragging a grip, so the cursor does not flicker as the
+   pointer crosses other elements. */
+body.rg-dt-resizing { cursor: col-resize; user-select: none; }
+
+.rg-dt__scroll { overflow: auto; overscroll-behavior: contain; }
+
+.rg-dt__table { border-collapse: separate; border-spacing: 0; }
+
+.rg-dt__table th,
+.rg-dt__table td {
+  padding: 0;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--rg-dt-border);
+}
+
+.rg-dt__table th[data-align="right"] .rg-dt__th { justify-content: flex-end; }
+.rg-dt__table td[data-align="right"] .rg-dt__cell { justify-content: flex-end; text-align: right; }
+
+.rg-dt__table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 34px;
+  background: var(--rg-dt-head);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--rg-dt-muted);
+  white-space: nowrap;
+}
+
+.rg-dt__th { position: relative; display: flex; align-items: center; height: 100%; padding: 0 10px; }
+
+.rg-dt__sort,
+.rg-dt__plain {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rg-dt__plain { cursor: default; }
+.rg-dt__sort > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rg-dt__sort:hover { color: var(--rg-dt-fg); }
+.rg-dt__sort:focus-visible { outline: 2px solid var(--rg-dt-accent); outline-offset: 2px; border-radius: 4px; }
+
+.rg-dt__arrow { display: inline-grid; place-items: center; opacity: 0; transition: opacity 0.14s ease, transform 0.14s ease; }
+.rg-dt__arrow svg { width: 11px; height: 11px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.rg-dt__sort:hover .rg-dt__arrow { opacity: 0.4; }
+.rg-dt__arrow[data-dir] { opacity: 1; color: var(--rg-dt-accent); }
+.rg-dt__arrow[data-dir="desc"] { transform: rotate(180deg); }
+
+.rg-dt__order {
+  display: inline-grid;
+  place-items: center;
+  min-width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--rg-dt-accent) 28%, transparent);
+  font-size: 9px;
+  color: var(--rg-dt-fg);
+}
+
+/* Wider than it looks: an 8px target is a miss waiting to happen. */
+.rg-dt__grip {
+  position: absolute;
+  top: 0;
+  right: -5px;
+  width: 11px;
+  height: 100%;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.rg-dt__grip::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 5px;
+  width: 1px;
+  background: var(--rg-dt-border);
+  transition: background-color 0.14s ease;
+}
+
+.rg-dt__grip:hover::after,
+.rg-dt__grip:focus-visible::after { background: var(--rg-dt-accent); width: 2px; }
+.rg-dt__grip:focus-visible { outline: none; }
+
+.rg-dt__table tbody tr { transition: background-color 0.1s ease; }
+.rg-dt__table tbody tr:hover { background: rgba(255, 255, 255, 0.035); }
+.rg-dt__table tbody tr[data-on] { background: color-mix(in srgb, var(--rg-dt-accent) 14%, transparent); }
+
+.rg-dt__cell {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  color: var(--rg-dt-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rg-dt__pick { width: 40px; text-align: center; }
+.rg-dt__pick input { accent-color: var(--rg-dt-accent); cursor: pointer; }
+
+.rg-dt__empty { padding: 28px 10px; text-align: center; font-size: 12px; color: var(--rg-dt-faint); }
+
+.rg-dt__foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 11px;
+  border-top: 1px solid var(--rg-dt-border);
+  font-size: 11px;
+  color: var(--rg-dt-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rg-dt__tip, .rg-dt__reset { margin-left: auto; }
+
+.rg-dt__reset {
+  padding: 2px 7px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--rg-dt-muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.rg-dt__reset:hover { color: var(--rg-dt-fg); background: rgba(255, 255, 255, 0.08); }
+.rg-dt__tip { color: var(--rg-dt-faint); }
+
+[data-theme="light"] .rg-dt:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rg-dt-bg: rgba(10, 10, 12, 0.012);
+  --rg-dt-head: #f4f4f6;
+  --rg-dt-border: rgba(10, 10, 12, 0.12);
+  --rg-dt-fg: rgba(18, 18, 22, 0.94);
+  --rg-dt-muted: rgba(18, 18, 22, 0.52);
+  --rg-dt-faint: rgba(18, 18, 22, 0.36);
+}
+
+[data-theme="light"] .rg-dt:not(.dark *):not(.card__stage *):not(.bento__stage *) .rg-dt__table tbody tr:hover { background: rgba(10, 10, 12, 0.035); }

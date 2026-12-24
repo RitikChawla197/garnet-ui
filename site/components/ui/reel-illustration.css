@@ -1,0 +1,54 @@
+/**
+ * Self-contained, like the other Garnet illustration sets. A reel is wider
+ * than the rest of the shelf because it is meant to be watched rather than
+ * glanced at, and it carries a caption and a progress bar that the single
+ * idea sets do not need.
+ */
+.rg-reel {
+  --rg-rl-base: var(--accent, #be123c);
+  --rg-rl-core: var(--rg-rl-base);
+  --rg-rl-pale: color-mix(in srgb, var(--rg-rl-base) 30%, #ffffff 70%);
+  --rg-rl-deep: color-mix(in srgb, var(--rg-rl-base) 74%, #000000 26%);
+  --rg-rl-hi: color-mix(in srgb, var(--rg-rl-base) 7%, #ffffff 93%);
+
+  display: block;
+  overflow: visible;
+}
+
+.rg-rl-core { fill: var(--rg-rl-core); }
+.rg-rl-pale { fill: var(--rg-rl-pale); }
+.rg-rl-deep { fill: var(--rg-rl-deep); }
+.rg-rl-hi { fill: var(--rg-rl-hi); }
+
+.rg-rl-stroke-core { stroke: var(--rg-rl-core); }
+.rg-rl-stroke-deep { stroke: var(--rg-rl-deep); }
+.rg-rl-stroke-hi { stroke: var(--rg-rl-hi); }
+
+/* The act caption. Sized in viewBox units, so it scales with the reel
+   instead of staying 9px however large the thing is rendered. */
+.rg-rl-cap {
+  fill: var(--rg-rl-deep);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The verifying ring in the sign-up reel turns on its own; it is a wait,
+   not a transition, so it is a keyframe rather than a spring. */
+.rg-rl-spin {
+  transform-box: view-box;
+  transform-origin: 80px 42px;
+  animation: rg-rl-turn 1.1s linear infinite;
+}
+@keyframes rg-rl-turn { to { transform: rotate(360deg); } }
+
+[data-theme="light"] .rg-reel:not(.dark *):not(.card__stage *):not(.bento__stage *),
+html.light .rg-reel {
+  --rg-rl-pale: color-mix(in srgb, var(--rg-rl-base) 44%, #ffffff 56%);
+  --rg-rl-hi: color-mix(in srgb, var(--rg-rl-base) 10%, #ffffff 90%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-reel * { animation: none !important; }
+}

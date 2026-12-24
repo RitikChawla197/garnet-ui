@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-media-query",
+  "type": "registry:hook",
+  "title": "useMediaQuery",
+  "description": "A media query as React state via useSyncExternalStore, with an explicit server snapshot so there is no hydration mismatch and no first-frame flash of the wrong layout; keeps the Safari 14 addListener spelling and returns the default where matchMedia is unavailable.",
+  "files": [
+    {
+      "path": "site/hooks/use-media-query.ts",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\n/**\n * A media query as React state.\n *\n * The usual implementation returns false during render on the server and\n * corrects itself in an effect, which means a desktop layout paints for one\n * frame on a phone and React logs a hydration mismatch. useSyncExternalStore\n * is the primitive for exactly this: it takes a separate server snapshot, so\n * the server renders a value you chose rather than a wrong one.\n *\n * `defaultValue` is what the server and the first client render both see.\n * Setting it to the likelier case for the query is the point - a\n * `(max-width: 640px)` query on a mobile-first product should default true.\n */\nexport function useMediaQuery(query: string, defaultValue = false): boolean {\n  const subscribe = React.useCallback(\n    (onChange: () => void) => {\n      if (typeof window === \"undefined\" || !window.matchMedia) return () => {}\n      const list = window.matchMedia(query)\n      /* addListener is the Safari < 14 spelling. It is deprecated, not\n         absent, and dropping it breaks a browser people still use. */\n      if (list.addEventListener) {\n        list.addEventListener(\"change\", onChange)\n        return () => list.removeEventListener(\"change\", onChange)\n      }\n      list.addListener(onChange)\n      return () => list.removeListener(onChange)\n    },\n    [query],\n  )\n\n  const getSnapshot = React.useCallback(() => {\n    if (typeof window === \"undefined\" || !window.matchMedia) return defaultValue\n    return window.matchMedia(query).matches\n  }, [query, defaultValue])\n\n  const getServerSnapshot = React.useCallback(() => defaultValue, [defaultValue])\n\n  return React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)\n}\n",
+      "type": "registry:hook",
+      "target": "hooks/use-media-query.ts"
+    }
+  ]
+}

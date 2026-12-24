@@ -1,0 +1,48 @@
+.rg-lgc {
+  --rg-lgc-fg: var(--fg, #ededf0);
+  --rg-lgc-muted: var(--muted, #8a8a96);
+
+  display: block;
+  width: 100%;
+  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
+  padding: 54px 24px;
+}
+.rg-lgc__title {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--rg-lgc-muted);
+}
+.rg-lgc__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px 42px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rg-lgc__row li { display: flex; align-items: center; }
+
+/* Full colour at rest. Greying logos out until hover is the convention and
+   it is backwards: a brand is recognised by its colour, and desaturating
+   the whole row is what makes these look like placeholders. These inherit
+   the page's ink instead, which reads as deliberate at any opacity. */
+.rg-lgc__logo {
+  display: block;
+  color: var(--rg-lgc-fg);
+  opacity: 0.62;
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rg-lgc__row li:hover .rg-lgc__logo { opacity: 1; transform: translateY(-2px); }
+
+/* Text inside the marks must not inherit the SVG's own scaling quirks. */
+.rg-lgc__logo text { font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif); }
+
+@media (max-width: 640px) {
+  .rg-lgc__row { gap: 18px 28px; }
+}

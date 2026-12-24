@@ -3,6 +3,7 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { Tooltip } from "@/components/ui/tooltip"
+import { readableInk } from "@/lib/contrast"
 
 export const DEFAULT_ACCENT = "#c01c3c"
 
@@ -59,8 +60,14 @@ export function AccentPicker() {
     const root = document.documentElement
     if (hex === DEFAULT_ACCENT) {
       root.style.removeProperty("--accent")
+      root.style.removeProperty("--accent-ink")
     } else {
       root.style.setProperty("--accent", hex)
+      /* Six of the seven presets fail AA with white label text - amber
+         lands at 1.9:1. The ink is derived from the colour rather than
+         assumed, so picking a light accent cannot make a filled button
+         unreadable. */
+      root.style.setProperty("--accent-ink", readableInk(hex))
     }
     try {
       if (hex === DEFAULT_ACCENT) {

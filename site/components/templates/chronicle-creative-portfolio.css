@@ -16,6 +16,7 @@
   /* Garnet components read --accent for their own highlights. Scoping it here
      means every composed piece adopts Chronicle's orange instead of crimson. */
   --accent: #e8763a;
+  --accent-ink: #15151a;
 
   --chr-display: var(--display, ui-sans-serif, system-ui, -apple-system, sans-serif);
   --chr-sans: var(--sans, ui-sans-serif, system-ui, -apple-system, sans-serif);

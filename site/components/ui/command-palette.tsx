@@ -78,11 +78,34 @@ export function CommandPalette({
     return () => window.removeEventListener("keydown", onKey)
   }, [mode, bindShortcut, isOpen])
 
+  /**
+   * Focus goes into the palette on open and back out on close.
+   *
+   * A native <dialog> opened with showModal() gets the return half from
+   * the browser. This one is a div with role="dialog", so nothing
+   * restores focus unless it does it itself - and without that, pressing
+   * Escape drops the caret at the top of the document and the user has
+   * to tab back to wherever they were.
+   */
+  const returnFocusTo = React.useRef<HTMLElement | null>(null)
   React.useEffect(() => {
-    if (mode === "modal" && isOpen) {
+    if (mode !== "modal") return
+    if (isOpen) {
+      const active = document.activeElement
+      returnFocusTo.current = active instanceof HTMLElement ? active : null
       const id = window.setTimeout(() => inputRef.current?.focus(), 30)
       return () => window.clearTimeout(id)
     }
+    const back = returnFocusTo.current
+    returnFocusTo.current = null
+    /* Restore only when focus was orphaned by the close. If something
+       else took it deliberately - an item that opens a field, say -
+       stealing it back would be worse than doing nothing. By the time
+       this runs the palette is unmounted, so the orphaned case is an
+       active element of body or nothing at all. */
+    const active = document.activeElement
+    const orphaned = !active || active === document.body
+    if (back && back.isConnected && orphaned) back.focus()
   }, [mode, isOpen])
 
   const filtered = React.useMemo(() => {

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "steps-section",
+  "type": "registry:block",
+  "title": "Steps Section",
+  "description": "A how-it-works section built as an ordered list so sequence is conveyed by the markup, with the decorative numeral hidden from assistive tech, and a connector line drawn by every item except the last so it never runs past the final step.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "site/components/ui/steps-section.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { motion, useReducedMotion } from \"motion/react\"\nimport \"./steps-section.css\"\n\nexport interface Step {\n  title: string\n  body: string\n}\n\nexport interface StepsSectionProps {\n  title?: string\n  steps?: Step[]\n  className?: string\n}\n\nconst STEPS: Step[] = [\n  { title: \"Run the command\", body: \"The CLI asks nothing and installs nothing globally. It fetches the file and writes it into your project.\" },\n  { title: \"Read the file\", body: \"It is ordinary TypeScript and CSS with comments explaining the decisions. Nothing is minified and nothing is hidden behind an import.\" },\n  { title: \"Change whatever you like\", body: \"It is your file now. There is no upstream to diverge from and no major version that will take it away.\" },\n]\n\nconst EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]\n\nexport function StepsSection({ title = \"Three steps, then it is yours\", steps = STEPS, className }: StepsSectionProps) {\n  const reduce = useReducedMotion()\n  return (\n    <section className={[\"rg-st\", className].filter(Boolean).join(\" \")}>\n      <h2 className=\"rg-st__title\">{title}</h2>\n      {/**\n       * An ordered list, because the order is the content. A grid of divs\n       * with big decorative numerals leaves a screen reader hearing three\n       * unrelated paragraphs, and \"step 2 of 3\" is exactly the thing a\n       * list conveys for free.\n       */}\n      <ol className=\"rg-st__list\">\n        {steps.map((s, i) => (\n          <motion.li\n            key={s.title}\n            initial={reduce ? false : { opacity: 0, y: 14 }}\n            whileInView={{ opacity: 1, y: 0 }}\n            viewport={{ once: true, amount: 0.4, margin: \"0px 0px 8% 0px\" }}\n            transition={reduce ? { duration: 0 } : { duration: 0.42, ease: EASE, delay: i * 0.08 }}\n          >\n            <span className=\"rg-st__num\" aria-hidden=\"true\">{i + 1}</span>\n            <div className=\"rg-st__body\">\n              <h3>{s.title}</h3>\n              <p>{s.body}</p>\n            </div>\n          </motion.li>\n        ))}\n      </ol>\n    </section>\n  )\n}\n\nexport default StepsSection\n",
+      "type": "registry:block",
+      "target": "components/ui/steps-section.tsx"
+    },
+    {
+      "path": "site/components/ui/steps-section.css",
+      "content": ".rg-st {\n  --rg-sp-accent: var(--accent, #be123c);\n  --rg-sp-fg: var(--fg, #ededf0);\n  --rg-sp-muted: var(--muted, #8a8a96);\n  --rg-sp-line: var(--line, rgba(255, 255, 255, 0.1));\n\n  display: block;\n  width: 100%;\n  max-width: 760px;\n  margin: 0 auto;\n  padding: 72px 24px;\n  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);\n  color: var(--rg-sp-fg);\n}\n.rg-st__title { margin: 0 0 36px; font-size: clamp(1.8rem, 3.6vw, 2.4rem); font-weight: 680; letter-spacing: -0.032em; text-wrap: balance; }\n.rg-st__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }\n.rg-st__list li { position: relative; display: flex; gap: 20px; padding-bottom: 32px; }\n/* The connector is drawn by each item except the last, so it never runs\n   past the final step into empty space. */\n.rg-st__list li:not(:last-child)::before {\n  content: \"\";\n  position: absolute;\n  left: 19px;\n  top: 42px;\n  bottom: 0;\n  width: 2px;\n  background: var(--rg-sp-line);\n}\n.rg-st__list li:last-child { padding-bottom: 0; }\n.rg-st__num {\n  position: relative;\n  z-index: 1;\n  display: grid;\n  place-items: center;\n  flex: none;\n  width: 40px;\n  height: 40px;\n  border-radius: 50%;\n  border: 1px solid color-mix(in srgb, var(--rg-sp-accent) 50%, transparent);\n  background: color-mix(in srgb, var(--rg-sp-accent) 14%, var(--bg, #0b0809));\n  font-size: 15px;\n  font-weight: 620;\n  color: var(--rg-sp-accent);\n}\n.rg-st__body h3 { margin: 10px 0 7px; font-size: 16px; font-weight: 600; letter-spacing: -0.018em; }\n.rg-st__body p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--rg-sp-muted); text-wrap: pretty; }\n@media (max-width: 560px) { .rg-st { padding: 48px 18px; } }\n",
+      "type": "registry:block",
+      "target": "components/ui/steps-section.css"
+    }
+  ]
+}

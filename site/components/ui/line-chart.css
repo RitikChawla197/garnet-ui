@@ -1,0 +1,79 @@
+.rg-lc {
+  --rg-lc-accent: var(--accent, #be123c);
+  --rg-lc-fg: var(--fg, #ededf0);
+  --rg-lc-muted: var(--muted, #8a8a96);
+  --rg-lc-line: var(--line, rgba(255, 255, 255, 0.1));
+  --rg-lc-surface: var(--surface, #17171c);
+  /* Series beyond the first are derived from the accent rather than being
+     a fixed palette, so a chart matches whatever the product is themed to. */
+  --rg-lc-s0: var(--rg-lc-accent);
+  --rg-lc-s1: color-mix(in srgb, var(--rg-lc-accent) 45%, #ffffff 55%);
+  --rg-lc-s2: color-mix(in srgb, var(--rg-lc-accent) 62%, #000000 38%);
+
+  display: block;
+  margin: 0;
+  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--rg-lc-fg);
+}
+.rg-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.rg-lc__title { margin: 0 0 14px; font-size: 14.5px; font-weight: 600; letter-spacing: -0.015em; }
+.rg-lc__wrap { position: relative; }
+.rg-lc__svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+
+.rg-lc__grid { stroke: var(--rg-lc-line); stroke-width: 1; }
+.rg-lc__tick { fill: var(--rg-lc-muted); font-size: 11px; }
+.rg-lc__line { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.rg-lc__line[data-s="0"] { stroke: var(--rg-lc-s0); }
+.rg-lc__line[data-s="1"] { stroke: var(--rg-lc-s1); }
+.rg-lc__line[data-s="2"] { stroke: var(--rg-lc-s2); }
+.rg-lc__area { fill: color-mix(in srgb, var(--rg-lc-accent) 16%, transparent); stroke: none; }
+.rg-lc__cursor line { stroke: var(--rg-lc-muted); stroke-width: 1; stroke-dasharray: 3 4; }
+.rg-lc__cursor circle { stroke: var(--bg, #0b0809); stroke-width: 2.5; }
+.rg-lc__cursor circle[data-s="0"] { fill: var(--rg-lc-s0); }
+.rg-lc__cursor circle[data-s="1"] { fill: var(--rg-lc-s1); }
+.rg-lc__cursor circle[data-s="2"] { fill: var(--rg-lc-s2); }
+
+.rg-lc__readout {
+  position: absolute;
+  top: 0;
+  /* Centred on the point but never clipped by the chart's own edges. */
+  transform: translateX(-50%);
+  min-width: 128px;
+  max-width: 190px;
+  padding: 9px 11px;
+  border: 1px solid var(--rg-lc-line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--rg-lc-surface) 94%, transparent);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  font-size: 12px;
+}
+.rg-lc__when { margin: 0 0 6px; font-size: 11px; color: var(--rg-lc-muted); }
+.rg-lc__item { display: flex; align-items: center; gap: 7px; margin: 0 0 3px; }
+.rg-lc__item b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.rg-lc__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.rg-lc__dot[data-s="0"] { background: var(--rg-lc-s0); }
+.rg-lc__dot[data-s="1"] { background: var(--rg-lc-s1); }
+.rg-lc__dot[data-s="2"] { background: var(--rg-lc-s2); }
+
+/* ---- entrance ---------------------------------------------------------
+   Gated on no-preference, so the ANIMATED state is the exception: with
+   reduce, none of these rules apply and the chart is simply drawn. */
+@media (prefers-reduced-motion: no-preference) {
+  .rg-lc__line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .rg-lc[data-shown] .rg-lc__line { animation: rg-lc-draw 1000ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  .rg-lc__area { opacity: 0; }
+  .rg-lc[data-shown] .rg-lc__area { animation: rg-lc-fade 720ms ease 280ms forwards; }
+  .rg-lc__grid, .rg-lc__tick { opacity: 0; }
+  .rg-lc[data-shown] .rg-lc__grid,
+  .rg-lc[data-shown] .rg-lc__tick { animation: rg-lc-fade 560ms ease forwards; }
+}
+@keyframes rg-lc-draw { to { stroke-dashoffset: 0; } }
+@keyframes rg-lc-fade { to { opacity: 1; } }
+
+/* Interactive: lines thicken under the pointer, the rest step back. */
+.rg-lc__line { transition: opacity 0.18s ease, stroke-width 0.18s ease; }
+.rg-lc__svg:hover .rg-lc__line { opacity: 0.45; }
+.rg-lc__svg:hover .rg-lc__line:hover { opacity: 1; stroke-width: 3.2; }
+.rg-lc__cursor circle { transition: cy 0.1s linear, r 0.16s ease; }
+.rg-lc__svg:hover .rg-lc__cursor circle { r: 5; }

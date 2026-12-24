@@ -1,0 +1,47 @@
+/**
+ * Every tone is derived from one accent, so a scene drawn for crimson
+ * renders in whatever the viewer picked without a second asset. The
+ * relationships between the five tones stay fixed; only the hue moves.
+ */
+.rg-spill {
+  --rg-si-base: var(--accent, #be123c);
+  --rg-si-core: var(--rg-si-base);
+  --rg-si-light: color-mix(in srgb, var(--rg-si-base) 66%, #ffffff 34%);
+  --rg-si-pale: color-mix(in srgb, var(--rg-si-base) 34%, #ffffff 66%);
+  --rg-si-deep: color-mix(in srgb, var(--rg-si-base) 74%, #000000 26%);
+  --rg-si-hi: color-mix(in srgb, var(--rg-si-base) 7%, #ffffff 93%);
+
+  display: block;
+  overflow: visible;
+}
+
+.rg-si-core { fill: var(--rg-si-core); }
+.rg-si-light { fill: var(--rg-si-light); }
+.rg-si-pale { fill: var(--rg-si-pale); }
+.rg-si-deep { fill: var(--rg-si-deep); }
+.rg-si-hi { fill: var(--rg-si-hi); }
+
+.rg-si-stroke-light { stroke: var(--rg-si-light); }
+.rg-si-stroke-pale { stroke: var(--rg-si-pale); }
+.rg-si-stroke-deep { stroke: var(--rg-si-deep); }
+
+/**
+ * Origins are NOT set here. Motion writes transform-origin and transform-box
+ * inline on every SVG element it animates, and inline wins, so a rule in this
+ * file would look correct and do nothing. See ORIGIN in the component.
+ */
+
+/**
+ * On a light page the pale tones are mostly white, which disappears.
+ * Pull every mix back toward the accent so the same scene keeps its
+ * tonal steps against paper.
+ */
+[data-theme="light"] .rg-spill:not(.dark *):not(.card__stage *):not(.bento__stage *) {
+  --rg-si-light: color-mix(in srgb, var(--rg-si-base) 74%, #ffffff 26%);
+  --rg-si-pale: color-mix(in srgb, var(--rg-si-base) 46%, #ffffff 54%);
+  --rg-si-hi: color-mix(in srgb, var(--rg-si-base) 10%, #ffffff 90%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-spill * { animation: none !important; transition: none !important; }
+}

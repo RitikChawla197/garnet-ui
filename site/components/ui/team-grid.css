@@ -1,0 +1,69 @@
+.rg-tg {
+  --rg-tg-accent: var(--accent, #be123c);
+  --rg-tg-fg: var(--fg, #ededf0);
+  --rg-tg-muted: var(--muted, #8a8a96);
+  --rg-tg-line: var(--line, rgba(255, 255, 255, 0.1));
+  --rg-tg-surface: var(--surface, #17171c);
+
+  display: block;
+  width: 100%;
+  font-family: var(--font-garnet-sans, ui-sans-serif, system-ui, sans-serif);
+  color: var(--rg-tg-fg);
+  padding: 64px 24px;
+}
+.rg-tg__head { text-align: center; margin: 0 0 26px; }
+.rg-tg__head h2 { margin: 0; font-size: clamp(21px, 3vw, 28px); font-weight: 650; letter-spacing: -0.03em; }
+.rg-tg__head p { margin: 8px auto 0; max-width: 52ch; font-size: 14px; line-height: 1.6; color: var(--rg-tg-muted); }
+
+.rg-tg__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 196px), 1fr));
+  gap: 18px;
+  list-style: none; margin: 0; padding: 0;
+}
+.rg-tg__card {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--rg-tg-line); border-radius: 14px; overflow: hidden;
+  background: color-mix(in srgb, var(--rg-tg-surface) 55%, transparent);
+  transition: border-color 0.18s ease, transform 0.18s cubic-bezier(0.22,1,0.36,1);
+}
+.rg-tg__card:hover { border-color: color-mix(in srgb, var(--rg-tg-accent) 55%, transparent); transform: translateY(-2px); }
+
+/* The slot reserves its space before anything loads. */
+.rg-tg__shot {
+  aspect-ratio: 4 / 3;
+  display: grid; place-items: center;
+  background:
+    radial-gradient(120% 120% at 30% 20%,
+      hsl(var(--rg-tg-h, 0) 58% 52% / 0.38) 0%,
+      hsl(calc(var(--rg-tg-h, 0) + 40) 50% 40% / 0.14) 60%,
+      transparent 100%),
+    color-mix(in srgb, var(--rg-tg-line) 60%, transparent);
+  overflow: hidden;
+}
+.rg-tg__shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rg-tg__shot span {
+  font-size: 27px; font-weight: 640; letter-spacing: -0.02em;
+  color: color-mix(in srgb, var(--rg-tg-fg) 80%, transparent);
+}
+
+/* flex:1 so the links row sits on the bottom edge of every card however
+   long the bio is - otherwise the icons float at a different height in
+   each card and the row reads as broken. */
+.rg-tg__body { padding: 13px 14px 10px; flex: 1; }
+.rg-tg__body h3 { margin: 0; font-size: 14.5px; font-weight: 620; letter-spacing: -0.015em; }
+/* Mixed toward the ink, not the raw accent. At 12px this needs 4.5:1 and
+   the bare accent gives 4.04 on a light page. Mixing toward --fg adapts to
+   either theme: darker on light, lighter on dark. */
+.rg-tg__role { margin: 2px 0 0; font-size: 12px; color: color-mix(in srgb, var(--rg-tg-accent) 70%, var(--rg-tg-fg)); font-weight: 540; }
+.rg-tg__bio { margin: 8px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--rg-tg-muted); }
+
+.rg-tg__links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0 10px 11px; }
+.rg-tg__links a {
+  display: grid; place-items: center; width: 28px; height: 28px;
+  border-radius: 8px; color: var(--rg-tg-muted);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.rg-tg__links a:hover { color: var(--rg-tg-fg); background: color-mix(in srgb, var(--rg-tg-line) 90%, transparent); }
+.rg-tg__links a:focus-visible { outline: 2px solid var(--rg-tg-accent); outline-offset: 2px; }
+.rg-tg__links svg { width: 15px; height: 15px; }

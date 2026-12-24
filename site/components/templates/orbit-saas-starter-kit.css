@@ -16,6 +16,8 @@
 
   --accent: #0ea5e9;
 
+  --accent-ink: #15151a;
+
   --orb-sans: var(--sans, ui-sans-serif, system-ui, -apple-system, sans-serif);
   --orb-display: var(--display, ui-sans-serif, system-ui, sans-serif);
   --orb-mono: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);

@@ -1,0 +1,191 @@
+.rg-gantt {
+  --rg-gantt-line: color-mix(in srgb, currentColor 12%, transparent);
+  --rg-gantt-tone: var(--accent, #c01c3c);
+  --rg-gantt-name: 10.5rem;
+  width: 100%;
+  color: inherit;
+  font: inherit;
+}
+
+.rg-gantt__scroll {
+  overflow-x: auto;
+  border: 1px solid var(--rg-gantt-line);
+  border-radius: 0.75rem;
+  /* The pointer can reach the far end of a long schedule; the content
+     is mirrored in the visually hidden table above for everyone else,
+     which is why this subtree is aria-hidden. */
+  scrollbar-width: thin;
+}
+
+.rg-gantt__inner {
+  min-width: max-content;
+}
+
+.rg-gantt__head,
+.rg-gantt__row {
+  display: grid;
+  grid-template-columns: var(--rg-gantt-name) max-content;
+  align-items: center;
+}
+
+.rg-gantt__head {
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid var(--rg-gantt-line);
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.rg-gantt__namecol {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+  padding: 0.4375rem 0.625rem;
+  border-right: 1px solid var(--rg-gantt-line);
+}
+
+.rg-gantt__name {
+  overflow: hidden;
+  font-size: 0.8125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rg-gantt__warn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.0625rem;
+  height: 1.0625rem;
+  border-radius: 999px;
+  background: #b4530a;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.rg-gantt__track {
+  display: grid;
+  grid-template-columns: repeat(var(--rg-gantt-days), var(--rg-gantt-dw));
+  align-items: center;
+  min-height: 2.125rem;
+  /* One faint line per day, drawn in the background so it costs no
+     elements - a quarter's worth of days would otherwise be a hundred
+     divs per row. */
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--rg-gantt-line) 0 1px,
+    transparent 1px var(--rg-gantt-dw)
+  );
+}
+
+.rg-gantt__track--head {
+  min-height: 1.875rem;
+  background-image: none;
+}
+
+.rg-gantt__tick {
+  padding-left: 0.375rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  opacity: 0.6;
+  white-space: nowrap;
+}
+
+.rg-gantt__row { border-bottom: 1px solid var(--rg-gantt-line); }
+.rg-gantt__row:last-child { border-bottom: 0; }
+
+.rg-gantt__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  min-width: 0;
+  height: 1.375rem;
+  margin: 0 2px;
+  padding: 0 0.375rem;
+  border: 0;
+  border-radius: 0.3125rem;
+  background: color-mix(in srgb, var(--rg-gantt-tone) 26%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rg-gantt-tone) 45%, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 0.6875rem;
+  text-align: left;
+  cursor: pointer;
+  transform-origin: left center;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+.rg-gantt__bar:hover { background: color-mix(in srgb, var(--rg-gantt-tone) 40%, transparent); }
+
+/* The critical chain is marked by a stripe and a left cap as well as
+   colour, so it survives greyscale printing and colour blindness. */
+.rg-gantt__bar--crit {
+  background-image: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, var(--rg-gantt-tone) 55%, transparent) 0 5px,
+    transparent 5px 10px
+  );
+  box-shadow: inset 3px 0 0 var(--rg-gantt-tone),
+    inset 0 0 0 1px color-mix(in srgb, var(--rg-gantt-tone) 60%, transparent);
+}
+
+.rg-gantt__bar--dim { opacity: 0.45; }
+.rg-gantt__bar--dim:hover { opacity: 1; }
+
+.rg-gantt__bar--bad {
+  --rg-gantt-tone: #b4530a;
+}
+
+.rg-gantt__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: color-mix(in srgb, var(--rg-gantt-tone) 55%, transparent);
+  pointer-events: none;
+}
+
+.rg-gantt__label {
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rg-gantt__note {
+  margin: 0.5rem 0 0;
+  font-size: 0.75rem;
+  color: #b4530a;
+}
+
+.rg-gantt__empty {
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px dashed var(--rg-gantt-line);
+  border-radius: 0.75rem;
+  font-size: 0.8125rem;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.rg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-gantt *,
+  .rg-gantt *::before,
+  .rg-gantt *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

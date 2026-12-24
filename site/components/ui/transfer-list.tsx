@@ -76,7 +76,10 @@ export function TransferList({
     )
   }
 
-  function click(side: SideKey, item: TransferItem, e: React.MouseEvent) {
+  /** Only the modifier flags are read, so a keyboard event works here too. */
+  type Mods = { shiftKey: boolean; metaKey: boolean; ctrlKey: boolean }
+
+  function click(side: SideKey, item: TransferItem, e: Mods) {
     if (disabled || item.disabled) return
     const list = shown(side)
     const next = new Set(marked[side])
@@ -149,6 +152,33 @@ export function TransferList({
           style={{ height }}
           // Double-click is the shortcut people reach for first.
           onDoubleClick={() => move(side === "left" ? "right" : "left")}
+          /* role="listbox" promises arrow navigation. Without it the
+             move buttons are reachable but nothing can be selected to
+             move, so a keyboard user can only ever "move all". */
+          onKeyDown={(e) => {
+            const options = Array.from(
+              e.currentTarget.querySelectorAll<HTMLLIElement>('[role="option"]'),
+            )
+            if (!options.length) return
+            const el = (e.target as HTMLElement).closest('[role="option"]') as HTMLLIElement | null
+            const i = el ? options.indexOf(el) : -1
+            const go = (n: number) => {
+              e.preventDefault()
+              const next = options[Math.max(0, Math.min(n, options.length - 1))]
+              next?.focus()
+            }
+            if (e.key === "ArrowDown") return go(i + 1)
+            if (e.key === "ArrowUp") return go(i < 0 ? 0 : i - 1)
+            if (e.key === "Home") return go(0)
+            if (e.key === "End") return go(options.length - 1)
+            if ((e.key === " " || e.key === "Enter") && i >= 0) {
+              e.preventDefault()
+              const item = shown(side)[i]
+              /* Space toggles one; Enter moves what is selected. */
+              if (e.key === " ") click(side, item, { shiftKey: e.shiftKey, metaKey: true, ctrlKey: true })
+              else move(side === "left" ? "right" : "left")
+            }
+          }}
         >
           {list.length === 0 ? (
             <li className="rg-tl__none">{query[side] ? "No matches" : "Nothing here"}</li>
@@ -161,6 +191,9 @@ export function TransferList({
                 aria-disabled={item.disabled || undefined}
                 className="rg-tl__item"
                 data-on={marked[side].has(item.id) ? "" : undefined}
+                tabIndex={
+                  item.disabled ? -1 : marked[side].has(item.id) || list.indexOf(item) === 0 ? 0 : -1
+                }
                 onClick={(e) => click(side, item, e)}
               >
                 <span className="rg-tl__label">{item.label}</span>

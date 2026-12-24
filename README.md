@@ -23,7 +23,36 @@
 
 <br />
 
-Garnet UI is a shadcn registry for the AI interface components nobody ships—tool calls, reasoning streams, inline citations, agent timelines, code diffs, and token budgets. Every component is animated with [Motion](https://motion.dev), honors `prefers-reduced-motion`, requires zero Radix/Base UI primitives, and installs straight into your codebase.
+Garnet UI is a shadcn registry for the interface details nobody ships. It started with the AI ones — tool calls, reasoning streams, inline citations, agent timelines, code diffs, token budgets — and grew into whole pages, charts, and the pure code underneath. Nothing hides behind an animation — with motion reduced, every component still shows all of its content. Zero Radix/Base UI primitives. Installs straight into your codebase.
+
+**There is no pro tier.** The things other libraries put behind a paywall — the data table, the charts, the page sections, the templates — are here, free, MIT, one file at a time.
+
+## What's in it
+
+**374 registry items** across seven shelves:
+
+| Shelf | Count | What it is |
+| --- | --- | --- |
+| [Components](https://garnet-ui-lime.vercel.app/components) | 273 | The atoms and the awkward ones: OTP inputs, masked fields, command palettes, data tables, dropzones. |
+| [Blocks](https://garnet-ui-lime.vercel.app/blocks) | 26 | The missing middle — a pricing table, a hero, a sign-in card. Sections, not atoms. |
+| [Templates](https://garnet-ui-lime.vercel.app/templates) | 25 | Whole pages, so the components get used the way they will actually be used. |
+| [Charts](https://garnet-ui-lime.vercel.app/charts) | 10 | Plain SVG, no charting dependency. Every one is readable without seeing it — most as a visually hidden table, the single-value ones through a labelled meter. |
+| [Utils](https://garnet-ui-lime.vercel.app/utils) | 30 | 17 functions and 13 hooks — the pure code the components were hiding. |
+| [Illustrations](https://garnet-ui-lime.vercel.app/illustrations) | 46 | Animated SVG scenes for empty states, onboarding and error pages. |
+| [Backgrounds](https://garnet-ui-lime.vercel.app/backgrounds) | 10 | Gradient and canvas backdrops that react to the pointer. |
+
+### The utils ship their tests
+
+Wanting the duration parser should not mean installing a Duration Input. The utils and hooks are the only things in Garnet that can be properly tested, so **22 of them come with a test file**, written against `node:test`:
+
+```bash
+npx shadcn@latest add RitikChawla197/garnet-ui/duration
+# installs lib/duration.ts AND lib/__tests__/duration.test.ts
+
+node --test --experimental-strip-types lib/__tests__/
+```
+
+`node:test` ships with Node, so running them adds no dependency to your project. A library that says its utilities are tested and hands you no tests is asking to be taken on trust.
 
 ## Quick start
 
@@ -115,7 +144,18 @@ npm install
 npm run dev
 ```
 
-Component sources live in `site/components/ui/`. After modifying a component or `registry.json`, rebuild the registry output from the repo root with `npx shadcn@latest build`.
+Component sources live in `site/components/ui/`, utils in `site/lib/`, hooks in `site/hooks/`.
+
+```bash
+npm run registry:build   # rebuild public/r/*.json after changing a source or registry.json
+npm test                 # the util and hook suites, via node:test
+npm run test:types       # type-check the tests (they live in their own tsconfig)
+npm run check:counts     # fail if the numbers above disagree with the source
+npm run check:examples   # run every documented example, fail if the docs disagree with the code
+npm run verify           # all of the above, one command, non-zero exit if any fail
+```
+
+The registry build inlines every source file into `public/r/<name>.json`, which is what `npx shadcn add` actually reads — so a component change that skips it leaves consumers installing the previous version.
 
 ## Credits & License
 

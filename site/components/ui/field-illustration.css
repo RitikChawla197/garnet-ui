@@ -1,0 +1,46 @@
+/**
+ * Self-contained, like the other Garnet illustration sets. The field needs
+ * only two tones: where a tile rests, and where it goes under the pointer.
+ * The animation loop reads both, builds a ramp between them, and writes the
+ * resulting fill - brightness never rides on opacity, because a translucent
+ * tile on a dark page blends toward black and the field reads as faded.
+ */
+.rg-fdill {
+  --rg-fd-base: var(--accent, #be123c);
+
+  /* On a dark page the tiles sit at full accent and brighten toward white,
+     which is the direction that reads as "lit". */
+  --rg-fd-rest: var(--rg-fd-base);
+  --rg-fd-hot: color-mix(in srgb, var(--rg-fd-base) 26%, #ffffff 74%);
+
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.rg-fd-core {
+  fill: var(--rg-fd-rest);
+  /* fill-box so each tile turns and grows about itself, not about the
+     canvas. Safe to set here: these are plain rects, not motion elements,
+     so nothing overwrites it inline. */
+  transform-box: fill-box;
+  transform-origin: center;
+  /* No will-change. A field is hundreds of elements, and promoting every one
+     of them asks the compositor for hundreds of layers - which costs far
+     more than the repaint it was meant to avoid. */
+}
+
+/**
+ * On paper, brightening toward white would erase the tile, so the falloff
+ * runs the other way: soft at rest, full accent under the pointer. Both
+ * theme conventions in this codebase are covered.
+ */
+[data-theme="light"] .rg-fdill:not(.dark *):not(.card__stage *):not(.bento__stage *),
+html.light .rg-fdill {
+  --rg-fd-rest: color-mix(in srgb, var(--rg-fd-base) 40%, #ffffff 60%);
+  --rg-fd-hot: var(--rg-fd-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rg-fd-core { transform: none !important; }
+}

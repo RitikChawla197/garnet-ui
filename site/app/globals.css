@@ -206,7 +206,7 @@ html.light .cmd__hint kbd{background:#f3f4f6}
   --card-shell:#1a1a20; --card-shell-line:rgba(255,255,255,.08);
   --line:rgba(255,255,255,.072); --line-2:rgba(255,255,255,.13); --line-strong:rgba(255,255,255,.24);
   --fg:#ededf0; --muted:#8a8a96; --dim:#5c5c68;
-  --accent:#c01c3c; --ember:#e23e55; --accent-dim:color-mix(in srgb,var(--accent) 16%,transparent);
+  --accent:#c01c3c; --accent-ink:#ffffff; --ember:#e23e55; --accent-dim:color-mix(in srgb,var(--accent) 16%,transparent);
   --accent-hi:color-mix(in srgb,var(--accent) 78%,#000);
   --accent-bright:color-mix(in srgb,var(--accent) 88%,#fff);
   --ok:#3fb98a; --ok-text:#8fe3c0;
@@ -229,7 +229,7 @@ html.light{
   --card-shell:#f8f8fa; --card-shell-line:rgba(9,9,11,.085);
   --line:#e5e7eb; --line-2:#e5e7eb; --line-strong:#d1d5db;
   --fg:#333333; --muted:#4b5563; --dim:#6b7280;
-  --accent:#c01c3c; --ember:#d63050; --accent-dim:color-mix(in srgb,var(--accent) 11%,transparent);
+  --accent:#c01c3c; --accent-ink:#ffffff; --ember:#d63050; --accent-dim:color-mix(in srgb,var(--accent) 11%,transparent);
   --accent-hi:color-mix(in srgb,var(--accent) 78%,#000);
   --accent-bright:color-mix(in srgb,var(--accent) 88%,#fff);
   --ok:#059669; --ok-text:#047857;

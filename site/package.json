@@ -6,7 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "registry:build": "node ../scripts/build-registry.mjs"
+    "registry:build": "node ../scripts/build-registry.mjs",
+    "test": "node --test --experimental-strip-types lib/__tests__/*.test.ts hooks/__tests__/*.test.ts",
+    "test:types": "tsc -p tsconfig.test.json --noEmit",
+    "check:counts": "node ../scripts/check-counts.mjs",
+    "verify": "node ../scripts/verify.mjs",
+    "check:examples": "node --experimental-strip-types ../scripts/check-examples.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

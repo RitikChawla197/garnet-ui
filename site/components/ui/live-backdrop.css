@@ -1,0 +1,30 @@
+/**
+ * Two tones only: where the field rests and where the cursor takes it. The
+ * canvas reads both once, builds its own ramp and paints - no per-frame
+ * colour parsing.
+ */
+.rg-lb {
+  --rg-lb-accent: var(--accent, #be123c);
+  --rg-lb-base: var(--rg-lb-accent);
+  --rg-lb-hot: color-mix(in srgb, var(--rg-lb-accent) 22%, #ffffff 78%);
+
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: content;
+}
+
+/* Anchored to a section it must not sit behind that section's own
+   background, so it rides at 0 and the content above needs position:
+   relative. */
+.rg-lb[data-anchor="absolute"] { position: absolute; z-index: 0; }
+
+.rg-lb > canvas { display: block; width: 100%; height: 100%; }
+
+[data-theme="light"] .rg-lb:not(.dark *),
+html.light .rg-lb {
+  /* On paper the cursor darkens rather than lights. */
+  --rg-lb-hot: color-mix(in srgb, var(--rg-lb-accent) 86%, #000000 14%);
+}
